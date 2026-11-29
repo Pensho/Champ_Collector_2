@@ -11,6 +11,8 @@
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="9_x7q6s"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="10_hyame"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="11_p5var"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
+[ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vvjq3"]
 particles_animation = true
@@ -197,6 +199,16 @@ NodePath("../Navigation_Buttons/Button_War_Room"): ExtResource("11_p5var"),
 NodePath("../Navigation_Buttons/Button_Quit"): ExtResource("11_p5var")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"
+
+[node name="Guide_Layer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Spotlight_Overlay" parent="Guide_Layer" instance=ExtResource("guide_spotlight")]
+
+[node name="Recruitment_Guide" type="Node" parent="Guide_Layer" node_paths=PackedStringArray("_overlay", "_first_target")]
+script = ExtResource("guide_script")
+_overlay = NodePath("../Spotlight_Overlay")
+_first_target = NodePath("../../Navigation_Buttons/Button_Adventure_guild")
 
 [connection signal="pressed" from="Navigation_Buttons/Button_Adventure_guild" to="." method="_on_adventure_guild_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Shop" to="." method="_on_button_shop_pressed"]

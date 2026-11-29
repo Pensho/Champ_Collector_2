@@ -11,11 +11,13 @@
 [ext_resource type="Resource" uid="uid://d1uklspun2b5i" path="res://Data/Presentation/Result_Reactions.tres" id="9_reactions"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="10_spotlight"]
 [ext_resource type="Script" uid="uid://qp3l6jqj4njn" path="res://Scripts/Battle/opening_guide.gd" id="11_opening_guide"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Info_Box.tscn" id="12_info_box"]
 
-[node name="Battle" type="Node2D" unique_id=1214121318 node_paths=PackedStringArray("_character_representations", "_opening_guide", "_stage_anchor", "_weather_anchor", "_effect_layer")]
+[node name="Battle" type="Node2D" unique_id=1214121318 node_paths=PackedStringArray("_character_representations", "_opening_guide", "_info_box", "_stage_anchor", "_weather_anchor", "_effect_layer")]
 script = ExtResource("1_oxf17")
 _character_representations = [NodePath("Character_1"), NodePath("Character_2"), NodePath("Character_3"), NodePath("Enemy_1"), NodePath("Enemy_2"), NodePath("Enemy_3")]
 _opening_guide = NodePath("Guide_Layer/Opening_Guide")
+_info_box = NodePath("Guide_Layer/Info_Box")
 _stage_anchor = NodePath("Stage_Anchor")
 _weather_anchor = NodePath("Weather_Anchor")
 _effect_layer = NodePath("Battle_Effect_Layer")
@@ -38,6 +40,8 @@ layer = 10
 script = ExtResource("11_opening_guide")
 _overlay = NodePath("../Spotlight_Overlay")
 _battle_ui = NodePath("../../CanvasLayer/Battle UI")
+
+[node name="Info_Box" parent="Guide_Layer" instance=ExtResource("12_info_box")]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=565446238]
 visible = false

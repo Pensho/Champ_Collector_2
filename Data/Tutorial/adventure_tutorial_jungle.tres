@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="TutorialAdventureData" format=3]
+[gd_resource type="Resource" script_class="TutorialAdventureData" format=3 uid="uid://bjqxxhk2kck61"]
 
-[ext_resource type="Script" path="res://Scripts/Tutorial/tutorial_adventure_data.gd" id="1_adventure"]
+[ext_resource type="Script" uid="uid://ipr471gphljf" path="res://Scripts/Tutorial/tutorial_adventure_data.gd" id="1_adventure"]
 [ext_resource type="Script" uid="uid://dkopnsfch0cpy" path="res://Scripts/Tutorial/tutorial_adventure_node.gd" id="2_authored_node"]
 [ext_resource type="Resource" uid="uid://cpi1whtc518ok" path="res://Data/Adventure_Data/Biome_Types/biome_reclaimed_city_jungle.tres" id="3_biome"]
+[ext_resource type="Script" uid="uid://bjtnao6fgl8go" path="res://Scripts/Worldview/Context_Battle.gd" id="4_apppk"]
 [ext_resource type="AudioStream" uid="uid://3g6mjhqeimix" path="res://Assets/Audio/Music/Reclaimed_City/veil_of_the_forgotten_ones.mp3" id="4_music"]
 [ext_resource type="Resource" uid="uid://o254g36w7qeo" path="res://Data/Loot_Tables/Adventure_Combat_Loot.tres" id="5_combat_loot"]
 [ext_resource type="Script" uid="uid://8knbs7yij5eh" path="res://Scripts/Gear/equipment_preset.gd" id="6_preset_script"]
@@ -14,8 +15,8 @@
 
 [sub_resource type="Resource" id="Resource_zone_fight"]
 script = ExtResource("2_authored_node")
-battle_variant = ExtResource("10_matron_fight")
 next_node_indices = Array[int]([1, 2])
+battle_variant = ExtResource("10_matron_fight")
 
 [sub_resource type="Resource" id="Resource_rest_stop"]
 script = ExtResource("2_authored_node")
@@ -39,6 +40,7 @@ battle_variant = ExtResource("11_hounds_fight")
 
 [resource]
 script = ExtResource("1_adventure")
+authored_nodes = Array[ExtResource("2_authored_node")]([SubResource("Resource_zone_fight"), SubResource("Resource_rest_stop"), SubResource("Resource_gamble"), SubResource("Resource_targeting_fight")])
 display_name = "Tutorial"
 biome = ExtResource("3_biome")
 music_track = ExtResource("4_music")

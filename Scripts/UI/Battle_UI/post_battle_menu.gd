@@ -64,9 +64,9 @@ func Init(p_context_container: ContextContainer) -> void:
 	
 	for character_ID in _context._player_battle_characters.size():
 		_character_result_UI[character_ID].SetName(_context._player_battle_characters[character_ID]._name)
+		var character: Character = _context._player_battle_characters[character_ID]
 		_character_result_UI[character_ID].SetTexture(
-				main.GetInstance()._character_collection.GetCharacterHeadshotTexture(
-					_context._player_battle_characters[character_ID]._name))
+				TextureCache.GetHeadshot(character._texture, character._headshot_region))
 		_character_result_UI[character_ID].SetDamageDealt(
 				_context._arguments["character_dmg_" + str(character_ID)], total_damage_dealt)
 		_character_result_UI[character_ID].show()
@@ -85,6 +85,9 @@ func _on_visibility_changed() -> void:
 		focus_button()
 
 func _on_button_end_pressed() -> void:
+	if(TutorialFlow.IsFinished(_context._adventure_state)):
+		main.GetInstance().FinishTutorial()
+		return
 	_context._scene = _context._previous_scene
 	main.GetInstance().change_scene(_context)
 

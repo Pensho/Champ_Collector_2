@@ -126,8 +126,8 @@ func test_10_init_populates_character_result_UI_calls():
 	typed_result_ui.assign([repr1, repr2, repr3])
 	screen._character_result_UI = typed_result_ui
 
-	# Stub GetCharacterTexture (called during character loop)
-	stub(character_collection_mock, "GetCharacterTexture").to_return(ImageTexture.new())
+	for character: Character in [mock_char_1, mock_char_2, mock_char_3]:
+		character._texture = "res://Assets/Champ_Collector/Creatures/Plague_Doctor/plague_doctor.png"
 
 	# Setup progress mock for the Victory branch (calls MarkDifficultyCompleted)
 	var progress_mock = double(preload("res://Scripts/Worldview/progress_handler.gd")).new()

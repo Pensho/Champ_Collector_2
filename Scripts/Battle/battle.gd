@@ -36,6 +36,7 @@ const DEFAULT_STAGE_SCENE: PackedScene = preload(
 
 @export var _character_representations: Array[CharacterRepresentation]
 @export var _opening_guide: OpeningGuide
+@export var _info_box: InfoBox
 
 @export var _stage_anchor: Node2D
 @export var _weather_anchor: Node2D
@@ -181,6 +182,7 @@ func Init(p_context: ContextContainer) -> void:
 
 	_reagent_loadout = ReagentLoadout.new(p_context._battle_reagents)
 	_opening_guide.Init(_battlecontext._scripted_opening, _characters, _sides, _character_representations)
+	_info_box.Init(_battlecontext._info_box_text)
 
 	for i in p_context._player_battle_characters.size():
 		_characters[i] = p_context._player_battle_characters[i]
@@ -344,6 +346,9 @@ func ContinueTurn() -> void:
 		_RefreshTargetingHelp()
 	else:
 		_state = BattleState.Enemy_Acting
+		if(_sides.enemy.Has(_turn_character_ID) and _info_box.ShowOnce()):
+			_info_box.dismissed.connect(HandleEnemyTurn, CONNECT_ONE_SHOT)
+			return
 		HandleEnemyTurn()
 
 func _SkillTooltipDescription(p_caster_ID: int, p_skill: Skill) -> String:
@@ -937,8 +942,7 @@ func SetBarrierBar(p_characterID: int, p_barrier: int) -> void:
 func VisualizeCharacter(p_characterID: int) -> void:
 	_character_representations[p_characterID]._level.text = str(_characters[p_characterID]._level)
 	var character_canvas_texture = CanvasTexture.new()
-	var is_player: bool = _sides.player.Has(p_characterID)
-	if(is_player):
+	if(_characters[p_characterID].IsInRoster()):
 		character_canvas_texture.diffuse_texture = (main.GetInstance()._character_collection
 				.GetCharacterTexture(_characters[p_characterID]._name))
 	else:

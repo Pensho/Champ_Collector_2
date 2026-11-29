@@ -52,3 +52,10 @@ func _on_set_difficulty_pressed() -> void:
 	progress.RegisterEncounter(encounter_id)
 	progress._stage_difficulty[encounter_id] = int(_difficulty_spin.value)
 	RefreshEncounterList()
+
+func _on_skip_tutorial_pressed() -> void:
+	var instance: Main_Instance = main.GetInstance()
+	TutorialFlow.ApplyDebugSkip(instance._adventure_state_handler, instance._character_collection,
+			instance._progress, GameModeRegistry.Active().tutorial_recruits)
+	instance._save_manager.RequestAutosave()
+	instance.EnterHub()

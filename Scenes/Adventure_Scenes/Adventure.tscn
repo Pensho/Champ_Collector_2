@@ -15,7 +15,7 @@ content_margin_right = 8.0
 content_margin_bottom = 6.0
 bg_color = Color(0, 0, 0, 0.3019608)
 
-[node name="Adventure" type="Control" unique_id=93246272 node_paths=PackedStringArray("_graph_ui", "_preview", "_interaction_panel", "_label_effects", "_button_finish", "_abort_confirm")]
+[node name="Adventure" type="Control" unique_id=93246272 node_paths=PackedStringArray("_graph_ui", "_preview", "_interaction_panel", "_label_effects", "_button_finish", "_button_abort", "_abort_confirm")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,6 +28,7 @@ _preview = NodePath("AdventureNodePreview")
 _interaction_panel = NodePath("AdventureInteractionPanel")
 _label_effects = NodePath("MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/Label_Effects")
 _button_finish = NodePath("MarginContainer/VBoxContainer/Button_Finish")
+_button_abort = NodePath("MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/Button_Abort")
 _abort_confirm = NodePath("AbortConfirm")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=395936223]

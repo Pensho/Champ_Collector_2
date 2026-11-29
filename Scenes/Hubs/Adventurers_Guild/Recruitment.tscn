@@ -8,8 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://dq3fohqivkweb" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Brass/Fortunes_Favor_Brass_1.png" id="6_brass_icon"]
 [ext_resource type="Texture2D" uid="uid://d1le2k5exvc1b" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Parchment/Fortunes_Favor_Parchment_1.png" id="7_parchment_icon"]
 [ext_resource type="PackedScene" uid="uid://cyim3fnbx3k8a" path="res://Scenes/Hubs/Adventurers_Guild/Fortunes_Favor_Reveal.tscn" id="8_reveal"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
+[ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
 
-[node name="RecruitmentMenu" type="Control" unique_id=259832161 node_paths=PackedStringArray("_bone_favor_count_label", "_brass_favor_count_label", "_parchment_favor_count_label", "_reveal")]
+[node name="RecruitmentMenu" type="Control" unique_id=259832161 node_paths=PackedStringArray("_bone_favor_count_label", "_brass_favor_count_label", "_parchment_favor_count_label", "_reveal", "_guide")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +23,7 @@ _bone_favor_count_label = NodePath("ColorRect/Label_Bone_Favor_Count")
 _brass_favor_count_label = NodePath("ColorRect/Label_Brass_Favor_Count")
 _parchment_favor_count_label = NodePath("ColorRect/Label_Parchment_Favor_Count")
 _reveal = NodePath("FortunesFavorReveal")
+_guide = NodePath("Guide_Layer/Recruitment_Guide")
 
 [node name="Background" type="TextureRect" parent="." unique_id=68433673]
 layout_mode = 0
@@ -172,6 +175,16 @@ layout_mode = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="Guide_Layer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Spotlight_Overlay" parent="Guide_Layer" instance=ExtResource("guide_spotlight")]
+
+[node name="Recruitment_Guide" type="Node" parent="Guide_Layer" node_paths=PackedStringArray("_overlay", "_first_target")]
+script = ExtResource("guide_script")
+_overlay = NodePath("../Spotlight_Overlay")
+_first_target = NodePath("../../ColorRect/Button_Bone_Favor")
 
 [connection signal="pressed" from="ColorRect/Button_Bone_Favor" to="." method="_on_bone_favor_pressed"]
 [connection signal="pressed" from="ColorRect/Button_Brass_Favor" to="." method="_on_brass_favor_pressed"]

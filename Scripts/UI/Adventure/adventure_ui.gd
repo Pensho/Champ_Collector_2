@@ -5,6 +5,7 @@ extends Control
 @export var _interaction_panel: AdventureInteractionPanel
 @export var _label_effects: Label
 @export var _button_finish: Button
+@export var _button_abort: Button
 @export var _abort_confirm: ButtonWithOptions
 
 var _state: AdventureState
@@ -25,8 +26,13 @@ func Init(p_context: ContextContainer) -> void:
 	_interaction_panel.resolved.connect(_on_interaction_resolved)
 	if _IsBossComplete():
 		_button_finish.show()
-	_abort_confirm.SetText("Abort Adventure", "End this run?")
-	_abort_confirm.SetLeftButton("Abort", _on_abort_confirmed)
+	if TutorialFlow.IsTutorial(_state):
+		_button_abort.text = "Skip Tutorial"
+		_abort_confirm.SetText("Skip Tutorial", "Skip the rest of the tutorial?")
+		_abort_confirm.SetLeftButton("Skip", main.GetInstance().FinishTutorial)
+	else:
+		_abort_confirm.SetText("Abort Adventure", "End this run?")
+		_abort_confirm.SetLeftButton("Abort", _on_abort_confirmed)
 	_abort_confirm.position = (get_viewport_rect().size - _abort_confirm.GetSize()) * 0.5
 
 func _UpdateHeader() -> void:

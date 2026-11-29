@@ -3,6 +3,8 @@
 class_name SpotlightOverlay extends ColorRect
 
 @export var _fade_duration: float = 0.0
+## The circle's radius as a fraction of the target's diagonal.
+@export var _radius_scale: float = 0.0
 
 var _target_rect: Rect2
 var _tween: Tween
@@ -17,7 +19,7 @@ func ShowAt(p_target_rect: Rect2) -> void:
 	_target_rect = p_target_rect
 	var shader_material: ShaderMaterial = material as ShaderMaterial
 	shader_material.set_shader_parameter("center", p_target_rect.get_center())
-	shader_material.set_shader_parameter("radius", p_target_rect.size.length() * 0.5)
+	shader_material.set_shader_parameter("radius", p_target_rect.size.length() * _radius_scale)
 	shader_material.set_shader_parameter("overlay_size", size)
 	show()
 	_Fade(1.0)

@@ -82,7 +82,7 @@ func _on_new_game_pressed() -> void:
 	main.GetInstance().StartNewGame()
 	main.GetInstance()._save_manager._active_profile_name = entered_name
 	if (main.GetInstance()._save_manager.Save(_selected_slot)):
-		main.GetInstance().EnterHub()
+		main.GetInstance().EnterGame()
 	else:
 		Notification_Handler.Notify("Could not save the game", Types.Notification_Kind.Failure)
 

@@ -77,11 +77,15 @@ static func BuildRewards(
 		p_tier: FortuneFavorTier,
 		p_champion_gate: Array[bool],
 		p_owned_names: Dictionary = {},
-		p_pity_bonus: float = 0.0) -> Array[Dictionary]:
+		p_pity_bonus: float = 0.0,
+		p_forced_champion: CharacterPreset = null) -> Array[Dictionary]:
 	var rewards: Array[Dictionary] = []
 	var champion_won: bool = false
 	for i in p_tier.reward_count:
-		if(not champion_won and p_champion_gate[i]):
+		if(0 == i and null != p_forced_champion):
+			champion_won = true
+			rewards.append({"type": RewardType.CHAMPION, "champion": p_forced_champion, "amount": 1})
+		elif(not champion_won and p_champion_gate[i]):
 			champion_won = true
 			var champion: CharacterPreset = PickChampionWithPity(
 					p_tier.RecruitableChampions(), LootManager.RARITY_WEIGHTING, p_owned_names, p_pity_bonus)
@@ -94,7 +98,7 @@ static func BuildRewards(
 					rewards.append({"type": RewardType.SUPPLIES, "champion": null, "amount": p_tier.supplies_amount})
 	return rewards
 
-static func ResolveUse(p_tier: FortuneFavorTier) -> Array[Dictionary]:
+static func ResolveUse(p_tier: FortuneFavorTier, p_forced_champion: CharacterPreset = null) -> Array[Dictionary]:
 	var champion_gate: Array[bool] = []
 	for i in p_tier.reward_count:
 		champion_gate.append(randf() < CHAMPION_CHANCE_PER_REWARD)
@@ -102,15 +106,16 @@ static func ResolveUse(p_tier: FortuneFavorTier) -> Array[Dictionary]:
 	var owned_names: Dictionary = main.GetInstance()._character_collection.GetOwnedChampionNames()
 	var pity_bonus: float = PityBonus(main.GetInstance()._resources.GetFortunesFavorPity(p_tier.tier_type))
 
-	var rewards: Array[Dictionary] = BuildRewards(p_tier, champion_gate, owned_names, pity_bonus)
+	var rewards: Array[Dictionary] = BuildRewards(p_tier, champion_gate, owned_names, pity_bonus, p_forced_champion)
 	for reward in rewards:
 		match reward["type"]:
 			RewardType.CHAMPION:
 				var champion: CharacterPreset = reward["champion"]
-				if(owned_names.has(champion._name)):
-					main.GetInstance()._resources.IncrementFortunesFavorPity(p_tier.tier_type)
-				else:
-					main.GetInstance()._resources.ResetFortunesFavorPity(p_tier.tier_type)
+				if(champion != p_forced_champion):
+					if(owned_names.has(champion._name)):
+						main.GetInstance()._resources.IncrementFortunesFavorPity(p_tier.tier_type)
+					else:
+						main.GetInstance()._resources.ResetFortunesFavorPity(p_tier.tier_type)
 				main.GetInstance()._character_collection.Add(champion)
 			RewardType.SILVER:
 				main.GetInstance()._resources.AddSilver(reward["amount"])

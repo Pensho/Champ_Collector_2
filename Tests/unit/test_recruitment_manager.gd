@@ -178,3 +178,16 @@ func test_pick_champion_with_pity_and_fully_owned_pool_still_returns_a_champion(
 	var champion: CharacterPreset = RecruitmentManager.PickChampionWithPity(
 			_tier.recruitable_champions, LootManager.RARITY_WEIGHTING, owned, 1.0)
 	assert_not_null(champion, "A fully-owned pool should still yield a valid champion")
+
+
+func test_build_rewards_forced_champion_is_the_first_reward_and_the_rest_are_filler() -> void:
+	var forced := CharacterPreset.new()
+	forced._name = "Forced Champion"
+	var gate: Array[bool] = [true, true, true]
+	var rewards: Array[Dictionary] = RecruitmentManager.BuildRewards(_tier, gate, {}, 0.0, forced)
+
+	assert_eq(rewards.size(), 3)
+	assert_eq(rewards[0]["type"], RecruitmentManager.RewardType.CHAMPION)
+	assert_eq(rewards[0]["champion"], forced)
+	for i in range(1, rewards.size()):
+		assert_ne(rewards[i]["type"], RecruitmentManager.RewardType.CHAMPION, "Only the forced champion is a champion")

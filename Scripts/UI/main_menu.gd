@@ -58,7 +58,7 @@ func _on_start_game_button_pressed() -> void:
 		if (not is_ready):
 			Notification_Handler.Notify("Could not load the game", Types.Notification_Kind.Failure)
 	if (is_ready):
-		main.GetInstance().EnterHub()
+		main.GetInstance().EnterGame()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()

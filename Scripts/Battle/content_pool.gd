@@ -25,6 +25,9 @@ class_name ContentPool extends Resource
 @export var starting_fortunes_favor_bone: int = 0
 @export var starting_fortunes_favor_brass: int = 0
 @export var starting_fortunes_favor_parchment: int = 0
+@export var tutorial_adventure: AdventureData
+@export var tutorial_fortunes_favor_bone: int = 0
+@export var tutorial_recruits: Array[CharacterPreset] = []
 ## Buff and debuff names (Types enum keys, e.g. "Haste") the Hollow Ledger glossary lists.
 @export var buff_names: Array[String] = []
 @export var debuff_names: Array[String] = []

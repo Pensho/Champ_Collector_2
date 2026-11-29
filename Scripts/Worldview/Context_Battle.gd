@@ -5,6 +5,8 @@ class_name Context_Battle extends Static_Context
 @export var _enemies_wave_1: Array[CharacterPreset]
 @export var _guest_champions: Array[CharacterPreset]
 @export var _scripted_opening: Array[int]
+## Shown once, when the first opponent turn starts.
+@export_multiline var _info_box_text: String = ""
 @export var _stage_scene: PackedScene
 @export var _environment_effects: Array[PackedScene]
 @export var _global_scene_light: Color = Color(1.0, 1.0, 1.0)

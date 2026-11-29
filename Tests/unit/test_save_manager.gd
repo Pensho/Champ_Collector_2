@@ -316,7 +316,7 @@ func test_node_rewards_roll_the_same_for_one_node() -> void:
 	assert_eq(table._drop_result._reagents, first_result._reagents)
 	assert_ne(randi(), roll_after_first, "Rolling node rewards must not fix the random stream")
 
-func test_start_new_game_replaces_everything_in_memory() -> void:
+func _MainInstanceWithHandlers() -> Main_Instance:
 	var instance: Main_Instance = Main_Instance.new()
 	instance._character_collection = CharacterCollection.new()
 	instance._item_collection = ItemCollection.new()
@@ -332,6 +332,10 @@ func test_start_new_game_replaces_everything_in_memory() -> void:
 			instance._save_manager, instance._adventure_state_handler]:
 		instance.add_child(node)
 	add_child_autoqfree(instance)
+	return instance
+
+func test_start_new_game_replaces_everything_in_memory() -> void:
+	var instance: Main_Instance = _MainInstanceWithHandlers()
 
 	var content_pool: ContentPool = GameModeRegistry.Active()
 	instance._resources.AddSilver(content_pool.starting_silver + 99)
@@ -366,3 +370,20 @@ func test_start_new_game_replaces_everything_in_memory() -> void:
 	assert_false(instance._adventure_state_handler._state.is_active)
 	assert_false(instance._save_manager.HasActiveGame())
 	assert_eq(instance._save_manager._active_profile_name, "")
+
+func test_start_new_game_begins_the_tutorial_with_only_the_plague_doctor() -> void:
+	var instance: Main_Instance = _MainInstanceWithHandlers()
+
+	instance.StartNewGame()
+
+	var names: Array[String] = []
+	for character: Character in instance._character_collection.GetAllCharacters().values():
+		names.append(character._name)
+	assert_eq(names, ["Plague Doctor"] as Array[String])
+	assert_eq(instance._resources.GetSilver(), 300)
+	assert_eq(instance._resources.GetSupplies(), 0)
+	assert_true(instance._reagent_collection.GetAllOwned().is_empty())
+	for tier: FortuneFavorTier.TierType in [FortuneFavorTier.TierType.BONE, FortuneFavorTier.TierType.BRASS,
+			FortuneFavorTier.TierType.PARCHMENT]:
+		assert_eq(instance._resources.GetFortunesFavor(tier), 0)
+	assert_eq(instance._progress.GetTutorialStage(), ProgressHandler.Tutorial_Stage.ADVENTURE)

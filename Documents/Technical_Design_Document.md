@@ -101,16 +101,13 @@ main.GetInstance()._item_collection   # etc.
   `ResourceHandler`, `ProgressHandler`, `ShopHandler`, `TallyBoardHandler`, `SaveManager`,
   `AdventureStateHandler`.
 - Adds `AdventureStateHandler` to the `SaveManager.GROUP_SAVEABLE` group.
-- Calls `StartNewGame()`, which resets every saveable node and seeds a default roster by duplicating preloaded `CharacterPreset` resources (Lancer, Thief,
-  Bar Brawler, Jester, Chronophage, Tidal Corsair, Centaur Lancer, Centaur Archivist, Tactician,
-  Bloodmage, Sorcerer, Symbiote, Diviner, Appraiser, Emissary, Cultist, Plague Doctor, Warlord,
-  Alchemist) — one preset per currently fielded champion, not one per Role: a Role can be
-  fielded by more than one preset (Lancer is fielded by both Centaur Lancer and Knight) or by a
-  preset not named after it (Scholar is fielded only by Centaur Archivist; there is no
-  `Scholar.tres`) — see `Concept_Document.md` 3.1.3 for the current Role-to-preset mapping.
+- Calls `StartNewGame()`, which resets every saveable node and grants the active `ContentPool`'s
+  starting roster, reagents and resources.
 - Builds the initial `ContextContainer` and calls `change_scene()` to load the first scene.
 
 `Main_Instance` also owns scene switching — see [Section 5](#5-scene-management-the-context-container-pattern).
+The menus enter a loaded or new game through `EnterGame()`: the tutorial adventure while the
+tutorial stage is `ADVENTURE`, otherwise the hub (see [11.1](#111-tutorial)).
 
 Note: `Scripts/main.gd` also contains editor-only debug input in `_process` (gated on
 `OS.has_feature("editor")`): `KEY_0` prints the scene tree, `KEY_8` grants a legendary item.
@@ -310,7 +307,8 @@ Transition flow (`Main_Instance.change_scene` → `_deferred_change_scene`):
 `Static_Context` (`Scripts/Worldview/static_context.gd`) is the base for typed scene payloads;
 `Context_Battle` (`Scripts/Worldview/Context_Battle.gd`) extends it with battle-specific data
 (stage scene, lighting, enemy waves, environment effects, loot table, and a boss's hint text,
-which `AdventureGenerator` copies onto every Hint node of the adventure whose boss it picked). Combat reads this in
+which `AdventureGenerator` copies onto every Hint node of the adventure whose boss it picked), plus
+guest champions, a scripted opening and an info box text (see 7.3). Combat reads this in
 `Battle.Init()` via `p_context._static_context as Context_Battle`.
 
 This is a **one-way initialization** contract: the scene receives a context once at load and does
@@ -352,7 +350,7 @@ load time. There is a consistent **preset (template) vs instance (runtime)** spl
 | `StatusEffectData` | `Scripts/Battle/status_effect_data.gd` | Buff/debuff definition: magnitude, magnitude kind, default duration, overwrite/stack rules, self-tick behavior, icon, its own effect (archetype, variant) and `effect_moment` (7.9) |
 | `ReagentData` | `Scripts/Battle/reagent_data.gd` | Reagent definition (one rarity tier per resource): effect kind, target kind, rarity, binary flag, magnitude(s), icon |
 | `ReagentCollection` | `Scripts/Gear/reagent_collection.gd` | Persistent player-owned reagent counts, keyed by `ReagentRegistry` identifier string |
-| `ContentPool` | `Scripts/Battle/content_pool.gd` | One game mode's content, as a resource under `Data/Game_Modes/`: its `mode_name`, whether it `is_default_mode`, the reagent families and Relic keys random draws (loot, shop) may produce, the champions `FortuneFavorTier.RecruitableChampions()` may offer, the starting roster, reagent count, silver, supplies and Fortune's Favor, and the buffs and debuffs the Hollow Ledger glossary lists. The full game is one of these, not the absence of one. Key lookups, save loading and debug tools always read the full registries |
+| `ContentPool` | `Scripts/Battle/content_pool.gd` | One game mode's content, as a resource under `Data/Game_Modes/`: its `mode_name`, whether it `is_default_mode`, the reagent families and Relic keys random draws (loot, shop) may produce, the champions `FortuneFavorTier.RecruitableChampions()` may offer, the starting roster, reagent count, silver, supplies and Fortune's Favor, the buffs and debuffs the Hollow Ledger glossary lists, and the tutorial's adventure, Bone Favor grant and recruits. The full game is one of these, not the absence of one. Key lookups, save loading and debug tools always read the full registries |
 | `GameModeRegistry` | `Scripts/Battle/game_mode_registry.gd` | Selects the mode this run obeys. `ResolveModeName()` takes the first of two sources that names one: the `CHAMP_COLLECTOR_BUILD_MODE` environment variable, then the `champ_collector/build/content_pool_mode` project setting (Project Settings -> Champ Collector -> Build, the editor play-run switch, and what an exported build carries). Both unset runs the default mode, and an unrecognized name warns and does the same. Selection reads only these two, never `OS.has_feature()`, so a mode is never chosen by anything the project does not state as text. `Active()` returns that mode's pool and never returns null, with a test pin (`PinForTest`) overriding everything. `POOLS` preloads every mode, so adding one is its resource plus a line there. `MainInstance` prints the resolved mode at boot |
 
 `Skill` holds only what the UI and turn machinery read directly — everything a skill *does* is an
@@ -862,12 +860,20 @@ base class doubling as the headless default for tests. Long term the positions b
   cooldowns/zones, but casts no skill), skipping skill-button population and
   enemy-turn handling entirely, then arms the same presentation wait `ResolveTurn` does (see 7.9)
   rather than calling `CompleteTurn()` inline.
-- **Player turn** (`_sides.player.Has(ID)`): populates the skill buttons (icon, name,
-  description, cooldown) and enters `Awaiting_Player_Input`. While an enemy is Spotted,
+- **Player turn** (`_sides.IsPlayerControlled(ID, ...)`): populates the skill buttons (icon, name,
+  description, cooldown) and enters `Awaiting_Player_Input`. While `Context_Battle._scripted_opening`
+  lists a skill slot for this turn, `OpeningGuide` (state in `ScriptedOpening`) spotlights that skill
+  button and then its target through a `SpotlightOverlay`, which blocks every other click. While an enemy is Spotted,
   `Skills.SpottedForbidsTarget` rejects a single-enemy skill aimed at anyone else. Selecting a zone skill enters
   `Selecting_Zone` and enables the zone buttons; selecting a non-zone skill returns to
   `Awaiting_Player_Input`.
-- **Enemy turn** (`_sides.enemy.Has(ID)`): enters `Enemy_Acting` and calls `HandleEnemyTurn()`,
+- **Guest champions** (`Context_Battle._guest_champions`) are placed by the pre-battle menu in slots
+  the player cannot clear. A guest is a fresh `Character` with `_instance_ID` -1, so
+  `IsInRoster()` is false: it takes the enemy-turn path below, aimed at the opponent side, and every
+  roster write-back and collection lookup skips it.
+- **Enemy turn** (any other character): on the first opponent turn, a non-empty
+  `Context_Battle._info_box_text` shows in the `InfoBox` and the turn waits for its `dismissed`
+  signal. It then enters `Enemy_Acting` and calls `HandleEnemyTurn()`,
   which selects the first off-cooldown skill via `SelectEnemySkillID()` (skipping zone skills when
   no zone is free), then either places a random free zone (`resolver.PlaceZone`, rolled on the
   resolver's generator) or walks `Skills.EnemyTargetOrder(_targeting_order, ...)` — the order with
@@ -2049,10 +2055,38 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   roads and background decor. `AdventureGraphUi` builds one shared `StructureLayout` for the
   map's layers; see `Adventure_Background_Visuals_Checklist.md` "Rendering integration".
 
+- `AdventureData.BuildNodes()` builds a run's nodes; the pre-adventure menu and
+  `AdventureState.Deserialize` call it. An authored adventure overrides it:
+  `TutorialAdventureData` (`Scripts/Tutorial/`) lays out a fixed graph of `TutorialAdventureNode`s
+  through `TutorialAdventureGenerator`, which rolls whatever a node leaves unset. A rigged
+  Gamble is a `TutorialGamble`, overriding `ContextGamble.RollWin()`.
+
 Coverage: `test_adventure_state.gd`, `test_adventure_generator.gd`, `test_act_data.gd`,
 `test_loot_manager.gd`, `test_gear_pool_invariants.gd`, `test_adventure_node_placement.gd`,
 `test_structure_layout_generator.gd`, `test_adventure_road_generator.gd`,
-`test_adventure_background_generator.gd` (see `Test_Design_Document.md`).
+`test_adventure_background_generator.gd`, `test_tutorial_adventure_generator.gd` (see
+`Test_Design_Document.md`).
+
+### 11.1. Tutorial
+
+`ProgressHandler` holds the tutorial stage, `ADVENTURE` → `RECRUITMENT` → `COMPLETE`; a save without
+it loads as `COMPLETE`. Tutorial code lives in `Scripts/Tutorial/` and its data in `Data/Tutorial/`;
+general code gains only calls into it.
+
+- `TutorialFlow` (static) starts the tutorial run, recognises and finishes it, and picks the
+  forced recruit. `Main_Instance.EnterTutorial()` starts or resumes the run with the act's hub as
+  its hub. Winning its final fight (post-battle End) or Skip Tutorial (the adventure's Abort)
+  calls `FinishTutorial()`: the run resets, the pool's Bone Favors are granted and the stage
+  becomes `RECRUITMENT`.
+- During `RECRUITMENT` a Bone Favor passes the first unowned tutorial recruit to
+  `RecruitmentManager.ResolveUse` as a forced champion (first reward, pity untouched); owning
+  them all sets `COMPLETE`. A `RecruitmentGuide` in the hub, guild and recruitment scenes
+  spotlights each click on the way there.
+- The debug Currencies & Progression page's Skip Tutorial adds the recruits and sets `COMPLETE`
+  without Favors.
+
+Coverage: `test_tutorial_flow.gd`, `test_tutorial_encounters.gd`, `test_guest_champion.gd`,
+`test_scripted_opening.gd`.
 
 ---
 

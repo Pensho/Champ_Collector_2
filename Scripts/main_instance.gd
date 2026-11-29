@@ -3,6 +3,7 @@ class_name Main_Instance extends Node
 const MUSIC_FADE_SECONDS: float = 1.5
 const MAIN_MENU_SCENE: String = "uid://c6c1o3oabj0pf"
 const SAVE_LOAD_SCENE: String = "uid://caviahtf8gtm4"
+const ADVENTURE_SCENE: String = "uid://mtv6bnpp8kjx"
 const SILENT_SCENES: Array[String] = [MAIN_MENU_SCENE, SAVE_LOAD_SCENE]
 
 
@@ -71,6 +72,33 @@ func StartNewGame() -> void:
 	for reagent_key: String in content_pool.RollStartingReagentKeys(StartingReagentCandidates(content_pool)):
 		_reagent_collection.Add(reagent_key)
 	GrantStartingResources(_resources, content_pool)
+
+func EnterGame() -> void:
+	if(ProgressHandler.Tutorial_Stage.ADVENTURE == _progress.GetTutorialStage()):
+		EnterTutorial()
+	else:
+		EnterHub()
+
+func EnterTutorial() -> void:
+	if(not TutorialFlow.IsTutorial(_adventure_state_handler._state)):
+		_adventure_state_handler._state = TutorialFlow.StartAdventure(GameModeRegistry.Active().tutorial_adventure)
+		_save_manager.RequestAutosave()
+	if(TutorialFlow.IsFinished(_adventure_state_handler._state)):
+		FinishTutorial()
+		return
+	var context_container: ContextContainer = ContextContainer.new()
+	context_container._adventure_state = _adventure_state_handler._state
+	context_container._previous_scene = ADVENTURE_SCENE
+	context_container._arguments["Hub_Scene"] = _progress.GetCurrentAct().hub_scene
+	context_container._arguments["Act"] = _progress.GetCurrentAct()
+	context_container._scene = ADVENTURE_SCENE
+	change_scene(context_container)
+
+func FinishTutorial() -> void:
+	TutorialFlow.ApplyFinish(_adventure_state_handler, _resources, _progress,
+			GameModeRegistry.Active().tutorial_fortunes_favor_bone)
+	_save_manager.RequestAutosave()
+	EnterHub()
 
 func EnterHub() -> void:
 	var context_container: ContextContainer = ContextContainer.new()

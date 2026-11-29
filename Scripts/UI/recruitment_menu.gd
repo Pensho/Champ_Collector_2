@@ -9,6 +9,7 @@ const BUTTON_WITH_OPTIONS_SCENE: PackedScene = preload("uid://c7smqpmfvs0ih")
 @export var _brass_favor_count_label: Label
 @export var _parchment_favor_count_label: Label
 @export var _reveal: FortunesFavorReveal
+@export var _guide: RecruitmentGuide
 
 var _info_option: ButtonWithOptions
 var _confirm_option: ButtonWithOptions
@@ -25,6 +26,7 @@ func Init(_p_context_container: ContextContainer) -> void:
 	_confirm_option.SetLeftButton("Recruit", _on_confirm_recruit)
 	_confirm_option.position = Vector2i((get_viewport_rect().size * 0.5) - (_confirm_option.GetSize() * 0.5))
 	_confirm_option.hide()
+	_guide.FollowRecruitment(_confirm_option, _reveal)
 
 
 func _ready() -> void:
@@ -73,6 +75,12 @@ func _on_confirm_recruit() -> void:
 	if(not main.GetInstance()._resources.SpendFortunesFavor(_pending_tier.tier_type, 1)):
 		return
 
-	var rewards: Array[Dictionary] = RecruitmentManager.ResolveUse(_pending_tier)
+	var progress: ProgressHandler = main.GetInstance()._progress
+	var collection: CharacterCollection = main.GetInstance()._character_collection
+	var recruits: Array[CharacterPreset] = GameModeRegistry.Active().tutorial_recruits
+	var forced_champion: CharacterPreset = TutorialFlow.ForcedRecruit(
+			_pending_tier.tier_type, progress.GetTutorialStage(), recruits, collection.GetOwnedChampionNames())
+	var rewards: Array[Dictionary] = RecruitmentManager.ResolveUse(_pending_tier, forced_champion)
+	TutorialFlow.UpdateRecruitmentStage(progress, recruits, collection.GetOwnedChampionNames())
 	main.GetInstance()._save_manager.RequestAutosave()
 	_reveal.Play(_pending_tier, rewards)
