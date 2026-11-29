@@ -1254,7 +1254,7 @@ A node might be tagged as Mandatory, many Unique type nodes will need the tag so
 
 The game saves itself after every lasting change, silently unless a save fails. Quitting never undoes a roll, a purchase, or a resource spent once a battle has started.
 
-The main menu's top button reads Start Game until a save exists, then Continue, which loads the last active slot and enters the hub of the Act the player was last in. Saving or loading a slot makes it the last active slot; if that slot is gone, Continue uses the most recently saved one. Start Game saves to the lowest empty slot.
+The main menu's top button reads Start Game until a save exists, then Continue, which loads the last active slot and enters the unfinished tutorial (section 5.4) if there is one, otherwise the hub of the Act the player was last in. Saving or loading a slot makes it the last active slot; if that slot is gone, Continue uses the most recently saved one. Start Game saves to the lowest empty slot.
 
 The Save/Load menu starts a new game on a selected empty slot. Deleting the active slot resets the game in memory. Each slot keeps its previous version as a backup, restored with a notice when the save cannot be read.
 
@@ -1448,7 +1448,13 @@ Encounter entries, opponent skills, and the production rules (overlap tolerance,
 
 ### 5.4. Game progression
 
-start in a hand-authored mini adventure to act as the tutorial, when won the player gets to see the overworld.
+A new save, in every build mode, starts with the Plague Doctor and 300 Silver and enters the tutorial, a hand-authored mini adventure in the Reclaimed City jungle:
+
+1. **Fight** — the Plague Doctor alone. Its first two turns are scripted, Outbreak then Miasma, to teach zone placement; after that the player chooses freely.
+2. **Fork** — a Rest Stop and a Gamble, both granting Fortify. The Gamble always wins.
+3. **Fight** — the Bar Brawler joins as a guest for this fight only. Info boxes show the opponents targeting him over the Plague Doctor (section 3.2.1).
+
+Tutorial fights drop loot. In the tutorial the Abort button reads Skip Tutorial, and skipping ends it as a win does. Ending the tutorial grants 2 Bone Fortune's Favors and enters the Reclaimed City Hub. Until both are spent, everything except the path to the recruitment tent is locked, and the two Favors recruit the Diviner and the Thief.
 
 The overworld shows the 4 different acts in order:
 * 1. Reclaimed City
