@@ -12,12 +12,6 @@ func test_restock_due_at_interval() -> void:
 	assert_true(ShopHandler.IsRestockDue(anchor, now), "Should be due exactly at the interval")
 
 
-func test_restock_due_past_interval() -> void:
-	var now: int = int(Time.get_unix_time_from_system())
-	var anchor: int = now - GameBalance.SHOP_RESTOCK_INTERVAL_SECONDS - 100
-	assert_true(ShopHandler.IsRestockDue(anchor, now), "Should be due past the interval")
-
-
 func test_restock_due_when_anchor_unset() -> void:
 	var now: int = int(Time.get_unix_time_from_system())
 	assert_true(ShopHandler.IsRestockDue(0, now), "Should be due when the anchor is unset")

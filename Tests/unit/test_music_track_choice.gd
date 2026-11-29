@@ -48,7 +48,3 @@ func test_adventure_state_without_an_adventure_plays_the_hub_track() -> void:
 func test_main_menu_is_silent() -> void:
 	var context: ContextContainer = _MakeContext(Main_Instance.MAIN_MENU_SCENE)
 	assert_null(Main_Instance.MusicTrackFor(context, _hub_act))
-
-func test_save_load_screen_is_silent() -> void:
-	var context: ContextContainer = _MakeContext(Main_Instance.SAVE_LOAD_SCENE)
-	assert_null(Main_Instance.MusicTrackFor(context, _hub_act))

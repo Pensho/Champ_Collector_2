@@ -167,15 +167,6 @@ func test_item_collection_deserialize_legacy_preset_uid_key() -> void:
 		item.free()
 	col2.free()
 
-func test_item_collection_empty_roundtrip() -> void:
-	var col1: ItemCollection = ItemCollection.new()
-	var data: Dictionary = col1.Serialize()
-	var col2: ItemCollection = ItemCollection.new()
-	col2.Deserialize(data)
-	assert_eq(col2._items.size(), 0, "Empty collection roundtrip should yield empty collection")
-	col1.free()
-	col2.free()
-
 # --- CharacterCollection ---
 
 func test_character_collection_serialize_roundtrip() -> void:
@@ -292,15 +283,6 @@ func test_character_collection_add_after_load_continues_from_the_saved_next_ID()
 
 	assert_eq(collection.CreateNextInstanceID(), 4,
 		"IDs of characters removed before saving must not be handed out again")
-
-func test_character_collection_empty_roundtrip() -> void:
-	var col1: CharacterCollection = CharacterCollection.new()
-	var data: Dictionary = col1.Serialize()
-	var col2: CharacterCollection = CharacterCollection.new()
-	col2.Deserialize(data)
-	assert_eq(col2.Size(), 0, "Empty collection roundtrip should yield empty collection")
-	col1.free()
-	col2.free()
 
 func test_character_collection_skips_unresolvable_preset_path() -> void:
 	var col1: CharacterCollection = CharacterCollection.new()

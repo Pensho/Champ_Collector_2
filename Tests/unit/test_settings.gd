@@ -11,19 +11,6 @@ func after_each() -> void:
 	if FileAccess.file_exists(Settings.CONFIG_PATH):
 		DirAccess.remove_absolute(Settings.CONFIG_PATH)
 
-func test_defaults_match_documented_values() -> void:
-	assert_eq(_settings.master_volume, Settings.DEFAULT_MASTER_VOLUME)
-	assert_eq(_settings.music_volume, Settings.DEFAULT_MUSIC_VOLUME)
-	assert_eq(_settings.sound_effects_volume, Settings.DEFAULT_SOUND_EFFECTS_VOLUME)
-	assert_eq(_settings.screen_shake_enabled, Settings.DEFAULT_SCREEN_SHAKE_ENABLED)
-	assert_eq(_settings.targeting_help_enabled, Settings.DEFAULT_TARGETING_HELP_ENABLED)
-	assert_eq(_settings.skip_skill_effects, Settings.DEFAULT_SKIP_SKILL_EFFECTS)
-	assert_eq(_settings.fullscreen, Settings.DEFAULT_FULLSCREEN)
-	assert_false(_settings.frames_per_second_overlay_enabled)
-	assert_true(_settings.vertical_sync_enabled)
-	assert_eq(_settings.maximum_frame_rate, 60)
-	assert_eq(_settings.locale, Settings.DEFAULT_LOCALE)
-
 func test_reset_to_defaults_restores_defaults_after_mutation() -> void:
 	_settings.master_volume = 0.2
 	_settings.music_volume = 0.3

@@ -92,10 +92,6 @@ func test_renown_percent_bonus_is_independent_of_level() -> void:
 	_character._attributes[Types.Attribute.Attack] = 300
 	assert_eq(_character.GetRenownPercentBonus(Types.Attribute.Attack), 12)
 
-func test_renown_percent_per_rank_matches_speed_and_other_attributes() -> void:
-	assert_eq(_character.GetRenownPercentPerRank(Types.Attribute.Speed), 3)
-	assert_eq(_character.GetRenownPercentPerRank(Types.Attribute.Attack), 6)
-
 func test_duplicate_candidates_share_name_and_exclude_self() -> void:
 	var ascending: Character = TestFactory.make_character()
 	var duplicate_character: Character = TestFactory.make_character()

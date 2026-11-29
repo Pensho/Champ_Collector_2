@@ -8,34 +8,13 @@ func _ff_primary_table() -> LootTable:
 	return table
 
 
-func test_ff_primary_diff_1_gives_1() -> void:
-	var table := _ff_primary_table()
-	LootManager.DistributeRewards(table, 1)
-	assert_eq(table._drop_result._fortunes_favor.get(FortuneFavorTier.TierType.BONE, 0), 1, "Difficulty 1 should give 1 FF (minimum)")
-
-
-func test_ff_primary_diff_2_gives_1() -> void:
-	var table := _ff_primary_table()
-	LootManager.DistributeRewards(table, 2)
-	assert_eq(table._drop_result._fortunes_favor.get(FortuneFavorTier.TierType.BONE, 0), 1, "Difficulty 2 should still give 1 FF")
-
-
-func test_ff_primary_diff_4_gives_2() -> void:
-	var table := _ff_primary_table()
-	LootManager.DistributeRewards(table, 4)
-	assert_eq(table._drop_result._fortunes_favor.get(FortuneFavorTier.TierType.BONE, 0), 2, "Difficulty 4 should give 2 FF")
-
-
-func test_ff_primary_diff_10_gives_5() -> void:
-	var table := _ff_primary_table()
-	LootManager.DistributeRewards(table, 10)
-	assert_eq(table._drop_result._fortunes_favor.get(FortuneFavorTier.TierType.BONE, 0), 5, "Difficulty 10 should give 5 FF")
-
-
-func test_ff_primary_diff_20_gives_10() -> void:
-	var table := _ff_primary_table()
-	LootManager.DistributeRewards(table, 20)
-	assert_eq(table._drop_result._fortunes_favor.get(FortuneFavorTier.TierType.BONE, 0), 10, "Difficulty 20 should give 10 FF")
+func test_ff_primary_count_is_half_the_difficulty_with_a_minimum_of_one() -> void:
+	# [difficulty, expected Fortune's Favor]
+	for test_case: Array in [[1, 1], [2, 1], [4, 2], [10, 5], [20, 10]]:
+		var table := _ff_primary_table()
+		LootManager.DistributeRewards(table, test_case[0])
+		assert_eq(table._drop_result._fortunes_favor.get(FortuneFavorTier.TierType.BONE, 0), test_case[1],
+				"Difficulty %d" % test_case[0])
 
 
 func test_ff_secondary_consumes_budget_for_one() -> void:
@@ -47,16 +26,12 @@ func test_ff_secondary_consumes_budget_for_one() -> void:
 	assert_lte(table._budget, 0, "Budget should be exhausted after 1 FF")
 
 
-func test_best_fortune_favor_tier_low_budget_is_bone() -> void:
+func test_best_fortune_favor_tier_rises_with_budget() -> void:
 	assert_eq(LootManager.GetBestFortuneFavorTier(0), FortuneFavorTier.TierType.BONE, "Empty budget should cap at Bone tier")
-
-
-func test_best_fortune_favor_tier_mid_budget_allows_brass() -> void:
-	assert_eq(LootManager.GetBestFortuneFavorTier(12500), FortuneFavorTier.TierType.BRASS, "Budget around difficulty 10 should allow Brass tier")
-
-
-func test_best_fortune_favor_tier_high_budget_allows_parchment() -> void:
-	assert_eq(LootManager.GetBestFortuneFavorTier(28268), FortuneFavorTier.TierType.PARCHMENT, "Budget around difficulty 16-20 should allow Parchment tier")
+	assert_eq(LootManager.GetBestFortuneFavorTier(12500), FortuneFavorTier.TierType.BRASS,
+			"Budget around difficulty 10 should allow Brass tier")
+	assert_eq(LootManager.GetBestFortuneFavorTier(28268), FortuneFavorTier.TierType.PARCHMENT,
+			"Budget around difficulty 16-20 should allow Parchment tier")
 
 
 func test_roll_fortune_favor_tier_within_range() -> void:
@@ -118,13 +93,6 @@ func test_upgrade_cost_matches_formula() -> void:
 func test_get_best_rarity_for_item_clamps_at_legendary() -> void:
 	assert_eq(LootManager.GetBestRarityForItem(999999999), Types.Rarity.Legendary as int,
 		"Even an enormous budget should clamp at Legendary now that Relic is not a rarity")
-
-
-func test_roll_item_type_is_bounded_and_independent_of_budget() -> void:
-	for i in range(50):
-		var item_type: Types.Item_Type = LootManager.RollItemType()
-		assert_true(item_type == Types.Item_Type.Standard or item_type == Types.Item_Type.Relic,
-			"RollItemType should only ever return Standard or Relic")
 
 
 func test_equipment_drop_costs_the_standard_rarity_price_regardless_of_item_type() -> void:

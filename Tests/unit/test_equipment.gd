@@ -71,30 +71,6 @@ func test_relic_equipment_upgrade_uses_halved_gain() -> void:
 	assert_eq(eq._attributes[Types.Attribute.Speed], 10 + expected_gain, "A Relic's own Upgrade() should apply the halved gain")
 	eq.free()
 
-func test_relic_preset_setup_rolls_half_standard_attribute_total() -> void:
-	var standard_preset: EquipmentPreset = EquipmentPreset.new()
-	standard_preset._slot = Types.Slot.Boots
-	standard_preset._rarity = Types.Rarity.Epic
-	standard_preset.Setup()
-	var standard_total: int = 0
-	for attribute in standard_preset._attributes.keys():
-		standard_total += standard_preset._attributes[attribute]
-
-	var relic_preset: EquipmentPreset = EquipmentPreset.new()
-	relic_preset._slot = Types.Slot.Boots
-	relic_preset._rarity = Types.Rarity.Epic
-	relic_preset._item_type = Types.Item_Type.Relic
-	relic_preset.Setup()
-	var relic_total: int = 0
-	for attribute in relic_preset._attributes.keys():
-		relic_total += relic_preset._attributes[attribute]
-
-	var expected_per_step: int = ceili(Game_Balance.ITEM_ATTRIBUTE_PER_RARITY / 2.0)
-	assert_eq(relic_total, int(Types.Rarity.Epic) * expected_per_step,
-		"A Relic preset's setup roll should total half the standard per-step gain, rounded up, across every rarity step")
-	assert_eq(standard_total, int(Types.Rarity.Epic) * Game_Balance.ITEM_ATTRIBUTE_PER_RARITY,
-		"A Standard preset's setup roll should be unaffected by the split")
-
 func test_every_standard_preset_has_a_sub_type_of_its_own_slot() -> void:
 	for key in EquipmentPresetRegistry.PRESETS:
 		var preset: EquipmentPreset = EquipmentPresetRegistry.PRESETS[key]

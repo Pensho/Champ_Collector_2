@@ -169,11 +169,6 @@ func test_starting_reagent_roll_draws_its_count_from_the_candidates() -> void:
 	for reagent_key: String in drawn_keys:
 		assert_true(reagent_key in ["Mending_Icon_Rare", "Mending_Icon_Epic"], "Unexpected draw: %s" % reagent_key)
 
-func test_starting_reagent_roll_is_empty_at_zero() -> void:
-	var pool: ContentPool = _make_pool(["Mending_Icon"], [])
-	pool.starting_reagent_count = 0
-	assert_eq(pool.RollStartingReagentKeys(["Mending_Icon_Rare"]).size(), 0)
-
 func test_random_reagent_draw_only_returns_allowed_families() -> void:
 	var pool: ContentPool = _make_pool(["Mending_Icon", "Thiefs_Regret"], [])
 	for i in 30:

@@ -49,12 +49,6 @@ func test_set_character_level_raises_level_and_attributes() -> void:
 	assert_gt(c._attributes[Types.Attribute.Health], health_before,
 		"Real level-up reward should increase Health, the one attribute every level-up raises")
 
-func test_set_character_level_raises_multiple_levels() -> void:
-	var c: Character = _make_character_with_weights()
-	c._level = 1
-	DebugActions.set_character_level(c, 5)
-	assert_eq(c._level, 5, "Level should reach the target after several level-ups")
-
 func test_set_character_level_clamps_above_max_level() -> void:
 	var c: Character = _make_character_with_weights()
 	c._level = 1

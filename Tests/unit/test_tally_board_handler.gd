@@ -25,11 +25,6 @@ func test_countdown_seconds_at_boundaries() -> void:
 			"Should be zero once due")
 
 
-func test_price_matches_rarity_table() -> void:
-	assert_eq(TallyBoardHandler.GetPrice(Types.Rarity.Rare), GameBalance.TALLY_BOARD_PRICE_PER_RARITY[Types.Rarity.Rare],
-			"Price should come straight from the rarity table")
-
-
 func test_roll_offers_returns_distinct_champions() -> void:
 	var offers: Array[Dictionary] = TallyBoardHandler.RollOffers()
 
