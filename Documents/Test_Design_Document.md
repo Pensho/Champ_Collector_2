@@ -49,7 +49,7 @@ One file per engine mechanism, parameterized over that mechanism's cases. This i
 thoroughness belongs: if a rule can be stated about the engine, its cases live here.
 
 Exemplars: `test_skill_effects.gd` (one section per `SkillEffect` subclass),
-`test_status_effect_hooks.gd`, `test_skill_effect_order.gd`, `test_graft.gd`,
+`test_status_effect_hooks.gd`, `test_graft.gd`,
 `test_targeting_order.gd`, `test_skills.gd`, the `test_turn_bar_*` family,
 `test_battle_resolver.gd`, `test_save_manager.gd` (saves to its own directory through
 `UseSaveDirectory`, never the real `user://`).
@@ -65,7 +65,7 @@ per-item test file unnecessary.
 
 | Sweep | Iterates | Invariant |
 |---|---|---|
-| `test_trait_contract.gd` | every script in `character_traits/CharacterSpecificTraits/` and `Grafts/`, at every rarity | every `CharacterTrait` hook is callable, returns in range, returns the neutral value for a dead owner; rarity tables are no worse at Legendary than at Uncommon |
+| `test_trait_contract.gd` | every script in `character_traits/CharacterSpecificTraits/` and `Grafts/`, at every rarity | every `CharacterTrait` hook is callable and returns in range for an alive and a dead owner; rarity tables are no worse at Legendary than at Uncommon |
 | `test_skill_content_sweep.gd` | every `.tres` in `Data/Character_Skill_Variants/` | every authored enum resolves — buff/debuff types registered in `StatusEffectRegistry`, condition/condition_test/target in range |
 | `test_skill_resources.gd` | the same skill resources | each loads and carries at least one effect |
 | `test_character_preset_skill_invariant.gd` | every `CharacterPreset` resource | slot-0 skill has no cooldown (the enemy-turn fallback depends on it) |
@@ -122,7 +122,8 @@ These areas depend on the scene tree, rendering, or real input and are covered b
   handling, a turn-flow state machine, and result rendering only; the combat logic it used to own
   is tested through `BattleResolver` (`test_battle_resolver.gd` and the trait/status tests)
 - `Scripts/Battle/character_battle_repr.gd` — visual representation node
-- All scripts under `Scripts/UI/` — requires scene instantiation
+- Scene wiring in `Scripts/UI/` (node setup, visibility, label text) — requires scene
+  instantiation; the pure-logic helpers in those scripts are tested like any other logic
 - Texture and asset loading — hardware-dependent
 
 ## Determinism rules
