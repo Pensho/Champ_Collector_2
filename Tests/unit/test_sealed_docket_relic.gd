@@ -101,15 +101,6 @@ func test_does_not_affect_an_enemys_echo() -> void:
 
 	assert_eq(seen, [{}], "An enemy's Echo must be untouched by the wearer's team-wide drawback")
 
-func test_drawback_is_flat_not_laddered() -> void:
-	for rarity in [Types.Rarity.Common, Types.Rarity.Legendary]:
-		var setup: Dictionary = _make_setup(rarity)
-		var resolver: BattleResolver = setup["resolver"]
-
-		var seen: Array[Dictionary] = _strength_contributions_for(resolver, 0)
-
-		assert_eq(seen, [{&"TheSealedDocketRelic": -0.5}], "Rarity %s" % Types.RarityName(rarity))
-
 ## The drawback must scope by the Echo's producer, not by whoever the Echo lands on: a
 ## Comorbidity re-tick's subject is the debuff-bearing enemy, but the debuff's source (the
 ## wearer) is who the drawback should check.

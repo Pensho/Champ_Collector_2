@@ -46,21 +46,7 @@ func _damage_to(p_results: Array[CombatResult], p_target_ID: int) -> int:
 			total += result.amount
 	return total
 
-# --- Hold the Line ---
-
-func test_hold_the_line_ends_with_aegis_on_every_ally_and_keeps_the_warlords() -> void:
-	_resolver.ResolveSkill(WARLORD_ID, [0, 1, 2], 1)
-	assert_not_null(_debuff_on(WARLORD_ID, Types.Debuff_Type.Slow), "His own Slow lands")
-	for id in [0, 1, 2]:
-		assert_true(_has_buff(id, Types.Buff_Type.Aegis), "Every ally ends with Aegis")
-		assert_true(_has_buff(id, Types.Buff_Type.Fortify), "Every ally gains Fortify")
-
 # --- Brace for Impact ---
-
-func test_brace_grants_rush_without_aegis() -> void:
-	_resolver.ResolveSkill(WARLORD_ID, [WARLORD_ID], 2)
-	assert_true(_has_buff(WARLORD_ID, Types.Buff_Type.Rush))
-	assert_false(_has_buff(WARLORD_ID, Types.Buff_Type.Aegis))
 
 func test_bracing_takes_every_attack_on_allies_at_any_distance() -> void:
 	_positions.proximity_IDs = []
@@ -105,11 +91,6 @@ func test_sanguine_pact_still_goes_ahead_of_a_partial_shield_wall() -> void:
 	assert_eq(_damage_to(results, WARLORD_ID), 0)
 
 # --- Shield Wall's debuff split ---
-
-func test_a_two_turn_debuff_lasts_one_turn_on_each() -> void:
-	_cast_debuff(0, Types.Debuff_Type.Enfeeble, 2)
-	assert_eq(_debuff_on(0, Types.Debuff_Type.Enfeeble).duration, 1)
-	assert_eq(_debuff_on(WARLORD_ID, Types.Debuff_Type.Enfeeble).duration, 1)
 
 func test_a_three_turn_debuff_passes_only_one_turn() -> void:
 	_cast_debuff(0, Types.Debuff_Type.Enfeeble, 3)

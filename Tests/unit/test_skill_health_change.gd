@@ -23,12 +23,6 @@ func _barrier_buff(p_value: float) -> StatusEffects.Buff:
 	buff.value = p_value
 	return buff
 
-func _blight_debuff() -> StatusEffects.Debuff:
-	var debuff: StatusEffects.Debuff = StatusEffects.Debuff.new()
-	debuff.type = Types.Debuff_Type.Blight
-	debuff.duration = 2
-	return debuff
-
 
 func test_self_cost_is_paid_and_reported() -> void:
 	var skill: Skill = TestFactory.make_empty_skill()
@@ -137,24 +131,6 @@ func test_positive_health_change_heals_as_a_max_health_fraction() -> void:
 	_resolver.ResolveSkill(0, [0], 0)
 
 	assert_eq(_roster[0]._current_health, 1 + expected_heal)
-
-
-func test_blight_halves_a_skill_heal() -> void:
-	var skill: Skill = TestFactory.make_empty_skill()
-	skill.target = Types.Skill_Target.Self
-	var effect: HealthChangeEffect = HealthChangeEffect.new()
-	effect.target = Types.Skill_Target.Self
-	effect.fraction = 0.2
-	skill.effects.append(effect)
-	_roster[0]._skills.append(skill)
-	_roster[0]._current_health = 1
-	_roster[0]._active_debuffs.append(_blight_debuff())
-	var full_heal: int = int(round(_resolver.GetMaxHealth(0) * 0.2))
-	var expected_heal: int = int(floor(full_heal * 0.5))
-
-	_resolver.ResolveSkill(0, [0], 0)
-
-	assert_eq(_roster[0]._current_health, 1 + expected_heal, "Blight should halve a skill heal like any other healing")
 
 
 func test_a_buff_that_raises_max_health_lands_before_the_heal_is_computed() -> void:

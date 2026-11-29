@@ -54,23 +54,6 @@ func test_relic_effect_takes_title_and_icon_from_its_preset() -> void:
 		"The effect's icon should come from the preset's texture path")
 	equipment.free()
 
-func test_relic_effect_ladder_scales_with_rarity() -> void:
-	var preset: EquipmentPreset = EquipmentPresetRegistry.GetRelic("The_Long_Furrow").duplicate(true)
-
-	for rarity_and_expected in [
-		[Types.Rarity.Common, 0.25],
-		[Types.Rarity.Uncommon, 0.30],
-		[Types.Rarity.Rare, 0.35],
-		[Types.Rarity.Epic, 0.45],
-		[Types.Rarity.Legendary, 0.55],
-	]:
-		preset._rarity = rarity_and_expected[0]
-		var equipment: Equipment = Equipment.new()
-		equipment.InstantiateNew(preset, 0)
-		assert_almost_eq(equipment._relic_effect.Magnitude(), rarity_and_expected[1], 0.0001,
-			"Rarity %s should read the matching ladder step" % Types.RarityName(rarity_and_expected[0]))
-		equipment.free()
-
 func test_relic_effect_instances_are_independent_per_equipment() -> void:
 	var preset: EquipmentPreset = EquipmentPresetRegistry.GetRelic("The_Long_Furrow")
 

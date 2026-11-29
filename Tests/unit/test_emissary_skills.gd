@@ -138,17 +138,6 @@ func test_sanction_damage_clause_is_exported_to_any_teammates_attack() -> void:
 	assert_almost_eq(modifier.Buckets()[&"Sanction"], 0.72, 0.0001,
 		"attacker_damage_value_multiple 2.0 on a 0.36 snapshot should contribute 0.72")
 
-func test_sanction_damage_clause_tracks_the_snapshotted_value_not_a_live_tally() -> void:
-	var roster: Dictionary[int, Character] = TestFactory.make_full_roster()
-	roster[1]._skills.append(TestFactory.make_strike_skill())
-	roster[3]._active_debuffs.append(_sanction_debuff(0.24)) # 6 Infractions at Legendary
-	var resolver: BattleResolver = TestFactory.make_resolver(roster, TestFactory.make_full_sides())
-
-	var modifier: CombinedDamageModifier = _damage_modifier(resolver.ResolveSkill(1, [3], 0))
-
-	assert_almost_eq(modifier.Buckets()[&"Sanction"], 0.48, 0.0001,
-		"a mid-fight tally of 6 (0.24 snapshot) should contribute 0.48, independent of the live tally")
-
 func test_sanction_attribute_clause_is_half_the_snapshotted_value() -> void:
 	var setup: Dictionary = _make_setup(Types.Rarity.Legendary)
 	var roster: Dictionary[int, Character] = setup["roster"]

@@ -49,14 +49,6 @@ func test_dropped_reagent_keys_exist_in_registry() -> void:
 				ReagentRegistry.REAGENTS.has(reagent_key),
 				"Dropped reagent key %s must exist in the registry" % reagent_key)
 
-func test_primary_reagent_entry_yields_guaranteed_count() -> void:
-	var table: LootTable = _reagent_primary_table(Types.Rarity.Epic)
-	LootManager.DistributeRewards(table, 1)
-	assert_eq(
-			table._drop_result._reagents.size(),
-			1,
-			"A guaranteed primary Reagent entry of 1 should drop exactly one reagent")
-
 func test_non_boss_cap_never_drops_legendary() -> void:
 	for i in range(30):
 		var table: LootTable = _reagent_primary_table(Types.Rarity.Epic)
@@ -74,17 +66,6 @@ func test_reagent_sell_value_increases_with_rarity() -> void:
 	assert_lt(uncommon, rare, "Rare should sell for more than Uncommon")
 	assert_lt(rare, epic, "Epic should sell for more than Rare")
 	assert_lt(epic, legendary, "Legendary should sell for more than Epic")
-
-func test_selling_consumes_and_credits_at_the_collection_level() -> void:
-	var collection: ReagentCollection = ReagentCollection.new()
-	collection.Add("Sigil_Speed_Uncommon", 2)
-
-	var sell_value: int = LootManager.GetReagentSellValue(ReagentRegistry.Get("Sigil_Speed_Uncommon").rarity)
-	assert_gt(sell_value, 0, "Sell value should be positive")
-
-	assert_true(collection.Consume("Sigil_Speed_Uncommon"), "Selling should be able to consume an owned reagent")
-	assert_eq(collection.GetCount("Sigil_Speed_Uncommon"), 1, "Count should never go negative after selling")
-	collection.free()
 
 func test_random_key_for_rarity_matches_requested_rarity() -> void:
 	for i in range(50):

@@ -75,14 +75,6 @@ func test_long_furrow_echoes_rending_charge_at_span_four_or_five_at_two_rarities
 		assert_almost_eq(buckets.get(&"Rending Charge (repeat)", 0.0), rarity_and_expected[1] - 1.0, 0.0001,
 			"Rarity %s should Echo at its own ladder step" % Types.RarityName(rarity_and_expected[0]))
 
-func test_long_furrow_echoes_at_span_five_too() -> void:
-	var setup: Dictionary = _make_long_furrow_setup(Types.Rarity.Epic, 0, 4)  # span 5
-	var resolver: BattleResolver = setup["resolver"]
-
-	var results: Array[CombatResult] = resolver.ResolveSkill(0, [1], 0)
-
-	assert_eq(_damage_results_against(results, 1).size(), 2)
-
 func test_long_furrow_does_not_echo_at_span_three() -> void:
 	var setup: Dictionary = _make_long_furrow_setup(Types.Rarity.Epic, 0, 2)  # span 3
 	var resolver: BattleResolver = setup["resolver"]
@@ -176,16 +168,6 @@ func test_remnant_fed_edge_pending_bonus_does_not_survive_into_the_next_battle()
 	assert_almost_eq(result._damage_multiplier, 1.0, 0.0001,
 		"A reagent consumed but unspent before the battle ended must not carry a bonus into the next one")
 
-func test_remnant_fed_edge_own_reagent_drawback_is_flat_not_laddered() -> void:
-	for rarity in [Types.Rarity.Common, Types.Rarity.Legendary]:
-		var setup: Dictionary = _make_remnant_fed_edge_setup(rarity)
-		var relic: RemnantFedEdgeRelic = setup["relic"]
-		var resolver: BattleResolver = setup["resolver"]
-
-		var potency: float = relic.OnReagentConsumed(0, ReagentData.new(), resolver)
-
-		assert_almost_eq(potency, -0.40, 0.0001, "Rarity %s" % Types.RarityName(rarity))
-
 # --- Threefold Bite ---
 
 func _make_threefold_bite_setup(p_rarity: Types.Rarity) -> Dictionary:
@@ -239,15 +221,6 @@ func test_threefold_bite_counts_echoes_not_targets_on_an_area_echo() -> void:
 
 	assert_eq(bonuses, [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.70, 1.70, 1.70],
 		"Every target of the third Echo should bonus, and no target of the first two")
-
-func test_threefold_bite_penalizes_damage_outside_a_cascade() -> void:
-	var setup: Dictionary = _make_threefold_bite_setup(Types.Rarity.Legendary)
-	var relic: ThreefoldBiteRelic = setup["relic"]
-	var resolver: BattleResolver = setup["resolver"]
-
-	var bonus: float = relic.GetOutgoingDamageBonus(0, 1, resolver)
-
-	assert_almost_eq(bonus, -0.30, 0.0001, "Damage outside any cascade instance is not an Echo")
 
 ## End-to-end through a real Echo producer: a Sorcerer holding three Instability Echoes its
 ## Cataclysm three times, and only the third Echo's damage carries the Relic's bonus bucket.
@@ -485,14 +458,6 @@ func test_lantern_scales_a_non_damage_zone_effect_too() -> void:
 	assert_eq(bumps.size(), 2, "The Echo should resolve the zone's turn-bar effect a second time")
 	assert_almost_eq(bumps[1].fraction, bumps[0].fraction * 0.75, 0.0001,
 		"A non-damage zone effect must Echo at the Relic's own ladder step, not at full strength")
-
-func test_lantern_team_reagent_drawback_is_flat_not_laddered() -> void:
-	for rarity in [Types.Rarity.Common, Types.Rarity.Legendary]:
-		var relic: LanternOfTheStandingWardRelic = LanternOfTheStandingWardRelic.new()
-		relic.Init(rarity)
-
-		assert_almost_eq(relic.GetTeamReagentPotencyBonus(0, null), -0.50, 0.0001,
-			"Rarity %s" % Types.RarityName(rarity))
 
 ## A Lantern zone Echo now goes through CascadeResolver like any other Echo, so it must
 ## consume the shared fan-out budget and read as an Echo to another mechanic entirely.

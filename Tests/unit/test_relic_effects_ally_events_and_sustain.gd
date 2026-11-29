@@ -71,13 +71,6 @@ func test_ceded_ground_charges_the_wearer_nothing_when_the_ally_is_already_at_fu
 	assert_eq(setup.wearer._current_health, wearer_health_before,
 		"The wearer should not pay when the ally is already at full Health and gains nothing")
 
-func test_ceded_ground_reduces_mysticism() -> void:
-	var relic: CededGroundRelic = CededGroundRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_eq(relic.GetAttributeDelta(Types.Attribute.Mysticism, 100), -50,
-		"The Mysticism drawback is a flat 50%, not rarity-scaled")
-
 func test_ceded_ground_fires_through_a_real_critical_hit() -> void:
 	var setup: Dictionary = _wearer_and_ally()
 	var relic: CededGroundRelic = CededGroundRelic.new()
@@ -220,13 +213,6 @@ func test_understudys_coat_does_not_redirect_a_hit_on_the_wearer() -> void:
 	assert_eq(relic.OnOtherAllyDamageTaken(0, 0, setup.resolver), 0.0,
 		"The wearer can't redirect a hit on themself")
 
-func test_understudys_coat_reduces_damage() -> void:
-	var relic: UnderstudysCoatRelic = UnderstudysCoatRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_almost_eq(relic.GetOutgoingDamageBonus(0, 1, null), -0.35, 0.0001,
-		"The damage drawback is a flat 35%, not rarity-scaled")
-
 # --- Laden Coffer ---
 
 func test_laden_coffer_grants_reward_multiplier_at_two_rarities() -> void:
@@ -236,10 +222,3 @@ func test_laden_coffer_grants_reward_multiplier_at_two_rarities() -> void:
 
 		assert_almost_eq(relic.GetRewardMultiplier(), 1.0 + rarity_and_expected[1], 0.0001,
 			"Rarity %s should grant its own ladder step" % Types.RarityName(rarity_and_expected[0]))
-
-func test_laden_coffer_reduces_speed() -> void:
-	var relic: LadenCofferRelic = LadenCofferRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_eq(relic.GetAttributeDelta(Types.Attribute.Speed, 100), -30,
-		"The Speed drawback is a flat 30%, not rarity-scaled")

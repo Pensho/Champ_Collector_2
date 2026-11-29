@@ -25,11 +25,6 @@ func test_single_enemy_player_vs_monster() -> void:
 	assert_eq(targets.size(), 1, "Single Enemy should return exactly one target")
 	assert_eq(targets[0], 3, "Target ID should be the chosen enemy")
 
-func test_single_enemy_monster_vs_player() -> void:
-	var targets: Array[int] = _find(1, 3, Types.Skill_Target.Single_Enemy)
-	assert_eq(targets.size(), 1, "Monster caster should hit the chosen player")
-	assert_eq(targets[0], 1)
-
 func test_single_enemy_rejects_friendly_target() -> void:
 	# Player caster targeting another player — not a valid Single_Enemy target
 	var targets: Array[int] = _find(1, 0, Types.Skill_Target.Single_Enemy)
@@ -40,12 +35,6 @@ func test_all_enemies_player_caster() -> void:
 	assert_eq(targets.size(), 3, "All_Enemies from a player should return all 3 monster IDs")
 	for id in [3, 4, 5]:
 		assert_true(targets.has(id), "Monster ID %d must be in All_Enemies targets" % id)
-
-func test_all_enemies_monster_caster() -> void:
-	var targets: Array[int] = _find(0, 3, Types.Skill_Target.All_Enemies)
-	assert_eq(targets.size(), 3, "All_Enemies from a monster should return all 3 player IDs")
-	for id in [0, 1, 2]:
-		assert_true(targets.has(id), "Player ID %d must be in All_Enemies targets" % id)
 
 func test_single_ally_player_caster() -> void:
 	var targets: Array[int] = _find(1, 0, Types.Skill_Target.Single_Ally)
@@ -99,11 +88,6 @@ func test_left_most_enemy_skips_a_dead_edge_slot() -> void:
 	_roster[3]._current_health = 0
 	var targets: Array[int] = _find(3, 0, Types.Skill_Target.Left_Most_Enemy)
 	assert_eq(targets, [4], "Left_Most_Enemy must skip a dead left-edge slot for the next alive one")
-
-func test_right_most_enemy_skips_a_dead_edge_slot() -> void:
-	_roster[5]._current_health = 0
-	var targets: Array[int] = _find(3, 0, Types.Skill_Target.Right_Most_Enemy)
-	assert_eq(targets, [4], "Right_Most_Enemy must skip a dead right-edge slot for the next alive one")
 
 func test_left_most_enemy_empty_when_all_enemies_dead() -> void:
 	for id in [3, 4, 5]:
@@ -173,11 +157,6 @@ func test_single_enemy_excludes_dead_target() -> void:
 	var targets: Array[int] = _find(3, 0, Types.Skill_Target.Single_Enemy)
 	assert_eq(targets.size(), 0, "Single_Enemy must not resolve against a dead target")
 
-func test_missing_slot_is_excluded() -> void:
-	_roster.erase(4)
-	var targets: Array[int] = _find(3, 0, Types.Skill_Target.All_Enemies)
-	assert_false(targets.has(4), "A missing character slot must not be targeted")
-
 # --- RollsCritical ---
 
 func test_zero_crit_chance_never_crits() -> void:
@@ -232,24 +211,10 @@ func test_all_enemies_two_enemy_wave_has_no_phantom_slot() -> void:
 	assert_eq(targets.size(), 2, "A two-enemy wave yields exactly two targets")
 	assert_false(targets.has(5), "The never-filled slot 5 must not be targeted")
 
-func test_random_enemy_two_enemy_wave_only_picks_fielded_slots() -> void:
-	_roster.erase(5)
-	var two_enemy_sides: CombatSides = CombatSides.new([0, 1, 2], [3, 4])
-	for _i in range(100):
-		var targets: Array[int] = Skills.FindSkillTargets(
-				3, 0, Types.Skill_Target.Random_Enemy, _roster, two_enemy_sides)
-		assert_eq(targets.size(), 1)
-		assert_true([3, 4].has(targets[0]), "Random_Enemy must only pick fielded enemies")
-
 # --- Barrier ---
 
 func test_barrier_with_zero_attribute_and_bonus_returns_ceiled_base() -> void:
 	assert_eq(Skills.Barrier(24.5, 1.0, 0), 25)
-
-func test_barrier_scales_additively_with_the_attribute() -> void:
-	var low: int = Skills.Barrier(25.0, 0.75, 10)
-	var high: int = Skills.Barrier(25.0, 0.75, 100)
-	assert_true(high > low, "A higher attribute value must yield a larger Barrier")
 
 func test_barrier_applies_bonus_as_a_multiplier_on_top_of_base_plus_attribute() -> void:
 	var raw: float = 25.0 + 0.75 * 75

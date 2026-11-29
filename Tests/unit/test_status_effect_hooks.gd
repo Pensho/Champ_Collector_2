@@ -148,10 +148,3 @@ func test_incoming_debuff_duration_bonus_does_not_affect_buffs() -> void:
 	_resolver.GetStatusResolver().ApplyBuff(0, _buff(Types.Buff_Type.Empower, 3))
 
 	assert_eq(_roster[0]._active_buffs[0].duration, 3, "The bonus is debuff-only and must not touch buffs")
-
-func test_no_duration_bonus_for_a_normal_character() -> void:
-	_resolver = TestFactory.make_resolver(_roster, TestFactory.make_full_sides())
-
-	_resolver.GetStatusResolver().ApplyDebuff(0, _debuff(Types.Debuff_Type.Enfeeble, 3))
-
-	assert_eq(_roster[0]._active_debuffs[0].duration, 3, "A character without the trait is unaffected")

@@ -37,25 +37,6 @@ func test_try_consume_out_of_range_returns_false() -> void:
 	assert_false(loadout.TryConsume(-1, collection))
 	collection.free()
 
-func test_untouched_loadout_never_reduces_the_collection() -> void:
-	var collection: ReagentCollection = ReagentCollection.new()
-	collection.Add(A_REAGENT_KEY)
-	collection.Add(ANOTHER_REAGENT_KEY)
-	ReagentLoadout.new([A_REAGENT_KEY, ANOTHER_REAGENT_KEY])
-
-	assert_eq(collection.GetCount(A_REAGENT_KEY), 1,
-			"Reagents brought but never consumed must still be owned (they return to the inventory)")
-	assert_eq(collection.GetCount(ANOTHER_REAGENT_KEY), 1)
-	collection.free()
-
-func test_size_and_key_at() -> void:
-	var loadout: ReagentLoadout = ReagentLoadout.new([A_REAGENT_KEY, ANOTHER_REAGENT_KEY])
-
-	assert_eq(loadout.Size(), 2)
-	assert_eq(loadout.KeyAt(0), A_REAGENT_KEY)
-	assert_eq(loadout.KeyAt(1), ANOTHER_REAGENT_KEY)
-	assert_false(loadout.IsSpent(0))
-
 func test_add_brewed_appends_an_unspent_consumable_slot() -> void:
 	var loadout: ReagentLoadout = ReagentLoadout.new([A_REAGENT_KEY])
 

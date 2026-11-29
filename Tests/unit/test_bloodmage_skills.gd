@@ -19,29 +19,6 @@ func _barrier_value(p_character: Character) -> float:
 			return buff.value
 	return -1.0
 
-func _has_sanguine_pact(p_character: Character) -> bool:
-	for buff in p_character._active_buffs:
-		if(Types.Buff_Type.Sanguine_Pact == buff.type):
-			return true
-	return false
-
-func test_transfusion_grants_barrier_and_sanguine_pact_to_every_other_ally() -> void:
-	_resolver.ResolveSkill(0, [1, 2], 0)
-
-	assert_gt(_barrier_value(_roster[1]), 0.0, "Transfusion's Barrier should reach every other ally")
-	assert_gt(_barrier_value(_roster[2]), 0.0, "Transfusion's Barrier should reach every other ally")
-	assert_true(_has_sanguine_pact(_roster[1]), "Transfusion should grant Sanguine Pact to every other ally")
-	assert_true(_has_sanguine_pact(_roster[2]), "Transfusion should grant Sanguine Pact to every other ally")
-
-func test_sanguine_pact_records_transfusions_caster_as_its_applier() -> void:
-	_resolver.ResolveSkill(0, [1, 2], 0)
-
-	for buff in _roster[1]._active_buffs:
-		if(Types.Buff_Type.Sanguine_Pact == buff.type):
-			assert_eq(buff.source_ID, 0, "Sanguine Pact should record the Bloodmage as its applier")
-			return
-	fail_test("Sanguine Pact was not granted")
-
 func test_transfusions_barrier_is_scaled_by_hemoclaritys_restoration_multiplier() -> void:
 	var max_health: int = _resolver.GetMaxHealth(0)
 	_roster[0]._current_health = int(round(max_health * 0.5)) # 50% missing

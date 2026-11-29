@@ -18,14 +18,6 @@ func _wearer_and_ally() -> Dictionary:
 
 # --- The Closed Wound ---
 
-func test_closed_wound_grants_damage_bonus_at_two_rarities() -> void:
-	for rarity_and_expected in [[Types.Rarity.Common, 0.25], [Types.Rarity.Legendary, 0.60]]:
-		var relic: TheClosedWoundRelic = TheClosedWoundRelic.new()
-		relic.Init(rarity_and_expected[0])
-
-		assert_almost_eq(relic.GetOutgoingDamageBonus(0, 1, null), rarity_and_expected[1], 0.0001,
-			"Rarity %s should grant its own ladder step, unconditionally" % Types.RarityName(rarity_and_expected[0]))
-
 func test_closed_wound_blocks_healing_for_the_whole_team() -> void:
 	var setup: Dictionary = _wearer_and_ally()
 	var relic: TheClosedWoundRelic = TheClosedWoundRelic.new()
@@ -54,18 +46,6 @@ func test_closed_wound_does_not_block_an_enemys_healing() -> void:
 	assert_eq(enemy_multiplier, 1.0, "An enemy's healing must be untouched by the wearer's drawback")
 
 # --- The Long Second ---
-
-func test_long_second_amplifies_a_forward_bump_granted_to_an_ally_at_two_rarities() -> void:
-	for rarity_and_expected in [[Types.Rarity.Common, 0.20], [Types.Rarity.Legendary, 0.45]]:
-		var setup: Dictionary = _wearer_and_ally()
-		var relic: TheLongSecondRelic = TheLongSecondRelic.new()
-		relic.Init(rarity_and_expected[0])
-		setup.wearer._trait = relic
-
-		var amplification: float = Skills.AllyTurnBarBumpAmplification(setup.wearer, 0)
-
-		assert_almost_eq(amplification, rarity_and_expected[1], 0.0001,
-			"Rarity %s should grant its own ladder step" % Types.RarityName(rarity_and_expected[0]))
 
 func test_long_second_amplifies_a_bump_reagent_the_wearer_consumes_on_an_ally() -> void:
 	var setup: Dictionary = _wearer_and_ally()

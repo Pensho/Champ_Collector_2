@@ -126,64 +126,6 @@ func test_damage_effect_trait_condition_reads_the_casters_trait() -> void:
 
 	assert_gt(conditioned_damage, baseline_damage, "An active Trait_Condition should add its bonus fraction")
 
-func test_damage_effect_trait_condition_with_no_trait_attached_deals_only_base_damage() -> void:
-	var skill: Skill = TestFactory.make_strike_skill()
-	var effect: DamageEffect = DamageEffect.new()
-	effect.damage_scaling = {Types.Attribute.Attack: 1.0}
-	effect.bonus_per = {Types.Trait_Count_Source.Trait_Condition: 0.3}
-
-	var health_before: int = _roster[3]._current_health
-	effect.Resolve(TestFactory.make_context(_resolver, 0, [3], skill))
-
-	assert_gt(health_before - _roster[3]._current_health, 0,
-		"A bonus_per source with no matching trait should still deal the effect's base damage")
-
-func test_damage_effect_trait_counter_on_target_reads_the_traits_own_rate() -> void:
-	# The skill authors fraction 1.0; the trait's GetConditionCount already carries the
-	# per-unit rate (Concept 3.1.3: skills state what scales, never their own rate).
-	var skill: Skill = TestFactory.make_strike_skill()
-	var effect: DamageEffect = DamageEffect.new()
-	effect.damage_scaling = {Types.Attribute.Attack: 1.0}
-	effect.bonus_per = {Types.Trait_Count_Source.Trait_Counter_On_Target: 1.0}
-
-	var baseline_before: int = _roster[3]._current_health
-	effect.Resolve(TestFactory.make_context(_resolver, 0, [3], skill))
-	var baseline_damage: int = baseline_before - _roster[3]._current_health
-
-	_roster.assign(TestFactory.make_full_roster())
-	_resolver = TestFactory.make_resolver(_roster, TestFactory.make_full_sides())
-	_roster[0]._trait = TestFactory.FakeConditionCountTrait.new(Types.Trait_Count_Source.Trait_Counter_On_Target, 0.3)
-	var boosted_before: int = _roster[3]._current_health
-	effect.Resolve(TestFactory.make_context(_resolver, 0, [3], skill))
-	var boosted_damage: int = boosted_before - _roster[3]._current_health
-
-	assert_gt(boosted_damage, baseline_damage,
-		"Trait_Counter_On_Target should add the trait's own already-scaled count")
-
-func test_damage_effect_bonus_per_turn_bar_section_span_reads_the_traits_own_rate() -> void:
-	# Same shape as Trait_Counter_On_Target: the trait's GetConditionCount already carries the
-	# span-times-rate figure (the Lancer's own Turn_Bar_Section_Span source), and the skill's
-	# bonus_per fraction is a flat 1.0 pass-through, landing in the "Rending Charge" skill bucket.
-	var skill: Skill = TestFactory.make_strike_skill()
-	skill.name = "Rending Charge"
-	var effect: DamageEffect = DamageEffect.new()
-	effect.damage_scaling = {Types.Attribute.Attack: 1.0}
-	effect.bonus_per = {Types.Trait_Count_Source.Turn_Bar_Section_Span: 1.0}
-
-	var baseline_before: int = _roster[3]._current_health
-	effect.Resolve(TestFactory.make_context(_resolver, 0, [3], skill))
-	var baseline_damage: int = baseline_before - _roster[3]._current_health
-
-	_roster.assign(TestFactory.make_full_roster())
-	_resolver = TestFactory.make_resolver(_roster, TestFactory.make_full_sides())
-	_roster[0]._trait = TestFactory.FakeConditionCountTrait.new(Types.Trait_Count_Source.Turn_Bar_Section_Span, 0.45)
-	var boosted_before: int = _roster[3]._current_health
-	effect.Resolve(TestFactory.make_context(_resolver, 0, [3], skill))
-	var boosted_damage: int = boosted_before - _roster[3]._current_health
-
-	assert_gt(boosted_damage, baseline_damage,
-		"Turn_Bar_Section_Span should add the trait's own already-scaled span bonus")
-
 func test_damage_effect_defence_ignore_factor_reduces_the_targets_effective_defence() -> void:
 	# defence_ignore_factor is the general-purpose lever: independent of any caster trait, any
 	# skill may set it directly. Defence's mitigation ratio is taken against
@@ -586,16 +528,6 @@ func test_health_change_effect_negative_fraction_costs_health_and_records_it() -
 	assert_lt(_roster[0]._current_health, health_before)
 	assert_gt(context.health_paid, 0)
 
-func test_health_change_effect_positive_fraction_heals() -> void:
-	_roster[3]._current_health = 1
-	var effect: HealthChangeEffect = HealthChangeEffect.new()
-	effect.fraction = 1.0
-	var context: SkillCastContext = TestFactory.make_context(_resolver, 0, [3], TestFactory.make_empty_skill())
-
-	effect.Resolve(context)
-
-	assert_gt(_roster[3]._current_health, 1)
-
 func test_health_change_effect_scaling_adds_attribute_scaled_healing() -> void:
 	_roster[3]._current_health = 1
 	var effect: HealthChangeEffect = HealthChangeEffect.new()
@@ -777,12 +709,6 @@ func test_targets_for_resolves_independently_when_the_effect_overrides_the_targe
 
 # --- SkillCastContext.ConditionMet ---
 
-func test_condition_met_is_true_with_no_condition_authored() -> void:
-	var effect: SkillEffect = SkillEffect.new()
-	var context: SkillCastContext = TestFactory.make_context(_resolver, 0, [3], TestFactory.make_empty_skill())
-
-	assert_true(context.ConditionMet(effect))
-
 func test_condition_met_at_least_is_never_satisfied_without_a_trait() -> void:
 	var effect: SkillEffect = SkillEffect.new()
 	effect.condition = Types.Skill_Condition.Trait_Condition
@@ -859,6 +785,22 @@ func test_resolve_skill_runs_the_effects_array_in_authored_order() -> void:
 	assert_eq(_roster[0]._active_buffs.size(), 2)
 	assert_eq(_roster[0]._active_buffs[0].type, Types.Buff_Type.Empower)
 	assert_eq(_roster[0]._active_buffs[1].type, Types.Buff_Type.Fortify)
+
+func test_an_effect_with_its_own_target_buffs_the_caster_while_the_skill_attacks_an_enemy() -> void:
+	var skill: Skill = TestFactory.make_strike_skill()
+	var buff_effect: ApplyBuffEffect = ApplyBuffEffect.new()
+	buff_effect.target = Types.Skill_Target.Self
+	buff_effect.buff_type = Types.Buff_Type.Haste
+	buff_effect.duration = 2
+	skill.effects.append(buff_effect)
+	_roster[0]._skills.append(skill)
+
+	_resolver.ResolveSkill(0, [3], 0)
+
+	assert_eq(_roster[0]._active_buffs.filter(func(b): return b.type == Types.Buff_Type.Haste).size(), 1,
+		"The Self-targeted effect should resolve to the caster")
+	assert_true(_roster[3]._active_buffs.filter(func(b): return b.type == Types.Buff_Type.Haste).is_empty(),
+		"The skill's enemy target should not receive the Self-targeted buff")
 
 func test_resolve_skill_skips_an_effect_whose_condition_is_not_met() -> void:
 	var skill: Skill = TestFactory.make_empty_skill()

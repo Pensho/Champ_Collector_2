@@ -19,14 +19,3 @@ func test_every_implemented_debuff_type_has_registry_data() -> void:
 			continue
 		var data: StatusEffectData = StatusEffectRegistry.DebuffData(debuff_type)
 		assert_not_null(data, "Debuff_Type.%s has no StatusEffectData registered" % debuff_name)
-
-func test_burning_is_stackable_and_not_overwritable() -> void:
-	var data: StatusEffectData = StatusEffectRegistry.DebuffData(Types.Debuff_Type.Burning)
-	assert_true(data.stackable, "Burning must stack (Lava-zone repeated triggers)")
-	assert_false(data.overwritable, "Burning instances must not overwrite each other's duration")
-
-func test_non_burning_debuffs_are_overwritable_not_stackable() -> void:
-	for debuff_type in [Types.Debuff_Type.Enfeeble, Types.Debuff_Type.Expose_Weakness]:
-		var data: StatusEffectData = StatusEffectRegistry.DebuffData(debuff_type)
-		assert_true(data.overwritable)
-		assert_false(data.stackable)

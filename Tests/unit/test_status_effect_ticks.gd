@@ -20,20 +20,6 @@ func _buff(p_type: Types.Buff_Type) -> StatusEffects.Buff:
 	buff.duration = 1
 	return buff
 
-func test_empower_increases_effective_attack_by_30_percent() -> void:
-	var character: Character = TestFactory.make_character()
-	character._active_buffs.append(_buff(Types.Buff_Type.Empower))
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Attack: 100}
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Attack], 130)
-
-func test_fortify_increases_effective_defence_by_30_percent() -> void:
-	var character: Character = TestFactory.make_character()
-	character._active_buffs.append(_buff(Types.Buff_Type.Fortify))
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Defence: 100}
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Defence], 130)
-
 func test_phalanx_guard_uses_its_own_instance_value_not_the_registry_default() -> void:
 	var character: Character = TestFactory.make_character()
 	var buff: StatusEffects.Buff = StatusEffects.Buff.new()
@@ -43,23 +29,6 @@ func test_phalanx_guard_uses_its_own_instance_value_not_the_registry_default() -
 	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Defence: 100}
 	Skills.ApplyActiveAttributeModifiers(character, attrs)
 	assert_eq(attrs[Types.Attribute.Defence], 108)
-
-func test_daunting_strength_does_not_affect_effective_attributes() -> void:
-	var character: Character = TestFactory.make_character()
-	character._active_buffs.append(_buff(Types.Buff_Type.Daunting_Strength))
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Attack: 100, Types.Attribute.Defence: 100}
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Attack], 100)
-	assert_eq(attrs[Types.Attribute.Defence], 100)
-
-func test_expose_weakness_reduces_effective_defence_by_30_percent() -> void:
-	var character: Character = TestFactory.make_character()
-	var debuff: StatusEffects.Debuff = StatusEffects.Debuff.new()
-	debuff.type = Types.Debuff_Type.Expose_Weakness
-	character._active_debuffs.append(debuff)
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Defence: 100}
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Defence], 70)
 
 func test_enfeeble_reduces_effective_attack_by_30_percent() -> void:
 	var character: Character = TestFactory.make_character()

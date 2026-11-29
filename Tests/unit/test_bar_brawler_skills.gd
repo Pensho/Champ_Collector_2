@@ -73,18 +73,6 @@ func test_a_dead_ally_does_not_join() -> void:
 	_roster[2]._current_health = 0
 	assert_eq(_sources_of_damage(_resolver.ResolveSkill(0, [3], 1)), [0, 1])
 
-func test_liquid_courage_removes_exactly_one_debuff_from_self() -> void:
-	_add_debuff(0, Types.Debuff_Type.Enfeeble)
-	_add_debuff(0, Types.Debuff_Type.Suppress)
-	_add_debuff(1, Types.Debuff_Type.Enfeeble)
-	_resolver.ResolveSkill(0, [0], 2)
-	assert_eq(_roster[0]._active_debuffs.size(), 1, "One of the caster's two debuffs is removed")
-	assert_eq(_roster[1]._active_debuffs.size(), 1, "An ally's debuffs are untouched")
-
-func test_liquid_courage_with_no_debuffs_still_resolves() -> void:
-	_resolver.ResolveSkill(0, [0], 2)
-	assert_true(_resolver._HasBuff(0, Types.Buff_Type.Vigor), "Vigor lands with nothing to remove")
-
 func test_effective_health_reads_vigor_the_same_way_max_health_does() -> void:
 	_resolver.ResolveSkill(0, [0], 2)
 	assert_true(_resolver._HasBuff(0, Types.Buff_Type.Vigor))

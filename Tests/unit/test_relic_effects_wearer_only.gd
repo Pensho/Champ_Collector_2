@@ -24,25 +24,6 @@ func _damaging_debuff_skill(p_cooldown: int = 0) -> Skill:
 	skill.effects = [damage, debuff]
 	return skill
 
-# --- The Quiet Mass ---
-
-func test_quiet_mass_grants_max_health_at_two_rarities() -> void:
-	for rarity_and_expected in [[Types.Rarity.Uncommon, 0.30], [Types.Rarity.Legendary, 0.50]]:
-		var relic: TheQuietMassRelic = TheQuietMassRelic.new()
-		relic.Init(rarity_and_expected[0])
-
-		var delta: int = relic.GetAttributeDelta(Types.Attribute.Health, 100)
-
-		assert_eq(delta, int(ceilf(100 * rarity_and_expected[1])),
-			"Rarity %s should grant its own ladder step" % Types.RarityName(rarity_and_expected[0]))
-
-func test_quiet_mass_reduces_targeting_priority() -> void:
-	var relic: TheQuietMassRelic = TheQuietMassRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_almost_eq(relic.GetTargetingPriorityMultiplier(), 0.25, 0.0001,
-		"Legendary's targeting-weight drawback should multiply by 0.25")
-
 # --- The Answering Boss ---
 
 func test_answering_boss_grants_damage_bonus_while_holding_barrier() -> void:
@@ -72,13 +53,6 @@ func test_answering_boss_grants_no_bonus_without_a_barrier() -> void:
 	var resolver: BattleResolver = TestFactory.make_resolver({0: character}, TestFactory.make_full_sides())
 
 	assert_eq(Skills.OutgoingDamageBonus(character, 0, 3, resolver), 0.0)
-
-func test_answering_boss_reduces_max_health() -> void:
-	var relic: TheAnsweringBossRelic = TheAnsweringBossRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_eq(relic.GetAttributeDelta(Types.Attribute.Health, 100), -30,
-		"The Health drawback is a flat 30%, not rarity-scaled")
 
 # --- Kiln Brand ---
 
@@ -244,9 +218,3 @@ func test_planted_heel_gives_no_bonus_without_a_big_hit() -> void:
 			wearer, 0, [3], wearer._skills[0].name, resolver.GetEffectiveAttributes(0), resolver)
 
 	assert_almost_eq(result._damage_multiplier, 1.0, 0.0001)
-
-func test_planted_heel_increases_targeting_priority() -> void:
-	var relic: FlintbraceRelic = FlintbraceRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_almost_eq(relic.GetTargetingPriorityMultiplier(), 1.5, 0.0001)

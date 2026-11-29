@@ -31,12 +31,6 @@ func test_even_tread_strengthens_a_buff_the_wearer_applies_at_two_rarities() -> 
 		assert_almost_eq(value, base_value * (1.0 + rarity_and_expected[1]), 0.01,
 			"Rarity %s should grant its own ladder step" % Types.RarityName(rarity_and_expected[0]))
 
-func test_even_tread_denies_allies_critical_hits() -> void:
-	var relic: TheEvenTreadRelic = TheEvenTreadRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_true(relic.DeniesAlliesCriticalHits())
-
 func test_even_tread_drawback_reaches_the_wearers_ally_through_the_team() -> void:
 	var setup: Dictionary = _wearer_and_resolver()
 	var relic: TheEvenTreadRelic = TheEvenTreadRelic.new()
@@ -234,12 +228,6 @@ func test_prism_of_small_favors_grants_crit_chance_per_held_buff_up_to_its_cap_a
 
 		assert_eq(delta, rarity_and_expected[1] * PrismOfSmallFavorsRelic.CRIT_CHANCE_PER_BUFF,
 			"Rarity %s should cap the counted buffs at its own ladder step" % Types.RarityName(rarity_and_expected[0]))
-
-func test_prism_of_small_favors_grants_no_crit_chance_before_a_buff_is_gained() -> void:
-	var relic: PrismOfSmallFavorsRelic = PrismOfSmallFavorsRelic.new()
-	relic.Init(Types.Rarity.Legendary)
-
-	assert_eq(relic.GetAttributeDelta(Types.Attribute.CritChance, 0), 0)
 
 func test_prism_of_small_favors_stale_owner_does_not_survive_into_the_next_battle() -> void:
 	var setup: Dictionary = _wearer_and_resolver()

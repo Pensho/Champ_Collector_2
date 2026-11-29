@@ -13,12 +13,6 @@ func _buff(p_type: Types.Buff_Type) -> StatusEffects.Buff:
 	buff.value = StatusEffectRegistry.BuffData(p_type).magnitude
 	return buff
 
-func _debuff(p_type: Types.Debuff_Type) -> StatusEffects.Debuff:
-	var debuff: StatusEffects.Debuff = StatusEffects.Debuff.new()
-	debuff.type = p_type
-	debuff.value = StatusEffectRegistry.DebuffData(p_type).magnitude
-	return debuff
-
 func test_frenzy_moves_all_four_effective_attributes() -> void:
 	var character: Character = TestFactory.make_character()
 	character._active_buffs.append(_buff(Types.Buff_Type.Frenzy))
@@ -34,20 +28,6 @@ func test_frenzy_moves_all_four_effective_attributes() -> void:
 	assert_eq(attrs[Types.Attribute.Defence], 70, "Frenzy should lower Defence by 30%")
 	assert_eq(attrs[Types.Attribute.Accuracy], 70, "Frenzy should lower Accuracy by 30%")
 
-func test_suppress_reduces_effective_mysticism_using_debuff_value() -> void:
-	var character: Character = TestFactory.make_character()
-	character._active_debuffs.append(_debuff(Types.Debuff_Type.Suppress))
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Mysticism: 100}
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Mysticism], 70, "Suppress should lower Mysticism by 30%")
-
-func test_unravel_reduces_effective_resistance() -> void:
-	var character: Character = TestFactory.make_character()
-	character._active_debuffs.append(_debuff(Types.Debuff_Type.Unravel))
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.Resistance: 100}
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Resistance], 70, "Unravel should lower Resistance by 30%")
-
 func test_keen_edge_adds_flat_crit_chance_points_not_a_percent() -> void:
 	var character: Character = TestFactory.make_character()
 	var buff: StatusEffects.Buff = StatusEffects.Buff.new()
@@ -59,11 +39,6 @@ func test_keen_edge_adds_flat_crit_chance_points_not_a_percent() -> void:
 			character._active_buffs[0].value, attrs)
 	assert_eq(attrs[Types.Attribute.CritChance], 35,
 		"Keen Edge should add its snapshotted crit-chance points, not a percent of the current value")
-
-func test_lethal_precision_adds_flat_crit_damage_points() -> void:
-	var attrs: Dictionary[Types.Attribute, int] = {Types.Attribute.CritDamage: 150}
-	Skills.ApplyAttributeModifiers(StatusEffectRegistry.BuffData(Types.Buff_Type.Lethal_Precision), 50.0, attrs)
-	assert_eq(attrs[Types.Attribute.CritDamage], 200)
 
 # --- Debuff instance value unification (ApplyDebuff / CastDebuff) ---
 

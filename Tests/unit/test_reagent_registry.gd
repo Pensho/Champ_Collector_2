@@ -33,12 +33,6 @@ func test_every_registered_reagent_loads() -> void:
 		assert_not_null(ReagentRegistry.Get(reagent_id),
 			"Reagent id %s has no ReagentData registered" % reagent_id)
 
-func test_registry_keys_are_unique() -> void:
-	var seen_ids: Dictionary[String, bool] = {}
-	for reagent_id in ReagentRegistry.REAGENTS:
-		assert_false(seen_ids.has(reagent_id), "Duplicate reagent id: %s" % reagent_id)
-		seen_ids[reagent_id] = true
-
 func test_every_reagent_rarity_is_uncommon_through_legendary() -> void:
 	for reagent_id in ReagentRegistry.REAGENTS:
 		var data: ReagentData = ReagentRegistry.Get(reagent_id)

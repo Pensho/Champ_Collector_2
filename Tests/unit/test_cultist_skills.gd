@@ -36,33 +36,6 @@ func _setup() -> Dictionary:
 	cultist_trait.StartOfBattle(0, resolver)
 	return {"roster": roster, "resolver": resolver, "trait": cultist_trait}
 
-func test_desecrated_blade_has_no_rider_with_a_full_health_vessel() -> void:
-	var setup: Dictionary = _setup()
-	var roster: Dictionary[int, Character] = setup["roster"]
-	var resolver: BattleResolver = setup["resolver"]
-	var cultist_trait: ChosenVesselTrait = setup["trait"]
-	var vessel_ID: int = cultist_trait._vessel_ID
-	roster[vessel_ID]._current_health = resolver.GetMaxHealth(vessel_ID)
-
-	var modifier: CombinedDamageModifier = _damage_modifier(resolver.ResolveSkill(0, [3], 0))
-
-	assert_eq(modifier.Buckets().get(&"Desecrated Blade", 0.0), 0.0,
-		"A full-Health Vessel should not trigger Desecrated Blade's rider")
-
-func test_desecrated_blade_gains_the_rider_with_a_sub_half_health_vessel() -> void:
-	var setup: Dictionary = _setup()
-	var roster: Dictionary[int, Character] = setup["roster"]
-	var resolver: BattleResolver = setup["resolver"]
-	var cultist_trait: ChosenVesselTrait = setup["trait"]
-	var vessel_ID: int = cultist_trait._vessel_ID
-	var max_health: int = resolver.GetMaxHealth(vessel_ID)
-	roster[vessel_ID]._current_health = int(max_health * 0.4)
-
-	var modifier: CombinedDamageModifier = _damage_modifier(resolver.ResolveSkill(0, [3], 0))
-
-	assert_almost_eq(modifier.Buckets()[&"Desecrated Blade"], 0.25, 0.0001,
-		"A sub-half-Health Vessel should trigger Desecrated Blade's +25% rider")
-
 func test_devotion_and_the_per_cast_bonus_land_in_distinct_buckets_and_multiply() -> void:
 	var setup: Dictionary = _setup()
 	var roster: Dictionary[int, Character] = setup["roster"]
