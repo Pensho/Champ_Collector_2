@@ -64,4 +64,3 @@ offset_right = 120.0
 offset_bottom = 40.0
 mouse_filter = 1
 script = ExtResource("3_tooltip")
-show_on_press = true

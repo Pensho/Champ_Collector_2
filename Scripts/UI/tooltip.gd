@@ -2,28 +2,25 @@ class_name ToolTip extends Control
 
 const KEYWORD_COLORS = preload("uid://bgywi0cu4mkig")
 const TOOLTIP_SCENE = preload("uid://cne3qgmdo3t1u")
-const PRESSED_TIME: float = 0.3
-
-## Shared by every tooltip: whether the press in progress opened one, so the control
-## underneath can ignore the release that ends the hold.
-static var _press_consumed: bool = false
-static var _consumed_on_frame: int = -1
+## How long the pointer must rest on the control before the tooltip appears.
+const HOVER_DELAY: float = 0.5
+const FADE_IN_TIME: float = 0.3
+const FADE_OUT_TIME: float = 0.1
+## Gap between the pointer and the panel, so the panel never sits under the pointer.
+const CURSOR_OFFSET: Vector2 = Vector2(16, 16)
 
 @export var title_text: String = "Item Title"
 @export var description_text: String = "This is a detailed description that will wrap automatically."
-## When true a press inside this control opens the tooltip immediately instead of
-## requiring a PRESSED_TIME hold.
-@export var show_on_press: bool = false
 
 ## Item tooltips add a type line under the title and an implicit between two dividers, all centered.
 var subtitle_text: String = ""
 var implicit_text: String = ""
 var center_text: bool = false
 
-var visuals: PanelContainer
-var timer: Timer
-var active_tooltip: PopupPanel
-var _tap_gesture: TapGesture = TapGesture.new()
+var active_tooltip: CanvasLayer
+var _frame: PanelContainer
+var _fade_tween: Tween
+var _is_shown: bool = false
 
 func SetItemText(p_title: String, p_item_text: ItemText) -> void:
 	title_text = p_title
@@ -37,56 +34,40 @@ func ClearItemText() -> void:
 	implicit_text = ""
 	center_text = false
 
-static func ConsumedPress() -> bool:
-	return _press_consumed
+## Top-left corner for a panel of p_panel_size shown beside the pointer: below-right of it,
+## flipped to the other side of the pointer on an axis where it would leave the viewport.
+static func PanelPosition(p_mouse: Vector2, p_panel_size: Vector2, p_viewport_size: Vector2) -> Vector2:
+	var position_x: float = p_mouse.x + CURSOR_OFFSET.x
+	if position_x + p_panel_size.x > p_viewport_size.x:
+		position_x = p_mouse.x - CURSOR_OFFSET.x - p_panel_size.x
+	var position_y: float = p_mouse.y + CURSOR_OFFSET.y
+	if position_y + p_panel_size.y > p_viewport_size.y:
+		position_y = p_mouse.y - CURSOR_OFFSET.y - p_panel_size.y
+	return Vector2(maxf(position_x, 0.0), maxf(position_y, 0.0))
 
-static func MarkPressConsumed() -> void:
-	_press_consumed = true
-	_consumed_on_frame = Engine.get_process_frames()
-
-static func RegisterPress() -> void:
-	# Every visible tooltip registers the same press; skip the reset if a show_on_press
-	# tooltip already consumed it this frame.
-	if _consumed_on_frame != Engine.get_process_frames():
-		_press_consumed = false
-
-func _ready() -> void:
-	# Connect the timer to a function that spawns the tooltip
-	timer = Timer.new()
-	timer.wait_time = PRESSED_TIME
-	timer.one_shot = true
-	timer.timeout.connect(_show_tooltip)
-	add_child(timer)
+func _notification(p_what: int) -> void:
+	if NOTIFICATION_VISIBILITY_CHANGED == p_what and not is_visible_in_tree():
+		_HideImmediately()
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree():
+	if not (event is InputEventMouseMotion) or not is_visible_in_tree():
 		return
-	_tap_gesture.HandleEvent(event)
-	if event is InputEventMouseMotion:
-		# A hold that becomes a scroll swipe should not open the tooltip mid-scroll.
-		if not _tap_gesture.IsTap():
-			timer.stop()
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
-			RegisterPress()
-		var is_over_me = get_global_rect().has_point(get_global_mouse_position())
-		if event.pressed and is_over_me:
-			if show_on_press:
-				# Deferred so the press reaches the control underneath before it is released.
-				_show_tooltip.call_deferred()
-			else:
-				timer.start()
-		else:
-			timer.stop()
+	var is_over_me: bool = get_global_rect().has_point(get_global_mouse_position())
+	if is_over_me and not _is_shown:
+		_ShowToolTip()
+	elif not is_over_me and _is_shown:
+		_HideToolTip()
 
-func _show_tooltip() -> void:
-	MarkPressConsumed()
-	_ReleaseHeldControl()
+func _ShowToolTip() -> void:
+	_is_shown = true
 	if not active_tooltip:
 		active_tooltip = TOOLTIP_SCENE.instantiate()
+		active_tooltip.visible = false
 		add_child(active_tooltip)
-	
-	var box: String = "MainVisuals/MarginContainer/VBoxContainer/"
+		_frame = active_tooltip.get_node("Frame")
+		_frame.modulate.a = 0.0
+
+	var box: String = "Frame/MainVisuals/MarginContainer/VBoxContainer/"
 	var label_title: Label = active_tooltip.get_node(box + "Label_Title")
 	label_title.text = title_text
 	label_title.horizontal_alignment = (
@@ -97,40 +78,48 @@ func _show_tooltip() -> void:
 	var label_implicit: RichTextLabel = active_tooltip.get_node(box + "RichTextLabel_Implicit")
 	label_implicit.text = _Centered(KEYWORD_COLORS.ApplyKeywordColors(implicit_text))
 	label_implicit.visible = not implicit_text.is_empty()
-	active_tooltip.get_node(box + "ColorRect_Implicit_Divider").visible = label_implicit.visible
-	active_tooltip.get_node(box + "Label_Description").text = _Centered(
-			KEYWORD_COLORS.ApplyKeywordColors(description_text))
-	
-	# Calculate Position
-	var mouse_position = get_global_mouse_position()
-	var viewport_size = get_viewport_rect().size
-	
-	# Basic 'Smart' positioning: if too far right, flip to left of mouse
-	var popup_width = 250 # Expected width
-	if mouse_position.x + popup_width > viewport_size.x:
-		mouse_position.x -= popup_width
-	
-	_animate_entrance()
+	var label_description: RichTextLabel = active_tooltip.get_node(box + "Label_Description")
+	label_description.text = _Centered(KEYWORD_COLORS.ApplyKeywordColors(description_text))
+	label_description.visible = not description_text.is_empty()
+	active_tooltip.get_node(box + "ColorRect_Implicit_Divider").visible = (
+			label_implicit.visible and label_description.visible)
+
+	_KillFade()
+	_fade_tween = create_tween()
+	# Re-entering while the panel is still fading out brings it straight back.
+	if not active_tooltip.visible:
+		_fade_tween.tween_interval(HOVER_DELAY)
+		_fade_tween.tween_callback(_PlaceAndReveal)
+	_fade_tween.tween_property(_frame, "modulate:a", 1.0, FADE_IN_TIME).set_trans(
+			Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+
+func _PlaceAndReveal() -> void:
+	# Shrink to the new text before measuring, so a shorter tooltip doesn't keep the last size.
+	_frame.reset_size()
+	_frame.position = PanelPosition(
+			get_viewport().get_mouse_position(), _frame.size, get_viewport().get_visible_rect().size)
+	active_tooltip.visible = true
+
+func _HideToolTip() -> void:
+	_is_shown = false
+	if not active_tooltip:
+		return
+	_KillFade()
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_frame, "modulate:a", 0.0, FADE_OUT_TIME).set_trans(
+			Tween.TRANS_QUART).set_ease(Tween.EASE_IN)
+	_fade_tween.tween_callback(active_tooltip.hide)
+
+func _HideImmediately() -> void:
+	_is_shown = false
+	_KillFade()
+	if active_tooltip:
+		_frame.modulate.a = 0.0
+		active_tooltip.hide()
+
+func _KillFade() -> void:
+	if _fade_tween:
+		_fade_tween.kill()
 
 func _Centered(p_text: String) -> String:
 	return "[center]" + p_text + "[/center]" if center_text else p_text
-
-## The popup swallows the hold's real release, which would leave the pressed button stuck
-## until some later click releases it. Release it now, while the press is consumed.
-func _ReleaseHeldControl() -> void:
-	var release: InputEventMouseButton = InputEventMouseButton.new()
-	release.button_index = MOUSE_BUTTON_LEFT
-	release.pressed = false
-	release.position = get_viewport().get_mouse_position()
-	release.global_position = release.position
-	get_viewport().push_input(release, true)
-
-func _animate_entrance() -> void:
-	visuals = active_tooltip.get_node("MainVisuals")
-	visuals.modulate.a = 0
-	var mouse_position = get_global_mouse_position()
-	active_tooltip.popup(Rect2i(mouse_position.x, mouse_position.y, 0, 0))
-	
-	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	tween.tween_property(visuals, "modulate:a", 1.0, 0.3)

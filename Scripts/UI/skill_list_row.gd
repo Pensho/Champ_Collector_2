@@ -8,7 +8,6 @@ class_name SkillListRow extends ToolTip
 @onready var _cooldown_label: Label = $MarginContainer/HBoxContainer/Label_Cooldown
 
 func _ready() -> void:
-	super()
 	_icon_border.visible = show_icon_border
 
 func SetSkill(p_skill: Skill) -> void:

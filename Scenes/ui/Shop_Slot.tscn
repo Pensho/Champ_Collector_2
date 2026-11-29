@@ -133,7 +133,6 @@ offset_right = 108.0
 offset_bottom = 144.0
 mouse_filter = 2
 script = ExtResource("4_tooltip")
-show_on_press = true
 
 [node name="Label_Cooldown" type="Label" parent="." unique_id=1547839022]
 visible = false

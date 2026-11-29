@@ -14,7 +14,6 @@ const NR_OF_CHARACTERS_IN_BATTLE: int = 3
 const CHARACTER_CHOSEN_COLOR: Color = Color(0.1, 0.1, 0.1)
 const CHARACTER_AVAILABLE_COLOR: Color = Color(1,1,1)
 const NR_OF_REAGENTS_IN_BATTLE: int = 3
-const TAP_MAX_HOLD_MS: int = int(ToolTip.PRESSED_TIME * 1000.0)
 
 @export var _difficulty_option: OptionButton
 @export var _chosen_character_slots: Array[MenuItemSlot]
@@ -46,7 +45,6 @@ var _reagent_collection: ReagentCollection
 
 var _self_context: ContextContainer
 var _current_part: Part = Part.Briefing
-var _press_start_ms: int = -1
 
 func Init(p_context_container: ContextContainer) -> void:
 	if(null == p_context_container._static_context):
@@ -168,13 +166,8 @@ static func ShouldShowReagentStep(p_owned: Dictionary) -> bool:
 	return not p_owned.is_empty()
 
 func _on_part_briefing_gui_input(event: InputEvent) -> void:
-	if(event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT):
-		if(event.pressed):
-			_press_start_ms = Time.get_ticks_msec()
-		else:
-			if(_press_start_ms >= 0 and (Time.get_ticks_msec() - _press_start_ms) < TAP_MAX_HOLD_MS):
-				_ShowPart(Part.Team)
-			_press_start_ms = -1
+	if(event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed):
+		_ShowPart(Part.Team)
 
 func _on_difficulty_option_item_selected(_index: int) -> void:
 	_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()

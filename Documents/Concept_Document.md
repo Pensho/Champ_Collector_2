@@ -491,7 +491,7 @@ much as a Speed buff changes how fast the holder advances on the turn bar.
 
 Unless stated otherwise, a buff or debuff lasts 2 turns.
 
-Status effect descriptions are surfaced to the player in two places: a press-and-hold
+Status effect descriptions are surfaced to the player in two places: a hover
 tooltip on each status icon during combat, and a browsable glossary tab in the Hollow
 Ledger. Both read the same static, authored description per effect.
 
