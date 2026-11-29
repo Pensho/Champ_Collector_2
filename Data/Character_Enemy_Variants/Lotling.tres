@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ftdwxfh8y3n1" path="res://Scripts/Character/character_preset.gd" id="1_preset"]
 [ext_resource type="Script" uid="uid://glh06y3wvchj" path="res://Scripts/Character/skill_data.gd" id="1_skill"]
 [ext_resource type="Resource" uid="uid://5e31yuj0mif3" path="res://Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres" id="2_slab_toss"]
-[ext_resource type="Resource" path="res://Data/Character_Traits/Enemy_Traits/Slab_Toss_Trait.tres" id="3_trait"]
+[ext_resource type="Resource" uid="uid://nqvbx3btys7k" path="res://Data/Character_Traits/Enemy_Traits/Slab_Toss_Trait.tres" id="3_trait"]
 
 [resource]
 script = ExtResource("1_preset")
@@ -15,7 +15,7 @@ _faction = 4
 _role = 13
 _skills = Array[ExtResource("1_skill")]([ExtResource("2_slab_toss")])
 _thematic_hint = "Every toss of its slab is a gamble with luck."
-_health = 120
+_health = 90
 _speed = 50
 _attack = 60
 _defence = 40
