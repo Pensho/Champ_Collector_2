@@ -174,6 +174,9 @@ func DisableZones(p_disable: bool):
 	for button in _zone_buttons:
 		button.disabled = p_disable
 
+func GetSectionButton(p_section_ID: int) -> Control:
+	return _zone_buttons[p_section_ID]
+
 func ShowSectionHighlights(p_section_IDs: Array[int]) -> void:
 	for i in _section_highlights.size():
 		_section_highlights[i].visible = p_section_IDs.has(i)

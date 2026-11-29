@@ -28,6 +28,8 @@ var SKILL_GLOW_POS_1: Vector2
 var SKILL_GLOW_POS_2: Vector2
 var SKILL_GLOW_POS_3: Vector2
 
+var skill_hotkeys_enabled: bool = true
+
 var _damage_number_2d_pool: Array[CombatEffectText] = []
 var _allow_new_effects: bool = true
 var _spawn_queue: Array[CombatEffectText]
@@ -275,7 +277,7 @@ static func SkillHotkeySlot(p_event: InputEvent) -> int:
 ## A hotkey reaches only what a click could: a shown, enabled skill button with no window over it.
 func CanUseSkillHotkey(p_slot: int) -> bool:
 	var button: SkillButton = _skill_buttons[p_slot]
-	if(button.disabled or not button.is_visible_in_tree()):
+	if(not skill_hotkeys_enabled or button.disabled or not button.is_visible_in_tree()):
 		return false
 	for window: Control in [_battle_menu, _reagent_confirm, _graft_description_window,
 			_graft_permanence_confirm]:

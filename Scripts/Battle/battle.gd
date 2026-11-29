@@ -35,6 +35,7 @@ const DEFAULT_STAGE_SCENE: PackedScene = preload(
 		"res://Scenes/Battle_Stages/battle_stage_default.tscn")
 
 @export var _character_representations: Array[CharacterRepresentation]
+@export var _opening_guide: OpeningGuide
 
 @export var _stage_anchor: Node2D
 @export var _weather_anchor: Node2D
@@ -179,6 +180,7 @@ func Init(p_context: ContextContainer) -> void:
 	_resolver.result_produced.connect(_on_resolver_result_produced)
 
 	_reagent_loadout = ReagentLoadout.new(p_context._battle_reagents)
+	_opening_guide.Init(_battlecontext._scripted_opening, _characters, _sides, _character_representations)
 
 	for i in p_context._player_battle_characters.size():
 		_characters[i] = p_context._player_battle_characters[i]
@@ -307,7 +309,7 @@ func ContinueTurn() -> void:
 		_presentation_deadline = PRESENTATION_DEADLINE
 		return
 
-	if(_sides.player.Has(_turn_character_ID)):
+	if(_sides.IsPlayerControlled(_turn_character_ID, _characters)):
 		for i in _battle_ui._skill_buttons.size():
 			_battle_ui.SetSkill(
 				_characters[_turn_character_ID]._skills[i].icon_path,
@@ -338,8 +340,9 @@ func ContinueTurn() -> void:
 				_battle_ui._thread_switch_button.RefreshVisual(herald_trait.GetCurrentThread())
 				_battle_ui._thread_switch_button.show()
 		_state = BattleState.Awaiting_Player_Input
+		_opening_guide.BeginPlayerTurn(_turn_character_ID)
 		_RefreshTargetingHelp()
-	elif(_sides.enemy.Has(_turn_character_ID)):
+	else:
 		_state = BattleState.Enemy_Acting
 		HandleEnemyTurn()
 
@@ -349,27 +352,15 @@ func _SkillTooltipDescription(p_caster_ID: int, p_skill: Skill) -> String:
 		return p_skill.description
 	return "%s\nCurrent bonus: +%d%% damage." % [p_skill.description, roundi(ramp_bonus * 100.0)]
 
-func _HasZoneEffect(p_skill: Skill) -> bool:
-	for effect in p_skill.effects:
-		if(effect is ZoneEffect):
-			return true
-	return false
-
-func _HasClearZoneEffect(p_skill: Skill) -> bool:
-	for effect in p_skill.effects:
-		if(effect is ClearZoneEffect):
-			return true
-	return false
-
 func SelectEnemySkillID() -> int:
 	var skills: Array[Skill] = _characters[_turn_character_ID]._skills
 	for i in range(skills.size() - 1, -1, -1):
 		if(0 < skills[i].cooldown_left):
 			continue
-		if(_HasZoneEffect(skills[i])):
+		if(Skills.HasZoneEffect(skills[i])):
 			if(_resolver.GetZoneResolver().AvailableZoneIDs().is_empty()):
 				continue
-		elif(_HasClearZoneEffect(skills[i])):
+		elif(Skills.HasClearZoneEffect(skills[i])):
 			if(_resolver.GetZoneResolver().GetZones().is_empty()):
 				continue
 		elif(not Skills.HasLivingTarget(_turn_character_ID, skills[i].target, _characters, _sides,
@@ -382,7 +373,7 @@ func HandleEnemyTurn() -> void:
 	_selected_skill_ID = SelectEnemySkillID()
 	var cast_skill: Skill = _characters[_turn_character_ID]._skills[_selected_skill_ID]
 
-	if(_HasZoneEffect(cast_skill) or _HasClearZoneEffect(cast_skill)):
+	if(Skills.HasZoneEffect(cast_skill) or Skills.HasClearZoneEffect(cast_skill)):
 		print(_characters[_turn_character_ID]._name, " used skill with ID: ", _selected_skill_ID)
 		ResolveTurn([])
 		return
@@ -397,6 +388,7 @@ func HandleEnemyTurn() -> void:
 		return  # A skill has resolved.
 
 func ResolveTurn(p_target_IDs: Array[int]) -> void:
+	_opening_guide.EndTurn()
 	_cascade_instance_ordinal = 0
 	_state = BattleState.Resolving
 	_battle_ui.HideSkillUI()
@@ -995,7 +987,7 @@ func EndBattle(p_winner: BattleResolver.Winner) -> void:
 			for j in _characters[i]._skills.size():
 				_characters[i]._skills[j].cooldown_left = 0
 
-			if(p_winner == BattleResolver.Winner.Player_Won):
+			if(p_winner == BattleResolver.Winner.Player_Won and _characters[i].IsInRoster()):
 				LevelSystem.AddExperience(_characters[i], _battlecontext._loot_table._drop_result._experience)
 			_characters[i]._current_health = (_characters[i].GetTotalAttribute(Types.Attribute.Health) *
 				Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER)
@@ -1068,8 +1060,8 @@ func _on_battle_ui_battle_skill_selected(p_skill_ID: int) -> void:
 		return
 	_selected_skill_ID = p_skill_ID
 	var selected_skill: Skill = _characters[_turn_character_ID]._skills[_selected_skill_ID]
-	if(_HasZoneEffect(selected_skill) or _HasClearZoneEffect(selected_skill)):
-		_clearing_zone_mode = _HasClearZoneEffect(selected_skill)
+	if(Skills.HasZoneEffect(selected_skill) or Skills.HasClearZoneEffect(selected_skill)):
+		_clearing_zone_mode = Skills.HasClearZoneEffect(selected_skill)
 		_state = BattleState.Selecting_Zone
 		_battle_ui._turn_bar.DisableZones(false)
 	else:

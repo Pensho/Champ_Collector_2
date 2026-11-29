@@ -9,10 +9,13 @@
 [ext_resource type="Script" uid="uid://bhpyhgicbgl7v" path="res://Scripts/Battle/battle_effect_layer.gd" id="7_effects"]
 [ext_resource type="Resource" uid="uid://xewlokxahng5" path="res://Data/Presentation/Presentation_Archetypes.tres" id="8_archetypes"]
 [ext_resource type="Resource" uid="uid://d1uklspun2b5i" path="res://Data/Presentation/Result_Reactions.tres" id="9_reactions"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="10_spotlight"]
+[ext_resource type="Script" uid="uid://qp3l6jqj4njn" path="res://Scripts/Battle/opening_guide.gd" id="11_opening_guide"]
 
-[node name="Battle" type="Node2D" unique_id=1214121318 node_paths=PackedStringArray("_character_representations", "_stage_anchor", "_weather_anchor", "_effect_layer")]
+[node name="Battle" type="Node2D" unique_id=1214121318 node_paths=PackedStringArray("_character_representations", "_opening_guide", "_stage_anchor", "_weather_anchor", "_effect_layer")]
 script = ExtResource("1_oxf17")
 _character_representations = [NodePath("Character_1"), NodePath("Character_2"), NodePath("Character_3"), NodePath("Enemy_1"), NodePath("Enemy_2"), NodePath("Enemy_3")]
+_opening_guide = NodePath("Guide_Layer/Opening_Guide")
 _stage_anchor = NodePath("Stage_Anchor")
 _weather_anchor = NodePath("Weather_Anchor")
 _effect_layer = NodePath("Battle_Effect_Layer")
@@ -25,6 +28,16 @@ position = Vector2(640, 360)
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=565446240]
 
 [node name="Battle UI" parent="CanvasLayer" unique_id=623550734 instance=ExtResource("2_1ruyk")]
+
+[node name="Guide_Layer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Spotlight_Overlay" parent="Guide_Layer" instance=ExtResource("10_spotlight")]
+
+[node name="Opening_Guide" type="Node" parent="Guide_Layer" node_paths=PackedStringArray("_overlay", "_battle_ui")]
+script = ExtResource("11_opening_guide")
+_overlay = NodePath("../Spotlight_Overlay")
+_battle_ui = NodePath("../../CanvasLayer/Battle UI")
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=565446238]
 visible = false

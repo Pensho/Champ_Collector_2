@@ -17,6 +17,11 @@ func Has(p_character_ID: int) -> bool:
 	return player.Has(p_character_ID) or enemy.Has(p_character_ID)
 
 
+## Guests sit on the player side but act like opponents, aimed at the opponent side.
+func IsPlayerControlled(p_character_ID: int, p_characters: Dictionary[int, Character]) -> bool:
+	return player.Has(p_character_ID) and p_characters[p_character_ID].IsInRoster()
+
+
 ## Returns null for an ID that is on neither team.
 func SideOf(p_character_ID: int) -> CombatTeam:
 	if(player.Has(p_character_ID)):

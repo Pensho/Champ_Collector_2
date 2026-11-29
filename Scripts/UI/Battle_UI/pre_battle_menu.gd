@@ -39,6 +39,7 @@ var _character_collection: Array[Character]
 var _available_to_chosen_ids: Dictionary[int, int] = {0: -1, 1: -1, 2: -1}
 var _available_character_slots: Array[MenuItemSlot]
 var _character_collection_size: int
+var _guest_slots: Array[int] = []
 
 # Reagent selection: chosen slot index -> reagent registry key.
 var _chosen_reagents: Dictionary[int, String]
@@ -62,6 +63,7 @@ func Init(p_context_container: ContextContainer) -> void:
 	for i in _chosen_character_slots.size():
 		_chosen_character_slots[i]._ID = i
 		_chosen_character_slots[i].ConnectButton(_on_remove_char_pressed)
+	_PlaceGuests()
 
 	_reagent_collection = main.GetInstance()._reagent_collection
 	for i in _chosen_reagent_slots.size():
@@ -85,6 +87,34 @@ func Init(p_context_container: ContextContainer) -> void:
 	_BuildBriefing()
 	_RefreshDrops()
 	_ShowPart(Part.Briefing)
+
+func _PlaceGuests() -> void:
+	var battle_context: Context_Battle = _self_context._static_context as Context_Battle
+	if(null == battle_context):
+		return
+	var guests: Array[Character] = []
+	for preset: CharacterPreset in battle_context._guest_champions:
+		var guest: Character = Character.new()
+		guest.InstantiateNew(preset, -1)
+		guests.append(guest)
+	_guest_slots = PlaceGuests(_chosen_characters, guests, NR_OF_CHARACTERS_IN_BATTLE)
+	for slot: int in _guest_slots:
+		var guest: Character = _chosen_characters[slot]
+		_chosen_character_slots[slot].SetHeldObjectTexture(
+				TextureCache.GetHeadshot(guest._texture, guest._headshot_region))
+		_chosen_character_slots[slot].SetRarityBackdrop(guest._rarity)
+
+## Puts each guest in the lowest free chosen slot; returns the slots they took.
+static func PlaceGuests(
+		p_chosen: Dictionary[int, Character], p_guests: Array[Character], p_slot_count: int) -> Array[int]:
+	var taken: Array[int] = []
+	for guest: Character in p_guests:
+		for slot in p_slot_count:
+			if(not p_chosen.has(slot)):
+				p_chosen[slot] = guest
+				taken.append(slot)
+				break
+	return taken
 
 func _BuildBriefing() -> void:
 	var battle_context: Context_Battle = _self_context._static_context as Context_Battle
@@ -189,8 +219,8 @@ func _on_exit_pressed() -> void:
 	main.GetInstance().change_scene(_self_context)
 
 func _on_start_pressed() -> void:
-	if (_chosen_characters.size() <= 0):
-		print("Trying to start a battle without any selected characters.")
+	if (_chosen_characters.size() <= _guest_slots.size()):
+		Notification_Handler.Notify("Choose at least one champion", Types.Notification_Kind.Info)
 		return
 
 	if _self_context._adventure_state == null:
@@ -205,6 +235,10 @@ func _on_start_pressed() -> void:
 	hide()
 
 func _on_remove_char_pressed(p_char_slot: int) -> void:
+	if (_guest_slots.has(p_char_slot)):
+		Notification_Handler.Notify("%s joins this battle as a guest" % _chosen_characters[p_char_slot]._name,
+				Types.Notification_Kind.Info)
+		return
 	if (_chosen_characters.has(p_char_slot)):
 		_chosen_characters.erase(p_char_slot)
 		_chosen_character_slots[p_char_slot].SetHeldObjectTexture(null)

@@ -8,6 +8,7 @@ const TRAIT_UI_ELEMENT_BLANK = preload("uid://cdwqpx4sgt42a")
 ## top-left, so the ground contact sits a full sprite height below it.
 const SPRITE_SIZE: Vector2 = Vector2(250.0, 250.0)
 
+@export var _button_target: Button
 @export var _trait_icons: Array[TextureRect]
 @export var _trait_tooltips: Array[ToolTip]
 @export var _target_ID: int = -1
@@ -28,6 +29,9 @@ var _status_effect_counter: int = 0
 @onready var _visual_effects: CharacterVisualEffects = $VisualEffects
 @onready var _sprite_animator: CharacterSpriteAnimator = $SpriteAnimator
 @warning_ignore_restore("unused_private_class_variable")
+
+func TargetButton() -> Button:
+	return _button_target
 
 func _on_button_target_pressed() -> void:
 	battle_target_selected.emit(_target_ID)

@@ -113,6 +113,10 @@ func InstantiateNew(p_preset: CharacterPreset, p_instance_ID: int) -> void:
 	_phase_two_trait = p_preset._phase_two_trait
 	_phase_two_text = p_preset._phase_two_text
 
+## False for opponents and guest champions, which are built with instance ID -1.
+func IsInRoster() -> bool:
+	return _instance_ID >= 0
+
 func HasPhaseTwo() -> bool:
 	return not _phase_two_skills.is_empty() or null != _phase_two_trait
 

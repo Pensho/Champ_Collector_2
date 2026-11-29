@@ -195,6 +195,12 @@ static func RewardMultiplier(p_fielded_team: Array[Character]) -> float:
 
 ## The character's cooldown-0 skill (Concept_Document.md 1.1.2's basic-skill baseline).
 ## Falls back to the first skill when the kit has no cooldown-0 entry.
+static func HasZoneEffect(p_skill: Skill) -> bool:
+	return p_skill.effects.any(func(effect: SkillEffect) -> bool: return effect is ZoneEffect)
+
+static func HasClearZoneEffect(p_skill: Skill) -> bool:
+	return p_skill.effects.any(func(effect: SkillEffect) -> bool: return effect is ClearZoneEffect)
+
 static func BasicSkill(p_character: Character) -> Skill:
 	for skill: Skill in p_character._skills:
 		if(0 == skill.cooldown):

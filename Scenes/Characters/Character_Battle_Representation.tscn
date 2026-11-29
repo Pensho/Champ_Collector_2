@@ -45,13 +45,14 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.9, 0)
 
-[node name="Character" type="Node2D" unique_id=1722979971 node_paths=PackedStringArray("_trait_icons", "_trait_tooltips", "_status_effect_textures", "_status_effect_tooltips", "_status_effect_stack_labels")]
+[node name="Character" type="Node2D" unique_id=1722979971 node_paths=PackedStringArray("_trait_icons", "_trait_tooltips", "_status_effect_textures", "_status_effect_tooltips", "_status_effect_stack_labels", "_button_target")]
 script = ExtResource("1_hd4xr")
 _trait_icons = [NodePath("VBoxContainer_Trait_Elements/TextureRect"), NodePath("VBoxContainer_Trait_Elements/TextureRect2"), NodePath("VBoxContainer_Trait_Elements/TextureRect3")]
 _trait_tooltips = [NodePath("VBoxContainer_Trait_Elements/TextureRect"), NodePath("VBoxContainer_Trait_Elements/TextureRect2"), NodePath("VBoxContainer_Trait_Elements/TextureRect3")]
 _status_effect_textures = [NodePath("HBoxContainer_Status_Effects/Effect_1"), NodePath("HBoxContainer_Status_Effects/Effect_2"), NodePath("HBoxContainer_Status_Effects/Effect_3"), NodePath("HBoxContainer_Status_Effects/Effect_4"), NodePath("HBoxContainer_Status_Effects/Effect_5"), NodePath("HBoxContainer_Status_Effects/Effect_6"), NodePath("HBoxContainer_Status_Effects/Effect_7"), NodePath("HBoxContainer_Status_Effects/Effect_8")]
 _status_effect_tooltips = [NodePath("HBoxContainer_Status_Effects/Effect_1"), NodePath("HBoxContainer_Status_Effects/Effect_2"), NodePath("HBoxContainer_Status_Effects/Effect_3"), NodePath("HBoxContainer_Status_Effects/Effect_4"), NodePath("HBoxContainer_Status_Effects/Effect_5"), NodePath("HBoxContainer_Status_Effects/Effect_6"), NodePath("HBoxContainer_Status_Effects/Effect_7"), NodePath("HBoxContainer_Status_Effects/Effect_8")]
 _status_effect_stack_labels = [NodePath("HBoxContainer_Status_Effects/Effect_1/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_2/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_3/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_4/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_5/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_6/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_7/Stack_Label"), NodePath("HBoxContainer_Status_Effects/Effect_8/Stack_Label")]
+_button_target = NodePath("Button_Target")
 
 [node name="VisualEffects" type="Node2D" parent="." unique_id=360040870 node_paths=PackedStringArray("_source_texture_rect", "_silhouette_outline", "_echo_textures", "_phase_pulse", "_trait_visuals_mount")]
 script = ExtResource("6_echovx")
