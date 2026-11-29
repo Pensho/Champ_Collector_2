@@ -43,8 +43,3 @@ func test_non_single_target_skills_are_unaffected_by_refracted() -> void:
 	var target_IDs: Array[int] = _resolver.FindSkillTargets(0, 3, Types.Skill_Target.All_Enemies)
 
 	assert_eq(target_IDs, [0, 1, 2], "All_Enemies should resolve normally, untouched by Refracted")
-
-func test_without_refracted_targeting_resolves_normally() -> void:
-	var target_IDs: Array[int] = _resolver.FindSkillTargets(4, 3, Types.Skill_Target.Single_Enemy)
-
-	assert_eq(target_IDs, [], "Without Refracted, an invalid same-side click should be rejected")

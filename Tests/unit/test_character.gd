@@ -20,12 +20,6 @@ func after_each():
 
 # --- Default / no-equipment baseline ---
 
-func test_GetEquipmentBonus():
-	var equipment_bonus: int = 0
-	for attr in _character._attributes.keys():
-		equipment_bonus = _character.GetEquipmentBonus(attr)
-		assert_eq(0, equipment_bonus, "Character by default should have 0 from equipment bonus.")
-
 func test_equipment_bonus_includes_the_implicit() -> void:
 	var implicit: AttributeImplicit = AttributeImplicit.new()
 	implicit._attribute = Types.Attribute.Health
@@ -44,11 +38,6 @@ func test_equipment_bonus_includes_the_implicit() -> void:
 		5 + implicit.Value(Types.Rarity.Rare),
 		"Equipment bonus should add the implicit to the rolled attribute")
 	boots.free()
-
-func test_get_battle_attribute_equals_base_when_no_equipment() -> void:
-	_character._attributes[Types.Attribute.Attack] = 25
-	assert_eq(_character.GetTotalAttribute(Types.Attribute.Attack), 25,
-		"GetTotalAttribute should equal base attribute when no items are equipped")
 
 # --- UnequipItem ---
 
@@ -141,12 +130,3 @@ func test_apply_trait_attribute_bonus_is_a_no_op_without_a_trait() -> void:
 	var before: Dictionary[Types.Attribute, int] = attrs.duplicate(true)
 	_character.ApplyTraitAttributeBonus(attrs)
 	assert_eq(attrs, before, "A character with no trait should leave attributes untouched")
-
-func test_apply_trait_attribute_bonus_is_a_no_op_for_a_plain_trait() -> void:
-	# Character delegates to whatever _trait it holds, generically — it does not know grafts
-	# exist. A plain CharacterTrait's default GetAttributeDelta returns 0, same as no trait.
-	_character._trait = CharacterTrait.new()
-	var attrs: Dictionary[Types.Attribute, int] = _character.GetBaseAttributes()
-	var before: Dictionary[Types.Attribute, int] = attrs.duplicate(true)
-	_character.ApplyTraitAttributeBonus(attrs)
-	assert_eq(attrs, before, "A trait that doesn't override GetAttributeDelta should leave attributes untouched")

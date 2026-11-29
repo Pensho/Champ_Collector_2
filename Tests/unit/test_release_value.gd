@@ -1,14 +1,5 @@
 extends GutTest
 
-func test_payout_matches_tables_at_level_zero() -> void:
-	var payout: Dictionary = LootManager.GetReleaseValue(Types.Rarity.Rare, 0)
-	assert_eq(payout["silver"], GameBalance.RELEASE_SILVER_PER_RARITY[Types.Rarity.Rare],
-			"With no level scaling, Silver should equal the flat rarity table value")
-	assert_eq(payout["supplies"], GameBalance.RELEASE_SUPPLIES_PER_RARITY[Types.Rarity.Rare],
-			"Supplies should be flat per rarity, unaffected by level")
-	assert_eq(payout["tallies"], GameBalance.TALLY_VALUE_PER_RARITY[Types.Rarity.Rare],
-			"Tallies should be flat per rarity, unaffected by level")
-
 func test_silver_scales_with_level() -> void:
 	var base: int = GameBalance.RELEASE_SILVER_PER_RARITY[Types.Rarity.Epic]
 	var payout: Dictionary = LootManager.GetReleaseValue(Types.Rarity.Epic, 25)

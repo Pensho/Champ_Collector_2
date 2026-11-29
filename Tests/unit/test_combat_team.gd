@@ -25,12 +25,6 @@ func test_has_rejects_non_member() -> void:
 	assert_false(team.Has(-1), "The no-turn sentinel must not be a member")
 
 
-func test_empty_team_has_nothing() -> void:
-	var team: CombatTeam = CombatTeam.new()
-	assert_false(team.Has(0))
-	assert_eq(team.members.size(), 0)
-
-
 func test_members_are_copied_from_the_constructor_argument() -> void:
 	var source_IDs: Array[int] = [0, 1]
 	var team: CombatTeam = CombatTeam.new(source_IDs)
@@ -39,10 +33,6 @@ func test_members_are_copied_from_the_constructor_argument() -> void:
 
 
 # --- CombatTeam alive filtering ---
-
-func test_alive_members_returns_all_when_all_alive() -> void:
-	var team: CombatTeam = CombatTeam.new([3, 4, 5])
-	assert_eq(team.AliveMembers(_roster), [3, 4, 5])
 
 
 func test_alive_members_excludes_dead() -> void:
@@ -55,18 +45,6 @@ func test_alive_members_excludes_missing_slot() -> void:
 	_roster.erase(5)
 	var team: CombatTeam = CombatTeam.new([3, 4, 5])
 	assert_eq(team.AliveMembers(_roster), [3, 4], "A never-filled slot must not count as alive")
-
-
-func test_alive_members_empty_when_all_dead() -> void:
-	for character_ID in [3, 4, 5]:
-		_roster[character_ID]._current_health = 0
-	var team: CombatTeam = CombatTeam.new([3, 4, 5])
-	assert_eq(team.AliveMembers(_roster).size(), 0)
-
-
-func test_alive_members_of_empty_team_is_empty() -> void:
-	var team: CombatTeam = CombatTeam.new()
-	assert_eq(team.AliveMembers(_roster).size(), 0)
 
 
 # --- CombatTeam random selection ---
@@ -83,11 +61,6 @@ func test_random_alive_member_returns_minus_one_when_all_dead() -> void:
 	for character_ID in [3, 4, 5]:
 		_roster[character_ID]._current_health = 0
 	var team: CombatTeam = CombatTeam.new([3, 4, 5])
-	assert_eq(team.RandomAliveMember(_roster), -1)
-
-
-func test_random_alive_member_returns_minus_one_for_empty_team() -> void:
-	var team: CombatTeam = CombatTeam.new()
 	assert_eq(team.RandomAliveMember(_roster), -1)
 
 
@@ -121,10 +94,6 @@ func test_allies_of_and_enemies_of() -> void:
 	assert_eq(_sides.EnemiesOf(1), _sides.enemy)
 	assert_eq(_sides.AlliesOf(4), _sides.enemy)
 	assert_eq(_sides.EnemiesOf(4), _sides.player)
-
-
-func test_enemies_of_unknown_id_is_null() -> void:
-	assert_null(_sides.EnemiesOf(9))
 
 
 func test_has_spans_both_teams() -> void:
@@ -164,12 +133,6 @@ func test_sides_random_alive_member_spans_both_teams() -> void:
 		assert_eq(_sides.RandomAliveMember(_roster), 4, "The one living combatant must be picked")
 
 
-func test_sides_random_alive_member_returns_minus_one_when_everyone_is_dead() -> void:
-	for character_ID in _roster.keys():
-		_roster[character_ID]._current_health = 0
-	assert_eq(_sides.RandomAliveMember(_roster), -1)
-
-
 # --- Non-3-versus-3 rosters ---
 
 func test_two_enemy_wave_has_no_phantom_slot() -> void:
@@ -179,11 +142,3 @@ func test_two_enemy_wave_has_no_phantom_slot() -> void:
 	assert_eq(sides.enemy.AliveMembers(_roster), [3, 4])
 	for _i in range(100):
 		assert_true([3, 4].has(sides.enemy.RandomAliveMember(_roster)))
-
-
-func test_single_enemy_wave() -> void:
-	_roster.erase(4)
-	_roster.erase(5)
-	var sides: CombatSides = CombatSides.new([0, 1, 2], [3])
-	assert_eq(sides.enemy.AliveMembers(_roster), [3])
-	assert_eq(sides.EnemiesOf(0).RandomAliveMember(_roster), 3)

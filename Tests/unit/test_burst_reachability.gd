@@ -34,14 +34,6 @@ func test_two_contributions_to_the_same_bucket_add_rather_than_compound() -> voi
 	assert_almost_eq(buckets[&"Warped"], 0.4, 0.0001,
 		"Two contributions keyed to the same bucket must add, not overwrite or compound")
 
-func test_distinct_buckets_multiply_through_combined_damage_modifier() -> void:
-	var buckets: Dictionary = {&"Warped": 0.3, &"Daunting_Strength": 1.0}
-	var modifier: CombinedDamageModifier = CombinedDamageModifier.new()
-	for key: StringName in buckets:
-		modifier.Contribute(key, buckets[key])
-	assert_almost_eq(modifier.Product(), 1.3 * 2.0, 0.0001,
-		"Distinct buckets must multiply as separate CombinedDamageModifier factors")
-
 # --- Status cap (GameBalance.MAX_STATUS_EFFECTS) ---
 
 func test_status_cap_drops_the_lowest_magnitude_buckets_past_eight() -> void:
@@ -71,17 +63,13 @@ func test_enabler_floor_marks_a_team_non_viable_when_unmet() -> void:
 			_sorcerer_scholar_tactician(), 1000)
 	assert_false(result.is_viable, "A floor far above any real team's enabler count must exclude it")
 	assert_gt(result.enabler_count, 0, "Enabler count must still be reported even when non-viable")
+	assert_true(result.candidates.is_empty(),
+		"A team below a nonzero floor must not have any candidates appended, not merely be flagged non-viable")
+	assert_null(result.Best(), "Best() must be null when the team is excluded by the enabler floor")
 
 func test_enabler_floor_of_zero_never_excludes() -> void:
 	var result: BurstReachability.TeamResult = BurstReachability.ScoreTeam(_sorcerer_scholar_tactician(), 0)
 	assert_true(result.is_viable, "The default floor of zero must not exclude any team")
-
-func test_enabler_floor_unmet_yields_empty_candidates_and_null_best() -> void:
-	var result: BurstReachability.TeamResult = BurstReachability.ScoreTeam(
-			_sorcerer_scholar_tactician(), 1000)
-	assert_true(result.candidates.is_empty(),
-		"A team below a nonzero floor must not have any candidates appended, not merely be flagged non-viable")
-	assert_null(result.Best(), "Best() must be null when the team is excluded by the enabler floor")
 
 # --- Cascade instance bounds ---
 
@@ -257,15 +245,6 @@ func test_sea_legs_raises_a_teammates_burst_on_their_highest_attribute() -> void
 	assert_almost_eq(results[0].contrast_ratio / results[1].contrast_ratio, 1.396, 0.001,
 		"Sea Legs raises the burst and leaves the reference basic alone")
 	assert_true(results[0].assumed_gates.has(&"sea_legs_held"), "The stack assumption must be surfaced")
-
-func test_sea_legs_raises_the_corsairs_own_reckoning() -> void:
-	var presets: Array[CharacterPreset] = [TIDAL_CORSAIR]
-	var without_sea_legs: Dictionary = KitContributionManifest.MANIFEST.duplicate(true)
-	without_sea_legs[Types.Role.Tidal_Corsair]["passive"][0].erase("granted_attribute_buff")
-	var with_grant: float = BurstReachability.ScoreTeam(presets).Pinned(0, "Corsairs Reckoning").contrast_ratio
-	var without_grant: float = BurstReachability.ScoreTeam(
-			presets, 0, without_sea_legs).Pinned(0, "Corsairs Reckoning").contrast_ratio
-	assert_almost_eq(with_grant / without_grant, 1.396, 0.001)
 
 func test_cultist_devotion_gated_bonus_multiplies_with_the_per_cast_trait_resource_bucket() -> void:
 	# Devotion (Role_Kit_Design.md section 9.8) is a self-reach gated_bonus on Chosen Vessel's

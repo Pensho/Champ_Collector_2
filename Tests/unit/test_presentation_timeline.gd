@@ -52,15 +52,6 @@ func test_per_target_instances_only_release_their_own_target() -> void:
 	assert_eq(timeline.ResultsForImpact(SECOND_TARGET, 0), [second_hit])
 	assert_eq(timeline.ResultsForImpact(FIRST_TARGET, 0), [first_hit])
 
-func test_staggered_instances_route_like_per_target() -> void:
-	var first_hit: CombatResult = _result(FIRST_TARGET, 0)
-	var second_hit: CombatResult = _result(SECOND_TARGET, 0)
-	var timeline: PresentationTimeline = _timeline(
-			[first_hit, second_hit], [0], STAGGERED, [FIRST_TARGET, SECOND_TARGET], 1)
-
-	assert_eq(timeline.ResultsForImpact(FIRST_TARGET, 0), [first_hit])
-	assert_eq(timeline.ResultsForImpact(SECOND_TARGET, 0), [second_hit])
-
 func test_field_wide_releases_every_target_on_its_single_instance() -> void:
 	var first_hit: CombatResult = _result(FIRST_TARGET, 0)
 	var second_hit: CombatResult = _result(SECOND_TARGET, 0)

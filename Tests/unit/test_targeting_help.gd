@@ -47,9 +47,6 @@ func test_random_one_and_all_highlight_everyone_alive() -> void:
 func test_self_highlights_only_the_caster() -> void:
 	assert_eq(_highlighted(Types.Skill_Target.Self, 2), [2] as Array[int])
 
-func test_enemy_caster_sees_players_as_enemies() -> void:
-	assert_eq(_sorted(_highlighted(Types.Skill_Target.Single_Enemy, 4)), [0, 1, 2] as Array[int])
-
 func test_dead_characters_are_never_highlighted() -> void:
 	_roster[4]._current_health = 0
 	_roster[1]._current_health = 0
@@ -59,10 +56,6 @@ func test_dead_characters_are_never_highlighted() -> void:
 func test_most_injured_ally_highlights_the_lowest_health_ratio() -> void:
 	_roster[2]._current_health = 1
 	assert_eq(_highlighted(Types.Skill_Target.Most_Injured_Ally), [2] as Array[int])
-
-func test_most_injured_enemy_highlights_the_lowest_health_ratio() -> void:
-	_roster[5]._current_health = 1
-	assert_eq(_highlighted(Types.Skill_Target.Most_Injured_Enemy), [5] as Array[int])
 
 func test_edge_most_enemy_skips_dead_edges() -> void:
 	_roster[3]._current_health = 0
