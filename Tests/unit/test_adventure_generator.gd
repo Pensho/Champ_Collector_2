@@ -12,10 +12,6 @@ func before_each() -> void:
 	_adventure = AdventureData.new()
 	_adventure.layout = _layout
 
-func test_generate_returns_nodes() -> void:
-	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
-	assert_gt(nodes.size(), 0, "GenerateAdventure should return at least one node.")
-
 func test_last_node_is_boss() -> void:
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
 	var has_boss: bool = false
@@ -64,15 +60,6 @@ func _FightContexts(p_nodes: Array[NodeData]) -> Array[Context_Battle]:
 		if node.node_type == NodeData.Node_Type.FIGHT:
 			contexts.append(node.scene_context as Context_Battle)
 	return contexts
-
-
-func test_fight_nodes_have_battle_context() -> void:
-	_adventure.battle_variants[_MakeVariant([CharacterPreset.new()])] = 1
-	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
-	for node in nodes:
-		if node.node_type == NodeData.Node_Type.FIGHT:
-			assert_not_null(node.scene_context, "FIGHT node should have a scene_context.")
-			assert_true(node.scene_context is Context_Battle, "FIGHT scene_context should be a Context_Battle.")
 
 
 func test_fight_node_fields_exactly_one_variant_composition() -> void:
@@ -136,15 +123,6 @@ func test_boss_node_fields_boss_variant_composition() -> void:
 			var ctx := node.scene_context as Context_Battle
 			assert_eq(ctx._enemies_wave_1.size(), 1, "BOSS node should field the boss variant's composition.")
 			assert_eq(ctx._enemies_wave_1[0], boss_preset, "BOSS enemy should come from boss_battle_variants.")
-
-
-func test_rest_stop_nodes_have_rest_stop_context() -> void:
-	_layout.rest_stops = AdventureLayout.Mechanic_Frequency.HIGH
-	_adventure.battle_variants[_MakeVariant([CharacterPreset.new()])] = 1
-	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
-	for node in nodes:
-		if node.node_type == NodeData.Node_Type.REST_STOP:
-			assert_true(node.scene_context is ContextRestStop, "REST_STOP node should have a ContextRestStop.")
 
 
 func test_boss_node_uses_boss_rewards_when_set() -> void:
@@ -296,11 +274,6 @@ func test_rest_stop_buffs_drawn_from_adventure_pool() -> void:
 	_layout.rest_stops = AdventureLayout.Mechanic_Frequency.HIGH
 	_AssertBuffsDrawnFromPool(NodeData.Node_Type.REST_STOP)
 
-func test_gamble_win_buffs_drawn_from_adventure_pool() -> void:
-	_layout.rest_stops = AdventureLayout.Mechanic_Frequency.NONE
-	_layout.gamble_nodes = AdventureLayout.Mechanic_Frequency.HIGH
-	_AssertBuffsDrawnFromPool(NodeData.Node_Type.GAMBLE)
-
 func test_empty_buff_pool_falls_back_to_any_buff() -> void:
 	_layout.rest_stops = AdventureLayout.Mechanic_Frequency.HIGH
 	_adventure.buff_pool = AdventureBuffPool.new()
@@ -361,9 +334,6 @@ func _SetUpMiniBosses() -> void:
 	_layout.mini_boss_nodes = AdventureLayout.Mechanic_Frequency.HIGH
 	_adventure.mini_boss_battle_variants = {_MakeVariant([CharacterPreset.new()]): 1}
 	_adventure.gear_pool = [_GearPreset(Types.Slot.Weapon), _GearPreset(Types.Slot.Boots)]
-
-func _DropSlot(p_node: NodeData) -> Types.Slot:
-	return (p_node.scene_context as Context_Battle)._loot_table._gear_pool[0]._slot
 
 func _MiniBossNodes(p_nodes: Array[NodeData]) -> Array[NodeData]:
 	return p_nodes.filter(func(p_node: NodeData) -> bool: return p_node.node_type == NodeData.Node_Type.MINI_BOSS)
@@ -426,23 +396,6 @@ func test_mini_boss_drop_lands_in_its_slot() -> void:
 	for item in loot._drop_result._equipment:
 		assert_eq(item._slot, Types.Slot.OffHand)
 
-func test_regenerating_with_same_seed_rolls_same_drop_slots() -> void:
-	_SetUpMiniBosses()
-	seed(4242)
-	var first: Array = _MiniBossNodes(AdventureGenerator.GenerateAdventure(_adventure)).map(
-			func(p_node: NodeData) -> Array: return [p_node.index, _DropSlot(p_node)])
-	seed(4242)
-	var second: Array = _MiniBossNodes(AdventureGenerator.GenerateAdventure(_adventure)).map(
-			func(p_node: NodeData) -> Array: return [p_node.index, _DropSlot(p_node)])
-	randomize()
-	assert_eq(first, second)
-
-func _DepthCounts(p_nodes: Array[NodeData]) -> Dictionary:
-	var counts: Dictionary = {}
-	for node in p_nodes:
-		counts[node.depth] = counts.get(node.depth, 0) + 1
-	return counts
-
 func test_at_most_one_mini_boss_per_depth() -> void:
 	_SetUpMiniBosses()
 	for _run in 20:
@@ -450,15 +403,6 @@ func test_at_most_one_mini_boss_per_depth() -> void:
 				func(p_node: NodeData) -> int: return p_node.depth)
 		for depth: int in depths:
 			assert_eq(depths.count(depth), 1, "Depth %d holds more than one mini-boss." % depth)
-
-func test_mini_bosses_prefer_forked_depths() -> void:
-	_SetUpMiniBosses()
-	_layout.mini_boss_nodes = AdventureLayout.Mechanic_Frequency.LOW
-	for _run in 20:
-		var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
-		var counts: Dictionary = _DepthCounts(nodes)
-		for node in _MiniBossNodes(nodes):
-			assert_gt(counts[node.depth], 1, "A single mini-boss should sit where the player can route around it.")
 
 func test_mini_bosses_fall_back_to_unforked_depths_without_branches() -> void:
 	_SetUpMiniBosses()

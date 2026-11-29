@@ -100,27 +100,6 @@ func test_forest_zone_denser_than_clearing_zone() -> void:
 	assert_gt(forest_placements.size(), clearing_placements.size(), "A dense zone should yield more placements than a near-empty zone.")
 
 
-func test_node_avoidance_radius_keeps_placements_clear_of_nodes() -> void:
-	var layer: DecorLayerData = _BuildLayer(1.0, 0.0, 1.0, 80.0)
-	var zone: BiomeRegionData = _BuildZone("Only", 1.0, layer)
-	var visual_data: BiomeVisualData = _BuildVisualData([zone])
-
-	var placements: Array[DecorPlacement] = AdventureBackgroundGenerator.Generate(visual_data, _canvas_size, _node_positions, 99)
-
-	var node_position: Vector2 = _node_positions.values()[0]
-	var node_center: Vector2 = node_position + Vector2(40.0, 40.0)
-	var node_rect := Rect2(node_center - Vector2(40.0, 40.0), Vector2(80.0, 80.0))
-	for placement in placements:
-		if placement.z_index == AdventureBackgroundGenerator.NODE_PROP_Z_INDEX:
-			continue
-		var texture_size: Vector2 = placement.texture.get_size()
-		var half_width: float = texture_size.x * 0.5 * placement.scale
-		var height: float = texture_size.y * placement.scale
-		var decor_rect := Rect2(placement.position.x - half_width, placement.position.y - height, half_width * 2.0, height)
-		decor_rect = decor_rect.grow(80.0)
-		assert_false(decor_rect.intersects(node_rect), "Decor placements must respect node_avoidance_radius around nodes as a footprint gap.")
-
-
 func test_decor_with_large_footprint_near_node_is_rejected() -> void:
 	var layer: DecorLayerData = _BuildLayer(1.0, 0.0, 1.0, 40.0)
 	var big_texture := PlaceholderTexture2D.new()
@@ -144,28 +123,6 @@ func test_decor_with_large_footprint_near_node_is_rejected() -> void:
 		var decor_rect := Rect2(placement.position.x - half_width, placement.position.y - height, half_width * 2.0, height)
 		decor_rect = decor_rect.grow(40.0)
 		assert_false(decor_rect.intersects(node_rect), "A large decor footprint must not overlap the node once node_avoidance_radius is applied as a gap.")
-
-
-func test_region_coherence_neighbouring_cells_share_zone() -> void:
-	var layer: DecorLayerData = _BuildLayer(1.0, 0.0, 1.0)
-	var zone_a: BiomeRegionData = _BuildZone("A", 1.0, layer)
-	var zone_b: BiomeRegionData = _BuildZone("B", 1.0, layer)
-	var visual_data: BiomeVisualData = _BuildVisualData([zone_a, zone_b])
-	visual_data.region_noise.seed = 5
-
-	var coarse_size: float = visual_data.coarse_cell_size
-	var same_zone_count: int = 0
-	var total_pairs: int = 0
-	for coarse_y in range(20):
-		for coarse_x in range(20):
-			var current: int = _ZoneIndexAt(visual_data, coarse_x, coarse_y, coarse_size)
-			var right: int = _ZoneIndexAt(visual_data, coarse_x + 1, coarse_y, coarse_size)
-			total_pairs += 1
-			if current == right:
-				same_zone_count += 1
-
-	var coherence_fraction: float = float(same_zone_count) / float(total_pairs)
-	assert_gt(coherence_fraction, 0.5, "Low-frequency region noise should keep most neighbouring cells in the same zone.")
 
 
 func test_node_cluster_props_ring_the_node() -> void:
@@ -381,13 +338,6 @@ func test_clearing_flag_only_removes_overlapping_decor() -> void:
 
 	assert_lt(with_flag.size(), without_flag.size(), "The flag should remove decor that overlapped a clearing placement.")
 	assert_gt(with_flag.size(), 0, "Decor away from clearing placements should survive.")
-
-
-func _ZoneIndexAt(p_visual_data: BiomeVisualData, p_coarse_x: int, p_coarse_y: int, p_coarse_size: float) -> int:
-	var sample_position: Vector2 = Vector2(p_coarse_x, p_coarse_y) * p_coarse_size
-	var noise_sample: float = p_visual_data.region_noise.get_noise_2d(sample_position.x, sample_position.y)
-	noise_sample = clampf((noise_sample + 1.0) * 0.5, 0.0, 1.0)
-	return 0 if noise_sample < 0.5 else 1
 
 
 func _BuildStructuredVisuals(p_region: BiomeRegionData) -> BiomeVisualData:

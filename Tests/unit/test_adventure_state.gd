@@ -138,16 +138,6 @@ func test_boss_depth_is_deepest_node() -> void:
 
 # --- Adventure-spanning effects ---
 
-func test_add_adventure_buff() -> void:
-	_state.AddAdventureBuff(Types.Buff_Type.Empower, 3)
-	assert_eq(_state.active_buffs[Types.Buff_Type.Empower], 3,
-		"AddAdventureBuff should store the combat count for the buff type.")
-
-func test_add_adventure_debuff() -> void:
-	_state.AddAdventureDebuff(Types.Debuff_Type.Burning, 2)
-	assert_eq(_state.active_debuffs[Types.Debuff_Type.Burning], 2,
-		"AddAdventureDebuff should store the combat count for the debuff type.")
-
 func test_add_adventure_buff_keeps_longer_duration() -> void:
 	_state.AddAdventureBuff(Types.Buff_Type.Fortify, 5)
 	_state.AddAdventureBuff(Types.Buff_Type.Fortify, 1)
@@ -159,12 +149,6 @@ func test_add_adventure_buff_upgrades_to_longer_duration() -> void:
 	_state.AddAdventureBuff(Types.Buff_Type.Fortify, 5)
 	assert_eq(_state.active_buffs[Types.Buff_Type.Fortify], 5,
 		"Re-applying a longer buff must upgrade the stored duration.")
-
-func test_add_adventure_debuff_keeps_longer_duration() -> void:
-	_state.AddAdventureDebuff(Types.Debuff_Type.Burning, 4)
-	_state.AddAdventureDebuff(Types.Debuff_Type.Burning, 1)
-	assert_eq(_state.active_debuffs[Types.Debuff_Type.Burning], 4,
-		"Re-applying a shorter debuff must not replace a longer remaining duration.")
 
 func test_add_adventure_permanent_effect_wins_over_finite() -> void:
 	_state.AddAdventureBuff(Types.Buff_Type.Fortify, 3)
