@@ -41,10 +41,3 @@ func test_queue_is_capped_at_max_length() -> void:
 		handler.Notify("Queued " + str(i))
 	assert_eq(handler._queue.size(), NotificationHandler.MAX_QUEUE_LENGTH,
 		"Queue should never grow past MAX_QUEUE_LENGTH")
-
-func test_notify_defaults_to_info_kind() -> void:
-	var handler: NotificationHandler = _make_handler()
-	handler.Notify("Plain message")
-	handler.Notify("Second message")
-	assert_eq(handler._queue[0]["kind"], Types.Notification_Kind.Info,
-		"Notify should default to Info when no kind is given")

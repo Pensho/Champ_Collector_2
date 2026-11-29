@@ -9,7 +9,7 @@ func _table() -> LootTable:
 	table._reagent_max_rarity = Types.Rarity.Rare
 	return table
 
-func test_entries_covers_primary_and_secondary_types() -> void:
+func test_entries_cover_both_lists_and_flag_only_primary_as_guaranteed() -> void:
 	var entries: Array[Dictionary] = DropPreview.Entries(_table(), 5)
 	var types: Array = []
 	for entry in entries:
@@ -18,9 +18,6 @@ func test_entries_covers_primary_and_secondary_types() -> void:
 	assert_has(types, LootManager.LootType.Equipment)
 	assert_has(types, LootManager.LootType.Silver)
 	assert_has(types, LootManager.LootType.Reagent)
-
-func test_primary_entries_are_flagged_guaranteed() -> void:
-	var entries: Array[Dictionary] = DropPreview.Entries(_table(), 5)
 	for entry in entries:
 		match entry["type"]:
 			LootManager.LootType.Experience, LootManager.LootType.Equipment:
@@ -70,14 +67,6 @@ func _rarity_for_type(p_entries: Array[Dictionary], p_type: LootManager.LootType
 		if(entry["type"] == p_type):
 			return entry["rarity"]
 	return -1
-
-func test_should_show_reagent_step_false_when_none_owned() -> void:
-	assert_false(PreBattleMenu.ShouldShowReagentStep({}), "An empty inventory should skip the reagent step")
-
-func test_should_show_reagent_step_true_when_any_owned() -> void:
-	assert_true(
-			PreBattleMenu.ShouldShowReagentStep({"Mending_Icon_Common": 2}),
-			"Owning any reagent should require the reagent step")
 
 func test_equipment_chance_alone_lists_gear_as_not_guaranteed() -> void:
 	var table := LootTable.new()

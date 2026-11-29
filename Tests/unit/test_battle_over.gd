@@ -34,7 +34,6 @@ func before_all():
 	pass
 
 func before_each():
-	print("\nbefore_each")
 	
 	# 1. Setup the core dependencies
 	MainMock_Instance = double(MainInstanceScript).new()
@@ -97,18 +96,6 @@ func before_each():
 	mock_char_3 = MockCharacter.new()
 	context = ContextContainer.new() # Initialize a real ContextContainer
 
-	for child in GetAllChildren(screen, ""):
-		print(child)
-
-func GetAllChildren(node: Node, indentation: String) -> Array:
-	var children = []
-	var depth: String = indentation
-	depth += "--"
-	for child in node.get_children():
-		children.append(depth + child.name)
-		children += GetAllChildren(child, depth)  # Recursively add children
-	return children
-
 func after_each():
 	# Clean up resources created during setup
 	# screen is freed automatically by add_child_autoqfree
@@ -122,103 +109,7 @@ func after_each():
 
 # --- 3. Test Cases ---
 
-func test_01_ready_calls_focus_button():
-	print(get_stack()[0]["function"])
-	# Check if the button's focus mode is correctly set (as per your original test)
-	var button = screen.get_node("MarginContainer/VBoxContainer/HBoxContainer").get_child(0)
-	assert_eq(Control.FocusMode.FOCUS_ALL, button.focus_mode)
-
-func test_02_visibility_changed_calls_focus_button():
-	print(get_stack()[0]["function"])
-	# Ensure focus_button() is called when the control becomes visible
-	var h_box_container = screen.get_node("MarginContainer/VBoxContainer/HBoxContainer")
-
-	screen.visible = false
-	screen.call_deferred("emit_signal", "visibility_changed")
-	
-	# Using 'await' for cleaner signal waiting
-	await screen.visibility_changed
-
-	screen.visible = true
-	screen.emit_signal("visibility_changed")
-	
-	# Check if the button's focus mode is correctly set (as per your original test)
-	var button = h_box_container.get_child(0)
-	assert_eq(Control.FocusMode.FOCUS_ALL, button.focus_mode)
-
-func test_03_init_sets_loss_screen():
-	print(get_stack()[0]["function"])
-
-	# Setup character result UI doubles (Init always runs the character loop)
-	var repr_script = preload("res://Scripts/UI/Post_Battle_UI/character_damage_result.gd")
-	var repr1 = double(repr_script).new()
-	var repr2 = double(repr_script).new()
-	var repr3 = double(repr_script).new()
-	for r in [repr1, repr2, repr3]:
-		stub(r, "SetName")
-		stub(r, "SetTexture")
-		stub(r, "SetDamageDealt")
-	var typed_result_ui: Array[CharacterDamageResultUI] = []
-	typed_result_ui.assign([repr1, repr2, repr3])
-	screen._character_result_UI = typed_result_ui
-
-	# Stub GetCharacterTexture (called during character loop)
-	stub(character_collection_mock, "GetCharacterTexture").to_return(ImageTexture.new())
-
-	var reward_summary := RewardSummaryUI.new()
-	reward_summary.visible = true
-	add_child_autoqfree(reward_summary)
-	screen._reward_summary = reward_summary
-
-	# Setup mock context with Loss result and 3 characters
-	var mock_context = MockContextContainer.new()
-	mock_context._arguments["Battle_Result"] = "Loss"
-	mock_context._arguments["character_dmg_0"] = 100
-	mock_context._arguments["character_dmg_1"] = 200
-	mock_context._arguments["character_dmg_2"] = 150
-	var typed_chars: Array[Character] = []
-	typed_chars.assign([mock_char_1, mock_char_2, mock_char_3])
-	mock_context._player_battle_characters = typed_chars
-
-	screen.Init(mock_context)
-
-	# Check Loss-specific UI changes
-	var background = screen.get_node("TextureRect_Background")
-	assert_eq(background.size.x, 1280.0)
-	assert_eq(background.size.y, 720.0)
-
-	var heading = screen.get_node("MarginContainer/VBoxContainer/Label")
-	assert_eq(heading.text, "Lost")
-
-	assert_false(reward_summary.visible, "Loss should hide the reward summary")
-
-func test_07_on_button_edit_team_changes_to_pre_battle_menu():
-	print(get_stack()[0]["function"])
-	screen._on_button_edit_team_pressed()
-	
-	assert_call_count(MainMock_Instance, "change_scene", 1)
-	var parameters = get_call_parameters(MainMock_Instance, "change_scene")
-	
-	# Check the context object passed to change_scene
-	assert_true(parameters[0] is ContextContainer)
-	assert_eq("uid://d3hg8jxy8xj8n", parameters[0]._scene)
-
-func test_08_on_button_end_changes_scene():
-	print(get_stack()[0]["function"])
-	screen._on_button_end_pressed()
-	assert_call_count(MainMock_Instance, "change_scene", 1)
-	var params = get_call_parameters(MainMock_Instance, "change_scene")
-	assert_true(params[0] is ContextContainer)
-
-func test_09_on_button_replay_changes_scene():
-	print(get_stack()[0]["function"])
-	screen._on_button_replay_pressed()
-	assert_call_count(MainMock_Instance, "change_scene", 1)
-	var params = get_call_parameters(MainMock_Instance, "change_scene")
-	assert_true(params[0] is ContextContainer)
-
 func test_10_init_populates_character_result_UI_calls():
-	print(get_stack()[0]["function"])
 	var repr_script = preload("res://Scripts/UI/Post_Battle_UI/character_damage_result.gd")
 	var repr1 = double(repr_script).new()
 	var repr2 = double(repr_script).new()

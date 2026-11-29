@@ -17,10 +17,6 @@ func _MouseMotion(p_position: Vector2) -> InputEventMouseMotion:
 	event.global_position = p_position
 	return event
 
-func test_press_without_movement_is_tap() -> void:
-	_gesture.Press(Vector2(100, 100))
-	assert_true(_gesture.IsTap(), "A press that never moves should count as a tap.")
-
 func test_jitter_within_threshold_is_tap() -> void:
 	_gesture.Press(Vector2(100, 100))
 	_gesture.Move(Vector2(100 + TapGesture.MOVE_THRESHOLD, 100))

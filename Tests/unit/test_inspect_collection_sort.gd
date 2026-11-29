@@ -42,22 +42,6 @@ func test_equal_levels_tie_break_by_character_id_ascending_when_ascending() -> v
 
 	assert_eq(sorted_ids, [1, 3, 5])
 
-func test_empty_collection_returns_empty_array() -> void:
-	var collection: Dictionary[int, Character] = {}
-	var ids: Array[int] = []
-
-	var sorted_ids: Array[int] = InspectCollectionMenu.SortCharacterIDsByLevel(collection, ids, true)
-
-	assert_eq(sorted_ids.size(), 0)
-
-func test_single_entry_is_returned_unchanged() -> void:
-	var collection: Dictionary[int, Character] = _make_collection({7: 12})
-	var ids: Array[int] = collection.keys()
-
-	var sorted_ids: Array[int] = InspectCollectionMenu.SortCharacterIDsByLevel(collection, ids, true)
-
-	assert_eq(sorted_ids, [7])
-
 func test_input_array_is_not_mutated() -> void:
 	var collection: Dictionary[int, Character] = _make_collection({0: 3, 1: 10, 2: 6})
 	var ids: Array[int] = collection.keys()

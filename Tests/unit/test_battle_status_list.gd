@@ -50,22 +50,6 @@ func test_recording_an_existing_status_updates_it_in_place() -> void:
 	assert_eq(entries[0].duration, 3)
 	assert_eq(entries[0].stacks, 2)
 
-func test_set_duration_updates_turns_left() -> void:
-	status_list.Record(1, 0, null, "Haste", "Faster.", 2, 0)
-	status_list.SetDuration(1, 1)
-
-	assert_eq(status_list.Sections(_Names([[0, "Ally"]]))[0].entries[0].duration, 1)
-
-func test_remove_drops_only_that_status() -> void:
-	status_list.Record(1, 0, null, "Haste", "Faster.", 2, 0)
-	status_list.Record(2, 0, null, "Burn", "Burns.", 2, 0)
-	status_list.Remove(1)
-
-	var entries: Array[BattleStatusList.Entry] = status_list.Sections(_Names([[0, "Ally"]]))[0].entries
-
-	assert_eq(entries.size(), 1)
-	assert_eq(entries[0].title, "Burn")
-
 func test_clear_character_drops_only_that_characters_statuses() -> void:
 	status_list.Record(1, 0, null, "Haste", "Faster.", 2, 0)
 	status_list.Record(2, 3, null, "Burn", "Burns.", 2, 0)

@@ -21,9 +21,7 @@ func test_number_keys_map_to_skill_slots() -> void:
 	assert_eq(BattleUI.SkillHotkeySlot(_KeyEvent(KEY_2)), 1)
 	assert_eq(BattleUI.SkillHotkeySlot(_KeyEvent(KEY_3)), 2)
 	assert_eq(BattleUI.SkillHotkeySlot(_KeyEvent(KEY_KP_2)), 1)
-
-func test_other_keys_map_to_no_slot() -> void:
-	assert_eq(BattleUI.SkillHotkeySlot(_KeyEvent(KEY_4)), -1)
+	assert_eq(BattleUI.SkillHotkeySlot(_KeyEvent(KEY_4)), -1, "Keys past the last slot map to no slot")
 
 func test_hotkey_selects_a_shown_ready_skill() -> void:
 	watch_signals(_battle_ui)

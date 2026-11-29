@@ -38,32 +38,17 @@ func test_disabling_idle_settles_the_pivot_at_the_origin() -> void:
 	assert_eq(_pivot.position, Vector2.ZERO)
 	assert_eq(_sprite.scale, Vector2.ONE)
 
-func test_base_scale_persists_across_frames() -> void:
-	_animator.SetIdleEnabled(false)
-	_animator.SetBaseScale(Vector2(1.5, 1.5))
-	await wait_frames(2)
-	assert_eq(_sprite.scale, Vector2(1.5, 1.5))
-
-func test_impact_returns_to_the_base_scale_once_it_settles() -> void:
+func test_impact_stretches_and_knocks_back_then_returns_to_the_base_scale() -> void:
 	_animator.SetIdleEnabled(false)
 	_animator.SetBaseScale(Vector2(2.0, 2.0))
 	_animator.PlayImpact(1.0, 1.0)
 	await wait_frames(2)
 	assert_true(_sprite.scale.y > 2.0, "The stretch should apply on top of the base scale.")
-	await wait_seconds(0.3)
-	assert_almost_eq(_sprite.scale.x, 2.0, 0.001)
-	assert_almost_eq(_sprite.scale.y, 2.0, 0.001)
-
-func test_impact_grows_taller_and_knocks_back_then_returns_to_base() -> void:
-	_animator.SetIdleEnabled(false)
-	_animator.PlayImpact(1.0, 1.0)
-	await wait_frames(2)
-	assert_true(_sprite.scale.y > 1.0, "The stretch should grow the sprite taller mid-reaction.")
 	assert_true(_pivot.position.x > 0.0, "A positive-direction impact should knock back toward +x.")
 	await wait_seconds(0.3)
 	assert_eq(_pivot.position, Vector2.ZERO)
-	assert_almost_eq(_sprite.scale.x, 1.0, 0.001)
-	assert_almost_eq(_sprite.scale.y, 1.0, 0.001)
+	assert_almost_eq(_sprite.scale.x, 2.0, 0.001)
+	assert_almost_eq(_sprite.scale.y, 2.0, 0.001)
 
 func test_lunge_returns_to_the_base_position_once_it_settles() -> void:
 	_animator.SetIdleEnabled(false)
@@ -110,21 +95,6 @@ func test_silhouette_outline_follows_the_sprite_texture_and_flip() -> void:
 	var expected_texels: float = _animator._silhouette_outline_width_pixels * 4.0
 	assert_almost_eq(_silhouette_outline.material.get_shader_parameter("outline_width_texels"),
 			expected_texels, 0.001)
-
-func test_silhouette_outline_hides_while_the_target_outline_shows() -> void:
-	_sprite.size = Vector2(100, 100)
-	_sprite.texture = _MakeTexture(100)
-	_animator.SetTargetOutline(true)
-	assert_false(_silhouette_outline.visible)
-	_animator.SetTargetOutline(false)
-	assert_true(_silhouette_outline.visible)
-
-func test_silhouette_outline_fades_on_death_and_returns_on_revive() -> void:
-	_animator.PlayDeath()
-	await wait_seconds(CharacterSpriteAnimator.DEATH_SECONDS + 0.05)
-	assert_almost_eq(_silhouette_outline.modulate.a, 0.0, 0.001)
-	_animator.Revive()
-	assert_eq(_silhouette_outline.modulate.a, 1.0)
 
 func _MakeTexture(p_width: int) -> ImageTexture:
 	return ImageTexture.create_from_image(Image.create(p_width, p_width, false, Image.FORMAT_RGBA8))

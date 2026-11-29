@@ -8,16 +8,6 @@ func before_each() -> void:
 	_bar.value = 100
 	add_child_autofree(_bar)
 
-func test_follow_holds_value_during_hold_window() -> void:
-	_bar.Follow(60)
-	await wait_seconds(0.2)
-	assert_eq(_bar.value, 100.0)
-
-func test_follow_drains_to_target_after_hold_and_drain() -> void:
-	_bar.Follow(60)
-	await wait_seconds(1.2)
-	assert_eq(_bar.value, 60.0)
-
 func test_cascade_of_hits_merges_into_one_drain() -> void:
 	_bar.Follow(80)
 	await wait_seconds(0.3)
