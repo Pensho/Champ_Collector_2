@@ -38,3 +38,20 @@ func test_reset_returns_to_the_starting_act() -> void:
 	_progress.SetCurrentAct(load(PIRATE_COVES_ACT_PATH))
 	_progress.Reset()
 	assert_eq(_progress.GetCurrentAct(), ProgressHandler.STARTING_ACT)
+
+func test_tutorial_stage_survives_a_save_round_trip() -> void:
+	_progress.SetTutorialStage(ProgressHandler.Tutorial_Stage.RECRUITMENT)
+	var restored: ProgressHandler = ProgressHandler.new()
+	restored.Deserialize(_progress.Serialize())
+	assert_eq(restored.GetTutorialStage(), ProgressHandler.Tutorial_Stage.RECRUITMENT)
+	restored.free()
+
+func test_save_without_a_tutorial_stage_loads_as_complete() -> void:
+	_progress.Deserialize({"stage_difficulty": {}})
+	assert_eq(_progress.GetTutorialStage(), ProgressHandler.Tutorial_Stage.COMPLETE,
+		"A save from before the tutorial existed must not enter it.")
+
+func test_reset_starts_the_tutorial() -> void:
+	_progress.SetTutorialStage(ProgressHandler.Tutorial_Stage.COMPLETE)
+	_progress.Reset()
+	assert_eq(_progress.GetTutorialStage(), ProgressHandler.Tutorial_Stage.ADVENTURE)

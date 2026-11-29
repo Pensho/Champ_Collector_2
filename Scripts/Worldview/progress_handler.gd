@@ -1,9 +1,17 @@
 class_name ProgressHandler extends Node
 
+enum Tutorial_Stage
+{
+	ADVENTURE,
+	RECRUITMENT,
+	COMPLETE,
+}
+
 const STARTING_ACT: ActData = preload("res://Data/Adventure_Data/Acts/act_reclaimed_city.tres")
 
 var _stage_difficulty: Dictionary[String, int]
 var _current_act: ActData = STARTING_ACT
+var _tutorial_stage: Tutorial_Stage = Tutorial_Stage.ADVENTURE
 
 func _ready() -> void:
 	self.name = self.get_script().get_global_name()
@@ -13,10 +21,13 @@ func Serialize() -> Dictionary:
 	return {
 		"stage_difficulty": _stage_difficulty.duplicate(true),
 		"current_act": _current_act.resource_path,
+		"tutorial_stage": _tutorial_stage,
 	}
 
 func Deserialize(p_data: Dictionary) -> void:
 	_current_act = ActFromPath(p_data.get("current_act", ""))
+	# Saves from before the tutorial existed never enter it.
+	_tutorial_stage = int(p_data.get("tutorial_stage", Tutorial_Stage.COMPLETE)) as Tutorial_Stage
 
 	if(not p_data.has("stage_difficulty")):
 		print("No stage difficulty found in save slot.")
@@ -29,6 +40,7 @@ func Deserialize(p_data: Dictionary) -> void:
 func Reset() -> void:
 	_stage_difficulty.clear()
 	_current_act = STARTING_ACT
+	_tutorial_stage = Tutorial_Stage.ADVENTURE
 
 ## A missing or unreadable path (an older save, a removed act) falls back to the starting act.
 static func ActFromPath(p_path: String) -> ActData:
@@ -42,6 +54,12 @@ func GetCurrentAct() -> ActData:
 
 func SetCurrentAct(p_act: ActData) -> void:
 	_current_act = p_act
+
+func GetTutorialStage() -> Tutorial_Stage:
+	return _tutorial_stage
+
+func SetTutorialStage(p_stage: Tutorial_Stage) -> void:
+	_tutorial_stage = p_stage
 
 func RegisterEncounter(p_encounter_ID: String) -> void:
 	print("RegisterEncounter for: ", p_encounter_ID)
