@@ -10,7 +10,7 @@
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="8_atwry"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/battle_start_cue.tres" id="9_battle_start"]
 
-[node name="PreBattleMenu" type="Control" unique_id=1325280994 node_paths=PackedStringArray("_difficulty_option", "_chosen_character_slots", "_chosen_reagent_slots", "_grid_container_characters", "_grid_container_reagents", "_opponent_slots", "_h_box_container_drops", "_part_briefing", "_part_team", "_part_reagents", "_footer", "_button_next", "_button_start")]
+[node name="PreBattleMenu" type="Control" unique_id=1325280994 node_paths=PackedStringArray("_difficulty_option", "_chosen_character_slots", "_chosen_reagent_slots", "_grid_container_characters", "_grid_container_reagents", "_opponent_slots", "_guaranteed_drops_group", "_guaranteed_drops_row", "_possible_drops_group", "_possible_drops_row", "_part_briefing", "_part_team", "_part_reagents", "_footer", "_button_next", "_button_start")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,7 +24,10 @@ _chosen_reagent_slots = [NodePath("Part_Reagents/MarginContainer/VBoxContainer/C
 _grid_container_characters = NodePath("Part_Team/MarginContainer/VBoxContainer/ScrollContainer_Characters/GridContainer")
 _grid_container_reagents = NodePath("Part_Reagents/MarginContainer/VBoxContainer/ScrollContainer_Reagents/GridContainer")
 _opponent_slots = [NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents/Opponent_1"), NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents/Opponent_2"), NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents/Opponent_3")]
-_h_box_container_drops = NodePath("Part_Briefing/MarginContainer/VBoxContainer/VBoxContainer_Drops/HBoxContainer_Drops")
+_guaranteed_drops_group = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed")
+_guaranteed_drops_row = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed/HBoxContainer_Slots")
+_possible_drops_group = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible")
+_possible_drops_row = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible/HBoxContainer_Slots")
 _part_briefing = NodePath("Part_Briefing")
 _part_team = NodePath("Part_Team")
 _part_reagents = NodePath("Part_Reagents")
@@ -88,23 +91,47 @@ theme_override_constants/separation = 48
 
 [node name="Opponent_3" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents" unique_id=1843283676 instance=ExtResource("6_opponent")]
 
-[node name="VBoxContainer_Drops" type="VBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=985566700]
+[node name="HBoxContainer_Drops" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=985566700]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 96
+
+[node name="VBoxContainer_Guaranteed" type="VBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops" unique_id=1159780893]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer/VBoxContainer_Drops" unique_id=1159780893]
+[node name="Label" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed" unique_id=1873402215]
 layout_mode = 2
 theme = ExtResource("1_fbx8u")
 theme_override_font_sizes/font_size = 24
-text = "Possible drops"
+text = "Guaranteed rewards"
 horizontal_alignment = 1
 
-[node name="HBoxContainer_Drops" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/VBoxContainer_Drops" unique_id=503622401]
+[node name="HBoxContainer_Slots" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed" unique_id=503622401]
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 2
+
+[node name="VBoxContainer_Possible" type="VBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops" unique_id=1302958417]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible" unique_id=640218857]
+layout_mode = 2
+theme = ExtResource("1_fbx8u")
+theme_override_font_sizes/font_size = 24
+text = "Possible rewards"
+horizontal_alignment = 1
+
+[node name="HBoxContainer_Slots" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible" unique_id=1958830462]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
 
 [node name="Label_Continue_Hint" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=1724369282]
 layout_mode = 2

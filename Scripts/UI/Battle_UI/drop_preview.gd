@@ -38,6 +38,34 @@ static func _BestRarity(p_type: LootManager.LootType, p_loot_table: LootTable, p
 		_:
 			return -1
 
+## A gear drop's tooltip before it is rolled: its slot line and its implicit at p_rarity, no attributes.
+static func GearItemText(p_preset: EquipmentPreset, p_rarity: Types.Rarity) -> ItemText:
+	var no_attributes: Dictionary[Types.Attribute, int] = {}
+	return ItemText.Build(p_preset._slot, p_preset._item_type, p_rarity, no_attributes, null, p_preset._sub_type)
+
+## Empty for a loot type with no resource tooltip.
+static func ResourceTitle(p_type: LootManager.LootType) -> String:
+	match p_type:
+		LootManager.LootType.Silver:
+			return ResourceBar.SILVER_TITLE
+		LootManager.LootType.Supplies:
+			return ResourceBar.SUPPLIES_TITLE
+		LootManager.LootType.Fortunes_Favor:
+			return ResourceBar.FORTUNES_FAVOR_TITLE
+		_:
+			return ""
+
+static func ResourceDescription(p_type: LootManager.LootType) -> String:
+	match p_type:
+		LootManager.LootType.Silver:
+			return ResourceBar.SILVER_DESCRIPTION
+		LootManager.LootType.Supplies:
+			return ResourceBar.SUPPLIES_DESCRIPTION
+		LootManager.LootType.Fortunes_Favor:
+			return ResourceBar.FORTUNES_FAVOR_DESCRIPTION
+		_:
+			return ""
+
 static func TypeLabel(p_type: LootManager.LootType) -> String:
 	return LootManager.LootType.keys()[p_type].replace("_", " ")
 

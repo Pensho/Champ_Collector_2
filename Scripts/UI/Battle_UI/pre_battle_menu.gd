@@ -21,7 +21,10 @@ const NR_OF_REAGENTS_IN_BATTLE: int = 3
 @export var _grid_container_characters: GridContainer
 @export var _grid_container_reagents: GridContainer
 @export var _opponent_slots: Array[OpponentPreview]
-@export var _h_box_container_drops: HBoxContainer
+@export var _guaranteed_drops_group: Control
+@export var _guaranteed_drops_row: HBoxContainer
+@export var _possible_drops_group: Control
+@export var _possible_drops_row: HBoxContainer
 
 @export var _part_briefing: Control
 @export var _part_team: Control
@@ -94,24 +97,27 @@ func _BuildBriefing() -> void:
 			_opponent_slots[i].visible = false
 
 func _RefreshDrops() -> void:
-	for child in _h_box_container_drops.get_children():
-		child.queue_free()
+	for row in [_guaranteed_drops_row, _possible_drops_row]:
+		for child in row.get_children():
+			row.remove_child(child)
+			child.queue_free()
 
 	var battle_context: Context_Battle = _self_context._static_context as Context_Battle
-	if(null == battle_context or null == battle_context._loot_table):
-		return
-	var difficulty: int = int(_self_context._arguments.get("Difficulty", 1))
-	for entry in DropPreview.Entries(battle_context._loot_table, difficulty):
-		if(LootManager.LootType.Equipment == entry["type"]):
-			for preset in battle_context._loot_table._gear_pool:
-				_AddDropPreviewSlot(entry, load(preset._texture_path), preset._name)
-		else:
-			_AddDropPreviewSlot(entry, _IconForEntry(entry))
+	if(null != battle_context and null != battle_context._loot_table):
+		var difficulty: int = int(_self_context._arguments.get("Difficulty", 1))
+		for entry in DropPreview.Entries(battle_context._loot_table, difficulty):
+			if(LootManager.LootType.Equipment == entry["type"]):
+				for preset in battle_context._loot_table._gear_pool:
+					_AddDropPreviewSlot(entry, load(preset._texture_path), preset)
+			else:
+				_AddDropPreviewSlot(entry, _IconForEntry(entry))
+	_guaranteed_drops_group.visible = _guaranteed_drops_row.get_child_count() > 0
+	_possible_drops_group.visible = _possible_drops_row.get_child_count() > 0
 
-func _AddDropPreviewSlot(p_entry: Dictionary, p_icon: Texture, p_name: String = "") -> void:
+func _AddDropPreviewSlot(p_entry: Dictionary, p_icon: Texture, p_gear: EquipmentPreset = null) -> void:
 	var slot: DropPreviewSlot = DROP_PREVIEW_SLOT_SCENE.instantiate()
-	_h_box_container_drops.add_child(slot)
-	slot.Setup(p_entry, p_icon, p_name)
+	(_guaranteed_drops_row if p_entry["guaranteed"] else _possible_drops_row).add_child(slot)
+	slot.Setup(p_entry, p_icon, p_gear)
 
 func _IconForEntry(p_entry: Dictionary) -> Texture:
 	match p_entry["type"]:
