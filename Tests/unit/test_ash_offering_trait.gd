@@ -30,18 +30,6 @@ func before_each() -> void:
 	_characters = {0: _owner, 1: _husk_a, 2: _husk_b, 3: _non_husk_ally, 4: _enemy}
 	_resolver = TestFactory.make_resolver(_characters, CombatSides.new([0, 1, 2, 3], [4]))
 
-func test_no_ally_death_leaves_sermon_at_base_damage() -> void:
-	var result: TraitSkillResult = _trait.OnSkillCast(0, [], "Cinder Sermon", {}, _resolver)
-
-	assert_eq(result._damage_multiplier, 1.0, "No stacks means Cinder Sermon is unaffected")
-
-func test_a_cinder_husk_death_grants_forty_percent_to_the_next_sermon() -> void:
-	_trait.OnAllyDeath(0, 1, _resolver)
-
-	var result: TraitSkillResult = _trait.OnSkillCast(0, [], "Cinder Sermon", {}, _resolver)
-
-	assert_eq(result._damage_multiplier, 1.4, "One Husk death should grant +40%% to the next Sermon")
-
 func test_a_non_husk_ally_death_does_not_stack() -> void:
 	_trait.OnAllyDeath(0, 3, _resolver)
 

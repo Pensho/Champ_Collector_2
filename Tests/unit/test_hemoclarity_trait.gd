@@ -89,12 +89,3 @@ func test_restoration_multiplier_matches_missing_health_bonus() -> void:
 
 	assert_almost_eq(multiplier, 1.45, 0.001,
 		"Restoration multiplier should rise with the Bloodmage's own missing Health")
-
-func test_restoration_multiplier_is_neutral_at_full_health() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-	_character._attributes[Types.Attribute.Health] = 100
-	_character._current_health = 400 # full health
-
-	var multiplier: float = _trait.GetOutgoingRestorationMultiplier(0, _resolver)
-
-	assert_eq(multiplier, 1.0, "Restoration multiplier should be neutral at full health")

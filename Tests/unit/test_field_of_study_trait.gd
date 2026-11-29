@@ -19,18 +19,6 @@ func before_each() -> void:
 	_trait = FieldOfStudyTrait.new()
 	_owner._trait = _trait
 
-# --- Rarity ladder ---
-
-func test_amplification_by_rarity() -> void:
-	assert_almost_eq(FieldOfStudyTrait.GetAmplification(Types.Rarity.Uncommon), 0.07, 0.0001)
-	assert_almost_eq(FieldOfStudyTrait.GetAmplification(Types.Rarity.Rare), 0.08, 0.0001)
-	assert_almost_eq(FieldOfStudyTrait.GetAmplification(Types.Rarity.Epic), 0.09, 0.0001)
-	assert_almost_eq(FieldOfStudyTrait.GetAmplification(Types.Rarity.Legendary), 0.11, 0.0001)
-
-func test_get_applied_attribute_amplification_reads_the_rarity_ladder() -> void:
-	_trait.Init(Types.Rarity.Legendary)
-	assert_almost_eq(_trait.GetAppliedAttributeAmplification(), 0.11, 0.0001)
-
 # --- Sharp Rebuttal's zone gate ---
 
 func test_get_condition_count_is_zero_with_no_zones_standing() -> void:

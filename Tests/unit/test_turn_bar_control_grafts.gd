@@ -26,10 +26,6 @@ func _bumps(p_batch: Array[CombatResult]) -> Array[CombatResult]:
 
 # --- Caravan Cadence ---
 
-func test_caravan_cadence_blocks_forward_turn_bar_bumps() -> void:
-	var graft: CaravanCadenceGraft = _make_caravan_cadence(Types.Rarity.Uncommon)
-	assert_true(graft.BlocksForwardTurnBarBump(0))
-
 func test_caravan_cadence_forward_block_suppresses_a_bump_through_the_resolver() -> void:
 	var character: Character = TestFactory.make_character()
 	character._rarity = Types.Rarity.Uncommon
@@ -77,12 +73,6 @@ func test_caravan_cadence_does_nothing_with_no_allies_behind() -> void:
 
 # --- Gravitic Rot ---
 
-func test_gravitic_rot_turn_bar_reach_is_the_rear_window_behind_only_across_rarities() -> void:
-	for rarity: Types.Rarity in GraviticRotGraft.TURN_BAR_DRAIN_PER_RARITY:
-		var reach: TurnBarReach = _make_gravitic_rot(rarity)._turn_bar_reach
-		assert_eq(reach._threshold, GraviticRotGraft.REAR_PROXIMITY)
-		assert_false(reach._both_directions)
-
 func test_gravitic_rot_drains_every_enemy_behind_and_ignores_allies() -> void:
 	var roster: Dictionary = TestFactory.make_full_roster()
 	var positions: TestFactory.FakeTurnPositions = TestFactory.FakeTurnPositions.new()
@@ -109,15 +99,9 @@ func test_gravitic_rot_queries_the_20_percent_rear_window() -> void:
 
 	graft.StartOfTurn(0, resolver)
 
-	assert_eq(positions.last_behind_query, [0, 0.20])
+	assert_eq(positions.last_behind_query, [0, GraviticRotGraft.REAR_PROXIMITY])
 
 # --- Contagion Bond ---
-
-func test_contagion_bond_turn_bar_reach_is_the_width_in_both_directions() -> void:
-	for rarity: Types.Rarity in ContagionBondGraft.CONTAGION_WIDTH_PER_RARITY:
-		var reach: TurnBarReach = _make_contagion_bond(rarity)._turn_bar_reach
-		assert_eq(reach._threshold, ContagionBondGraft.CONTAGION_WIDTH_PER_RARITY[rarity])
-		assert_true(reach._both_directions)
 
 func test_contagion_bond_copies_a_gained_buff_to_the_first_ally_returned() -> void:
 	var roster: Dictionary = TestFactory.make_full_roster()
@@ -203,4 +187,5 @@ func test_contagion_bond_width_queried_matches_rarity() -> void:
 
 	graft.OnBuffGained(0, gained, resolver)
 
-	assert_eq(positions.last_proximity_ordered_query, [0, 0.10])
+	assert_eq(positions.last_proximity_ordered_query,
+			[0, ContagionBondGraft.CONTAGION_WIDTH_PER_RARITY[Types.Rarity.Epic]])

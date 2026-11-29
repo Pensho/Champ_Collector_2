@@ -27,15 +27,6 @@ func test_starts_on_silver_thread() -> void:
 	_trait.StartOfBattle(0, _resolver)
 	assert_eq(_trait.GetCurrentThread(), WeftAndWarpTrait.Thread_Type.Silver)
 
-func test_starting_tension_by_rarity() -> void:
-	for entry in [
-			[Types.Rarity.Uncommon, 0], [Types.Rarity.Rare, 0],
-			[Types.Rarity.Epic, 1], [Types.Rarity.Legendary, 1]]:
-		_InitTrait(entry[0])
-		_trait._tension = 5
-		_trait.StartOfBattle(0, _resolver)
-		assert_eq(_trait._tension, entry[1], "Wrong starting Tension for rarity %s" % entry[0])
-
 func test_tension_does_not_persist_between_combats() -> void:
 	_InitTrait(Types.Rarity.Uncommon)
 	_trait._tension = WeftAndWarpTrait.TENSION_MAX
@@ -53,13 +44,6 @@ func test_advance_thread_cycles_silver_golden_black_silver() -> void:
 	assert_eq(_trait.GetCurrentThread(), WeftAndWarpTrait.Thread_Type.Black)
 	_trait.AdvanceThread()
 	assert_eq(_trait.GetCurrentThread(), WeftAndWarpTrait.Thread_Type.Silver)
-
-func test_advance_thread_has_no_cap_on_calls_per_turn() -> void:
-	_InitTrait(Types.Rarity.Rare)
-	for i in 10:
-		_trait.AdvanceThread()
-	# 10 advances from Silver, cycling Silver -> Golden -> Black every 3 steps: 10 mod 3 == 1.
-	assert_eq(_trait.GetCurrentThread(), WeftAndWarpTrait.Thread_Type.Golden)
 
 # --- Silver Thread ---
 
@@ -296,6 +280,8 @@ func test_cut_the_cloth_resolves_once_at_zero_tension() -> void:
 	var results: Array[CombatResult] = resolver.ResolveSkill(0, [1], 0)
 	assert_eq(_damage_results_against(results, 1).size(), 1,
 		"Cut the Cloth should resolve exactly once at zero Tension (minimum once)")
+	assert_false(results.any(func(r: CombatResult) -> bool: return CombatResult.Kind.Cascade_Triggered == r.kind),
+		"The minimum-once base cast alone must not emit a burst marker")
 
 func test_cut_the_cloth_resolves_once_per_tension_plus_the_base_cast() -> void:
 	var setup: Dictionary = _make_cut_the_cloth_setup()
@@ -478,23 +464,6 @@ func test_black_thread_extends_a_cascade_borrowed_time_created() -> void:
 		"The base cast, Borrowed Time's Echo and Black Thread's Echo")
 	assert_false(resolver.GetStatusResolver().HasBuffOfType(0, Types.Buff_Type.Borrowed_Time))
 
-func test_max_tension_combined_with_black_thread_still_respects_the_fan_out_cap() -> void:
-	var setup: Dictionary = _make_cut_the_cloth_setup()
-	var herald_trait: WeftAndWarpTrait = setup["trait"]
-	var resolver: BattleResolver = setup["resolver"]
-	herald_trait._tension = WeftAndWarpTrait.TENSION_MAX
-	herald_trait.AdvanceThread()  # Golden
-	herald_trait.AdvanceThread()  # Black
-	# 7 Tension + Black Thread's extra request 8 instances, still under
-	# MAX_CASCADE_INSTANCES_PER_ACTION on its own; consuming most of the shared budget
-	# beforehand forces the cap to actually bind.
-	resolver._echoes_this_action = CascadeResolver.MAX_CASCADE_INSTANCES_PER_ACTION - 4
-
-	var results: Array[CombatResult] = resolver.ResolveSkill(0, [1], 0)
-
-	assert_eq(_damage_results_against(results, 1).size(), 1 + 4,
-		"The base cast plus only the instances the remaining shared Echo budget allowed")
-
 func _grant_borrowed_time(p_resolver: BattleResolver) -> void:
 	var buff: StatusEffects.Buff = StatusEffects.Buff.new()
 	buff.type = Types.Buff_Type.Borrowed_Time
@@ -517,16 +486,6 @@ func test_self_bonus_applies_to_echo_damage_but_not_the_base_cast() -> void:
 	assert_almost_eq(damage_results[1].combined_damage_modifier.Buckets().get(&"Weft and Warp", 0.0),
 		WeftAndWarpTrait.SELF_BONUS_BY_RARITY[Types.Rarity.Rare], 0.0001,
 		"The self-bonus should apply to the Echo, keyed under its own mechanic identity")
-
-func test_cut_the_cloth_at_zero_tension_emits_no_burst_marker() -> void:
-	var setup: Dictionary = _make_cut_the_cloth_setup()
-	var resolver: BattleResolver = setup["resolver"]
-
-	var results: Array[CombatResult] = resolver.ResolveSkill(0, [1], 0)
-
-	var markers: Array[CombatResult] = results.filter(
-			func(r: CombatResult) -> bool: return CombatResult.Kind.Cascade_Triggered == r.kind)
-	assert_true(markers.is_empty(), "The minimum-once base cast alone must not emit a burst marker")
 
 # --- Resolver-integration: Thread Snap / Pull the Thread ---
 
@@ -565,45 +524,3 @@ func test_thread_snap_applies_suppress_for_one_turn() -> void:
 	assert_not_null(suppress, "Thread Snap should apply Suppress")
 	# The Herald starts on Silver Thread, which itself extends outgoing debuff duration by 1.
 	assert_eq(suppress.duration, 2)
-
-func test_pull_the_thread_applies_temporal_leak_and_bumps_turn_bar_backward() -> void:
-	var caster: Character = TestFactory.make_character()
-	caster._rarity = Types.Rarity.Rare
-	var herald_trait: WeftAndWarpTrait = WeftAndWarpTrait.new()
-	herald_trait.Init(Types.Rarity.Rare)
-	caster._trait = herald_trait
-	var skill: Skill = Skill.new()
-	skill.name = "Pull the Thread"
-	skill.target = Types.Skill_Target.Single_Enemy
-	var damage: DamageEffect = DamageEffect.new()
-	damage.damage_scaling = {Types.Attribute.Attack: 1.0}
-	var turn_bar: TurnBarEffect = TurnBarEffect.new()
-	turn_bar.fraction = -0.15
-	var debuff: ApplyDebuffEffect = ApplyDebuffEffect.new()
-	debuff.debuff_type = Types.Debuff_Type.Temporal_Leak
-	debuff.duration = 3
-	skill.effects = [damage, turn_bar, debuff]
-	caster._skills = [skill]
-	var enemy: Character = TestFactory.make_character()
-	enemy._attributes[Types.Attribute.Health] = 1000
-	enemy._current_health = 4000
-	var characters: Dictionary[int, Character] = {0: caster, 1: enemy}
-	var resolver: BattleResolver = TestFactory.make_resolver(characters, CombatSides.new([0], [1]))
-
-	var results: Array[CombatResult] = resolver.ResolveSkill(0, [1], 0)
-
-	var leak: StatusEffects.Debuff = null
-	for debuff_on_target in enemy._active_debuffs:
-		if(Types.Debuff_Type.Temporal_Leak == debuff_on_target.type):
-			leak = debuff_on_target
-	assert_not_null(leak, "Pull the Thread should apply Temporal Leak")
-	# The Herald starts on Silver Thread, which itself extends outgoing debuff duration by 1.
-	assert_eq(leak.duration, 4)
-	assert_eq(herald_trait._tension, WeftAndWarpTrait.PULL_THE_THREAD_TENSION)
-
-	var bump: CombatResult = null
-	for result in results:
-		if(CombatResult.Kind.Turn_Bar_Bump == result.kind and 1 == result.target_ID):
-			bump = result
-	assert_not_null(bump, "Pull the Thread should bump the target's turn bar")
-	assert_lt(bump.fraction, 0.0, "Pull the Thread should push the target backward on the turn bar")

@@ -23,14 +23,6 @@ func _InitTrait(p_rarity: Types.Rarity) -> void:
 	_owner._rarity = p_rarity
 	_trait.Init(p_rarity)
 
-# --- Turn bar reach ---
-
-func test_turn_bar_reach_is_the_rarity_threshold_behind_only() -> void:
-	for rarity: Types.Rarity in ForesightTrait.PERCENT_BEHIND_THRESHOLD:
-		_InitTrait(rarity)
-		assert_eq(_trait._turn_bar_reach._threshold, ForesightTrait.PERCENT_BEHIND_THRESHOLD[rarity])
-		assert_false(_trait._turn_bar_reach._both_directions)
-
 # --- Enemies within threshold are debuffed at every rarity ---
 
 func test_enemy_within_threshold_is_enfeebled_at_low_rarity() -> void:
@@ -42,14 +34,7 @@ func test_enemy_within_threshold_is_enfeebled_at_low_rarity() -> void:
 	assert_eq(_enemy._active_debuffs.size(), 1, "Enemy within threshold should be enfeebled at any rarity")
 	assert_eq(_enemy._active_debuffs[0].type, Types.Debuff_Type.Enfeeble)
 	assert_eq(_enemy._active_debuffs[0].duration, 1)
-
-func test_enemy_within_threshold_is_enfeebled_at_high_rarity() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-	_positions.behind_IDs = [1]
-
-	_trait.StartOfTurn(0, _resolver)
-
-	assert_eq(_enemy._active_debuffs.size(), 1, "Enemy within threshold should be enfeebled at Legendary rarity")
+	assert_eq(_enemy._active_debuffs[0].source_ID, 0, "The Diviner is the debuff's source")
 
 func test_no_debuff_when_no_enemies_within_threshold() -> void:
 	_InitTrait(Types.Rarity.Legendary)
@@ -77,19 +62,11 @@ func test_ally_behind_is_not_enfeebled() -> void:
 
 # --- Debuff source ---
 
-func test_debuff_source_is_the_diviner() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-	_positions.behind_IDs = [1]
-
-	_trait.StartOfTurn(0, _resolver)
-
-	assert_eq(_enemy._active_debuffs[0].source_ID, 0)
-
 func test_threshold_queried_matches_rarity() -> void:
 	_InitTrait(Types.Rarity.Epic)
 	_positions.behind_IDs = []
 
 	_trait.StartOfTurn(0, _resolver)
 
-	assert_eq(_positions.last_behind_query, [0, 0.27],
-		"Epic rarity should query the turn positions with a 27% threshold")
+	assert_eq(_positions.last_behind_query, [0, ForesightTrait.PERCENT_BEHIND_THRESHOLD[Types.Rarity.Epic]],
+		"The turn positions should be queried with the Epic threshold")

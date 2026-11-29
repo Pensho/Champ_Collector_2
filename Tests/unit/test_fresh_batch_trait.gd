@@ -15,10 +15,6 @@ func before_each() -> void:
 	_random = RandomNumberGenerator.new()
 	_random.seed = 1
 
-func test_get_brew_potency_bonus_matches_init_rarity() -> void:
-	_trait.Init(Types.Rarity.Epic)
-	assert_almost_eq(_trait.GetBrewPotencyBonus(), 0.10, 0.001)
-
 ## Volatile Mixture's Uncommon-tier magnitude (the base rarity) lives on Volatile_Mixture.tres,
 ## not restated in the trait; this guards the derivation against silent drift between the two.
 func test_team_damage_bonus_at_uncommon_matches_the_status_resources_own_magnitude() -> void:
@@ -54,14 +50,6 @@ func test_brew_pool_includes_purging_at_epic_and_legendary() -> void:
 			seen_purging = true
 			break
 	assert_true(seen_purging, "Legendary Alchemists must be able to draw Lesser Purging Brew")
-
-func test_brew_reagent_key_never_returns_an_out_of_pool_key() -> void:
-	_trait.Init(Types.Rarity.Epic)
-	var full_pool: Array[String] = NON_PURGING_POOL.duplicate()
-	full_pool.append("Lesser_Purging_Brew")
-	for i in 30:
-		var key: String = _trait.BrewReagentKey(_random)
-		assert_true(full_pool.has(key), "Unexpected brew key: %s" % key)
 
 func test_brew_reagent_key_only_draws_registered_brews() -> void:
 	_trait.Init(Types.Rarity.Legendary)

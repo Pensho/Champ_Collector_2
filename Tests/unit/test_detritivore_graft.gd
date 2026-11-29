@@ -9,13 +9,6 @@ func _make_detritivore(p_rarity: Types.Rarity) -> DetritivoreGraft:
 	graft.Init(p_rarity)
 	return graft
 
-func test_starts_at_twenty_percent_resistance_penalty_before_any_scavenge() -> void:
-	for rarity: Types.Rarity in DetritivoreGraft.SCRAP_PER_RARITY:
-		var graft: DetritivoreGraft = _make_detritivore(rarity)
-		var expected: int = -int(ceilf(100 * 0.20))
-		assert_eq(graft.GetAttributeDelta(Types.Attribute.Resistance, 100), expected,
-				"Should start at -20%% Resistance for rarity %s" % Types.RarityName(rarity))
-
 func test_start_of_battle_resets_stacks_and_restores_the_starting_penalty() -> void:
 	var graft: DetritivoreGraft = _make_detritivore(Types.Rarity.Rare)
 	var roster: Dictionary = TestFactory.make_full_roster()

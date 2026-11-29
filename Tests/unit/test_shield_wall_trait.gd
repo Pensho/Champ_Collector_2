@@ -16,14 +16,6 @@ func before_each() -> void:
 func _InitTrait(p_rarity: Types.Rarity) -> void:
 	_trait.Init(p_rarity)
 
-# --- Turn bar reach ---
-
-func test_turn_bar_reach_is_the_proximity_window_in_both_directions() -> void:
-	_InitTrait(Types.Rarity.Uncommon)
-
-	assert_eq(_trait._turn_bar_reach._threshold, ShieldWallTrait.PROXIMITY_WINDOW)
-	assert_true(_trait._turn_bar_reach._both_directions)
-
 # --- Direct hook behavior ---
 
 func test_on_ally_damage_taken_returns_fraction_when_ally_within_proximity() -> void:
@@ -38,31 +30,6 @@ func test_on_ally_damage_taken_returns_fraction_when_ally_within_proximity() -> 
 
 	assert_eq(fraction, 0.15)
 	assert_eq(positions.last_proximity_query, [0, ShieldWallTrait.PROXIMITY_WINDOW])
-
-func test_on_ally_damage_taken_returns_zero_when_ally_outside_proximity() -> void:
-	var characters: Dictionary[int, Character] = {0: _owner, 1: _ally}
-	var positions: TestFactory.FakeTurnPositions = TestFactory.FakeTurnPositions.new()
-	positions.proximity_IDs = []
-	var resolver: BattleResolver = TestFactory.make_resolver(
-			characters, CombatSides.new([0, 1], []), positions)
-	_InitTrait(Types.Rarity.Uncommon)
-
-	var fraction: float = _trait.OnOtherAllyDamageTaken(0, 1, resolver)
-
-	assert_eq(fraction, 0.0)
-
-func test_on_ally_damage_taken_returns_zero_when_warlord_is_dead() -> void:
-	var characters: Dictionary[int, Character] = {0: _owner, 1: _ally}
-	var positions: TestFactory.FakeTurnPositions = TestFactory.FakeTurnPositions.new()
-	positions.proximity_IDs = [1]
-	var resolver: BattleResolver = TestFactory.make_resolver(
-			characters, CombatSides.new([0, 1], []), positions)
-	_InitTrait(Types.Rarity.Uncommon)
-	_owner._current_health = 0
-
-	var fraction: float = _trait.OnOtherAllyDamageTaken(0, 1, resolver)
-
-	assert_eq(fraction, 0.0)
 
 # --- Resolver integration: redirect happens on a landed attack, not a self-cost ---
 

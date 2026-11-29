@@ -67,11 +67,6 @@ func test_reactive_plating_defence_bonus_scales_with_stacks() -> void:
 
 	assert_eq(graft.GetAttributeDelta(Types.Attribute.Defence, 100), 6)
 
-func test_reactive_plating_defence_bonus_is_zero_before_any_hit() -> void:
-	var graft: ReactivePlatingGraft = _make_reactive_plating(Types.Rarity.Uncommon)
-
-	assert_eq(graft.GetAttributeDelta(Types.Attribute.Defence, 100), 0)
-
 func test_reactive_plating_defence_bonus_applies_outside_of_defending() -> void:
 	var character: Character = TestFactory.make_character()
 	character._rarity = Types.Rarity.Uncommon

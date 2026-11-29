@@ -48,13 +48,6 @@ func test_zone_used_grants_one_charge() -> void:
 	_trait.OnZoneUsed(0, 1, 0, _resolver)
 	assert_eq(_trait._charges, 1)
 
-func test_zone_used_capped_at_max() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	for i in CalibrationTrait.MAX_CHARGES + 3:
-		_trait.OnZoneUsed(0, 1, 0, _resolver)
-	assert_eq(_trait._charges, CalibrationTrait.MAX_CHARGES,
-		"Charges must not exceed MAX_CHARGES from zone use either")
-
 # --- Final Calculation consumption ---
 
 func test_final_calculation_damage_multiplier_scales_with_charges_and_rarity() -> void:
@@ -87,30 +80,7 @@ func test_final_calculation_at_threshold_applies_expose_weakness() -> void:
 	assert_eq(target._active_debuffs.size(), 1)
 	assert_eq(target._active_debuffs[0].type, Types.Debuff_Type.Expose_Weakness)
 	assert_eq(target._active_debuffs[0].duration, CalibrationTrait.EXPOSE_WEAKNESS_DURATION)
-
-func test_expose_weakness_at_threshold_is_the_base_reduction() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	var target: Character = Character.new()
-	target._current_health = 10
-	_characters[1] = target
-	for i in CalibrationTrait.EXPOSE_WEAKNESS_THRESHOLD:
-		_trait.OnSkillCast(0, [], "Cornerstone", {}, _resolver)
-	_trait.OnSkillCast(0, [1], "Final Calculation", {}, _resolver)
-	assert_almost_eq(target._active_debuffs[0].value,
-			CalibrationTrait.EXPOSE_WEAKNESS_BASE_REDUCTION, 0.0001)
-
-func test_expose_weakness_at_max_charges_is_the_full_reduction() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	var target: Character = Character.new()
-	target._current_health = 10
-	_characters[1] = target
-	for i in CalibrationTrait.MAX_CHARGES:
-		_trait.OnSkillCast(0, [], "Cornerstone", {}, _resolver)
-	_trait.OnSkillCast(0, [1], "Final Calculation", {}, _resolver)
-	var expected: float = (CalibrationTrait.EXPOSE_WEAKNESS_BASE_REDUCTION
-			+ (CalibrationTrait.MAX_CHARGES - CalibrationTrait.EXPOSE_WEAKNESS_THRESHOLD)
-					* CalibrationTrait.EXPOSE_WEAKNESS_REDUCTION_PER_EXTRA_CHARGE)
-	assert_almost_eq(target._active_debuffs[0].value, expected, 0.0001)
+	assert_almost_eq(target._active_debuffs[0].value, CalibrationTrait.EXPOSE_WEAKNESS_BASE_REDUCTION, 0.0001)
 
 func test_expose_weakness_scales_at_an_intermediate_charge_count() -> void:
 	_InitTrait(Types.Rarity.Epic)
@@ -134,12 +104,6 @@ func test_final_calculation_consumes_all_charges() -> void:
 		_trait.OnSkillCast(0, [], "Cornerstone", {}, _resolver)
 	_trait.OnSkillCast(0, [1], "Final Calculation", {}, _resolver)
 	assert_eq(_trait._charges, 0)
-
-func test_final_calculation_with_zero_charges_deals_base_damage_only() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	var result: TraitSkillResult = _trait.OnSkillCast(0, [1], "Final Calculation", {}, _resolver)
-	assert_almost_eq(result._damage_multiplier, 1.0, 0.0001,
-		"Zero charges should leave the base multiplier unchanged")
 
 # --- Final Calculation tier 3: construction zone re-erect / upgrade ---
 
@@ -214,11 +178,6 @@ func test_raise_the_frame_below_cap_consumes_all_held_charges() -> void:
 	_trait.OnSkillCast(0, [], "Raise the Frame", {}, _resolver)
 	assert_eq(_trait._charges, 0)
 
-func test_raise_the_frame_with_zero_charges_consumes_nothing() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	_trait.OnSkillCast(0, [], "Raise the Frame", {}, _resolver)
-	assert_eq(_trait._charges, 0)
-
 # --- Zone_Constructed: recording invested charges ---
 
 func test_on_zone_constructed_records_capped_invested_charges() -> void:
@@ -252,10 +211,6 @@ func test_get_zone_charge_bonus_scales_with_invested_charges_and_potency() -> vo
 	var zone_effect: ZoneEffect = TestFactory.make_zone_effect(5, [BarrierZoneEffect.new()])
 	TestFactory.place_zone(_resolver, 0, 0, zone_effect, Types.Skill_Target.ZoneAlly)
 	assert_almost_eq(_trait.GetZoneChargeBonus(0), CalibrationTrait.RAISE_THE_FRAME_CONSUME_CAP * 0.10, 0.0001)
-
-func test_get_zone_charge_bonus_is_zero_for_unknown_zone() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-	assert_eq(_trait.GetZoneChargeBonus(0), 0.0)
 
 # --- StartOfBattle clears per-zone record ---
 

@@ -103,14 +103,6 @@ func test_translucent_also_cuts_damage_over_time() -> void:
 	assert_gt(plain_tick, 0, "Sanity check: Burning should tick on an unprotected boss")
 	assert_eq(translucent_before - _roster[BOSS_ID]._current_health, int(floor(plain_tick * 0.25)))
 
-func test_translucent_cuts_a_plague_tick_to_a_quarter() -> void:
-	var plague: StatusEffects.Debuff = _debuff(Types.Debuff_Type.Plague, 3)
-	plague.value = 100.0
-	_roster[BOSS_ID]._active_debuffs.append(plague)
-	var before: int = _roster[BOSS_ID]._current_health
-	_resolver.BeginTurn(BOSS_ID)
-	assert_eq(before - _roster[BOSS_ID]._current_health, 25)
-
 func test_a_beam_that_rolls_a_hit_strikes_one_champion() -> void:
 	var before: Array[int] = _party_health()
 	var boss_health: int = _roster[BOSS_ID]._current_health

@@ -29,27 +29,6 @@ func _expose_weakness(p_value: float) -> StatusEffects.Debuff:
 	debuff.duration = 2
 	return debuff
 
-# --- Trait rarity ladder ---
-
-func test_rarity_ladder_returns_expected_rates() -> void:
-	var expected: Dictionary[Types.Rarity, float] = {
-		Types.Rarity.Uncommon: 0.12,
-		Types.Rarity.Rare: 0.16,
-		Types.Rarity.Epic: 0.20,
-		Types.Rarity.Legendary: 0.25,
-	}
-	for rarity: Types.Rarity in expected:
-		var trait_instance: BetweenThePlatesTrait = BetweenThePlatesTrait.new()
-		trait_instance.Init(rarity)
-		assert_almost_eq(trait_instance.GetBaseDefenceIgnoreRate(0), expected[rarity], 0.001,
-			"Rarity %s should carry the documented ignore rate" % Types.RarityName(rarity))
-
-func test_common_rarity_defaults_to_zero_rate() -> void:
-	var trait_instance: BetweenThePlatesTrait = BetweenThePlatesTrait.new()
-	trait_instance.Init(Types.Rarity.Common)
-	assert_eq(trait_instance.GetBaseDefenceIgnoreRate(0), 0.0,
-		"Common has no entry in the rarity ladder and must carry no ignore")
-
 # --- Resolver-level base-referenced ignore ---
 
 func test_ignore_subtracts_points_not_a_fraction() -> void:

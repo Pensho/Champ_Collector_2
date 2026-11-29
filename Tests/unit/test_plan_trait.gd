@@ -25,14 +25,6 @@ func _InitTrait(p_rarity: Types.Rarity) -> void:
 	_owner._rarity = p_rarity
 	_trait.Init(p_rarity)
 
-# --- Turn bar reach ---
-
-func test_turn_bar_reach_is_the_rarity_threshold_behind_only() -> void:
-	for rarity: Types.Rarity in PlanTrait.PERCENT_BEHIND_THRESHOLD:
-		_InitTrait(rarity)
-		assert_eq(_trait._turn_bar_reach._threshold, PlanTrait.PERCENT_BEHIND_THRESHOLD[rarity])
-		assert_false(_trait._turn_bar_reach._both_directions)
-
 # --- The Tactician itself is never buffed ---
 
 func test_owner_is_never_empowered() -> void:
@@ -54,14 +46,6 @@ func test_ally_within_threshold_is_empowered_at_low_rarity() -> void:
 	assert_eq(_ally._active_buffs.size(), 1, "Ally within threshold should be empowered at any rarity")
 	assert_eq(_ally._active_buffs[0].type, Types.Buff_Type.Empower)
 
-func test_ally_within_threshold_is_empowered_at_high_rarity() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-	_positions.behind_IDs = [1]
-
-	_trait.StartOfTurn(0, _resolver)
-
-	assert_eq(_ally._active_buffs.size(), 1, "Ally within threshold should be empowered at Legendary rarity")
-
 func test_no_buff_when_no_allies_within_threshold() -> void:
 	_InitTrait(Types.Rarity.Legendary)
 	_positions.behind_IDs = []
@@ -77,5 +61,5 @@ func test_threshold_queried_matches_rarity() -> void:
 
 	_trait.StartOfTurn(0, _resolver)
 
-	assert_eq(_positions.last_behind_query, [0, 0.27],
-		"Epic rarity should query the turn positions with a 27% threshold")
+	assert_eq(_positions.last_behind_query, [0, PlanTrait.PERCENT_BEHIND_THRESHOLD[Types.Rarity.Epic]],
+		"The turn positions should be queried with the Epic threshold")

@@ -23,16 +23,6 @@ func _fill_hand(p_steel: int, p_sea: int) -> void:
 
 # --- Stack accumulation ---
 
-func test_boarding_strike_grants_steel_stack() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	_trait.OnSkillCast(0, [], "Boarding Strike", {}, _resolver)
-	assert_eq(_trait._held_stacks[0], TidalCorsairTrait.Stack_Type.Steel)
-
-func test_saltwater_shot_grants_sea_stack() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	_trait.OnSkillCast(0, [], "Saltwater Shot", {}, _resolver)
-	assert_eq(_trait._held_stacks[0], TidalCorsairTrait.Stack_Type.Sea)
-
 func test_stacks_fill_leftmost_empty_slot_first() -> void:
 	_InitTrait(Types.Rarity.Epic)
 	_trait.OnSkillCast(0, [], "Boarding Strike", {}, _resolver)

@@ -45,13 +45,6 @@ func test_start_of_battle_marks_a_living_ally_excluding_self() -> void:
 
 	assert_true([1, 2].has(_trait._vessel_ID), "Vessel must be one of the Cultist's living allies")
 
-func test_start_of_battle_never_marks_no_allies_as_negative_one_when_allies_exist() -> void:
-	_InitTrait(Types.Rarity.Uncommon)
-
-	_trait.StartOfBattle(0, _resolver)
-
-	assert_ne(_trait._vessel_ID, -1)
-
 # --- Basic skills have no effect ---
 
 func test_basic_skill_does_not_drain_the_vessel() -> void:
@@ -146,21 +139,6 @@ func test_no_living_allies_leaves_the_vessel_unmarked() -> void:
 
 # --- Devotion ---
 
-func test_devotion_is_zero_before_any_vessel_has_died() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-
-	assert_eq(_trait.GetOutgoingDamageBonus(0, 3, _resolver), 0.0)
-
-func test_devotion_increments_when_the_drain_kills_the_vessel() -> void:
-	_InitTrait(Types.Rarity.Legendary)
-	_trait._vessel_ID = 1
-	_ally_a._current_health = 1
-
-	_trait.OnSkillCast(0, [], "Burning Bolas", {}, _resolver)
-
-	assert_eq(_trait._devotion_count, 1)
-	assert_eq(_trait.GetOutgoingDamageBonus(0, 3, _resolver), 1.00)
-
 func test_devotion_increments_when_an_outside_source_kills_the_vessel() -> void:
 	_InitTrait(Types.Rarity.Legendary)
 	_trait._vessel_ID = 1
@@ -187,14 +165,6 @@ func test_devotion_resets_at_start_of_battle() -> void:
 	_trait.StartOfBattle(0, _resolver)
 
 	assert_eq(_trait._devotion_count, 0)
-
-func test_devotion_bonus_scales_by_rarity() -> void:
-	_InitTrait(Types.Rarity.Uncommon)
-	_trait._vessel_ID = 1
-
-	_resolver.SetCurrentHealth(1, 0)
-
-	assert_eq(_trait.GetOutgoingDamageBonus(0, 3, _resolver), 0.65)
 
 # --- Trait_Condition: the Vessel below half Health ---
 

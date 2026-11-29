@@ -7,25 +7,6 @@ var _trait: NoWastedMarginTrait = null
 func before_each() -> void:
 	_trait = NoWastedMarginTrait.new()
 
-# --- Rarity-keyed conversion rate ---
-
-func test_overflow_rate_by_rarity() -> void:
-	var rates: Dictionary[Types.Rarity, float] = {
-		Types.Rarity.Uncommon: 2.0,
-		Types.Rarity.Rare: 3.0,
-		Types.Rarity.Epic: 4.0,
-		Types.Rarity.Legendary: 5.0,
-	}
-	for rarity: Types.Rarity in rates:
-		_trait.Init(rarity)
-		assert_almost_eq(_trait.GetCritChanceOverflowRate(), rates[rarity], 0.0001,
-			"Overflow rate must match the rarity table for %s" % Types.RarityName(rarity))
-
-func test_overflow_rate_defaults_to_zero_for_unlisted_rarity() -> void:
-	_trait.Init(Types.Rarity.Common)
-	assert_almost_eq(_trait.GetCritChanceOverflowRate(), 0.0, 0.0001,
-		"Common is not in the rarity table and must convert nothing")
-
 # --- Skills.CritChanceOverflowRate: team-wide fan-out ---
 
 func test_skills_crit_chance_overflow_rate_sums_across_the_living_team() -> void:

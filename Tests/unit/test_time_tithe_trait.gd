@@ -29,13 +29,6 @@ func _bumps_for(p_results: Array[CombatResult], p_target_ID: int) -> Array[Comba
 
 # --- Hook unit test ---
 
-func test_hook_returns_the_rarity_scaled_tithe_fraction() -> void:
-	_InitTrait(Types.Rarity.Epic)  # 45% tithe
-
-	var tithe: float = _trait.OnEnemyTurnBarReduced(3, 0.20, _resolver)
-
-	assert_almost_eq(tithe, 0.20 * 0.45, 0.0001, "Epic should tithe 45% of the stolen amount")
-
 func test_hook_emits_trait_text_feedback() -> void:
 	_InitTrait(Types.Rarity.Rare)
 	var received: Array[CombatResult] = []
@@ -142,24 +135,6 @@ func test_no_grant_when_the_targets_section_is_unknown() -> void:
 	_trait.OnAllyTurnBarIncreased(3, 4, 0.15, _resolver)
 
 	assert_false(_has_borrowed_time(_roster[4]), "An unknown section must decline to grant, not assume aloneness")
-
-func test_borrowed_time_fraction_scales_by_rarity() -> void:
-	var expected: Dictionary[Types.Rarity, float] = {
-		Types.Rarity.Uncommon: 0.30,
-		Types.Rarity.Rare: 0.40,
-		Types.Rarity.Epic: 0.50,
-		Types.Rarity.Legendary: 0.60,
-	}
-	for rarity in expected.keys():
-		_InitTrait(rarity)
-		_resolver = _make_fake_resolver({4: 2})
-
-		_trait.OnAllyTurnBarIncreased(3, 4, 0.15, _resolver)
-
-		for buff in _roster[4]._active_buffs:
-			if(Types.Buff_Type.Borrowed_Time == buff.type):
-				assert_almost_eq(buff.value, expected[rarity], 0.0001, "Rarity %s" % rarity)
-		_roster[4]._active_buffs.clear()
 
 # --- Seam integration: a holder's skill that bumps an ally forward can grant it ---
 

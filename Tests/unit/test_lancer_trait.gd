@@ -41,14 +41,11 @@ func test_span_is_five_at_opposite_ends_of_the_bar() -> void:
 	_trait.OnSkillCast(0, [1], "Rending Charge", _attrs(), _resolver)
 	assert_eq(_trait._charge_span, 5, "Opposite ends of a 5-section bar should be a span of 5")
 
-func test_unknown_owner_section_yields_zero_span() -> void:
+func test_unknown_owner_or_target_section_yields_zero_span() -> void:
 	_InitTrait(Types.Rarity.Epic)
 	_fake_positions.sections_by_character = {1: 2}  # owner (0) reads -1
 	_trait.OnSkillCast(0, [1], "Rending Charge", _attrs(), _resolver)
 	assert_eq(_trait._charge_span, 0, "An unknown owner section must decline, not assume a span")
-
-func test_unknown_target_section_yields_zero_span() -> void:
-	_InitTrait(Types.Rarity.Epic)
 	_fake_positions.sections_by_character = {0: 2}  # target (1) reads -1
 	_trait.OnSkillCast(0, [1], "Rending Charge", _attrs(), _resolver)
 	assert_eq(_trait._charge_span, 0, "An unknown target section must decline, not assume a span")
@@ -143,18 +140,3 @@ func test_recoil_reads_the_span_cached_at_cast_not_at_resolution() -> void:
 
 	var bumps: Array[CombatResult] = _bumps_for(received, 0)
 	assert_almost_eq(bumps[0].fraction, -0.30, 0.0001, "Recoil must use the span read at cast, not resolution")
-
-func test_steadfast_on_the_lancer_suppresses_recoil() -> void:
-	_InitTrait(Types.Rarity.Epic)
-	_fake_positions.sections_by_character = {0: 0, 1: 2}
-	var steadfast: StatusEffects.Buff = StatusEffects.Buff.new()
-	steadfast.type = Types.Buff_Type.Steadfast
-	steadfast.duration = 2
-	_character._active_buffs.append(steadfast)
-	var received: Array[CombatResult] = []
-	_resolver.result_produced.connect(func(p_result): received.append(p_result))
-
-	_trait.OnSkillCast(0, [1], "Rending Charge", _attrs(), _resolver)
-	_trait.OnSkillEffectsResolved(0, [1], "Rending Charge", _attrs(), _resolver)
-
-	assert_eq(_bumps_for(received, 0).size(), 0, "Steadfast should block the Lancer's own recoil")

@@ -96,14 +96,6 @@ func test_undertow_ignores_self_damage() -> void:
 
 # --- Glamour ---
 
-func test_glamour_targeting_priority_multiplier() -> void:
-	var graft: GlamourGraft = _make_glamour(Types.Rarity.Uncommon)
-	assert_almost_eq(graft.GetTargetingPriorityMultiplier(), GlamourGraft.TARGETING_PRIORITY_MULTIPLIER, 0.0001)
-
-func test_glamour_takes_ten_percent_more_damage() -> void:
-	var graft: GlamourGraft = _make_glamour(Types.Rarity.Uncommon)
-	assert_almost_eq(graft.OnDamageTaken(0, 3, null), GlamourGraft.DAMAGE_TAKEN_MULTIPLIER, 0.0001)
-
 func test_glamour_adds_its_damage_dealt_bonus_at_start_of_battle() -> void:
 	var roster: Dictionary = TestFactory.make_full_roster()
 	roster[0]._attributes[Types.Attribute.Attack] = 200

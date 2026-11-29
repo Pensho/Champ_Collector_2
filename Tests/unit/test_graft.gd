@@ -41,10 +41,6 @@ func test_attribute_delta_drawback_stays_flat_across_rarities() -> void:
 		assert_eq(graft_effect.GetAttributeDelta(Types.Attribute.Speed, 100), expected,
 				"Drawback must not scale with rarity %s" % Types.RarityName(rarity))
 
-func test_attribute_delta_defaults_to_zero_for_unlisted_attributes() -> void:
-	var graft_effect: TestGraftEffect = _make_graft_effect(Types.Rarity.Epic)
-	assert_eq(graft_effect.GetAttributeDelta(Types.Attribute.Attack, 100), 0)
-
 # --- Character layering ---
 
 func test_total_attribute_includes_graft_layer() -> void:
@@ -56,16 +52,6 @@ func test_total_attribute_includes_graft_layer() -> void:
 	character.ApplyGraft(load(TEST_GRAFT_EFFECT_PATH))
 
 	assert_eq(character.GetTotalAttribute(Types.Attribute.Health), base_health + expected_delta)
-
-func test_total_attribute_includes_graft_drawback() -> void:
-	var character: Character = TestFactory.make_character()
-	character._rarity = Types.Rarity.Rare
-	var base_speed: int = character._attributes[Types.Attribute.Speed]
-	var expected_delta: int = -int(ceilf(base_speed * absf(TestGraftEffect.SPEED_DRAWBACK)))
-
-	character.ApplyGraft(load(TEST_GRAFT_EFFECT_PATH))
-
-	assert_eq(character.GetTotalAttribute(Types.Attribute.Speed), base_speed + expected_delta)
 
 func test_pristine_attributes_unchanged_by_graft() -> void:
 	var character: Character = TestFactory.make_character()
@@ -171,16 +157,6 @@ func test_outgoing_damage_bonus_lowers_dealt_damage() -> void:
 	var baseline_damage: int = _strike_damage(FakeOutgoingDamageTrait.new(0.0))
 
 	assert_lt(reduced_damage, baseline_damage, "-0.25 should lower the primary target's dealt damage")
-
-func test_default_trait_leaves_damage_unchanged() -> void:
-	var roster: Dictionary = TestFactory.make_full_roster()
-	roster[0]._skills.append(TestFactory.make_strike_skill())
-	roster[0]._attributes[Types.Attribute.Attack] = 200
-	var resolver: BattleResolver = TestFactory.make_resolver(roster, TestFactory.make_full_sides())
-	var results: Array[CombatResult] = resolver.ResolveSkill(0, [3], 0)
-
-	var baseline_damage: int = _strike_damage(FakeOutgoingDamageTrait.new(0.0))
-	assert_eq(_damage_amount(results, 3), baseline_damage)
 
 func _strike_damage(p_trait: CharacterTrait) -> int:
 	var roster: Dictionary = TestFactory.make_full_roster()

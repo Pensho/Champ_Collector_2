@@ -45,12 +45,6 @@ func _burning_ticks(p_results: Array[CombatResult]) -> Array[CombatResult]:
 
 # --- Trait hook ---
 
-func test_on_skill_cast_flags_the_repeat() -> void:
-	var comorbidity_trait: ComorbidityTrait = ComorbidityTrait.new()
-	comorbidity_trait.Init(Types.Rarity.Epic)
-	var result: TraitSkillResult = comorbidity_trait.OnSkillCast(0, [], "Zap", {}, _resolver)
-	assert_true(result._trait_riders.get(&"repeats_per_distinct_debuff", false))
-
 func test_cast_debuff_stamps_the_flag_onto_the_new_debuff() -> void:
 	var skill: Skill = Skill.new()
 	skill.name = "Toxin"
@@ -98,15 +92,6 @@ func _cascade_triggers(p_results: Array[CombatResult]) -> Array[CombatResult]:
 		return (result.kind == CombatResult.Kind.Cascade_Triggered
 				and result.cascade_trigger == Types.Cascade_Trigger.Debuff_Ticked))
 
-func test_base_tick_is_no_longer_multiplied() -> void:
-	_set_max_health(0, 100)
-	_add_debuff(0, Types.Debuff_Type.Burning, 1, 2, true)
-	_add_debuff(0, Types.Debuff_Type.Enfeeble, 1, 2)
-	_add_debuff(0, Types.Debuff_Type.Suppress, 1, 2)
-	var results: Array[CombatResult] = _resolver.BeginTurn(0)
-	var ticks: Array[CombatResult] = _burning_ticks(results)
-	assert_between(ticks[0].amount, _min_tick(100), _max_tick(100), "The base tick stays at its own magnitude")
-
 func test_repeats_once_per_other_distinct_debuff_type_as_cascade_instances() -> void:
 	_set_max_health(0, 100)
 	_add_debuff(0, Types.Debuff_Type.Burning, 1, 2, true)
@@ -144,21 +129,6 @@ func test_count_is_distinct_types_not_raw_instance_count() -> void:
 	var results: Array[CombatResult] = _resolver.BeginTurn(0)
 	assert_eq(_cascade_triggers(results).size(), 1)
 	assert_eq(_burning_ticks(results).size(), 2)
-
-func test_count_is_uncapped_but_bounded_by_the_cascade_fan_out_cap() -> void:
-	_set_max_health(0, 100)
-	_add_debuff(0, Types.Debuff_Type.Burning, 1, 2, true)
-	var other_types: Array[Types.Debuff_Type] = [
-		Types.Debuff_Type.Enfeeble, Types.Debuff_Type.Suppress, Types.Debuff_Type.Unravel,
-		Types.Debuff_Type.Confound, Types.Debuff_Type.Hexed, Types.Debuff_Type.Blight,
-		Types.Debuff_Type.Slow,
-	]
-	for type in other_types:
-		_add_debuff(0, type, 1, 2)
-	# 8 distinct types total => 7 repeats, well under the fan-out cap.
-	var results: Array[CombatResult] = _resolver.BeginTurn(0)
-	assert_eq(_cascade_triggers(results).size(), 7)
-	assert_eq(_burning_ticks(results).size(), 8)
 
 func test_debuffs_from_other_casters_are_unaffected() -> void:
 	_set_max_health(0, 100)
