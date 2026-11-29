@@ -109,7 +109,7 @@ func _ShowGamble(p_context: ContextGamble) -> void:
 	_button_secondary.pressed.connect(_Resolve, CONNECT_ONE_SHOT)
 
 func _on_gamble_resolved(p_context: ContextGamble) -> void:
-	if randf() < 0.5:
+	if p_context.RollWin():
 		_state.AddAdventureBuff(p_context.win_buff, p_context.buff_combats)
 		_label_description.text = "You won! Gained %s for %d combats." % [
 			Types.Buff_Type.keys()[p_context.win_buff], p_context.buff_combats]

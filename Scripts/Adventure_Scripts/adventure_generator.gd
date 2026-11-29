@@ -1,4 +1,4 @@
-class_name AdventureGenerator extends Node
+class_name AdventureGenerator extends RefCounted
 
 
 static func GenerateAdventure(p_adventure: AdventureData) -> Array[NodeData]:

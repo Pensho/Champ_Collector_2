@@ -60,7 +60,7 @@ func _Rebuild() -> void:
 	adventure.layout = adventure.layout.duplicate()
 	adventure.layout.branching_paths = _branching
 	seed(_seed)
-	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(adventure)
+	var nodes: Array[NodeData] = adventure.BuildNodes()
 	var visual_data: BiomeVisualData = adventure.biome.visual_data if adventure.biome != null else null
 	_graph_ui.SetBiomeVisuals(visual_data, _seed)
 	await _graph_ui.Populate(nodes)

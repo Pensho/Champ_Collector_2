@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Context_Battle" format=3]
+
+[ext_resource type="Script" uid="uid://ftdwxfh8y3n1" path="res://Scripts/Character/character_preset.gd" id="1_preset"]
+[ext_resource type="Script" uid="uid://bjtnao6fgl8go" path="res://Scripts/Worldview/Context_Battle.gd" id="2_battle"]
+[ext_resource type="Resource" path="res://Data/Tutorial/Tutorial_Spore_Hound.tres" id="3_hound"]
+[ext_resource type="Resource" path="res://Data/Tutorial/Tutorial_Bar_Brawler.tres" id="4_brawler"]
+
+[resource]
+script = ExtResource("2_battle")
+_enemies_wave_1 = Array[ExtResource("1_preset")]([ExtResource("3_hound"), ExtResource("3_hound")])
+_guest_champions = Array[ExtResource("1_preset")]([ExtResource("4_brawler")])
+metadata/_custom_type_script = "uid://bjtnao6fgl8go"

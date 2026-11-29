@@ -82,7 +82,7 @@ func Deserialize(p_data: Dictionary) -> void:
 	_generation_seed = p_data.get("generation_seed", -1)
 	if adventure != null and _generation_seed >= 0:
 		seed(_generation_seed)
-		nodes = AdventureGenerator.GenerateAdventure(adventure)
+		nodes = adventure.BuildNodes()
 		randomize()
 	else:
 		is_active = false

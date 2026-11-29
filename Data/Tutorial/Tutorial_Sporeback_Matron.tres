@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CharacterPreset" format=3 uid="uid://sm8pebaet8er"]
+
+[ext_resource type="Script" uid="uid://ftdwxfh8y3n1" path="res://Scripts/Character/character_preset.gd" id="1_preset"]
+[ext_resource type="Script" uid="uid://glh06y3wvchj" path="res://Scripts/Character/skill_data.gd" id="1_skill"]
+[ext_resource type="Script" uid="uid://bs3pmrrpk00vu" path="res://Scripts/Character/attribute_weight_preset.gd" id="1_uns6b"]
+[ext_resource type="Resource" uid="uid://d764a6jb31su" path="res://Data/Tutorial/Tutorial_Sporeburst_Mend.tres" id="2_mend"]
+[ext_resource type="Resource" uid="uid://dvgwxvsovsldc" path="res://Data/Character_Skill_Variants/Attack_Skills/Stab.tres" id="3_stab"]
+
+[resource]
+script = ExtResource("1_preset")
+_name = "Sporeback Matron"
+_texture = "res://Assets/Champ_Collector/Creatures/Opponents/sporeback_matron.png"
+_faction = 4
+_role = 13
+_skills = Array[ExtResource("1_skill")]([ExtResource("3_stab"), ExtResource("2_mend")])
+_thematic_hint = "The pack does not stay hurt for long around her."
+_health = 95
+_speed = 40
+_attack = 30
+_defence = 40
+_accuracy = 20
+_resistance = 15
+_mysticism = 90
+_knowledge = 10
+metadata/_custom_type_script = "uid://ftdwxfh8y3n1"

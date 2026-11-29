@@ -88,7 +88,7 @@ func _on_start_pressed() -> void:
 		state.difficulty = _self_context._arguments.get("Difficulty", 1)
 		state._generation_seed = randi()
 		seed(state._generation_seed)
-		state.nodes = AdventureGenerator.GenerateAdventure(state.adventure)
+		state.nodes = state.adventure.BuildNodes()
 		randomize()
 		state.is_active = true
 		handler._state = state

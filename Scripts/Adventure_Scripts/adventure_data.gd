@@ -20,3 +20,7 @@ class_name AdventureData extends Resource
 @export var gear_pool: Array[EquipmentPreset] = []
 
 @export var buff_pool: AdventureBuffPool
+
+
+func BuildNodes() -> Array[NodeData]:
+	return AdventureGenerator.GenerateAdventure(self)
