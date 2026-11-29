@@ -32,7 +32,6 @@ color_ramp = SubResource("GradientTexture1D_ramp")
 anim_offset_max = 1.0
 
 [node name="AdventureCloudShadows" type="GPUParticles2D" unique_id=508332131]
-z_index = 3
 material = SubResource("CanvasItemMaterial_cloud")
 position = Vector2(640, 360)
 amount = 6

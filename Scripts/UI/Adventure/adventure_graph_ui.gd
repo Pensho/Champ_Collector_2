@@ -63,7 +63,6 @@ func Populate(p_nodes: Array[NodeData]) -> void:
 		_graph_canvas.add_child(background)
 		background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		background.Generate(_visual_data, _node_positions, _generation_seed, _structure_layout)
-		_AddAmbientEffects(Vector2(canvas_width, canvas_height))
 
 	var eligible_y: float = canvas_height
 	for node in p_nodes:
@@ -75,6 +74,10 @@ func Populate(p_nodes: Array[NodeData]) -> void:
 		node_ui.node_selected.connect(node_selected.emit)
 		if is_eligible and not node.is_complete:
 			eligible_y = minf(eligible_y, _node_positions[node].y)
+
+	# Added after the nodes so tree order draws them on top; a z_index would also lift them over overlays.
+	if _visual_data != null:
+		_AddAmbientEffects(Vector2(canvas_width, canvas_height))
 
 	await get_tree().process_frame
 	_scroll_container.scroll_vertical = int(eligible_y - _scroll_container.size.y * 0.6)
