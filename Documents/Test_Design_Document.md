@@ -39,6 +39,10 @@ Unit tests cover **pure logic only** — functions that transform values and ret
 The suite is organized around **what can break**, not around what content exists. Every
 test file belongs to exactly one of three tiers, and the tier decides its shape.
 
+A feature is tested **once**, where its mechanism lives, never per use. Before writing a
+test, name the plausible bug it catches; a test that fails only on an intentional edit, or
+restates the one function it calls, is not written.
+
 ### Tier 1 — Mechanism tests
 
 One file per engine mechanism, parameterized over that mechanism's cases. This is where
