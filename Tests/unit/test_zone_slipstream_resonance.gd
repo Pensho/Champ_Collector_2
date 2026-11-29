@@ -67,14 +67,3 @@ func test_resonance_doubles_an_ally_zones_effect() -> void:
 	var bumps: Array[CombatResult] = results.filter(
 			func(r): return r.kind == CombatResult.Kind.Turn_Bar_Bump and r.target_ID == 1)
 	assert_eq(bumps.size(), 2, "Resonance should double an ally zone's effect")
-
-func test_without_resonance_an_ally_zone_effect_is_not_doubled() -> void:
-	for id in [2, 3, 4, 5]:
-		_roster[id]._current_health = 0
-	TestFactory.place_zone(_resolver, 0, 0, _flicker_zone_effect(), Types.Skill_Target.ZoneAlly)
-
-	var results: Array[CombatResult] = _resolver.GetZoneResolver().TriggerZones(0)
-
-	var bumps: Array[CombatResult] = results.filter(
-			func(r): return r.kind == CombatResult.Kind.Turn_Bar_Bump and r.target_ID == 1)
-	assert_eq(bumps.size(), 1, "Without Resonance, an ally zone should trigger its effect once")

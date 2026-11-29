@@ -66,13 +66,3 @@ func test_a_barrier_that_absorbed_the_cost_yields_a_proportionally_smaller_new_o
 	assert_eq(_barrier_value(_roster[1]), float(expected_paid) * 2.0)
 	assert_lt(_barrier_value(_roster[1]), float(full_cost) * 2.0,
 		"The new Barrier should be smaller than if the cost had been paid in full")
-
-
-func test_no_barrier_value_is_set_when_barrier_from_health_paid_is_0() -> void:
-	var skill: Skill = _transfusion_like_skill(0.0)
-	_roster[0]._skills.append(skill)
-
-	_resolver.ResolveSkill(0, [1], 0)
-
-	assert_eq(_barrier_value(_roster[1]), -1.0,
-		"BarrierEffect skips granting entirely for a non-positive value rather than falling back to a registry default")

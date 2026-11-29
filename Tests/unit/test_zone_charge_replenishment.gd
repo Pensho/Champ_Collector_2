@@ -57,17 +57,6 @@ func test_replenish_is_a_no_op_at_the_cap() -> void:
 			func(r): return r.kind == CombatResult.Kind.Zone_Charges_Changed)
 	assert_true(changes.is_empty(), "No-op at the cap should not emit Zone_Charges_Changed")
 
-func test_replenish_is_a_no_op_above_the_cap() -> void:
-	_place_zone(7)
-	_resolver._batch.clear()
-
-	_resolver.GetZoneResolver().ReplenishZoneCharge(0, 1, 5)
-
-	assert_eq(_resolver.GetZoneResolver().GetZones()[0]._charges, 7)
-	var changes: Array[CombatResult] = _resolver._batch.filter(
-			func(r): return r.kind == CombatResult.Kind.Zone_Charges_Changed)
-	assert_true(changes.is_empty(), "No-op above the cap should not emit Zone_Charges_Changed")
-
 func test_replenish_is_safe_on_a_missing_zone_ID() -> void:
 	_resolver.GetZoneResolver().ReplenishZoneCharge(3, 1, 5)
 

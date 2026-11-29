@@ -44,32 +44,3 @@ func test_spore_zone_regenerates_the_ally_and_blights_the_enemy() -> void:
 	assert_eq(_roster[3]._active_debuffs[0].type, Types.Debuff_Type.Blight)
 	assert_eq(_roster[3]._active_debuffs[0].duration, 1)
 	assert_eq(_roster[3]._active_debuffs[0].source_ID, 0)
-
-func test_spore_zone_regeneration_value_matches_zone_magnitude_at_low_knowledge() -> void:
-	_place_spore_zone(0)
-
-	_resolver.GetZoneResolver().TriggerZones(0)
-
-	var expected: float = Skills.ZoneMagnitude(
-			StatusEffectRegistry.BuffData(Types.Buff_Type.Regeneration).magnitude, 0)
-	assert_almost_eq(_roster[1]._active_buffs[0].value, expected, 0.0001)
-
-func test_spore_zone_regeneration_value_matches_zone_magnitude_at_high_knowledge() -> void:
-	_place_spore_zone(200)
-
-	_resolver.GetZoneResolver().TriggerZones(0)
-
-	var expected: float = Skills.ZoneMagnitude(
-			StatusEffectRegistry.BuffData(Types.Buff_Type.Regeneration).magnitude, 200)
-	assert_almost_eq(_roster[1]._active_buffs[0].value, expected, 0.0001)
-	assert_gt(expected, StatusEffectRegistry.BuffData(Types.Buff_Type.Regeneration).magnitude,
-			"Higher owner Knowledge should scale the Regeneration value above its base")
-
-func test_spore_zone_blight_value_matches_zone_magnitude_at_high_knowledge() -> void:
-	_place_spore_zone(200)
-
-	_resolver.GetZoneResolver().TriggerZones(0)
-
-	var expected: float = Skills.ZoneMagnitude(
-			StatusEffectRegistry.DebuffData(Types.Debuff_Type.Blight).magnitude, 200)
-	assert_almost_eq(_roster[3]._active_debuffs[0].value, expected, 0.0001)

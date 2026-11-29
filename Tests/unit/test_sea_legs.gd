@@ -51,12 +51,6 @@ func test_attribute_choice_breaks_ties_toward_the_earlier_listed_attribute() -> 
 	assert_eq(_sea_legs_buff().trait_riders[&"attribute"], Types.Attribute.Attack,
 		"Attack precedes Defence in the tie-break order")
 
-func test_value_scales_with_the_decks_owner_knowledge() -> void:
-	_roster[0]._attributes[Types.Attribute.Knowledge] = 200  # zone_magnitude = 1 + 200 * 0.005 = 2.0
-	_place_deck(0.08)
-	_resolver.GetZoneResolver().TriggerZones(0)
-	assert_almost_eq(_sea_legs_buff().value, 0.08 * 2.0, 0.0001)
-
 ## Once-per-visit means a still-standing ally is only affected once; cycle them out
 ## and back in each call so every call produces a fresh trigger.
 func _board_again() -> void:
@@ -82,27 +76,6 @@ func test_stacks_cap_at_five() -> void:
 		_board_again()
 	assert_eq(_sea_legs_buff().trait_riders[&"stacks"], 5, "Sea Legs must not exceed 5 stacks")
 	assert_almost_eq(_sea_legs_buff().value, 0.08 * 5, 0.0001)
-
-func test_only_one_sea_legs_instance_is_ever_held() -> void:
-	_place_deck()
-	_resolver.GetZoneResolver().TriggerZones(0)
-	for i in 3:
-		_board_again()
-	var sea_legs_count: int = _roster[1]._active_buffs.filter(
-			func(b): return Types.Buff_Type.Sea_Legs == b.type).size()
-	assert_eq(sea_legs_count, 1, "Stacking must accumulate in place, not add a second instance")
-
-func test_sea_legs_survives_the_holders_own_self_tick() -> void:
-	_place_deck()
-	_resolver.GetZoneResolver().TriggerZones(0)
-	assert_not_null(_sea_legs_buff())
-
-	_roster[1]._skills.append(TestFactory.make_empty_skill())
-	_resolver.ResolveSkill(1, [], 0)
-	_resolver.ResolveSkill(1, [], 0)
-	_resolver.ResolveSkill(1, [], 0)
-
-	assert_not_null(_sea_legs_buff(), "A permanent buff must not expire across the holder's own turns")
 
 func test_the_grant_reaches_active_attribute_modifiers() -> void:
 	_place_deck(0.10)

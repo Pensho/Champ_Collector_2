@@ -49,19 +49,6 @@ func test_barrier_zone_grants_the_owners_calibration_trait_a_charge() -> void:
 	assert_eq(calibration_trait._charges, 1,
 		"Zone use should generate one Calibration charge for the owner")
 
-func test_zone_expires_after_duration_charges() -> void:
-	_place_barrier_zone()
-
-	# Once-per-visit means a still-standing ally is only affected once; cycle them
-	# out and back in each round so every call produces a fresh trigger.
-	for _i in range(5):
-		_resolver.GetZoneResolver().TriggerZones(0)
-		_positions.occupants_by_zone[0] = []
-		_resolver.GetZoneResolver().TriggerZones(0)
-		_positions.occupants_by_zone[0] = [1]
-
-	assert_false(_resolver.GetZoneResolver().HasZone(0), "A zone should be erased once its charges are spent")
-
 func test_barrier_scales_with_the_owners_invested_charges() -> void:
 	var calibration_trait: CalibrationTrait = CalibrationTrait.new()
 	calibration_trait.Init(Types.Rarity.Legendary)

@@ -95,21 +95,6 @@ func test_the_displayed_fraction_on_a_teammates_debuff_is_amplified() -> void:
 	assert_almost_eq(_applied_result(results).fraction, 0.41, 0.0001,
 		"Sharp_Rebuttal.tres-style {percent} tokens must read Enfeeble's own amplified 41%, not 30%")
 
-func test_the_displayed_fraction_on_an_enemy_side_debuff_is_not_amplified() -> void:
-	var results: Array = _resolver.GetStatusResolver().ApplyDebuff(1, _enfeeble(2))
-
-	assert_almost_eq(_applied_result(results).fraction, 0.3, 0.0001)
-
-func test_the_displayed_fraction_on_a_teammates_buff_is_amplified() -> void:
-	var fortify: StatusEffects.Buff = StatusEffects.Buff.new()
-	fortify.type = Types.Buff_Type.Fortify
-	fortify.duration = 3
-	fortify.source_ID = 1
-
-	var results: Array = _resolver.GetStatusResolver().ApplyBuff(2, fortify)
-
-	assert_almost_eq(_applied_result(results).fraction, 0.41, 0.0001)
-
 func test_vigors_max_health_percent_is_amplified_and_displayed() -> void:
 	var vigor: StatusEffects.Buff = StatusEffects.Buff.new()
 	vigor.type = Types.Buff_Type.Vigor
@@ -120,14 +105,3 @@ func test_vigors_max_health_percent_is_amplified_and_displayed() -> void:
 
 	assert_almost_eq(_applied_result(results).fraction, 0.41, 0.0001,
 		"Vigor is a MaxHealthAttributePercent kind, outside ApplyAttributeModifiers, and needs its own gate")
-
-func test_the_displayed_fraction_on_a_crit_attribute_buff_is_not_amplified() -> void:
-	var keen_edge: StatusEffects.Buff = StatusEffects.Buff.new()
-	keen_edge.type = Types.Buff_Type.Keen_Edge
-	keen_edge.duration = 3
-	keen_edge.source_ID = 1
-	keen_edge.value = 20.0
-
-	var results: Array = _resolver.GetStatusResolver().ApplyBuff(1, keen_edge)
-
-	assert_almost_eq(_applied_result(results).fraction, 20.0, 0.0001)

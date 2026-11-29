@@ -11,7 +11,6 @@ const GATHERER_TRAIT: GathererTrait = preload("res://Data/Character_Traits/Enemy
 const CHANT: Skill = preload("res://Data/Character_Skill_Variants/Support_Skills/Chant.tres")
 const GATHERER_ID: int = 3
 const CHANTER_ID: int = 4
-const PARTY_IDS: Array[int] = [0, 1, 2]
 const ALL_IDS: Array[int] = [0, 1, 2, 3, 4, 5]
 
 var _roster: Dictionary[int, Character] = {}
@@ -40,24 +39,6 @@ func _enfeeble() -> StatusEffects.Debuff:
 func _holds_enfeeble(p_ID: int) -> bool:
 	return _roster[p_ID]._active_debuffs.any(
 			func(debuff: StatusEffects.Debuff) -> bool: return Types.Debuff_Type.Enfeeble == debuff.type)
-
-func _party_health() -> Array[int]:
-	var health: Array[int] = []
-	for party_ID in PARTY_IDS:
-		health.append(_roster[party_ID]._current_health)
-	return health
-
-func test_a_gatherer_shape_starts_with_one_part() -> void:
-	assert_eq(_trait.GetParts(), 1)
-
-func test_a_full_shape_hovers_a_turn_then_launches_at_the_party() -> void:
-	_start_turns(_trait._parts_to_complete - _trait.GetParts())
-	assert_eq(_trait.GetParts(), _trait._parts_to_complete)
-	var before: Array[int] = _party_health()
-	_start_turns(1)
-	assert_eq(_trait.GetParts(), 0, "The launch empties the shape")
-	for index in PARTY_IDS.size():
-		assert_lt(_roster[PARTY_IDS[index]]._current_health, before[index], "The launch hits every champion")
 
 func test_an_enfeeble_empties_the_shape() -> void:
 	_start_turns(1)

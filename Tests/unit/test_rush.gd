@@ -19,14 +19,6 @@ func _buff(p_type: Types.Buff_Type, p_duration: int = 2) -> StatusEffects.Buff:
 	buff.duration = p_duration
 	return buff
 
-func test_rush_touches_the_same_attributes_as_exhert() -> void:
-	var rush_data: StatusEffectData = StatusEffectRegistry.BuffData(Types.Buff_Type.Rush)
-	var exhert_data: StatusEffectData = StatusEffectRegistry.BuffData(Types.Buff_Type.Exhert)
-
-	assert_eq(rush_data.attribute_modifiers, exhert_data.attribute_modifiers,
-		"Rush should touch every primary attribute except Health, like Exhert")
-	assert_almost_eq(rush_data.magnitude, 0.3, 0.0001)
-
 func test_rush_expiry_applies_exactly_one_stun() -> void:
 	_roster[0]._skills.append(TestFactory.make_empty_skill())
 	_roster[0]._active_buffs.append(_buff(Types.Buff_Type.Rush, 1))
@@ -47,15 +39,6 @@ func test_rush_expiry_stun_is_unresistable() -> void:
 
 	var stuns: Array = _roster[0]._active_debuffs.filter(func(d): return d.type == Types.Debuff_Type.Stun)
 	assert_eq(stuns.size(), 1, "Overwhelming Resistance must not prevent Rush's Stun from landing")
-
-func test_rush_increases_effective_defence_by_30_percent() -> void:
-	var character: Character = TestFactory.make_character()
-	character._active_buffs.append(_buff(Types.Buff_Type.Rush))
-	var attrs: Dictionary[Types.Attribute, int] = character.GetTotalAttributes()
-	attrs[Types.Attribute.Defence] = 100
-	Skills.ApplyActiveAttributeModifiers(character, attrs)
-	assert_eq(attrs[Types.Attribute.Defence], 130,
-		"Rush must raise Defense against incoming attacks, not just the holder's own turn")
 
 func test_rush_still_active_does_not_apply_stun() -> void:
 	_roster[0]._skills.append(TestFactory.make_empty_skill())

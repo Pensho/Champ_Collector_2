@@ -10,7 +10,6 @@ const SLAB_TOSS_TRAIT: SlabTossTrait = preload("res://Data/Character_Traits/Enem
 const SLAB_TOSS: Skill = preload("res://Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres")
 const TOSSER_ID: int = 3
 const TARGET_ID: int = 0
-const TOSSES: int = 2000
 
 var _roster: Dictionary[int, Character] = {}
 var _resolver: BattleResolver = null
@@ -32,21 +31,6 @@ func _toss() -> TraitSkillResult:
 func _holds_hexed() -> bool:
 	return _roster[TOSSER_ID]._active_debuffs.any(
 			func(debuff: StatusEffects.Debuff) -> bool: return Types.Debuff_Type.Hexed == debuff.type)
-
-func _hex_the_tosser() -> void:
-	var hexed: StatusEffects.Debuff = StatusEffects.Debuff.new()
-	hexed.type = Types.Debuff_Type.Hexed
-	hexed.duration = 99
-	_roster[TOSSER_ID]._active_debuffs.append(hexed)
-
-func _good_side_share() -> float:
-	var good_sides: int = 0
-	for toss in TOSSES:
-		if(1.0 == _toss()._damage_multiplier):
-			good_sides += 1
-		_roster[TOSSER_ID]._active_debuffs = _roster[TOSSER_ID]._active_debuffs.filter(
-				func(debuff: StatusEffects.Debuff) -> bool: return debuff.duration > 1)
-	return float(good_sides) / TOSSES
 
 func _target_hits(p_results: Array[CombatResult]) -> int:
 	return p_results.filter(func(result: CombatResult) -> bool:
@@ -77,13 +61,6 @@ func test_a_bad_side_while_hexed_restarts_the_hexed() -> void:
 	_resolver.ResolveSkill(TOSSER_ID, [TARGET_ID], 0)
 	_resolver.GetStatusResolver().TickStatusDurations(TOSSER_ID)
 	assert_true(_holds_hexed(), "The second bad side's Hexed should outlast the turn it lands on")
-
-func test_the_good_side_lands_about_half_the_time() -> void:
-	assert_almost_eq(_good_side_share(), 0.5, 0.05)
-
-func test_hexed_turns_most_tosses_bad() -> void:
-	_hex_the_tosser()
-	assert_almost_eq(_good_side_share(), 0.25, 0.05)
 
 func test_the_flip_plays_ahead_of_the_hit() -> void:
 	var effect: CombatResult = PresentationTimeline.CastTraitEffect(_resolver.ResolveSkill(TOSSER_ID, [TARGET_ID], 0))

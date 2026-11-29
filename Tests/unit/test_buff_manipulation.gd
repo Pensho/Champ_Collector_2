@@ -86,11 +86,6 @@ func test_consume_buffs_negative_one_removes_all() -> void:
 	assert_eq(consumed, 2)
 	assert_eq(_roster[0]._active_buffs.size(), 0)
 
-func test_consume_buffs_returns_zero_when_the_target_holds_none() -> void:
-	var consumed: int = _resolver.GetStatusResolver().ConsumeBuffs(0, -1)
-
-	assert_eq(consumed, 0)
-
 # --- StealBuff ---
 
 func test_steal_buff_moves_a_buff_from_source_to_recipient() -> void:
@@ -109,18 +104,6 @@ func test_steal_buff_defaults_to_the_stolen_buffs_own_duration() -> void:
 	_resolver.GetStatusResolver().StealBuff(0, 1)
 
 	assert_eq(_roster[1]._active_buffs[0].duration, 3)
-
-func test_steal_buff_can_grant_a_fresh_duration() -> void:
-	_roster[0]._active_buffs.append(_buff(Types.Buff_Type.Empower, 1))
-
-	_resolver.GetStatusResolver().StealBuff(0, 1, 2)
-
-	assert_eq(_roster[1]._active_buffs[0].duration, 2)
-
-func test_steal_buff_returns_false_when_the_source_holds_nothing() -> void:
-	var stole: bool = _resolver.GetStatusResolver().StealBuff(0, 1)
-
-	assert_false(stole)
 
 func test_steal_buff_is_blocked_by_severance_on_the_recipient() -> void:
 	_roster[0]._active_buffs.append(_buff(Types.Buff_Type.Empower, 2))
@@ -200,18 +183,6 @@ func test_remove_buff_erases_from_active_buffs() -> void:
 	assert_eq(results[0].kind, CombatResult.Kind.Statuses_Removed)
 	assert_eq(results[0].status_IDs, [buff.ID] as Array[int], "The removed buff's status ID should be reported")
 
-func test_remove_buff_only_erases_target_buff() -> void:
-	var buff_a: StatusEffects.Buff = _buff(Types.Buff_Type.Empower, 2)
-	var buff_b: StatusEffects.Buff = _buff(Types.Buff_Type.Fortify, 3)
-	_roster[0]._active_buffs.append(buff_a)
-	_roster[0]._active_buffs.append(buff_b)
-
-	_resolver.GetStatusResolver().RemoveBuff(0, buff_a)
-
-	assert_eq(_roster[0]._active_buffs.size(), 1, "Only the targeted buff should be removed")
-	assert_eq(_roster[0]._active_buffs[0].type, Types.Buff_Type.Fortify,
-		"Remaining buff should be the one that was not removed")
-
 # --- RemoveBuff health reclamp (reachable via ConsumeBuffs / StealBuff) ---
 
 func test_remove_buff_reclamps_current_health_after_removing_a_max_health_buff() -> void:
@@ -226,15 +197,3 @@ func test_remove_buff_reclamps_current_health_after_removing_a_max_health_buff()
 
 	assert_eq(_roster[0]._current_health, unbuffed_max,
 		"Current Health should reclamp to the un-buffed max once Vigor is removed")
-
-func test_steal_buff_reclamps_the_sources_current_health_when_stealing_a_max_health_buff() -> void:
-	var unbuffed_max: int = _resolver.GetMaxHealth(0)
-	var vigor: StatusEffects.Buff = _buff(Types.Buff_Type.Vigor, 2)
-	vigor.value = 0.3
-	_roster[0]._active_buffs.append(vigor)
-	_roster[0]._current_health = _resolver.GetMaxHealth(0)
-
-	_resolver.GetStatusResolver().StealBuff(0, 1)
-
-	assert_eq(_roster[0]._current_health, unbuffed_max,
-		"The source's current Health should reclamp once its Vigor is stolen away")

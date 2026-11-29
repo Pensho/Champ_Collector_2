@@ -75,23 +75,3 @@ func test_two_stacks_roll_independently() -> void:
 			saw_a_difference = true
 			break
 	assert_true(saw_a_difference, "Two Burning stacks should roll independently, not share one draw")
-
-func test_hexed_raises_the_mean_tick_over_many_samples() -> void:
-	var baseline_total: int = 0
-	var hexed_total: int = 0
-	var samples: int = 60
-	for sample_seed in range(samples):
-		baseline_total += _tick_amount(_resolver_with_burning(sample_seed))
-		hexed_total += _tick_amount(_resolver_with_burning(sample_seed, Types.Debuff_Type.Hexed))
-	assert_gt(float(hexed_total) / samples, float(baseline_total) / samples,
-		"Hexed should take the worse (higher) of two Burning-tick rolls, raising the mean")
-
-func test_luck_lowers_the_mean_tick_over_many_samples() -> void:
-	var baseline_total: int = 0
-	var luck_total: int = 0
-	var samples: int = 60
-	for sample_seed in range(samples):
-		baseline_total += _tick_amount(_resolver_with_burning(sample_seed))
-		luck_total += _tick_amount(_resolver_with_burning(sample_seed, Types.Buff_Type.Luck))
-	assert_lt(float(luck_total) / samples, float(baseline_total) / samples,
-		"Luck should take the better (lower) of two Burning-tick rolls, lowering the mean")

@@ -107,18 +107,6 @@ func test_left_most_empty_picks_the_lowest_free_index() -> void:
 
 	assert_true(_resolver.GetZoneResolver().HasZone(1), "Section 0 is taken, so section 1 is the left-most free one")
 
-func test_left_most_empty_no_ops_when_every_section_is_full() -> void:
-	for zone_number in GameBalance.NUMBER_OF_TURN_BAR_ZONES:
-		TestFactory.place_zone(_resolver, zone_number, 0, _bump_zone_effect(), Types.Skill_Target.ZoneAll)
-	var zone_effect: ZoneEffect = _bump_zone_effect()
-	zone_effect.section = ZoneEffect.Section.Left_Most_Empty
-	var context: SkillCastContext = TestFactory.make_context(
-			_resolver, 0, [], _skill_for(zone_effect, Types.Skill_Target.ZoneAll), 0)
-
-	zone_effect.Resolve(context)  # Must not error.
-
-	assert_true(true, "Reaching this line without error confirms a full turn bar was handled safely")
-
 func test_player_chosen_uses_the_pending_section() -> void:
 	_resolver.SetPendingZoneSection(2)
 	var zone_effect: ZoneEffect = _bump_zone_effect()

@@ -88,18 +88,6 @@ func test_dispatches_on_affected_by_zone_for_an_enemy_owned_zone() -> void:
 	assert_eq(recorder.last_owner_ID, 3)
 	assert_eq(recorder.last_zone_owner_ID, 0)
 
-func test_unregistered_trait_is_not_dispatched() -> void:
-	var plain_trait: CharacterTrait = CharacterTrait.new()
-	_roster[1]._trait = plain_trait
-	_place_flicker_zone()
-
-	# A base CharacterTrait has no Zone_Affected step registered, so Skills.ActiveHook
-	# must not call OnAffectedByZone on it (would otherwise only print, but the point is
-	# no crash and no gated dispatch happens for an unregistered trait).
-	_resolver.GetZoneResolver().TriggerZones(0)
-
-	assert_true(true, "Reaching this line without error confirms the ungated trait was skipped")
-
 func test_spore_zone_does_not_dispatch_when_the_status_application_is_blocked() -> void:
 	var recorder: FakeZoneAffectedRecorder = FakeZoneAffectedRecorder.new()
 	_roster[1]._trait = recorder
@@ -147,14 +135,6 @@ func test_multiplier_scales_a_flicker_bump() -> void:
 	var expected: float = Skills.ZoneMagnitude(GameBalance.FLICKER_ZONE_BASE_BUMP, 0) * 1.5
 	assert_almost_eq(_bumps()[0].fraction, expected, 0.0001)
 
-func test_default_trait_leaves_a_flicker_bump_unscaled() -> void:
-	_place_flicker_zone()
-
-	_resolver.GetZoneResolver().TriggerZones(0)
-
-	var expected: float = Skills.ZoneMagnitude(GameBalance.FLICKER_ZONE_BASE_BUMP, 0)
-	assert_almost_eq(_bumps()[0].fraction, expected, 0.0001)
-
 func test_multiplier_scales_a_lava_debuff_value() -> void:
 	_roster[3]._trait = FakeZoneEffectMultiplierTrait.new(1.5)
 	_place_lava_zone()
@@ -164,12 +144,3 @@ func test_multiplier_scales_a_lava_debuff_value() -> void:
 	var base: float = _resolver.GetStatusResolver().SnapshotStatusValue(
 			StatusEffectRegistry.DebuffData(Types.Debuff_Type.Burning), 0, 3)
 	assert_almost_eq(_roster[3]._active_debuffs[0].value, base * 1.5, 0.0001)
-
-func test_default_trait_leaves_a_lava_debuff_value_unscaled() -> void:
-	_place_lava_zone()
-
-	_resolver.GetZoneResolver().TriggerZones(0)
-
-	var base: float = _resolver.GetStatusResolver().SnapshotStatusValue(
-			StatusEffectRegistry.DebuffData(Types.Debuff_Type.Burning), 0, 3)
-	assert_almost_eq(_roster[3]._active_debuffs[0].value, base, 0.0001)

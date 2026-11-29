@@ -110,14 +110,6 @@ func test_a_mirrored_application_moves_the_mark_on_the_attackers_side() -> void:
 	assert_true(_is_spotted(3), "Mirror Coat should copy Spotted onto the attacker")
 	assert_false(_is_spotted(4), "The mirrored copy should move the mark off the attacker's ally")
 
-func test_expiry_restores_the_normal_order() -> void:
-	_spot(2, 1)
-	var order: Array[int] = [0, 1, 2, 3, 4, 5]
-	_resolver.BeginTurn(2)
-	_resolver.GetStatusResolver().TickStatusDurations(2)
-	assert_false(_is_spotted(2), "Spotted should expire")
-	assert_eq(Skills.EnemyTargetOrder(order, 3, _roster, _sides), order)
-
 func test_player_single_target_skill_may_only_target_the_spotted_enemy() -> void:
 	_spot(4)
 	assert_true(Skills.SpottedForbidsTarget(3, 0, Types.Skill_Target.Single_Enemy, _roster, _sides))

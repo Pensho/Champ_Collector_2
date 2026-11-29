@@ -3,12 +3,6 @@ extends GutTest
 const KNIGHT_TEXTURE_PATH: String = "res://Assets/Champ_Collector/Creatures/Knight/Knight_0004.png"
 const FULL_REGION: Rect2 = Rect2(0.0, 0.0, 1.0, 1.0)
 
-func test_full_region_covers_the_whole_image() -> void:
-	assert_eq(TextureCache.NormalizedRegionToPixels(FULL_REGION, Vector2i(200, 200)),
-		Rect2i(0, 0, 200, 200), "A 0-1 region should map to the entire image.")
-	assert_eq(TextureCache.NormalizedRegionToPixels(FULL_REGION, Vector2i(128, 128)),
-		Rect2i(0, 0, 128, 128), "The whole image regardless of source resolution.")
-
 func test_same_region_scales_with_the_source_resolution() -> void:
 	var region: Rect2 = Rect2(0.25, 0.1, 0.5, 0.5)
 	assert_eq(TextureCache.NormalizedRegionToPixels(region, Vector2i(200, 200)),

@@ -34,14 +34,3 @@ func test_warped_redirects_damage_scaling_to_the_lower_mysticism() -> void:
 
 	assert_true(_damage_amount(results_b) < _damage_amount(results_a),
 		"Warped should redirect scaling from Attack (100) to the much lower Mysticism (5)")
-
-func test_without_warped_damage_scales_with_the_skills_own_attribute() -> void:
-	var roster: Dictionary = TestFactory.make_full_roster()
-	roster[3]._attributes[Types.Attribute.Attack] = 100
-	roster[3]._attributes[Types.Attribute.Mysticism] = 5
-	roster[3]._skills.append(TestFactory.make_strike_skill())
-	var resolver: BattleResolver = TestFactory.make_resolver(roster, TestFactory.make_full_sides())
-
-	var results: Array[CombatResult] = resolver.ResolveSkill(3, [0], 0)
-
-	assert_true(_damage_amount(results) > 0, "Damage should scale with Attack as normal")

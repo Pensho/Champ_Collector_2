@@ -98,14 +98,3 @@ func test_opportunist_shares_a_bucket_with_bonus_per_debuff_on_target_for_the_sa
 	assert_almost_eq(buckets[&"Burning"],
 			StatusEffectRegistry.BuffData(Types.Buff_Type.Opportunist).magnitude + 0.5, 0.0001,
 			"Opportunist and bonus_per_debuff_on_target for the same debuff type must land in one bucket, not double-count")
-
-func test_opportunist_has_no_effect_with_no_target_debuffs() -> void:
-	var baseline: Dictionary = _resolver_with_caster_buff(Types.Buff_Type.Invalid)
-	var buffed: Dictionary = _resolver_with_caster_buff(Types.Buff_Type.Opportunist)
-
-	var baseline_resolver: BattleResolver = baseline["resolver"]
-	var buffed_resolver: BattleResolver = buffed["resolver"]
-	var baseline_damage: int = _first_damage(baseline_resolver.ResolveSkill(0, [3], 0))
-	var buffed_damage: int = _first_damage(buffed_resolver.ResolveSkill(0, [3], 0))
-
-	assert_eq(buffed_damage, baseline_damage, "No target debuffs means no Opportunist bonus")

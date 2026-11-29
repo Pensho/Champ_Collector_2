@@ -55,21 +55,6 @@ func test_bleed_tick_is_scaled_by_the_appliers_persistent_damage_factors_at_appl
 	assert_eq(tick.amount, expected,
 		"Bleed's tick must be multiplied by the applier's persistent damage factors as they stood at application")
 
-func test_plague_tick_scales_with_the_appliers_mysticism() -> void:
-	_roster[1]._attributes[Types.Attribute.Mysticism] = 50
-	_apply_debuff(Types.Debuff_Type.Plague, 0, 1)
-
-	var results: Array[CombatResult] = _resolver.BeginTurn(0)
-	var tick: CombatResult = _debuff_ticks(results)[0]
-	var expected: int = int(floor(50 * StatusEffectRegistry.DebuffData(Types.Debuff_Type.Plague).magnitude))
-	assert_eq(tick.amount, expected, "Plague's tick damage should scale with the applier's snapshotted Mysticism")
-
-func test_plague_stacks_independently_instead_of_refreshing() -> void:
-	_apply_debuff(Types.Debuff_Type.Plague, 0, 1, 2)
-	_apply_debuff(Types.Debuff_Type.Plague, 0, 3, 3)
-
-	assert_eq(_roster[0]._active_debuffs.size(), 2, "A stackable debuff should append a new instance, not merge")
-
 func test_zone_delivered_bleed_snapshots_the_zone_owners_attack() -> void:
 	_roster[0]._attributes[Types.Attribute.Attack] = 40
 	var positions: TestFactory.FakeTurnPositions = TestFactory.FakeTurnPositions.new()

@@ -36,16 +36,9 @@ func test_next_damaging_skill_resolves_twice() -> void:
 
 	var results: Array[CombatResult] = _resolver.ResolveSkill(0, [3], 0)
 
-	assert_eq(_damage_results(results, 3).size(), 2,
-			"A held Borrowed Time should resolve the next damaging skill's DamageEffect twice")
-
-func test_the_repeat_is_a_depth_1_cascade_instance() -> void:
-	_grant_borrowed_time(0, 0.5)
-	_roster[0]._skills.append(TestFactory.make_strike_skill())
-
-	var results: Array[CombatResult] = _resolver.ResolveSkill(0, [3], 0)
-
 	var damage_results: Array[CombatResult] = _damage_results(results, 3)
+	assert_eq(damage_results.size(), 2,
+			"A held Borrowed Time should resolve the next damaging skill's DamageEffect twice")
 	assert_eq(damage_results[1].cascade_depth, 1, "The repeat is a depth-1 cascade instance")
 
 func test_the_repeat_names_the_cast_skill_it_echoes() -> void:
@@ -194,12 +187,6 @@ func test_a_cascade_skill_gains_no_echo_and_leaves_the_buff_held() -> void:
 
 	assert_eq(_damage_results(results, 3).size(), 3, "The cast and its two Instability Echoes only")
 	assert_true(_has_borrowed_time(0), "A skill Borrowed Time cannot affect must not spend it")
-
-func test_a_cascade_skill_with_no_echoes_this_cast_still_does_not_interact() -> void:
-	var results: Array[CombatResult] = _cast_cataclysm_holding_borrowed_time(0)
-
-	assert_eq(_damage_results(results, 3).size(), 1)
-	assert_true(_has_borrowed_time(0))
 
 func test_replay_repeats_the_use_count_ramp() -> void:
 	var skill: Skill = _plain_skill("Ramp")

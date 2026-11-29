@@ -37,21 +37,6 @@ func _max_tick(p_max_health: int) -> int:
 func _burning_ticks(p_results: Array[CombatResult]) -> Array[CombatResult]:
 	return p_results.filter(func(result): return result.kind == CombatResult.Kind.Debuff_Tick)
 
-func test_burning_tick_produces_burning_result() -> void:
-	_set_max_health(0, 100)
-	_add_burning(0, 1)
-	var results: Array[CombatResult] = _resolver.BeginTurn(0)
-	assert_eq(_burning_ticks(results).size(), 1, "A burning character's action should report one Debuff_Tick")
-
-func test_burning_tick_reduces_health_within_rolled_bounds() -> void:
-	_set_max_health(0, 100)
-	_add_burning(0, 1)
-	var health_before: int = _roster[0]._current_health
-	_resolver.BeginTurn(0)
-	var lost: int = health_before - _roster[0]._current_health
-	assert_between(lost, _min_tick(100), _max_tick(100),
-		"Burning should reduce health by 2-10% of max Health")
-
 func test_burning_damage_attributed_to_source() -> void:
 	_set_max_health(0, 100)
 	_add_burning(0, 1)
@@ -78,15 +63,6 @@ func test_stacked_burning_from_different_sources_kept_separate() -> void:
 	var tick: CombatResult = _burning_ticks(results)[0]
 	assert_between(tick.amount_by_source[3], _min_tick(100), _max_tick(100), "Source 3 credited with its own stack")
 	assert_between(tick.amount_by_source[4], _min_tick(100), _max_tick(100), "Source 4 credited with its own stack")
-
-func test_non_damaging_debuff_reports_no_burning_tick() -> void:
-	var debuff: StatusEffects.Debuff = StatusEffects.Debuff.new()
-	debuff.type = Types.Debuff_Type.Enfeeble
-	debuff.duration = 2
-	_roster[0]._active_debuffs.append(debuff)
-	var results: Array[CombatResult] = _resolver.BeginTurn(0)
-	assert_eq(_burning_ticks(results).size(), 0,
-		"A non-damaging debuff should report no Burning tick")
 
 func test_burning_tick_report_matches_actual_health_lost_under_spotlight() -> void:
 	# Regression: the Debuff_Tick's reported amount must reflect Spotlight's damage

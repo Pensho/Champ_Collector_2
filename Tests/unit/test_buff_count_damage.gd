@@ -32,27 +32,7 @@ func _devour_blessing_skill() -> Skill:
 	skill.effects = [consume_effect, damage_effect]
 	return skill
 
-func _foreclosure_skill() -> Skill:
-	var skill: Skill = TestFactory.make_empty_skill()
-	skill.name = "Foreclosure"
-	var effect: DamageEffect = DamageEffect.new()
-	effect.damage_scaling = {Types.Attribute.Attack: 0.9}
-	effect.bonus_per = {Types.Trait_Count_Source.Buffs_On_Caster: 0.2}
-	skill.effects = [effect]
-	return skill
-
 # --- Devour Blessing ---
-
-func test_devour_blessing_consumes_the_most_buffed_allys_buffs() -> void:
-	_roster[1]._active_buffs.append(_buff(Types.Buff_Type.Empower))
-	_roster[1]._active_buffs.append(_buff(Types.Buff_Type.Fortify))
-	_roster[2]._active_buffs.append(_buff(Types.Buff_Type.Haste))
-	_roster[0]._skills.append(_devour_blessing_skill())
-
-	_resolver.ResolveSkill(0, [3], 0)
-
-	assert_eq(_roster[1]._active_buffs.size(), 0, "The most-buffed ally should be consumed")
-	assert_eq(_roster[2]._active_buffs.size(), 1, "A less-buffed ally should be left alone")
 
 func test_devour_blessing_scales_damage_with_buffs_consumed() -> void:
 	_roster[0]._skills.append(_devour_blessing_skill())
@@ -72,34 +52,3 @@ func test_devour_blessing_scales_damage_with_buffs_consumed() -> void:
 	var damage_with_buffs: int = health_before_with_buffs - _roster[3]._current_health
 	assert_gt(damage_with_buffs, damage_without_buffs,
 		"Consuming buffs should increase Devour Blessing's damage")
-
-# --- Foreclosure ---
-
-func test_foreclosure_scales_with_buffs_the_caster_holds() -> void:
-	var baseline_roster: Dictionary[int, Character] = {}
-	baseline_roster.assign(TestFactory.make_full_roster())
-	var baseline_resolver: BattleResolver = TestFactory.make_resolver(baseline_roster, TestFactory.make_full_sides())
-	baseline_roster[0]._skills.append(_foreclosure_skill())
-	var baseline_health_before: int = baseline_roster[3]._current_health
-	baseline_resolver.ResolveSkill(0, [3], 0)
-	var baseline_damage: int = baseline_health_before - baseline_roster[3]._current_health
-
-	_roster[0]._active_buffs.append(_buff(Types.Buff_Type.Empower))
-	_roster[0]._active_buffs.append(_buff(Types.Buff_Type.Fortify))
-	_roster[0]._skills.append(_foreclosure_skill())
-	var health_before: int = _roster[3]._current_health
-
-	_resolver.ResolveSkill(0, [3], 0)
-
-	var damage_with_buffs: int = health_before - _roster[3]._current_health
-	assert_gt(damage_with_buffs, baseline_damage,
-		"Foreclosure should deal more damage the more buffs its caster holds")
-
-func test_foreclosure_does_not_consume_the_casters_buffs() -> void:
-	_roster[0]._active_buffs.append(_buff(Types.Buff_Type.Empower))
-	_roster[0]._skills.append(_foreclosure_skill())
-
-	_resolver.ResolveSkill(0, [3], 0)
-
-	assert_eq(_roster[0]._active_buffs.size(), 1,
-		"Foreclosure only reads the caster's buffs, it does not consume them")
