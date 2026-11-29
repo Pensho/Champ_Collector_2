@@ -53,6 +53,8 @@ Code plans:
   a shown gear slot, an Adventure abort button, the quest board, the Unique node, and
   design steps for the Hint node, new node types and Adventure modifiers. Access and
   ordering are left to a later progression plan.
+- `Plan_Test_Suite_Audit.md` — cuts or merges tests that restate code, test one use of a
+  shared mechanism, or only fail on intentional edits; reviewed in batches with user approval.
 
 Held (revise before scheduling):
 
