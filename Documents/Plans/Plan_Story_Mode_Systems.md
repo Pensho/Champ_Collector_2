@@ -9,9 +9,9 @@ presentation, hub reactivity, act gating, and story-flavored battle setup.
 
 Created 2026-07-12 from the story-mode systems brainstorm; nothing implemented.
 
-**Held as of 2026-09-06.** The game's scope is being cut, and what story mode
-needs from these systems is moving with it. Review this plan against the settled
-scope before scheduling any of it — the system list below predates those cuts.
+**Deprecated as of 2026-11-29.** The game has changed since this plan was last
+reviewed; its system list is out of date. Rewrite it against the current game
+before scheduling any of it.
 
 ## Boundary (confirmed)
 
@@ -85,14 +85,6 @@ elements — no story node type, no story gating inside adventure graphs.
 - Tests: setup application as pure logic — zones placed, offsets applied,
   effects present with correct durations at battle start.
 
-### 6. Guest champions (good-to-have, not necessary)
-
-- A story beat can add a temporary roster entry flagged as story-loaned: fielded
-  like a normal champion, excluded from permanent roster operations, removed at
-  its act boundary.
-- Rides on the completed team and roster abstraction (`CombatTeam`/`CombatSides`);
-  deferred until an act beat sheet actually fields a guest.
-
 ## Suggested order
 
 1. Story state handler — independent; everything else reads it.
@@ -100,8 +92,6 @@ elements — no story node type, no story gating inside adventure graphs.
 3. Scripted battle openings — coordinate ordering with the headless combat core.
 4. Flag-driven hub variants — as hubs land.
 5. Act gating — after the Area-unlock-currency question is resolved.
-6. Guest champions — after the team/roster abstraction, on demand from beat
-   sheets.
 
 ## Watch for
 

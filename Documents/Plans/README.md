@@ -53,14 +53,13 @@ Code plans:
   a shown gear slot, an Adventure abort button, the quest board, the Unique node, and
   design steps for the Hint node, new node types and Adventure modifiers. Access and
   ordering are left to a later progression plan.
+- `Plan_Tutorial_Adventure.md` — the new-save tutorial and the forced recruitment after it.
 
-Held (revise before scheduling):
+Deprecated (rewrite before scheduling):
 
 - `Plan_Story_Mode_Systems.md` — the systems that deliver story mode (story state
   handler, dialogue overlay, flag-driven hub variants, act gating, scripted battle
-  openings, guest champions). Held while the game's scope is being cut: what story
-  mode needs from these systems is moving, so the plan is reviewed against the
-  settled scope before it enters the order. Design counterpart: `Plan_Story_Mode.md`.
+  openings); out of date with the current game. Design counterpart: `Plan_Story_Mode.md`.
 
 ## Findings section
 
