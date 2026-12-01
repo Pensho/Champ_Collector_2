@@ -13,10 +13,8 @@ decided by a separate progression and story plan.
 - Mini-boss nodes appear in Adventures and guarantee a gear drop from one slot, which the
   pre-battle drop preview shows. They sit on forked depths where possible, so the player
   opts into them.
-- The quest board is a board of posted quests. A side quest is an encounter launched from
-  the board. Side quests post on a real-world timer every X minutes up to a cap of Y and
-  stay until completed. Main quests are exempt from the timer and the cap and point to an
-  objective elsewhere in the Act.
+- Quests attach to the next Adventure run in their Act; the rules are Concept Document
+  5.2 and the catalog is `Quest_Design.md`.
 - An Adventure has a top-left button that aborts the current run so a new one can start.
 
 ## Steps
@@ -41,19 +39,19 @@ touch no code. Code steps follow the design steps they depend on.
 4. **Done. Abort Adventure (code).** A top-left button in `Adventure.tscn` with a confirmation
    resets the run through `AdventureStateHandler.Reset()` and returns to the pre-adventure
    menu, refunding nothing. Test that the run state clears and difficulty progress stays.
-5. **Quest board (design).** Settle: side quest encounter kinds and how each sets its loot
-   budget; the values of X and Y; whether the board lives on the Region Map or in the hub;
-   how a posted main quest looks and what it can point to; whether bringing a character
-   type the player usually leaves out earns a larger loot budget, and if so how usage is
-   measured (it needs per-Role usage tracking).
+5. **Done. Quest board (design).** Concept Document 3.6.1, 5.1 and 5.2; parts and
+   catalog in `Quest_Design.md`.
 6. **Quest board (code).** A `QuestBoard` state object on the shop and Tally Board pattern:
-   real-time restock, `stock_changed` to autosave, save serialization. A static board scene
-   with a preallocated pool of quest rows; side quests launch their encounter from it,
-   replacing `_on_experience_quests_pressed`. Main quest entries are a kind outside the
-   timer and cap, exercised by one test entry. Test the timer, the cap, and the exemption.
-7. **Unique node (code).** The 3.9 Unique node type: the generator can place it and its
-   completion is recorded once. A main quest entry pointing to it completes with it. The
-   Mandatory tag and what each Unique node unlocks belong to the progression plan.
+   real-time restock up to the maximum, the challenge slot, active flags, `stock_changed`
+   to autosave, save serialization. A static board scene on the Region Map with a
+   preallocated pool of quest rows and an accept prompt, replacing
+   `_on_experience_quests_pressed`. Run start consumes active quests and claims their
+   nodes, filling `NodeData.modifier`; completion pays through the target battle's drops
+   and notifies. Swamp Battle is the end-to-end entry. Test restock and maximum, the
+   challenge slot replacement, consumption, stacking and the one-replacement-per-node rule.
+7. **Unique node (code).** The 3.9 Unique node type as the Retrieval quest's replacement
+   node: a quest can place it and its completion is recorded once, completing the quest.
+   What each Unique node unlocks belongs to the progression plan.
 8. **Hint node (design).** Keep, rework or cut it. Cutting it removes one of the boss
    hint's three channels (Encounter Design Document introduction), leaving the pre-battle
    tooltip and combat text.
@@ -61,23 +59,24 @@ touch no code. Code steps follow the design steps they depend on.
    or in combat, gives the player a real decision, interacts uniformly with every existing
    reader of node state, and is not a reskin of Rest Stop, Gamble or Escalate. Code steps
    are added once types are chosen.
-10. **Adventure modifiers (design).** A modifier applies across node types, changing node
+10. **Quest types (design).** A `/brainstorm` against the `Quest_Design.md` entry format,
+    including challenge quests. Code steps are added per new part.
+11. **Adventure modifiers (design).** A modifier applies across node types, changing node
     costs, encounter starting conditions, or node behavior, and is shown on the Adventure
-    screen. Settle: Adventure-wide or tied to biome zones (`AdventureBackgroundGenerator`
-    already assigns zones); how many are active at once against the kit readability budget;
-    how one shows on a node. Implementation fills the `NodeData.modifier` stub as a
-    follow-up code step.
+    screen. It draws on the quest modifier parts settled in step 10. Settle:
+    Adventure-wide or tied to biome zones (`AdventureBackgroundGenerator` already assigns
+    zones); how many are active at once against the kit readability budget.
 
 ## Watch for
 
 - No plan or step references in code comments, data comments or commit messages.
 - UI is static scenes with typed `@export` references; repeated rows use preallocated pools.
-- Tuning values (X, Y, loot budgets, mini-boss frequency) live in `.tres` files; exported
+- Tuning values (quest timer and maximum, quest rewards, mini-boss frequency) live in `.tres` files; exported
   script defaults stay neutral.
 - No unlock gating or story ordering; leave hooks for the progression plan.
 - Run the suite in both the default and `--mode playtest`.
 
 ## Documentation
 
-Concept Document 3.6, 3.9, 5.1, 5.2.1 and 5.4; Technical Design Document sections 4 and
-6.1.
+Concept Document 3.6, 3.9, 5.1, 5.2 and 5.4; `Quest_Design.md`; Technical Design
+Document sections 4 and 6.1.

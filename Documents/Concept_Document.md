@@ -1151,7 +1151,7 @@ The hub areas will be almost identical but for visual themes, minor differences 
 The biggest differences will come along the theme of the hub as it can be either neutral or run by one or more factions. This will affect the recruitment weighting of characters.
 
 #### 3.6.1. Region Map
-Reached from the hub. Leads to the Act's adventures (section 5.1) and to the Overworld (section 5.4).
+Reached from the hub. Leads to the Act's adventures (section 5.1), its quest board (section 5.2) and the Overworld (section 5.4).
 
 #### 3.6.2. The Armory
 Where players can manage their character roster, equip gear, and upgrade skills.
@@ -1372,7 +1372,7 @@ Centered there should be a difficulty option if the first one has been completed
 The player should be expected to click on either the left or right side to choose an adventure, then difficulty if available and lastly the start button. If an adventure is already in progress darken the difficulty option and do not allow edits, only to show which was the current difficulty.
 
 An adventures content is a series of connected nodes of various types where the player has to unlock following nodes by completing a currently available one. It will have branching paths of nodes, where completing a node on one path locks the other paths of that fork, and end in a boss battle to complete the Adventure at which point new difficulties will unlock and the player may start a new one.
-A failed encounter in Adventure will not affect the state of the Adventure and the state is persistent over sessions.
+A lost battle does not end the Adventure, but a quest can react to it (section 5.2). The Adventure's state persists over sessions.
 An Abort button in the top left of the adventure screen ends the run in progress, so a new one can be started. Nothing spent in the run is refunded.
 
 #### 5.1.1. Adventures
@@ -1425,13 +1425,18 @@ The Iron Revenant
 Music
 Undecided
 
-### 5.2. Shortform
-Intended to be singlular encounters with specific, targetable and grindable rewards.
+### 5.2. Quest Board
+Each Act has a quest board of posted quests. Clicking a posted quest asks the player to accept it. Accepted quests stay on the board, marked active, and any number can be active at once.
 
-#### 5.2.1. Quest Board
-Each Act has a quest board of posted quests.
-* **Side quests** are single encounters started from the board and rewarded from their loot budget (section 3.8). A new one is posted on a real-world timer up to a cap, and a posted one stays until completed.
-* **Main quests** sit outside the timer and cap, and point to an objective elsewhere in the Act.
+The next Adventure run started in an Act uses up every quest accepted there before it started, whichever of the Act's Adventures it is. A quest left incomplete in that run is lost. At run start each quest claims its target nodes and shows on them. Modifiers from several quests stack on one node; a node is replaced by at most one quest.
+
+A quest pays its reward the moment it completes, inside the run, with a "Quest complete" notification. A battle quest's reward changes that battle's drops (section 3.8), up to guaranteed gear or a reagent of a set rarity. A non-battle node pays when it resolves. Experience and Silver are the common rewards; gear, reagents and Supplies are rarer.
+
+* **Side quests** are posted on a real-world timer, up to a maximum on the board.
+* **The challenge quest** has its own slot, one at most. A completed Adventure posts a new one there, replacing the current one unless it is active. It sets a harsh restriction on the boss or on every battle of the run, for a much stronger reward such as high-rarity gear or a reagent.
+* **Main quests** sit outside the timer and maximum, and point to an objective in the Act: a battle replacing a node on the path to the boss, a Unique node to reach (section 3.9), or the boss itself. Only main quests unlock progression, which applies on completion.
+
+Quest parts and the quest catalog are in `Quest_Design.md`.
 
 ### 5.3. Encounter tiers
 
@@ -1468,7 +1473,7 @@ Each Act holds:
 Act
  ├─ Hub            — section 3.6
  ├─ Region Map     — section 3.6.1
- ├─ Quest board    — section 5.2.1
+ ├─ Quest board    — section 5.2
  ├─ Gear pool      — the sub-types obtainable in the Act (section 3.3.1)
  └─ Adventure ×2   — section 5.1
      ├─ Layout     — length and how often each node type appears
