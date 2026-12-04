@@ -25,7 +25,7 @@ func _EquipmentPresetFor(p_slot: Types.Slot) -> EquipmentPreset:
 	preset._name = "Test Item"
 	preset._slot = p_slot
 	preset._rarity = Types.Rarity.Common
-	preset._texture_path = "res://Assets/Champ_Collector/Icons/Items/Spear/Spear_0002.png"
+	preset._texture_path = "res://Assets/Champ_Collector/Icons/Items/shard_pike.png"
 	return preset
 
 func _CharacterHolding(p_slots: Array[Types.Slot]) -> Character:

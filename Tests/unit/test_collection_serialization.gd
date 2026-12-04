@@ -12,7 +12,7 @@ func test_item_collection_serialize_roundtrip() -> void:
 	eq._slot = Types.Slot.Boots
 	eq._rarity = Types.Rarity.Rare
 	eq._preset_path = "res://Data/Item_Presets/Scaled_Greaves.tres"
-	eq._texture = "res://Assets/Champ_Collector/Icons/Items/Red_Boot/Red_Boot_0003.png"
+	eq._texture = "res://Assets/Champ_Collector/Icons/Items/scaled_greaves.png"
 	eq._attributes[Types.Attribute.Speed] = 42
 	eq._attributes[Types.Attribute.Defence] = 7
 	eq._held_by = -1
@@ -76,7 +76,7 @@ func test_item_collection_serialize_roundtrip_preserves_item_type() -> void:
 	eq._rarity = Types.Rarity.Rare
 	eq._item_type = Types.Item_Type.Relic
 	eq._preset_path = "res://Data/Item_Presets/Scaled_Greaves.tres"
-	eq._texture = "res://Assets/Champ_Collector/Icons/Items/Red_Boot/Red_Boot_0003.png"
+	eq._texture = "res://Assets/Champ_Collector/Icons/Items/scaled_greaves.png"
 	eq._held_by = -1
 	eq._instance_ID = 0
 	col1._items[0] = eq

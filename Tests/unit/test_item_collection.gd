@@ -14,7 +14,7 @@ func _preset(p_texture_path: String) -> EquipmentPreset:
 
 func test_get_item_texture_reads_each_items_own_texture() -> void:
 	var collection: ItemCollection = ItemCollection.new()
-	collection.AddPreset(_preset("res://Assets/Champ_Collector/Icons/Items/Spear/Spear_0002.png"))
+	collection.AddPreset(_preset("res://Assets/Champ_Collector/Icons/Items/shard_pike.png"))
 	collection.AddPreset(_preset(
 			"res://Assets/Champ_Collector/Icons/Items/Relics/Quorum_Bell/Quorum_Bell.png"))
 	var item_ids: Array = collection._items.keys()
@@ -34,7 +34,7 @@ func test_get_item_texture_returns_null_for_an_unknown_instance() -> void:
 
 func test_get_item_texture_caches_rather_than_reloading_every_call() -> void:
 	var collection: ItemCollection = ItemCollection.new()
-	collection.AddPreset(_preset("res://Assets/Champ_Collector/Icons/Items/Spear/Spear_0002.png"))
+	collection.AddPreset(_preset("res://Assets/Champ_Collector/Icons/Items/shard_pike.png"))
 	var item_id: int = collection._items.keys()[0]
 
 	var first_call: Texture = collection.GetItemTexture(item_id)
