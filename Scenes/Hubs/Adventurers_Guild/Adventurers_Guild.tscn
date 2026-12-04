@@ -11,8 +11,9 @@
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="9_jmeda"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
+[ext_resource type="PackedScene" uid="uid://dcoox5k4y8t48" path="res://Scenes/ui/Hollow_Ledger_Window.tscn" id="hollow_ledger_window"]
 
-[node name="AdventurersGuild" type="Control" unique_id=560039847]
+[node name="AdventurersGuild" type="Control" unique_id=560039847 node_paths=PackedStringArray("_hollow_ledger_window")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +21,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_8g887")
+_hollow_ledger_window = NodePath("HollowLedgerWindow")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1392077514]
 layout_mode = 0
@@ -127,6 +129,9 @@ offset_top = 20.0
 offset_right = 193.0
 offset_bottom = 60.0
 grow_horizontal = 2
+
+[node name="HollowLedgerWindow" parent="." instance=ExtResource("hollow_ledger_window")]
+visible = false
 
 [node name="UISounds" type="Node" parent="." unique_id=1409717734]
 script = ExtResource("7_mglws")

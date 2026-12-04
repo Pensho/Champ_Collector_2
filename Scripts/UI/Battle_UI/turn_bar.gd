@@ -26,7 +26,7 @@ func Init(p_characters: Dictionary[int, Character], p_zone_callable: Callable, p
 		_character_turn_markers[i].size.y = self.size.y * 0.7
 		_character_turn_markers[i].size.x = _character_turn_markers[i].size.y
 		_character_turn_markers[i].position.y = -15 + (i * 10)
-		_character_turn_markers[i].texture = load(p_characters[i]._texture)
+		_character_turn_markers[i].texture = TextureCache.Get(p_characters[i]._texture)
 	_grayscale_material = ShaderMaterial.new()
 	_grayscale_material.shader = GRAYSCALE
 	

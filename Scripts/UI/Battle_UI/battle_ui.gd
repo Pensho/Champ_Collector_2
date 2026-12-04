@@ -115,7 +115,7 @@ func LoadSkillTexture(p_texture_path: String) -> void:
 		return
 	if("" == p_texture_path):
 		return
-	_skill_textures[p_texture_path] = load(p_texture_path)
+	_skill_textures[p_texture_path] = TextureCache.Get(p_texture_path)
 
 func SpawnCombatText(
 		p_value: String,

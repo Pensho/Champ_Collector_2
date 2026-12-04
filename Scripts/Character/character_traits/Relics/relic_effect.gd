@@ -15,6 +15,4 @@ func Magnitude() -> float:
 ## so a preset's icon path can name a file not yet on disk. Returns null then, rather than
 ## erroring the way a raw load() call does on a missing path.
 static func LoadIcon(p_path: String) -> Texture2D:
-	if(ResourceLoader.exists(p_path)):
-		return load(p_path)
-	return null
+	return TextureCache.GetIfExists(p_path) as Texture2D

@@ -12,7 +12,7 @@ func _ready() -> void:
 
 func SetSkill(p_skill: Skill) -> void:
 	if("" != p_skill.icon_path):
-		_icon.texture = load(p_skill.icon_path)
+		_icon.texture = TextureCache.Get(p_skill.icon_path)
 	_name_label.text = p_skill.name
 	_cooldown_label.text = CooldownText(p_skill.cooldown)
 	title_text = p_skill.name

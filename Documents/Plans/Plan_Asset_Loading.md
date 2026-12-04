@@ -94,12 +94,10 @@ expected in the game are removed.
 - `Technical_Design_Document.md`: 3.1 (boot sequence), 5 (scene switching waits on bundles),
   a new section for load points, `AssetCache`, `ActPackLoader` and the per-act export.
 
-### 8. Review the known load calls
-Design review with the user, one group at a time, of the calls on the guard test's known list:
-save loading of logic data, trait and graft icons loaded at construction, on-demand UI and
-character textures (`TextureCache` included), and scene loads. Each group either stays where it
-is as a named load point in the rules above, or moves into an existing load point. Each
-decision updates the rules and shrinks the known list.
+### 8. Review the known load calls — done
+Kept as load points: logic data looked up by path, and trait and graft icons at trait setup.
+Images a preset names load through `TextureCache` only. One-off screen art moved into its
+scenes; the shop's unused shopkeeper load and `Background_Texture` argument were removed.
 
 ## Watch for
 - The Web preset has `variant/thread_support=false`, so threaded loads run on the main

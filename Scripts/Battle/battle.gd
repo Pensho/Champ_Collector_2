@@ -948,9 +948,9 @@ func VisualizeCharacter(p_characterID: int) -> void:
 		character_canvas_texture.diffuse_texture = (main.GetInstance()._character_collection
 				.GetCharacterTexture(_characters[p_characterID]._name))
 	else:
-		character_canvas_texture.diffuse_texture = load(_characters[p_characterID]._texture)
+		character_canvas_texture.diffuse_texture = TextureCache.Get(_characters[p_characterID]._texture)
 	if("" != _characters[p_characterID]._normal_map):
-		character_canvas_texture.normal_texture = load(_characters[p_characterID]._normal_map)
+		character_canvas_texture.normal_texture = TextureCache.Get(_characters[p_characterID]._normal_map)
 	_character_representations[p_characterID]._character_texture.texture = character_canvas_texture
 	_character_representations[p_characterID].GetSpriteAnimator().SyncSilhouetteOutline()
 	var max_health: int = _MaxHealthDisplay(p_characterID)

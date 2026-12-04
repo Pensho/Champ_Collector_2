@@ -4,6 +4,7 @@ extends Control
 @export var _reward_summary: RewardSummaryUI
 @export var _button_edit_team: Button
 @export var _button_replay: Button
+@export var _texture_rect_loss_background: TextureRect
 
 var _context: ContextContainer = ContextContainer.new()
 
@@ -22,10 +23,8 @@ func Init(p_context_container: ContextContainer) -> void:
 	
 	# Win or loss handling
 	if(p_context_container._arguments["Battle_Result"] == "Loss"):
-		_texture_rect_background.texture = load("res://Assets/Champ_Collector/UI/Loss_Screen/Loss_1.png")
-		_texture_rect_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		_texture_rect_background.size.x = 1280
-		_texture_rect_background.size.y = 720
+		_texture_rect_background.hide()
+		_texture_rect_loss_background.show()
 		_heading.text = "Lost"
 		if(null != _reward_summary):
 			_reward_summary.hide()

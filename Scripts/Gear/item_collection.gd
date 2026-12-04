@@ -69,9 +69,7 @@ func Deserialize(p_data: Dictionary) -> void:
 	print("Calling Deserialize for ItemCollection, data:\n", p_data)
 
 static func _LoadItemTexture(p_path: String) -> Texture:
-	if(ResourceLoader.exists(p_path)):
-		return load(p_path)
-	return null
+	return TextureCache.GetIfExists(p_path)
 
 func Reset() -> void:
 	_items.clear()

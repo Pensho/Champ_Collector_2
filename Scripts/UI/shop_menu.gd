@@ -10,16 +10,11 @@ var _result_option: ButtonWithOptions
 var _pending_slot_index: int = -1
 var _favor_slot: ShopSlot
 
-@onready var _texture_rect_shopkeeper: TextureRect = $TextureRect_Shopkeeper
 @onready var _label_restock: Label = $Label_Restock
 @onready var _grid_container: GridContainer = $GridArea/GridContainer
 
 func Init(p_context_container: ContextContainer) -> void:
 	_self_context = p_context_container
-
-	var shopkeeper_path: String = p_context_container._arguments.get("Shopkeeper_Texture", "")
-	if(not shopkeeper_path.is_empty()):
-		_texture_rect_shopkeeper.texture = load(shopkeeper_path)
 
 	_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_confirm_option)

@@ -109,7 +109,7 @@ func _NameFor(p_entry: Dictionary) -> String:
 func _IconFor(p_entry: Dictionary) -> Texture2D:
 	match p_entry["category"]:
 		Types.Category.Gear:
-			return load(GearPresetFor(p_entry)._texture_path)
+			return TextureCache.Get(GearPresetFor(p_entry)._texture_path)
 		Types.Category.Reagent:
 			return ReagentRegistry.Get(p_entry["payload"]).icon
 		Types.Category.Supplies:

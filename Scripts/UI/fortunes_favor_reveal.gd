@@ -126,7 +126,7 @@ func _PreparePanel(
 func _Burst(p_champion_entry: Dictionary) -> void:
 	var champion: CharacterPreset = p_champion_entry["champion"]
 	var rarity_color: Color = FortunesFavorRevealLayout.GlowColor(p_champion_entry, _neutral_glow_color)
-	_champion_art.texture = load(champion._texture)
+	_champion_art.texture = TextureCache.Get(champion._texture)
 	_champion_art.show()
 	_ShowChampionLabels(champion, _champion_art.texture.get_size().y, rarity_color)
 

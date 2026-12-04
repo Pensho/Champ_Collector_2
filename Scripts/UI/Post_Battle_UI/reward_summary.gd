@@ -67,7 +67,7 @@ func _SetCountedLabelText(p_value: float, p_label: Label, p_prefix: String) -> v
 func _AddEquipmentSlot(p_equipment: EquipmentPreset) -> void:
 	var slot: RewardItemSlotUI = REWARD_ITEM_SLOT_SCENE.instantiate()
 	_h_box_container_items.add_child(slot)
-	slot.SetTexture(load(p_equipment._texture_path))
+	slot.SetTexture(TextureCache.Get(p_equipment._texture_path))
 	slot.SetCount("")
 	slot.SetItemToolTip(
 			p_equipment._name + " (" + Types.RarityName(p_equipment._rarity) + ")",

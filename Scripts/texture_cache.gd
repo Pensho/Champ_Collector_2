@@ -3,10 +3,19 @@ class_name TextureCache extends RefCounted
 static var _cache: Dictionary[String, Texture] = {}
 static var _headshot_cache: Dictionary[String, Texture] = {}
 
+## The one route for images a preset names by path: loaded on first display, then kept.
 static func Get(p_path: String) -> Texture:
+	if(p_path.is_empty()):
+		return null
 	if(!_cache.has(p_path)):
 		_cache[p_path] = load(p_path)
 	return _cache[p_path]
+
+## Null for a path with no file behind it, where a placeholder icon is not drawn yet.
+static func GetIfExists(p_path: String) -> Texture:
+	if(not ResourceLoader.exists(p_path)):
+		return null
+	return Get(p_path)
 
 ## Converts a normalized (0-1) region into pixel coordinates, clamped to an image of
 ## p_size. Always returns a rectangle of at least one pixel inside those bounds.

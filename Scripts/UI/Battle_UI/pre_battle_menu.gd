@@ -138,7 +138,7 @@ func _RefreshDrops() -> void:
 		for entry in DropPreview.Entries(battle_context._loot_table, difficulty):
 			if(LootManager.LootType.Equipment == entry["type"]):
 				for preset in battle_context._loot_table._gear_pool:
-					_AddDropPreviewSlot(entry, load(preset._texture_path), preset)
+					_AddDropPreviewSlot(entry, TextureCache.Get(preset._texture_path), preset)
 			else:
 				_AddDropPreviewSlot(entry, _IconForEntry(entry))
 	_guaranteed_drops_group.visible = _guaranteed_drops_row.get_child_count() > 0

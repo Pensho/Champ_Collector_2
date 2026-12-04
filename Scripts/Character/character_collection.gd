@@ -97,7 +97,7 @@ func _CollectType(p_character: Character) -> void:
 			"texture": p_character._texture,
 			"headshot_region": p_character._headshot_region,
 		}
-		_used_character_textures[p_character._name] = load(p_character._texture)
+		_used_character_textures[p_character._name] = TextureCache.Get(p_character._texture)
 
 func GetCharacterTexture(p_character_name: String) -> Texture:
 	return _used_character_textures[p_character_name]
