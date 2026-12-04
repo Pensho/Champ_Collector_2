@@ -8,3 +8,4 @@ display_name = "Iron Ledger"
 music_track_path = "uid://dee44mex5cx7j"
 hub_scene = "res://Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn"
 region_map_scene = "res://Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn"
+pack_folders = Array[String](["res://Assets/Audio/Music/Iron_Ledger", "res://Scenes/Hubs/Iron_Ledger"])

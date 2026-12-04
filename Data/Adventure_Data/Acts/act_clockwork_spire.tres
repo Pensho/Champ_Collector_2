@@ -8,3 +8,4 @@ display_name = "Clockwork Spire"
 music_track_path = "uid://8b08bu7krt0g"
 hub_scene = "res://Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn"
 region_map_scene = "res://Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn"
+pack_folders = Array[String](["res://Assets/Audio/Music/Clockwork_Spire", "res://Assets/Adventure/Background/clockwork_spire", "res://Scenes/Hubs/Clockwork_Spire"])

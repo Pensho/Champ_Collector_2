@@ -10,6 +10,9 @@ const ADVENTURE_COUNT: int = 2
 @export_file("*.mp3", "*.ogg", "*.wav") var music_track_path: String
 @export_file("*.tscn") var hub_scene: String
 @export_file("*.tscn") var region_map_scene: String
+## Folders holding only this act's presentation assets. On the web they ship as the act's own
+## resource pack instead of in the base pack; empty keeps the act in the base pack.
+@export_dir var pack_folders: Array[String] = []
 
 func FindAdventureIndex(p_adventure: AdventureData) -> int:
 	return adventures.find(p_adventure)
@@ -21,6 +24,9 @@ func CollectBundlePaths() -> Array[String]:
 		if adventure != null:
 			paths.append(adventure.selection_texture_path)
 	return AdventureData.UniqueNonEmptyPaths(paths)
+
+func PackName() -> String:
+	return resource_path.get_file().get_basename()
 
 func HasAdventures() -> bool:
 	return adventures.size() >= ADVENTURE_COUNT

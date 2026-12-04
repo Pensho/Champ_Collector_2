@@ -10,13 +10,28 @@ class RecordingCache extends AssetCache:
 	func ReleaseBundle(p_paths: Array[String]) -> void:
 		released.append_array(p_paths)
 
+class FakePackLoader extends ActPackLoader:
+	var is_mounted: bool = true
+	var mount_requests: Array[ActData] = []
+
+	func IsMounted(_p_act: ActData) -> bool:
+		return is_mounted
+
+	func EnsureMounted(p_act: ActData) -> void:
+		mount_requests.append(p_act)
+
+	func DownloadProgress() -> float:
+		return 0.25
+
 var _cache: RecordingCache
+var _pack_loader: FakePackLoader
 var _load_points: AssetLoadPoints
 var _contexts: Array[ContextContainer] = []
 
 func before_each() -> void:
 	_cache = RecordingCache.new()
-	_load_points = AssetLoadPoints.new(_cache)
+	_pack_loader = autofree(FakePackLoader.new())
+	_load_points = AssetLoadPoints.new(_cache, _pack_loader)
 
 func after_each() -> void:
 	for context: ContextContainer in _contexts:
@@ -71,6 +86,21 @@ func test_changing_act_releases_everything_the_previous_act_requested() -> void:
 
 	assert_eq(_cache.released, first_act_paths,
 		"The act bundle and its adventure bundles are released together")
+
+func test_requests_wait_for_the_act_pack_and_follow_its_mount() -> void:
+	var act: ActData = _MakeAct("spire")
+	_pack_loader.is_mounted = false
+
+	_load_points.PrepareAct(act)
+	assert_eq(_pack_loader.mount_requests, [act] as Array[ActData], "The act's pack is asked for")
+	assert_eq(_cache.requested, [] as Array[String], "Nothing loads before the pack is mounted")
+	assert_false(_load_points.IsReady([] as Array[String]), "Nothing is ready before the pack is mounted")
+	assert_eq(_load_points.LoadProgress(act.CollectBundlePaths()), 0.25,
+		"Progress follows the download while the pack is missing")
+
+	_pack_loader.is_mounted = true
+	_load_points.OnActMounted(act)
+	assert_eq(_cache.requested, act.CollectBundlePaths(), "The waiting bundle loads once mounted")
 
 func test_silent_scene_requires_nothing() -> void:
 	var context: ContextContainer = _MakeContext(Main_Instance.MAIN_MENU_SCENE)

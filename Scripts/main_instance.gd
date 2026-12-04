@@ -19,7 +19,8 @@ var _tally_board: TallyBoardHandler
 var _save_manager: SaveManager
 var _adventure_state_handler: AdventureStateHandler
 var _asset_cache: AssetCache = AssetCache.new()
-var _asset_load_points: AssetLoadPoints = AssetLoadPoints.new(_asset_cache)
+var _act_pack_loader: ActPackLoader
+var _asset_load_points: AssetLoadPoints
 var _loading_screen: LoadingScreen
 var _queued_context: ContextContainer = null
 
@@ -55,6 +56,10 @@ func Init() -> void:
 
 	_loading_screen = LOADING_SCREEN_SCENE.instantiate()
 	add_child(_loading_screen)
+	_act_pack_loader = ActPackLoader.new()
+	add_child(_act_pack_loader)
+	_asset_load_points = AssetLoadPoints.new(_asset_cache, _act_pack_loader)
+	_act_pack_loader.act_mounted.connect(_asset_load_points.OnActMounted)
 
 	StartNewGame()
 	# Boot load point: the act Continue will enter loads behind the main menu.
@@ -158,7 +163,7 @@ func change_scene(p_context: ContextContainer) -> void:
 	var required: Array[String] = AssetLoadPoints.RequiredPaths(p_context, act)
 	_asset_load_points.Require(required)
 	var is_waiting: bool = _queued_context != null
-	if not is_waiting and _asset_cache.IsBundleReady(required):
+	if not is_waiting and _asset_load_points.IsReady(required):
 		_deferred_change_scene(p_context)
 		return
 	_queued_context = p_context
@@ -168,9 +173,9 @@ func change_scene(p_context: ContextContainer) -> void:
 func _WaitForQueuedScene() -> void:
 	while true:
 		var required: Array[String] = AssetLoadPoints.RequiredPaths(_queued_context, _progress.GetCurrentAct())
-		if _asset_cache.IsBundleReady(required):
+		if _asset_load_points.IsReady(required):
 			break
-		_loading_screen.ShowProgress(_asset_cache.BundleProgress(required))
+		_loading_screen.ShowProgress(_asset_load_points.LoadProgress(required))
 		await get_tree().process_frame
 	_loading_screen.Close()
 	var context: ContextContainer = _queued_context

@@ -70,19 +70,18 @@ expected in the game are removed.
 - Runtime guard: `AssetCache.Get` reports `push_error` in debug builds for a path no load
   point requested.
 
-### 5. Per-act resource packs on the web
-- Group each act's assets under per-act folders, so an act bundle maps to a folder set.
-- Add one pack-only export preset per act (exports with `--export-pack`) whose include
-  filter is that act's folders. The base Web preset excludes those folders. The starting act
-  stays in the base pack.
-- Add `ActPackLoader`: on the web, `EnsureMounted(act)` downloads `act_<name>_<version>.pck`
-  with `HTTPRequest` into `user://packs/`, then calls `ProjectSettings.load_resource_pack`;
-  elsewhere it is a no-op, and desktop and Android keep a single pack. Each act load point
-  calls it before `RequestBundle`, and the loading screen shows the download progress.
-- Add an export script in a new top-level `Tools/` folder that exports the base and every
-  act pack in one run. Add `Tools/` to the folder list in the project `CLAUDE.md` (approved)
-  and `res://Tools/*` to every preset's `exclude_filter`.
-- Delete packs in `user://packs/` whose version does not match the running build.
+### 5. Per-act resource packs on the web — done
+- `ActData.pack_folders` lists the act's own presentation folders; the starting act lists
+  none and stays in the base pack. The Web preset's `exclude_filter` leaves those folders out
+  of the base pack, and `test_act_pack_boundary.gd` checks both that and that nothing outside
+  a pack loads its files directly.
+- `Tools/build_act_packs.gd` writes an unencrypted `act_<name>_<version>.pck` per packed act
+  with `PCKPacker`, plus a `uid://` to path list inside the pack. `Tools/export_web.sh
+  <folder>` exports the Web build and the packs together.
+- `ActPackLoader`, on the web only: downloads the pack from the page's folder, writes it to
+  `user://act_packs/` once complete, mounts it, registers its UIDs and deletes other versions'
+  packs. A failed download notifies the player and retries. `AssetLoadPoints` holds an act's requests
+  until its pack mounts; the loading screen shows the download progress meanwhile.
 
 ### 6. Tests
 - `AssetCache`: request/ready/release bookkeeping, and the debug error on an unrequested path.
@@ -110,7 +109,9 @@ decision updates the rules and shrinks the known list.
   pack and loads at boot.
 - A path that resolves only after a pack mounts fails `ResourceLoader.exists` before it.
   `ActFromPath` and the save-load path must not treat that as a removed act.
-- `encryption_include_filters` covers `.tres`, `.tscn` and `.gd`, so the act packs need the same
-  encryption key as the base pack.
+- The official web template decrypts no custom key, so the base pack exports unencrypted
+  despite `encrypt_pck`, and the act packs are built unencrypted to match.
+- Pack folders hold presentation only. Logic data (acts, adventures, presets) stays in the base
+  pack, since save loading reads it before any pack mounts.
 - `Plan_Adventure_Map_Scene_Layers.md` step 3 adds `ambient_particles: PackedScene` to
   `BiomeVisualData`. That is presentation-to-presentation and stays a direct reference.
