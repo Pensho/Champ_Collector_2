@@ -136,7 +136,8 @@ func BuildStage() -> void:
 	_global_scene_darkness.height = _battlecontext._scene_darkness_height
 	_global_scene_light.color = _battlecontext._global_scene_light
 
-	var stage_scene: PackedScene = _battlecontext._stage_scene
+	var asset_cache: AssetCache = main.GetInstance()._asset_cache
+	var stage_scene: PackedScene = asset_cache.Get(_battlecontext._stage_scene_path) as PackedScene
 	if stage_scene == null:
 		stage_scene = DEFAULT_STAGE_SCENE
 	var stage: BattleStage = stage_scene.instantiate() as BattleStage
@@ -146,7 +147,8 @@ func BuildStage() -> void:
 		_stage_anchor.add_child(stage)
 		stage.GenerateClutter(_CharacterFootPositions(), BattleSeed())
 
-	for effect: PackedScene in _battlecontext._environment_effects:
+	for effect_path: String in _battlecontext._environment_effect_paths:
+		var effect: PackedScene = asset_cache.Get(effect_path) as PackedScene
 		if effect != null:
 			_weather_anchor.add_child(effect.instantiate())
 

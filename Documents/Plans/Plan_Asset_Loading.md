@@ -3,7 +3,8 @@
 The web build downloads its whole `.pck` (162 MB in the last export) before the engine starts,
 which is most of the ~9 s first start on a phone. Music is 91.5 MB of it. Inside the game, logic resources reference presentation
 assets directly (`AdventureData.music_track`, `BiomeData.stage_scenes`, `BiomeData.visual_data`,
-`ActData.music_track`, the four `ActData` exports on `overworld_menu.gd`), so loading the
+`ActData.music_track`, `Context_Battle._stage_scene` and `_environment_effects`, the four
+`ActData` exports on `overworld_menu.gd`), so loading the
 content data loads every act's art and music at boot.
 
 This plan shrinks the download, moves presentation assets behind a fixed set of load points,
@@ -40,15 +41,15 @@ expected in the game are removed.
   `Icons/Abilities/` (13.4 MB).
 - Export the Web preset and record the `.pck` size before and after.
 
-### 2. Path references and `AssetCache`
+### 2. Path references and `AssetCache` — done
 - Convert the fields listed in the introduction to `@export_file` paths and re-point their
   `.tres` values. `ProgressHandler.STARTING_ACT` and `ContentPool.tutorial_adventure` stay
   typed: acts and adventures become cheap once their assets are paths.
 - Replace the four `ActData` exports on `overworld_menu.gd` with path exports.
 - Add `AssetCache` (owned by `Main_Instance`): `RequestBundle(paths)` starts
   `ResourceLoader.load_threaded_request` per path, `IsBundleReady(paths)`,
-  `Get(path)`, `ReleaseBundle(paths)`. `Get` on a path no load point requested reports
-  `push_error` in debug builds and loads it synchronously.
+  `Get(path)`, `ReleaseBundle(paths)`. `Get` on a path no load point requested loads it
+  synchronously.
 - Callers that read the converted fields (`main_instance.gd` music selection, the Adventure
   map UI, battle stage selection, adventure selection) read through `AssetCache.Get`.
 - `ActData.CollectBundlePaths()` and `AdventureData.CollectBundlePaths()` return each bundle's
@@ -69,7 +70,8 @@ expected in the game are removed.
   `SaveManager`, `ItemCollection`, `RelicEffect`, `AdventureState`, the editor-only debug
   overlay in `main.gd`). A new call fails the suite
   until it is added to the allowlist deliberately.
-- The `AssetCache.Get` debug error from step 2 is the runtime guard.
+- Runtime guard: `AssetCache.Get` reports `push_error` in debug builds for a path no load
+  point requested.
 
 ### 5. Per-act resource packs on the web
 - Group each act's assets under per-act folders, so an act bundle maps to a folder set.

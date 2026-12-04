@@ -1,4 +1,4 @@
 class_name BiomeData extends Resource
 
-@export var visual_data: BiomeVisualData
-@export var stage_scenes: Array[PackedScene]
+@export_file("*.tres") var visual_data_path: String
+@export_file("*.tscn") var stage_scene_paths: Array[String] = []

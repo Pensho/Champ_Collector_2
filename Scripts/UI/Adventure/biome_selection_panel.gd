@@ -20,7 +20,8 @@ func _ready() -> void:
 	_texture_button.material = _panel_material
 
 func Populate(p_adventure: AdventureData) -> void:
-	_texture_button.texture_normal = p_adventure.selection_texture
+	_texture_button.texture_normal = main.GetInstance()._asset_cache.Get(
+			p_adventure.selection_texture_path) as Texture2D
 	_label_name.text = p_adventure.display_name
 
 func SetSelected(p_is_selected: bool) -> void:

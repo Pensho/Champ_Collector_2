@@ -7,8 +7,8 @@ class_name Context_Battle extends Static_Context
 @export var _scripted_opening: Array[int]
 ## Shown once, when the first opponent turn starts.
 @export_multiline var _info_box_text: String = ""
-@export var _stage_scene: PackedScene
-@export var _environment_effects: Array[PackedScene]
+@export_file("*.tscn") var _stage_scene_path: String
+@export_file("*.tscn") var _environment_effect_paths: Array[String] = []
 @export var _global_scene_light: Color = Color(1.0, 1.0, 1.0)
 @export var _global_scene_darkness: Color = Color(0.0, 0.0, 0.0)
 ## Fraction of the frame the darkness gradient covers, 0.0 to 1.0.

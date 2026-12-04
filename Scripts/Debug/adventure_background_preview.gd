@@ -61,7 +61,9 @@ func _Rebuild() -> void:
 	adventure.layout.branching_paths = _branching
 	seed(_seed)
 	var nodes: Array[NodeData] = adventure.BuildNodes()
-	var visual_data: BiomeVisualData = adventure.biome.visual_data if adventure.biome != null else null
+	var visual_data: BiomeVisualData = null
+	if adventure.biome != null and not adventure.biome.visual_data_path.is_empty():
+		visual_data = load(adventure.biome.visual_data_path) as BiomeVisualData
 	_graph_ui.SetBiomeVisuals(visual_data, _seed)
 	await _graph_ui.Populate(nodes)
 	_lot_overlay.Show(_graph_ui.GetStructureLayout(), _graph_ui.GetGraphCanvas())

@@ -224,30 +224,30 @@ func test_rest_stop_nodes_have_granted_buff() -> void:
 	assert_true(found, "HIGH rest_stops frequency should generate at least one REST_STOP node.")
 
 func test_fight_nodes_draw_stage_from_adventure_biome() -> void:
-	var stage := PackedScene.new()
+	var stage: String = "res://biome_stage.tscn"
 	_adventure.biome = BiomeData.new()
-	_adventure.biome.stage_scenes.append(stage)
+	_adventure.biome.stage_scene_paths.append(stage)
 	_adventure.battle_variants[_MakeVariant([CharacterPreset.new()])] = 1
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
 	for context in _FightContexts(nodes):
-		assert_eq(context._stage_scene, stage, "FIGHT nodes should use a stage from the adventure's biome.")
+		assert_eq(context._stage_scene_path, stage, "FIGHT nodes should use a stage from the adventure's biome.")
 
 func test_variant_stage_wins_over_biome_stage() -> void:
-	var variant_stage := PackedScene.new()
+	var variant_stage: String = "res://variant_stage.tscn"
 	_adventure.biome = BiomeData.new()
-	_adventure.biome.stage_scenes.append(PackedScene.new())
+	_adventure.biome.stage_scene_paths.append("res://biome_stage.tscn")
 	var variant := _MakeVariant([CharacterPreset.new()])
-	variant._stage_scene = variant_stage
+	variant._stage_scene_path = variant_stage
 	_adventure.battle_variants[variant] = 1
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
 	for context in _FightContexts(nodes):
-		assert_eq(context._stage_scene, variant_stage, "A variant's own stage should be kept over the biome's.")
+		assert_eq(context._stage_scene_path, variant_stage, "A variant's own stage should be kept over the biome's.")
 
 func test_fight_nodes_have_no_stage_without_biome() -> void:
 	_adventure.battle_variants[_MakeVariant([CharacterPreset.new()])] = 1
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
 	for context in _FightContexts(nodes):
-		assert_null(context._stage_scene, "FIGHT nodes should fall back to no stage when the adventure has no biome.")
+		assert_eq(context._stage_scene_path, "", "FIGHT nodes should fall back to no stage when the adventure has no biome.")
 
 func _PoolBuffs(p_nodes: Array[NodeData], p_node_type: NodeData.Node_Type) -> Array[Types.Buff_Type]:
 	var buffs: Array[Types.Buff_Type]

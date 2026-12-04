@@ -1,11 +1,11 @@
 class_name AdventureData extends Resource
 
 @export var display_name: String
-@export var selection_texture: Texture2D
+@export_file("*.png", "*.jpg", "*.webp") var selection_texture_path: String
 
 @export var layout: AdventureLayout
 @export var biome: BiomeData
-@export var music_track: AudioStream
+@export_file("*.mp3", "*.ogg", "*.wav") var music_track_path: String
 
 # Each battle variant is assigned a weight for how likely it is to appear on a FIGHT node
 @export var battle_variants: Dictionary[Context_Battle, int]
@@ -24,3 +24,25 @@ class_name AdventureData extends Resource
 
 func BuildNodes() -> Array[NodeData]:
 	return AdventureGenerator.GenerateAdventure(self)
+
+## Every presentation asset this adventure needs, battle stages and environment effects included.
+func CollectBundlePaths() -> Array[String]:
+	var paths: Array[String] = [music_track_path]
+	if biome != null:
+		paths.append(biome.visual_data_path)
+		paths.append_array(biome.stage_scene_paths)
+	var variants: Array[Context_Battle] = []
+	variants.assign(battle_variants.keys())
+	variants.append_array(boss_battle_variants)
+	variants.append_array(mini_boss_battle_variants.keys())
+	for variant: Context_Battle in variants:
+		paths.append(variant._stage_scene_path)
+		paths.append_array(variant._environment_effect_paths)
+	return UniqueNonEmptyPaths(paths)
+
+static func UniqueNonEmptyPaths(p_paths: Array[String]) -> Array[String]:
+	var result: Array[String] = []
+	for path: String in p_paths:
+		if not path.is_empty() and not result.has(path):
+			result.append(path)
+	return result

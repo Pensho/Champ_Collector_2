@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="AdventureData" format=3 uid="uid://cqdm10nqrxk0e"]
 
 [ext_resource type="Script" uid="uid://yxl15ofvlhuk" path="res://Scripts/Adventure_Scripts/adventure_data.gd" id="1_adventure"]
-[ext_resource type="Texture2D" uid="uid://cklk3vko6ul2m" path="res://Assets/Adventure/Biome_Selection/biome_magic_ruins.jpg" id="2_texture"]
 [ext_resource type="Resource" uid="uid://bqk4emurlihv2" path="res://Data/Adventure_Data/Layouts/layout_default.tres" id="3_layout"]
 [ext_resource type="Resource" uid="uid://5ilhhb5l8y6e" path="res://Data/Adventure_Data/Biome_Types/biome_reclaimed_city_magic_ruins.tres" id="4_eeoux"]
 [ext_resource type="Script" uid="uid://bjtnao6fgl8go" path="res://Scripts/Worldview/Context_Battle.gd" id="5_battle"]
@@ -15,7 +14,6 @@
 [ext_resource type="Resource" uid="uid://wg8ohcii0wix" path="res://Data/Loot_Tables/Adventure_Escalate_Loot.tres" id="13_kofhi"]
 [ext_resource type="Resource" path="res://Data/Loot_Tables/Adventure_Hint_Loot.tres" id="14_c3w72"]
 [ext_resource type="Resource" uid="uid://kd0gwx05dibq" path="res://Data/Adventure_Data/Buff_Pools/buff_pool_default.tres" id="15_buff_pool"]
-[ext_resource type="AudioStream" uid="uid://ncj6e3avcx02" path="res://Assets/Audio/Music/Reclaimed_City/labyrinth_of_despair.mp3" id="16_music"]
 [ext_resource type="Script" uid="uid://8knbs7yij5eh" path="res://Scripts/Gear/equipment_preset.gd" id="20_preset_script"]
 [ext_resource type="Resource" uid="uid://byulx2i0268n3" path="res://Data/Item_Presets/Shard_Pike.tres" id="21_shard_pike"]
 [ext_resource type="Resource" uid="uid://deri0o1rplmuk" path="res://Data/Item_Presets/Pew_Shield.tres" id="22_pew_shield"]
@@ -27,10 +25,10 @@
 [resource]
 script = ExtResource("1_adventure")
 display_name = "Magic Ruins"
-selection_texture = ExtResource("2_texture")
+selection_texture_path = "uid://cklk3vko6ul2m"
 layout = ExtResource("3_layout")
 biome = ExtResource("4_eeoux")
-music_track = ExtResource("16_music")
+music_track_path = "uid://ncj6e3avcx02"
 battle_variants = Dictionary[ExtResource("5_battle"), int]({
 ExtResource("6_lotlings"): 100,
 ExtResource("7_chanter_and_gatherers"): 100,

@@ -18,7 +18,9 @@ func Init(p_context: ContextContainer) -> void:
 	_act = p_context._arguments.get("Act")
 	_UpdateHeader()
 	if _state.adventure != null and _state.adventure.biome != null:
-		_graph_ui.SetBiomeVisuals(_state.adventure.biome.visual_data, _state._generation_seed)
+		var visual_data: BiomeVisualData = main.GetInstance()._asset_cache.Get(
+				_state.adventure.biome.visual_data_path) as BiomeVisualData
+		_graph_ui.SetBiomeVisuals(visual_data, _state._generation_seed)
 	_graph_ui.Populate(_state.nodes)
 	_graph_ui.node_selected.connect(_on_node_selected)
 	_preview.engage_confirmed.connect(_on_engage_confirmed)

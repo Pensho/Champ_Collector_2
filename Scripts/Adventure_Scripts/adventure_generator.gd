@@ -260,10 +260,10 @@ static func _RandomDebuffType() -> Types.Debuff_Type:
 	values.erase(Types.Debuff_Type.Invalid)
 	return values.pick_random()
 
-static func _PickStageScene(p_biome: BiomeData) -> PackedScene:
-	if p_biome == null or p_biome.stage_scenes.is_empty():
-		return null
-	return p_biome.stage_scenes.pick_random()
+static func _PickStageScenePath(p_biome: BiomeData) -> String:
+	if p_biome == null or p_biome.stage_scene_paths.is_empty():
+		return ""
+	return p_biome.stage_scene_paths.pick_random()
 
 # The node gets its own copy, wave arrays included, so per-node changes never write back into the
 # shared variant resource. Presets stay shared.
@@ -271,8 +271,8 @@ static func _BuildBattleContext(
 		p_variant: Context_Battle, p_loot_table: LootTable, p_biome: BiomeData) -> Context_Battle:
 	var context: Context_Battle = p_variant.duplicate_deep(Resource.DEEP_DUPLICATE_NONE)
 	context._loot_table = p_loot_table
-	if context._stage_scene == null:
-		context._stage_scene = _PickStageScene(p_biome)
+	if context._stage_scene_path.is_empty():
+		context._stage_scene_path = _PickStageScenePath(p_biome)
 	return context
 
 static func _WeightedRandomPick(p_pool: Dictionary[Context_Battle, int]) -> Context_Battle:

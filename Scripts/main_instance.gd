@@ -17,6 +17,7 @@ var _shop: ShopHandler
 var _tally_board: TallyBoardHandler
 var _save_manager: SaveManager
 var _adventure_state_handler: AdventureStateHandler
+var _asset_cache: AssetCache = AssetCache.new()
 
 func Init() -> void:
 	_current_scene = self
@@ -142,11 +143,12 @@ func _deferred_change_scene(p_context: ContextContainer) -> void:
 	add_child(_current_scene)
 	print("current scene is: ", _current_scene)
 	_current_scene.Init(p_context)
-	Audio_Handler.PlayMusic(MusicTrackFor(p_context, _progress.GetCurrentAct()), MUSIC_FADE_SECONDS)
+	var track_path: String = MusicTrackPathFor(p_context, _progress.GetCurrentAct())
+	Audio_Handler.PlayMusic(_asset_cache.Get(track_path) as AudioStream, MUSIC_FADE_SECONDS)
 
-static func MusicTrackFor(p_context: ContextContainer, p_hub_act: ActData) -> AudioStream:
+static func MusicTrackPathFor(p_context: ContextContainer, p_hub_act: ActData) -> String:
 	if p_context._adventure_state != null and p_context._adventure_state.adventure != null:
-		return p_context._adventure_state.adventure.music_track
+		return p_context._adventure_state.adventure.music_track_path
 	if p_context._scene in SILENT_SCENES:
-		return null
-	return p_hub_act.music_track
+		return ""
+	return p_hub_act.music_track_path

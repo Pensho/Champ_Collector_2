@@ -1,0 +1,66 @@
+class_name AssetCache extends RefCounted
+
+## Holds presentation assets (scenes, textures, audio) loaded by path. Keys are resolved to
+## res:// paths, so a uid:// and a res:// reference to the same file share one entry.
+
+var _loaded: Dictionary[String, Resource] = {}
+var _pending: Dictionary[String, bool] = {}
+
+static func Key(p_path: String) -> String:
+	if p_path.is_empty():
+		return ""
+	return ResourceUID.ensure_path(p_path)
+
+func RequestBundle(p_paths: Array[String]) -> void:
+	for path: String in p_paths:
+		var key: String = Key(path)
+		if key.is_empty() or _loaded.has(key) or _pending.has(key):
+			continue
+		if ResourceLoader.load_threaded_request(key) == OK:
+			_pending[key] = true
+		else:
+			push_error("AssetCache could not request %s." % key)
+
+func IsBundleReady(p_paths: Array[String]) -> bool:
+	var is_ready: bool = true
+	for path: String in p_paths:
+		var key: String = Key(path)
+		if key.is_empty() or _loaded.has(key):
+			continue
+		if not _pending.has(key):
+			is_ready = false
+		elif ResourceLoader.load_threaded_get_status(key) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			is_ready = false
+		else:
+			_Collect(key)
+	return is_ready
+
+## Returns the asset, finishing a pending request or loading it now if no request was made.
+func Get(p_path: String) -> Resource:
+	var key: String = Key(p_path)
+	if key.is_empty():
+		return null
+	if _loaded.has(key):
+		return _loaded[key]
+	if _pending.has(key):
+		return _Collect(key)
+	var resource: Resource = ResourceLoader.load(key)
+	if resource != null:
+		_loaded[key] = resource
+	return resource
+
+func ReleaseBundle(p_paths: Array[String]) -> void:
+	for path: String in p_paths:
+		var key: String = Key(path)
+		if _pending.has(key):
+			_Collect(key)
+		_loaded.erase(key)
+
+func _Collect(p_key: String) -> Resource:
+	_pending.erase(p_key)
+	var resource: Resource = ResourceLoader.load_threaded_get(p_key)
+	if resource == null:
+		push_error("AssetCache failed to load %s." % p_key)
+	else:
+		_loaded[p_key] = resource
+	return resource
