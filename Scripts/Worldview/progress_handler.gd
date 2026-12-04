@@ -42,6 +42,13 @@ func Reset() -> void:
 	_current_act = STARTING_ACT
 	_tutorial_stage = Tutorial_Stage.ADVENTURE
 
+## The act path stored in a whole save's data, read without deserializing it.
+static func SavedActPath(p_save_data: Dictionary) -> String:
+	var progress_data: Variant = p_save_data.get("ProgressHandler", {})
+	if not (progress_data is Dictionary):
+		return ""
+	return str(progress_data.get("current_act", ""))
+
 ## A missing or unreadable path (an older save, a removed act) falls back to the starting act.
 static func ActFromPath(p_path: String) -> ActData:
 	if(p_path.is_empty() or not ResourceLoader.exists(p_path)):

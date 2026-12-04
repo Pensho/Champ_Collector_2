@@ -160,6 +160,15 @@ func Load(p_slot: int) -> bool:
 		Notification_Handler.Notify("Your save was damaged, so its previous version was restored")
 	return true
 
+## The act a slot was saved in, read without loading the slot. Empty when there is none.
+func GetSlotActPath(p_slot: int) -> String:
+	if (p_slot == NO_SLOT):
+		return ""
+	var data: Dictionary = _ReadSaveFile(_GetSlotPath(p_slot))
+	if (data.is_empty()):
+		data = _ReadSaveFile(_GetBackupPath(p_slot))
+	return ProgressHandler.SavedActPath(data)
+
 ## An empty result means the file is missing, unreadable, or not a whole save.
 func _ReadSaveFile(p_path: String) -> Dictionary:
 	if (not FileAccess.file_exists(p_path)):

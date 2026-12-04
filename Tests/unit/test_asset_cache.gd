@@ -29,6 +29,8 @@ func test_requested_bundle_becomes_ready() -> void:
 	assert_not_null(_cache.Get(ASSET_PATH), "Get should finish a pending request")
 
 	assert_true(_cache.IsBundleReady(bundle), "A bundle whose assets are kept is ready")
+	assert_eq(_cache.BundleProgress(bundle), 1.0, "A ready bundle reports full progress")
+	assert_true(_cache.Contains(ASSET_UID), "A kept asset is contained under either reference")
 
 func test_released_bundle_is_no_longer_ready() -> void:
 	var bundle: Array[String] = [ASSET_UID]

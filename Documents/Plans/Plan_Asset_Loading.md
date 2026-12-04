@@ -55,14 +55,12 @@ expected in the game are removed.
 - `ActData.CollectBundlePaths()` and `AdventureData.CollectBundlePaths()` return each bundle's
   path list.
 
-### 3. Load points in `Main_Instance`
+### 3. Load points in `Main_Instance` — done
 - Boot, save load and Overworld act selection call `RequestBundle` for the act bundle, then
   `change_scene` waits on `IsBundleReady` behind a loading screen with progress.
 - Hub entry requests the act's adventure bundles in the background. Adventure entry waits on
   them through the same loading screen.
 - Replace the `main.gd` debug overlay `preload` with a `load` behind `OS.has_feature("editor")`.
-- Make the first scene a boot scene with a progress bar, so the act-bundle load at boot
-  (and the pack download in step 5) has visible progress.
 
 ### 4. Guards
 - GUT test: scan `Scripts/` for `load(` and `ResourceLoader.load` outside an allowlist

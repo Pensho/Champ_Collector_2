@@ -5,6 +5,7 @@ const MAIN_MENU_SCENE: String = "uid://c6c1o3oabj0pf"
 const SAVE_LOAD_SCENE: String = "uid://caviahtf8gtm4"
 const ADVENTURE_SCENE: String = "uid://mtv6bnpp8kjx"
 const SILENT_SCENES: Array[String] = [MAIN_MENU_SCENE, SAVE_LOAD_SCENE]
+const LOADING_SCREEN_SCENE: PackedScene = preload("res://Scenes/ui/General_UI/Loading_Screen.tscn")
 
 
 var _current_scene = null
@@ -18,6 +19,9 @@ var _tally_board: TallyBoardHandler
 var _save_manager: SaveManager
 var _adventure_state_handler: AdventureStateHandler
 var _asset_cache: AssetCache = AssetCache.new()
+var _asset_load_points: AssetLoadPoints = AssetLoadPoints.new(_asset_cache)
+var _loading_screen: LoadingScreen
+var _queued_context: ContextContainer = null
 
 func Init() -> void:
 	_current_scene = self
@@ -49,7 +53,13 @@ func Init() -> void:
 	_shop.stock_changed.connect(_save_manager.RequestAutosave)
 	_tally_board.stock_changed.connect(_save_manager.RequestAutosave)
 
+	_loading_screen = LOADING_SCREEN_SCENE.instantiate()
+	add_child(_loading_screen)
+
 	StartNewGame()
+	# Boot load point: the act Continue will enter loads behind the main menu.
+	var continue_act_path: String = _save_manager.GetSlotActPath(_save_manager.GetContinueSlot())
+	_asset_load_points.PrepareAct(ProgressHandler.ActFromPath(continue_act_path))
 
 	var context_container: ContextContainer = ContextContainer.new()
 	context_container._scene = MAIN_MENU_SCENE
@@ -74,7 +84,9 @@ func StartNewGame() -> void:
 		_reagent_collection.Add(reagent_key)
 	GrantStartingResources(_resources, content_pool)
 
+## Load point for a loaded or new game: its act's assets.
 func EnterGame() -> void:
+	_asset_load_points.PrepareAct(_progress.GetCurrentAct())
 	if(ProgressHandler.Tutorial_Stage.ADVENTURE == _progress.GetTutorialStage()):
 		EnterTutorial()
 	else:
@@ -98,6 +110,13 @@ func EnterTutorial() -> void:
 func FinishTutorial() -> void:
 	TutorialFlow.ApplyFinish(_adventure_state_handler, _resources, _progress,
 			GameModeRegistry.Active().tutorial_fortunes_favor_bone)
+	_save_manager.RequestAutosave()
+	EnterHub()
+
+## Load point for an act picked on the Overworld.
+func EnterAct(p_act: ActData) -> void:
+	_progress.SetCurrentAct(p_act)
+	_asset_load_points.PrepareAct(p_act)
 	_save_manager.RequestAutosave()
 	EnterHub()
 
@@ -130,21 +149,50 @@ static func GrantStartingResources(p_resources: ResourceHandler, p_content_pool:
 	p_resources.AddFortunesFavor(
 			FortuneFavorTier.TierType.PARCHMENT, p_content_pool.starting_fortunes_favor_parchment)
 
+## Shows the scene at once when its assets are ready; otherwise behind the loading screen.
 func change_scene(p_context: ContextContainer) -> void:
-	_deferred_change_scene(p_context)
+	var act: ActData = _progress.GetCurrentAct()
+	if not _asset_load_points.IsPrepared(act):
+		push_error("The act changed to %s without passing a load point." % act.resource_path)
+		_asset_load_points.PrepareAct(act)
+	var required: Array[String] = AssetLoadPoints.RequiredPaths(p_context, act)
+	_asset_load_points.Require(required)
+	var is_waiting: bool = _queued_context != null
+	if not is_waiting and _asset_cache.IsBundleReady(required):
+		_deferred_change_scene(p_context)
+		return
+	_queued_context = p_context
+	if not is_waiting:
+		_WaitForQueuedScene()
+
+func _WaitForQueuedScene() -> void:
+	while true:
+		var required: Array[String] = AssetLoadPoints.RequiredPaths(_queued_context, _progress.GetCurrentAct())
+		if _asset_cache.IsBundleReady(required):
+			break
+		_loading_screen.ShowProgress(_asset_cache.BundleProgress(required))
+		await get_tree().process_frame
+	_loading_screen.Close()
+	var context: ContextContainer = _queued_context
+	_queued_context = null
+	_deferred_change_scene(context)
 
 func _deferred_change_scene(p_context: ContextContainer) -> void:
 	if(_current_scene.name != "Main" and _current_scene.name != "RunFromEditor"):
 		self.remove_child(_current_scene)
 		_current_scene.call_deferred("free")
 
-	var scene := ResourceLoader.load(p_context._scene)
+	var scene: PackedScene = (_asset_cache.Get(p_context._scene) if _asset_cache.Contains(p_context._scene)
+			else ResourceLoader.load(p_context._scene)) as PackedScene
 	_current_scene = scene.instantiate()
 	add_child(_current_scene)
 	print("current scene is: ", _current_scene)
 	_current_scene.Init(p_context)
 	var track_path: String = MusicTrackPathFor(p_context, _progress.GetCurrentAct())
 	Audio_Handler.PlayMusic(_asset_cache.Get(track_path) as AudioStream, MUSIC_FADE_SECONDS)
+	# Hub load point: the act's adventures load in the background while the player is here.
+	if p_context._scene == _progress.GetCurrentAct().hub_scene:
+		_asset_load_points.RequestAdventureBundles()
 
 static func MusicTrackPathFor(p_context: ContextContainer, p_hub_act: ActData) -> String:
 	if p_context._adventure_state != null and p_context._adventure_state.adventure != null:

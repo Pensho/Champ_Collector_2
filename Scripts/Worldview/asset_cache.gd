@@ -35,6 +35,27 @@ func IsBundleReady(p_paths: Array[String]) -> bool:
 			_Collect(key)
 	return is_ready
 
+func Contains(p_path: String) -> bool:
+	var key: String = Key(p_path)
+	return _loaded.has(key) or _pending.has(key)
+
+## Fraction of the bundle loaded so far, from 0.0 to 1.0.
+func BundleProgress(p_paths: Array[String]) -> float:
+	var total: float = 0.0
+	var counted: int = 0
+	for path: String in p_paths:
+		var key: String = Key(path)
+		if key.is_empty():
+			continue
+		counted += 1
+		if _loaded.has(key):
+			total += 1.0
+		elif _pending.has(key):
+			var progress: Array = []
+			ResourceLoader.load_threaded_get_status(key, progress)
+			total += float(progress[0]) if not progress.is_empty() else 0.0
+	return total / counted if counted > 0 else 1.0
+
 ## Returns the asset, finishing a pending request or loading it now if no request was made.
 func Get(p_path: String) -> Resource:
 	var key: String = Key(p_path)

@@ -10,10 +10,7 @@ func Init(_p_context_container: ContextContainer) -> void:
 	pass
 
 func EnterAct(p_act_path: String) -> void:
-	var main_instance: Main_Instance = main.GetInstance()
-	main_instance._progress.SetCurrentAct(ProgressHandler.ActFromPath(p_act_path))
-	main_instance._save_manager.RequestAutosave()
-	main_instance.EnterHub()
+	main.GetInstance().EnterAct(ProgressHandler.ActFromPath(p_act_path))
 
 func _on_reclaimed_city_pressed() -> void:
 	EnterAct(_reclaimed_city_act_path)

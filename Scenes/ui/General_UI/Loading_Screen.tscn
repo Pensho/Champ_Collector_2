@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/loading_screen.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
+
+[node name="LoadingScreen" type="CanvasLayer" node_paths=PackedStringArray("_progress_bar")]
+layer = 100
+visible = false
+script = ExtResource("1_script")
+_progress_bar = NodePath("Background/Center/Rows/ProgressBar")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="Center" type="CenterContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rows" type="VBoxContainer" parent="Background/Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label_Loading" type="Label" parent="Background/Center/Rows"]
+layout_mode = 2
+text = "Loading"
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Background/Center/Rows"]
+custom_minimum_size = Vector2(400, 24)
+layout_mode = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
