@@ -109,6 +109,9 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **Desktop Window Size Option** *(Priority: Low | Effort: S)*
   A window-size dropdown in settings for Windows/Linux windowed mode, clamped to the screen size and persisted in `settings.gd`. Add if playtesters ask for it. Switching the stretch aspect from `keep` to `expand` (no letterboxing on non-16:9 screens) is a separate, larger decision: every UI scene's anchors must hold, and `post_battle_menu.gd` hard-codes a 1280×720 background.
 
+- **Designed loading screen** *(Priority: Low | Effort: M)*
+  Replace the placeholder `Loading_Screen.tscn` (dark background, label, progress bar) with a designed loading screen, possibly a transition animation between scenes.
+
 ---
 
 ## Build & Tooling

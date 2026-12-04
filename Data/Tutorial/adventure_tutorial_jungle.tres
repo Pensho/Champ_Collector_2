@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ipr471gphljf" path="res://Scripts/Tutorial/tutorial_adventure_data.gd" id="1_adventure"]
 [ext_resource type="Script" uid="uid://dkopnsfch0cpy" path="res://Scripts/Tutorial/tutorial_adventure_node.gd" id="2_authored_node"]
 [ext_resource type="Resource" uid="uid://cpi1whtc518ok" path="res://Data/Adventure_Data/Biome_Types/biome_reclaimed_city_jungle.tres" id="3_biome"]
+[ext_resource type="Script" uid="uid://bjtnao6fgl8go" path="res://Scripts/Worldview/Context_Battle.gd" id="4_3nyib"]
 [ext_resource type="Resource" uid="uid://o254g36w7qeo" path="res://Data/Loot_Tables/Adventure_Combat_Loot.tres" id="5_combat_loot"]
 [ext_resource type="Script" uid="uid://8knbs7yij5eh" path="res://Scripts/Gear/equipment_preset.gd" id="6_preset_script"]
 [ext_resource type="Resource" uid="uid://d0q3mg1mtkfc8" path="res://Data/Item_Presets/Briar_Staff.tres" id="7_briar_staff"]
