@@ -54,8 +54,6 @@ Code plans:
   design steps for the Hint node, new node types and Adventure modifiers. Access and
   ordering are left to a later progression plan.
 - `Plan_Tutorial_Adventure.md` — the new-save tutorial and the forced recruitment after it.
-- `Plan_Asset_Loading.md` — a smaller web download, presentation assets behind fixed load
-  points, and per-act resource packs downloaded on demand.
 
 Deprecated (rewrite before scheduling):
 

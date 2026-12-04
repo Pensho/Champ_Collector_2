@@ -349,13 +349,15 @@ the adventure's music, its biome's visual data and stages, and its battle varian
 effects (`Context_Battle.CollectBundlePaths`). `change_scene` waits on
 `AssetLoadPoints.RequiredPaths`: nothing for the silent menus, the act bundle elsewhere, plus the
 context's adventure and battle bundles. While any is loading, the placeholder `LoadingScreen`
-shows progress. An act change that skipped a load point is reported, then prepared.
+shows progress. An act change that skipped a load point is reported, then prepared. The Web
+build has no thread support, so its background loads run on the main thread.
 Three other places load at run time: logic data looked up by path (save loading, presets),
 trait and graft icons when a trait is built, and images a preset names, which load on first
 display through `TextureCache`. `test_load_call_guard.gd` lists every runtime `load` call in
 `Scripts/` per file; a new or removed call fails until the list changes.
 
-**Act packs (web).** An act's `pack_folders` hold its presentation assets only. On the web they
+**Act packs (web).** An act's `pack_folders` hold its presentation assets only: logic data
+stays in the base pack, since save loading reads it before any pack mounts. On the web they
 ship as `act_<name>_<version>.pck` beside `index.pck`: the Web preset's `exclude_filter` leaves
 them out of the base pack, and `Tools/build_act_packs.gd` packs them, unencrypted like the base
 pack under the official template, with a `uid://` to path list. `Tools/export_web.sh <folder>`
