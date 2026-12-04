@@ -26,7 +26,8 @@ and splits each act's assets into its own resource pack that the web build downl
      entering the hub. Entering an adventure waits only for whatever is still unfinished.
 - **Act bundle:** the act's hub scene, region map scene, music and each adventure's
   `selection_texture`. **Adventure bundle:** the adventure's music, its biome's visual data
-  and stage scenes.
+  and stage scenes, and each battle variant's stage and environment effects. A battle entered
+  outside an adventure requires its own stage and effects.
 
 ## Steps
 
@@ -62,12 +63,10 @@ expected in the game are removed.
   them through the same loading screen.
 - Replace the `main.gd` debug overlay `preload` with a `load` behind `OS.has_feature("editor")`.
 
-### 4. Guards
-- GUT test: scan `Scripts/` for `load(` and `ResourceLoader.load` outside an allowlist
-  (`AssetCache`, `Main_Instance.change_scene`, the save-load path in `ProgressHandler`,
-  `SaveManager`, `ItemCollection`, `RelicEffect`, `AdventureState`, the editor-only debug
-  overlay in `main.gd`). A new call fails the suite
-  until it is added to the allowlist deliberately.
+### 4. Guards — done
+- GUT test (`test_load_call_guard.gd`): counts `load(` and `ResourceLoader.load` calls per
+  file in `Scripts/` against a known list. A new call fails until it is listed; a removed call
+  fails until it is unlisted.
 - Runtime guard: `AssetCache.Get` reports `push_error` in debug builds for a path no load
   point requested.
 
@@ -96,6 +95,13 @@ expected in the game are removed.
 - `Technical_Design_Document.md`: 3.1 (boot sequence), 5 (scene switching waits on bundles),
   a new section for load points, `AssetCache`, `ActPackLoader` and the per-act export.
 - The project `CLAUDE.md` gets a one-line rule pointing at that section; ask before editing it.
+
+### 8. Review the known load calls
+Design review with the user, one group at a time, of the calls on the guard test's known list:
+save loading of logic data, trait and graft icons loaded at construction, on-demand UI and
+character textures (`TextureCache` included), and scene loads. Each group either stays where it
+is as a named load point in the rules above, or moves into an existing load point. Each
+decision updates the rules and shrinks the known list.
 
 ## Watch for
 - The Web preset has `variant/thread_support=false`, so threaded loads run on the main

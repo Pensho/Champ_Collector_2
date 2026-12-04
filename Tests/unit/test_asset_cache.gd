@@ -8,13 +8,19 @@ var _cache: AssetCache
 func before_each() -> void:
 	_cache = AssetCache.new()
 
-func test_get_loads_and_keeps_the_asset() -> void:
+func test_get_returns_and_keeps_a_requested_asset() -> void:
+	_cache.RequestBundle([ASSET_PATH] as Array[String])
 	var first: Resource = _cache.Get(ASSET_PATH)
 
-	assert_not_null(first, "Get should load an unrequested asset")
+	assert_not_null(first, "Get should return a requested asset")
 	assert_same(_cache.Get(ASSET_PATH), first, "A second Get should return the kept asset")
 
+func test_unrequested_get_loads_and_reports_it() -> void:
+	assert_not_null(_cache.Get(ASSET_PATH), "Get should still load an unrequested asset")
+	assert_push_error("outside a load point", "An asset no load point requested is reported")
+
 func test_uid_and_path_share_one_entry() -> void:
+	_cache.RequestBundle([ASSET_PATH] as Array[String])
 	assert_same(_cache.Get(ASSET_UID), _cache.Get(ASSET_PATH),
 		"A uid:// and a res:// reference to one file should resolve to the same entry")
 

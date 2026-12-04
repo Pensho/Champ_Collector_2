@@ -37,8 +37,8 @@ func Require(p_paths: Array[String]) -> void:
 		if not _act_paths.has(path):
 			_act_paths.append(path)
 
-## The assets the scene in p_context needs before it shows: none for the silent menus, the act's
-## bundle elsewhere, plus the adventure's own bundle for adventure and battle scenes.
+## The assets the scene in p_context needs before it shows: the act's bundle outside the silent
+## menus, plus the adventure's bundle and the battle's own stage when the context carries them.
 static func RequiredPaths(p_context: ContextContainer, p_act: ActData) -> Array[String]:
 	var paths: Array[String] = []
 	if p_context._adventure_state != null and p_context._adventure_state.adventure != null:
@@ -46,4 +46,7 @@ static func RequiredPaths(p_context: ContextContainer, p_act: ActData) -> Array[
 		paths.append_array(p_context._adventure_state.adventure.CollectBundlePaths())
 	elif not p_context._scene in Main_Instance.SILENT_SCENES:
 		paths.append_array(p_act.CollectBundlePaths())
-	return paths
+	var battle_context: Context_Battle = p_context._static_context as Context_Battle
+	if battle_context != null:
+		paths.append_array(battle_context.CollectBundlePaths())
+	return AdventureData.UniqueNonEmptyPaths(paths)

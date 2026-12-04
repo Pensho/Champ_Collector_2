@@ -91,6 +91,16 @@ func test_adventure_scene_requires_the_act_and_adventure_bundles() -> void:
 	expected.append_array(act.adventures[0].CollectBundlePaths())
 	assert_eq(AssetLoadPoints.RequiredPaths(context, act), expected)
 
+func test_battle_context_requires_its_own_stage() -> void:
+	var act: ActData = _MakeAct("city")
+	var context: ContextContainer = _MakeContext(act.hub_scene)
+	var battle: Context_Battle = Context_Battle.new()
+	battle._stage_scene_path = "res://militia_stage.tscn"
+	context._static_context = battle
+
+	assert_has(AssetLoadPoints.RequiredPaths(context, act), "res://militia_stage.tscn",
+		"A battle outside an adventure still waits on its own stage")
+
 func test_saved_act_path_reads_the_progress_section() -> void:
 	var save_data: Dictionary = {"ProgressHandler": {"current_act": "res://act.tres"}}
 	assert_eq(ProgressHandler.SavedActPath(save_data), "res://act.tres")

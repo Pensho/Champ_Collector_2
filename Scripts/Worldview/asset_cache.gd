@@ -56,7 +56,8 @@ func BundleProgress(p_paths: Array[String]) -> float:
 			total += float(progress[0]) if not progress.is_empty() else 0.0
 	return total / counted if counted > 0 else 1.0
 
-## Returns the asset, finishing a pending request or loading it now if no request was made.
+## Returns the asset, finishing a pending request. An asset no load point requested loads now,
+## and debug builds report it.
 func Get(p_path: String) -> Resource:
 	var key: String = Key(p_path)
 	if key.is_empty():
@@ -65,6 +66,8 @@ func Get(p_path: String) -> Resource:
 		return _loaded[key]
 	if _pending.has(key):
 		return _Collect(key)
+	if OS.is_debug_build():
+		push_error("%s loaded outside a load point." % key)
 	var resource: Resource = ResourceLoader.load(key)
 	if resource != null:
 		_loaded[key] = resource

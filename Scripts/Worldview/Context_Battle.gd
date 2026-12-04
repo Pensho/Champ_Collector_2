@@ -19,3 +19,9 @@ class_name Context_Battle extends Static_Context
 @export_multiline var _hint_text: String = ""
 
 @warning_ignore_restore("unused_private_class_variable")
+
+## The battle's own presentation assets: its stage and environment effects.
+func CollectBundlePaths() -> Array[String]:
+	var paths: Array[String] = [_stage_scene_path]
+	paths.append_array(_environment_effect_paths)
+	return AdventureData.UniqueNonEmptyPaths(paths)

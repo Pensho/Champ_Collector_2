@@ -36,8 +36,7 @@ func CollectBundlePaths() -> Array[String]:
 	variants.append_array(boss_battle_variants)
 	variants.append_array(mini_boss_battle_variants.keys())
 	for variant: Context_Battle in variants:
-		paths.append(variant._stage_scene_path)
-		paths.append_array(variant._environment_effect_paths)
+		paths.append_array(variant.CollectBundlePaths())
 	return UniqueNonEmptyPaths(paths)
 
 static func UniqueNonEmptyPaths(p_paths: Array[String]) -> Array[String]:
