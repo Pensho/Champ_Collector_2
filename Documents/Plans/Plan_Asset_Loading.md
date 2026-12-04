@@ -83,17 +83,16 @@ expected in the game are removed.
   packs. A failed download notifies the player and retries. `AssetLoadPoints` holds an act's requests
   until its pack mounts; the loading screen shows the download progress meanwhile.
 
-### 6. Tests
+### 6. Tests — done
 - `AssetCache`: request/ready/release bookkeeping, and the debug error on an unrequested path.
 - Bundle path collection from an act and an adventure.
 - Load-point selection: which bundle boot, save load and act selection request, and which
   bundle is released.
 - The scan test from step 4.
 
-### 7. Documentation
+### 7. Documentation — done
 - `Technical_Design_Document.md`: 3.1 (boot sequence), 5 (scene switching waits on bundles),
   a new section for load points, `AssetCache`, `ActPackLoader` and the per-act export.
-- The project `CLAUDE.md` gets a one-line rule pointing at that section; ask before editing it.
 
 ### 8. Review the known load calls
 Design review with the user, one group at a time, of the calls on the guard test's known list:

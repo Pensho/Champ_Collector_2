@@ -63,6 +63,7 @@ SceneTree
         ├── TallyBoardHandler                      │
         ├── SaveManager                            │
         ├── AdventureStateHandler                  │
+        ├── LoadingScreen, ActPackLoader (5.1)     │
         └── _current_scene (the active gameplay screen) ─┘
 ```
 
@@ -103,6 +104,7 @@ main.GetInstance()._item_collection   # etc.
 - Adds `AdventureStateHandler` to the `SaveManager.GROUP_SAVEABLE` group.
 - Calls `StartNewGame()`, which resets every saveable node and grants the active `ContentPool`'s
   starting roster, reagents and resources.
+- Runs the boot asset load point ([5.1](#51-asset-load-points)).
 - Builds the initial `ContextContainer` and calls `change_scene()` to load the first scene.
 
 `Main_Instance` also owns scene switching — see [Section 5](#5-scene-management-the-context-container-pattern).
@@ -189,11 +191,12 @@ first scene change already starts music. All sound is non-positional stereo.
   a sound survives the scene change it triggers.
 - **Music.** Two players on the `Music` bus crossfade. `PlayMusic(track, fade_seconds)` is a
   no-op for the track already playing, and `null` fades to silence. After each scene's `Init`,
-  `Main_Instance._deferred_change_scene` plays `MusicTrackFor(context, act)`: the context's
-  `_adventure_state.adventure.music_track`, else `null` for the main menu and save/load screens,
-  else the current act's `ActData.music_track`. One area has one
-  track, and every track is imported with `loop=true`. Audio files live in
-  `Assets/Audio/Music/<Region>/` (unused tracks in `Music/Unassigned/`) and
+  `Main_Instance._deferred_change_scene` plays the track at `MusicTrackPathFor(context, act)`
+  from `AssetCache`: the context's `_adventure_state.adventure.music_track_path`, else none for
+  the main menu and save/load screens, else the current act's `ActData.music_track_path`. One
+  area has one track, and every track is imported with `loop=true`. Audio files live in
+  `Assets/Audio/Music/<Region>/` (undecided tracks in `Music/Unassigned/`, left out of every
+  export) and
   `Assets/Audio/Sound_Effects/<UI|Battle>/`.
 - **Buttons.** Button sounds are opt-in: a scene's one `UISounds` node
   (`Scripts/Audio/ui_sounds.gd`) lists its sounding buttons as
@@ -233,12 +236,12 @@ points (`Battle.CombatTextPosition()`).
 
 **The stage seam.** A battle's visual environment is a separate scene rooted in
 `BattleStage`, laying out the four visual bands of `Art_Style_Guide.md` 10.3 as authored
-nodes. `Battle.BuildStage()` instances the one named by `Context_Battle._stage_scene` under
+nodes. `Battle.BuildStage()` instances the one at `Context_Battle._stage_scene_path` under
 `Stage_Anchor`, falling back to `battle_stage_default.tscn`; `AdventureGenerator` stamps a
-stage picked from `BiomeData.stage_scenes` onto each generated encounter. The characters
+stage picked from `BiomeData.stage_scene_paths` onto each generated encounter. The characters
 live in `battle.tscn` rather than in the stage, so the stage's foreground band carries
 `z_index = 10` to draw over their sprite, and `Weather_Anchor` — where the context's
-`_environment_effects` play — sits above that again at `15`. A character's life bars,
+`_environment_effect_paths` play — sits above that again at `15`. A character's life bars,
 barrier bar, and status/trait icons carry `z_index = 16`, clearing both bands so they
 always read as UI.
 
@@ -299,7 +302,8 @@ Transition flow (`Main_Instance.change_scene` → `_deferred_change_scene`):
 
 1. If the current scene is a real gameplay screen (not `"Main"`/`"RunFromEditor"`), remove it and
    `call_deferred("free")` it.
-2. `ResourceLoader.load(p_context._scene)` and `instantiate()` the new scene.
+2. Wait for the scene's required assets ([5.1](#51-asset-load-points)), then load and
+   `instantiate()` the new scene.
 3. Add it as a child of `Main_Instance` and store it as `_current_scene`.
 4. Call **`_current_scene.Init(p_context)`** — every gameplay scene exposes an `Init()` that reads
    what it needs out of the context.
@@ -317,6 +321,48 @@ must survive the transition (battle outcome, damage dealt, chosen difficulty) ar
 into `_arguments` on the same context, which is then re-used for the next `change_scene` call. The
 post-battle screen reads `_arguments` for damage dealt, and reads the battle's `LootTable`
 (via `_static_context`) to render a `RewardSummaryUI` of what was granted.
+
+### 5.1. Asset load points
+
+Logic resources (acts, adventures, biomes, battle variants) reference scenes, textures and music
+as `@export_file` paths, so loading content data loads no presentation assets. Presentation
+resources reference each other directly.
+
+`AssetCache` (`Scripts/Worldview/asset_cache.gd`) keeps those assets keyed by `res://` path, so
+a `uid://` and a `res://` reference share one entry: `RequestBundle` starts threaded loads,
+`IsBundleReady` and `BundleProgress` report on them, `Get` returns an asset, `ReleaseBundle`
+drops it. `Get` on an asset no load point requested loads it anyway, and debug builds report it.
+
+`AssetLoadPoints` (`asset_load_points.gd`) requests bundles at the load points and releases
+everything one act requested when the act changes:
+
+| Load point | Requests |
+|---|---|
+| Boot (`Main_Instance.Init`) | The Continue slot's act bundle (`SaveManager.GetSlotActPath`), behind the main menu |
+| `EnterGame()` | The loaded or new game's act bundle |
+| `EnterAct()` (Overworld) | The picked act's bundle |
+| Hub entry | Every adventure bundle of the act, in the background |
+
+An act bundle (`ActData.CollectBundlePaths`) is the act's music, hub and Region Map scenes and
+its adventures' selection textures. An adventure bundle (`AdventureData.CollectBundlePaths`) is
+the adventure's music, its biome's visual data and stages, and its battle variants' stages and
+effects (`Context_Battle.CollectBundlePaths`). `change_scene` waits on
+`AssetLoadPoints.RequiredPaths`: nothing for the silent menus, the act bundle elsewhere, plus the
+context's adventure and battle bundles. While any is loading, the placeholder `LoadingScreen`
+shows progress. An act change that skipped a load point is reported, then prepared.
+`test_load_call_guard.gd` lists every runtime `load` call in `Scripts/` per file; a new or
+removed call fails until the list changes.
+
+**Act packs (web).** An act's `pack_folders` hold its presentation assets only. On the web they
+ship as `act_<name>_<version>.pck` beside `index.pck`: the Web preset's `exclude_filter` leaves
+them out of the base pack, and `Tools/build_act_packs.gd` packs them, unencrypted like the base
+pack under the official template, with a `uid://` to path list. `Tools/export_web.sh <folder>`
+exports both. When an act is prepared, `ActPackLoader` downloads its missing pack from the page's
+folder, writes it to `user://act_packs/`, mounts it and registers its UIDs; until then
+`AssetLoadPoints` holds the act's requests and the loading screen shows the download. Failed
+downloads retry with a notification, and other versions' packs are deleted at start.
+`test_act_pack_boundary.gd` checks the exclude filter and that nothing outside a pack loads its
+files through `ext_resource` or `preload`.
 
 ---
 
@@ -341,10 +387,10 @@ load time. There is a consistent **preset (template) vs instance (runtime)** spl
 | `ItemSubType` | `Scripts/Gear/item_sub_type.gd` | A standard item's kind within its slot: name, slot and `ItemImplicit` (`Data/Item_Sub_Types/`) |
 | `ItemImplicit` / `AttributeImplicit` | `Scripts/Gear/item_implicit.gd`, `attribute_implicit.gd` | An implicit's attribute bonus and text at a rarity; each kind is a subclass. `AttributeImplicit` is `_base_value` × `GameBalance.ITEM_IMPLICIT_RARITY_MULTIPLIER` on one attribute |
 | `LootTable` | `Scripts/Battle/loot_table.gd` | Encounter rewards: primary (guaranteed) and secondary (weighted) loot, a budget-free `_equipment_chance`, and the `_gear_pool` a gear drop picks from |
-| `ActData` | `Scripts/Adventure_Scripts/act_data.gd` | An act's two selectable `AdventureData`, its `gear_pool` (the hub shop's standard stock), music, and its hub and Region Map scenes. `ProgressHandler` holds and saves the current act (Reclaimed City when unset or unreadable); `Main_Instance.EnterHub()` / `EnterRegionMap()` follow it |
+| `ActData` | `Scripts/Adventure_Scripts/act_data.gd` | An act's two selectable `AdventureData`, its `gear_pool` (the hub shop's standard stock), music, and its hub and Region Map scenes, all by path, plus its `pack_folders` (5.1). `ProgressHandler` holds and saves the current act (Reclaimed City when unset or unreadable); `Main_Instance.EnterHub()` / `EnterRegionMap()` follow it |
 | `AdventureData` | `Scripts/Adventure_Scripts/adventure_data.gd` | One selectable adventure: selection name and texture, `AdventureLayout`, `BiomeData`, weighted `battle_variants` and `mini_boss_battle_variants`, `boss_battle_variants` (`Context_Battle` resources), reward tables, a `gear_pool` (a subset of its Act's), an `AdventureBuffPool` (the buffs its Rest Stops and Gamble wins roll from; none falls back to every buff); its `resource_path` keys difficulty progress and the saved run |
 | `AdventureLayout` | `Scripts/Adventure_Scripts/adventure_layout.gd` | Depth range and node-type frequencies |
-| `BiomeData` | `Scripts/Adventure_Scripts/biome_data.gd` | An adventure's look: `BiomeVisualData` and the battle stages its encounters draw from |
+| `BiomeData` | `Scripts/Adventure_Scripts/biome_data.gd` | An adventure's look: paths to its `BiomeVisualData` and the battle stages its encounters draw from |
 | `StageClutterEntry` | `Scripts/Battle/Visuals/stage_clutter_entry.gd` | One floor-clutter scatter rule, authored on a stage's `StageClutterView` |
 | `CharacterTrait` | `Scripts/Character/character_traits/character_trait.gd` | Base class for character special abilities (see [Section 9](#9-trait-hook-system)) |
 | `StatusEffectData` | `Scripts/Battle/status_effect_data.gd` | Buff/debuff definition: magnitude, magnitude kind, default duration, overwrite/stack rules, self-tick behavior, icon, its own effect (archetype, variant) and `effect_moment` (7.9) |
@@ -2105,8 +2151,9 @@ appear:
    `main.GetInstance()`.
 3. **Callables passed as parameters.** The turn bar receives `_on_turn_bar_zone_selected` as a
    `Callable` in `turn_bar.Init()`; zone buttons invoke it with a bound index.
-4. **Resource UID references.** Scenes, presets, and icons are referenced by `uid://…` strings and
-   loaded on demand (`ResourceLoader.load` / `preload`).
+4. **Resource UID references.** Scenes, presets, and icons are referenced by `uid://…` strings.
+   Presentation assets load through `AssetCache` at the load points (5.1); the rest by
+   `ResourceLoader.load` / `preload`.
 5. **Dictionary arguments.** `ContextContainer._arguments` carries free-form, stringly-typed data
    across scene transitions (difficulty, per-character damage, battle result).
 
