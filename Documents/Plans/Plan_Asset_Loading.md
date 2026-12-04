@@ -1,0 +1,110 @@
+# Plan: Asset Loading
+
+The web build downloads its whole `.pck` (162 MB in the last export) before the engine starts,
+which is most of the ~9 s first start on a phone. Music is 91.5 MB of it. Inside the game, logic resources reference presentation
+assets directly (`AdventureData.music_track`, `BiomeData.stage_scenes`, `BiomeData.visual_data`,
+`ActData.music_track`, the four `ActData` exports on `overworld_menu.gd`), so loading the
+content data loads every act's art and music at boot.
+
+This plan shrinks the download, moves presentation assets behind a fixed set of load points,
+and splits each act's assets into its own resource pack that the web build downloads on demand.
+
+## Rules this plan establishes
+
+- **Logic references presentation by path.** A logic resource (content pool, act, adventure,
+  biome, preset, registry entry) stores a scene, texture or audio stream as an
+  `@export_file` path (saved as `uid://`). Presentation resources reference each other directly.
+- **Assets load only at load points:**
+  1. **Boot:** all logic data and registries, shared UI and icons, and the act bundle of the
+     active save (the starting act for a new game).
+  2. **Loading a save:** that save's act bundle, if not already loaded. The previous act's
+     bundle is released.
+  3. **Picking an act on the Overworld:** that act's bundle, if not already loaded, before
+     entering it. The previous act's bundle is released.
+  4. **Background in a hub:** the adventure bundles of the current act start loading on
+     entering the hub. Entering an adventure waits only for whatever is still unfinished.
+- **Act bundle:** the act's hub scene, region map scene, music and each adventure's
+  `selection_texture`. **Adventure bundle:** the adventure's music, its biome's visual data
+  and stage scenes.
+
+## Steps
+
+### 1. Shrink the export — done
+Assets planned for a later act ship even when no data references them yet. Only assets not
+expected in the game are removed.
+- Exclude `res://Assets/Audio/Music/Unassigned/*` (36 MB of undecided candidate tracks) from
+  every export preset. A track ships once it moves into its act folder.
+- Legacy sweep: list the assets outside `Assets/Audio/Music/` that no data, scene or script
+  references, grouped by folder with sizes. The user marks which are legacy, and those are
+  deleted. The largest group is the drafted icon variants under
+  `Icons/Abilities/` (13.4 MB).
+- Export the Web preset and record the `.pck` size before and after.
+
+### 2. Path references and `AssetCache`
+- Convert the fields listed in the introduction to `@export_file` paths and re-point their
+  `.tres` values. `ProgressHandler.STARTING_ACT` and `ContentPool.tutorial_adventure` stay
+  typed: acts and adventures become cheap once their assets are paths.
+- Replace the four `ActData` exports on `overworld_menu.gd` with path exports.
+- Add `AssetCache` (owned by `Main_Instance`): `RequestBundle(paths)` starts
+  `ResourceLoader.load_threaded_request` per path, `IsBundleReady(paths)`,
+  `Get(path)`, `ReleaseBundle(paths)`. `Get` on a path no load point requested reports
+  `push_error` in debug builds and loads it synchronously.
+- Callers that read the converted fields (`main_instance.gd` music selection, the Adventure
+  map UI, battle stage selection, adventure selection) read through `AssetCache.Get`.
+- `ActData.CollectBundlePaths()` and `AdventureData.CollectBundlePaths()` return each bundle's
+  path list.
+
+### 3. Load points in `Main_Instance`
+- Boot, save load and Overworld act selection call `RequestBundle` for the act bundle, then
+  `change_scene` waits on `IsBundleReady` behind a loading screen with progress.
+- Hub entry requests the act's adventure bundles in the background. Adventure entry waits on
+  them through the same loading screen.
+- Replace the `main.gd` debug overlay `preload` with a `load` behind `OS.has_feature("editor")`.
+- Make the first scene a boot scene with a progress bar, so the act-bundle load at boot
+  (and the pack download in step 5) has visible progress.
+
+### 4. Guards
+- GUT test: scan `Scripts/` for `load(` and `ResourceLoader.load` outside an allowlist
+  (`AssetCache`, `Main_Instance.change_scene`, the save-load path in `ProgressHandler`,
+  `SaveManager`, `ItemCollection`, `RelicEffect`, `AdventureState`, the editor-only debug
+  overlay in `main.gd`). A new call fails the suite
+  until it is added to the allowlist deliberately.
+- The `AssetCache.Get` debug error from step 2 is the runtime guard.
+
+### 5. Per-act resource packs on the web
+- Group each act's assets under per-act folders, so an act bundle maps to a folder set.
+- Add one pack-only export preset per act (exports with `--export-pack`) whose include
+  filter is that act's folders. The base Web preset excludes those folders. The starting act
+  stays in the base pack.
+- Add `ActPackLoader`: on the web, `EnsureMounted(act)` downloads `act_<name>_<version>.pck`
+  with `HTTPRequest` into `user://packs/`, then calls `ProjectSettings.load_resource_pack`;
+  elsewhere it is a no-op, and desktop and Android keep a single pack. Each act load point
+  calls it before `RequestBundle`, and the loading screen shows the download progress.
+- Add an export script in a new top-level `Tools/` folder that exports the base and every
+  act pack in one run. Add `Tools/` to the folder list in the project `CLAUDE.md` (approved)
+  and `res://Tools/*` to every preset's `exclude_filter`.
+- Delete packs in `user://packs/` whose version does not match the running build.
+
+### 6. Tests
+- `AssetCache`: request/ready/release bookkeeping, and the debug error on an unrequested path.
+- Bundle path collection from an act and an adventure.
+- Load-point selection: which bundle boot, save load and act selection request, and which
+  bundle is released.
+- The scan test from step 4.
+
+### 7. Documentation
+- `Technical_Design_Document.md`: 3.1 (boot sequence), 5 (scene switching waits on bundles),
+  a new section for load points, `AssetCache`, `ActPackLoader` and the per-act export.
+- The project `CLAUDE.md` gets a one-line rule pointing at that section; ask before editing it.
+
+## Watch for
+- The Web preset has `variant/thread_support=false`, so threaded loads run on the main
+  thread there. The hub background load may cause stutter on the web; measure it.
+- Save loading and key lookups read the full logic registries. Logic data stays in the base
+  pack and loads at boot.
+- A path that resolves only after a pack mounts fails `ResourceLoader.exists` before it.
+  `ActFromPath` and the save-load path must not treat that as a removed act.
+- `encryption_include_filters` covers `.tres`, `.tscn` and `.gd`, so the act packs need the same
+  encryption key as the base pack.
+- `Plan_Adventure_Map_Scene_Layers.md` step 3 adds `ambient_particles: PackedScene` to
+  `BiomeVisualData`. That is presentation-to-presentation and stays a direct reference.
