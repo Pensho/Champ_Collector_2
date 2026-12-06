@@ -1,36 +1,95 @@
 class_name AdventureGenerator extends RefCounted
 
 
-static func GenerateAdventure(p_adventure: AdventureData) -> Array[NodeData]:
+const DEFAULT_PLACEMENT_ORDER: NodePlacementOrder = preload(
+		"res://Data/Adventure_Data/Placement/Default_Node_Placement_Order.tres")
+
+
+## Builds the full graph of Fight nodes first, then lets each type in the placement order
+## replace Fight nodes, so forks can hold any type and no type overwrites an earlier one.
+static func GenerateAdventure(
+		p_adventure: AdventureData, p_unique_claims: Array[ContextUnique] = []) -> Array[NodeData]:
 	var layout: AdventureLayout = p_adventure.layout
 	var target_depth: int = randi_range(layout.MIN_DEPTH, layout.MAX_DEPTH)
 
-	var spine: Array[NodeData] = _BuildSpine(target_depth)
-	_InsertSpecialNodes(spine, NodeData.Node_Type.REST_STOP, SetRestNumber(layout.rest_stops))
-	_InsertSpecialNodes(spine, NodeData.Node_Type.HINT, SetRestNumber(layout.hint_nodes))
-	_InsertSpecialNodes(spine, NodeData.Node_Type.GAMBLE, SetRestNumber(layout.gamble_nodes))
-	_InsertSpecialNodes(spine, NodeData.Node_Type.ESCALATE, SetRestNumber(layout.escalate_nodes))
-
-	var boss: NodeData = NodeData.new()
-	boss.node_type = NodeData.Node_Type.BOSS
-	boss.depth = target_depth
-	spine[-1].next_node.append(boss)
-	boss.previous_node.append(spine[-1])
-
+	var spine: Array[NodeData] = _BuildSpine(target_depth + 1)
 	var branch_nodes: Array[NodeData] = _AddBranches(spine, layout.branching_paths)
-	var path_nodes: Array[NodeData] = spine + branch_nodes
-	_PlaceMiniBosses(path_nodes, _MiniBossCount(p_adventure))
-
-	var all_nodes: Array[NodeData]
-	all_nodes.append_array(spine)
-	all_nodes.append(boss)
-	all_nodes.append_array(branch_nodes)
-
+	var all_nodes: Array[NodeData] = spine + branch_nodes
 	for i in all_nodes.size():
 		all_nodes[i].index = i
 
+	var order: NodePlacementOrder = (
+			layout.placement_order if layout.placement_order != null else DEFAULT_PLACEMENT_ORDER)
+	PlaceNodeTypes(all_nodes, order, p_adventure, p_unique_claims)
 	_PopulateNodeContexts(all_nodes, p_adventure)
 	return all_nodes
+
+
+static func PlaceNodeTypes(p_nodes: Array[NodeData], p_order: NodePlacementOrder, p_adventure: AdventureData,
+		p_unique_claims: Array[ContextUnique]) -> void:
+	var map: NodePlacementMap = NodePlacementMap.new(p_nodes)
+	for entry: NodePlacementEntry in p_order.entries:
+		for i in _PlacementCount(entry.node_type, p_adventure, p_unique_claims):
+			var placed: NodeData = PlaceOne(entry, map)
+			if placed == null:
+				break
+			if entry.node_type == NodeData.Node_Type.UNIQUE:
+				placed.scene_context = p_unique_claims[i]
+
+
+## Replaces one Fight node the entry's rules allow, picked by their combined weight.
+static func PlaceOne(p_entry: NodePlacementEntry, p_map: NodePlacementMap) -> NodeData:
+	p_map.placing_type = p_entry.node_type
+	var candidates: Array[NodeData] = p_map.NodesOfType(NodeData.Node_Type.FIGHT)
+	for rule: NodePlacementRule in p_entry.rules:
+		candidates = rule.Filter(candidates, p_map)
+	if candidates.is_empty():
+		return null
+	var weights: Array[float] = []
+	var total: float = 0.0
+	for candidate: NodeData in candidates:
+		var weight: float = 1.0
+		for rule: NodePlacementRule in p_entry.rules:
+			weight *= rule.Score(candidate, p_map)
+		weights.append(weight)
+		total += weight
+	if total <= 0.0:
+		var fallback: NodeData = candidates.pick_random()
+		fallback.node_type = p_entry.node_type
+		return fallback
+	var roll: float = randf() * total
+	var chosen: NodeData = candidates[-1]
+	for i in candidates.size():
+		roll -= weights[i]
+		if roll < 0.0:
+			chosen = candidates[i]
+			break
+	chosen.node_type = p_entry.node_type
+	return chosen
+
+
+static func _PlacementCount(
+		p_type: NodeData.Node_Type, p_adventure: AdventureData, p_unique_claims: Array[ContextUnique]) -> int:
+	var layout: AdventureLayout = p_adventure.layout
+	match p_type:
+		NodeData.Node_Type.BOSS:
+			return 1
+		NodeData.Node_Type.UNIQUE:
+			return p_unique_claims.size()
+		NodeData.Node_Type.MINI_BOSS:
+			if p_adventure.mini_boss_battle_variants.is_empty() or p_adventure.gear_pool.is_empty():
+				return 0
+			return SetRestNumber(layout.mini_boss_nodes)
+		NodeData.Node_Type.REST_STOP:
+			return SetRestNumber(layout.rest_stops)
+		NodeData.Node_Type.HINT:
+			return SetRestNumber(layout.hint_nodes)
+		NodeData.Node_Type.GAMBLE:
+			return SetRestNumber(layout.gamble_nodes)
+		NodeData.Node_Type.ESCALATE:
+			return SetRestNumber(layout.escalate_nodes)
+		_:
+			return 0
 
 
 static func _BuildSpine(p_depth: int) -> Array[NodeData]:
@@ -46,42 +105,6 @@ static func _BuildSpine(p_depth: int) -> Array[NodeData]:
 	return spine
 
 
-static func _InsertSpecialNodes(p_spine: Array[NodeData], p_node_type: NodeData.Node_Type, p_count: int) -> void:
-	if p_count == 0 or p_spine.size() < 2:
-		return
-	@warning_ignore("integer_division")
-	var interval: int = p_spine.size() / (p_count + 1)
-	for i in p_count:
-		var index: int = interval * (i + 1)
-		if index < p_spine.size() - 1 and p_spine[index].node_type == NodeData.Node_Type.FIGHT:
-			p_spine[index].node_type = p_node_type
-
-
-static func _MiniBossCount(p_adventure: AdventureData) -> int:
-	if p_adventure.mini_boss_battle_variants.is_empty() or p_adventure.gear_pool.is_empty():
-		return 0
-	return SetRestNumber(p_adventure.layout.mini_boss_nodes)
-
-
-## One mini-boss per chosen depth, on a random Fight node. Forked depths are chosen first, so a
-## mini-boss is a path the player opts into rather than one every path must pass.
-static func _PlaceMiniBosses(p_nodes: Array[NodeData], p_count: int) -> void:
-	var fights_by_depth: Dictionary[int, Array] = {}
-	var node_count_by_depth: Dictionary[int, int] = {}
-	for node in p_nodes:
-		node_count_by_depth[node.depth] = node_count_by_depth.get(node.depth, 0) + 1
-		if node.node_type == NodeData.Node_Type.FIGHT and node.depth > 0:
-			fights_by_depth.get_or_add(node.depth, []).append(node)
-	var forked_depths: Array[int] = []
-	var unforked_depths: Array[int] = []
-	for depth: int in fights_by_depth:
-		(forked_depths if node_count_by_depth[depth] > 1 else unforked_depths).append(depth)
-	forked_depths.shuffle()
-	unforked_depths.shuffle()
-	for depth: int in (forked_depths + unforked_depths).slice(0, p_count):
-		(fights_by_depth[depth].pick_random() as NodeData).node_type = NodeData.Node_Type.MINI_BOSS
-
-
 static func _AddBranches(
 		p_spine: Array[NodeData], p_frequency: AdventureLayout.Mechanic_Frequency) -> Array[NodeData]:
 	var branch_count: int = SetNumberOfBranchingPaths(p_frequency)
@@ -90,9 +113,9 @@ static func _AddBranches(
 
 	for _i in branch_count:
 		var branch_length: int = SetBranchLength(p_frequency)
-		# need at least branch_length + 1 gap between start and end, and stay away from the final node
+		# need at least branch_length + 1 gap between start and end, and keep clear of the end node
 		var min_start: int = 1
-		var max_start: int = p_spine.size() - branch_length - 2
+		var max_start: int = p_spine.size() - branch_length - 3
 		if max_start <= min_start:
 			break
 

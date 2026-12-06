@@ -10,6 +10,9 @@ var nodes: Array[NodeData]
 var active_buffs: Dictionary[Types.Buff_Type, int]
 var active_debuffs: Dictionary[Types.Debuff_Type, int]
 
+# Generation input, saved with the seed so load rebuilds the same nodes.
+var unique_claims: Array[ContextUnique]
+
 var _generation_seed: int = -1
 
 static func CalculateScaledDifficulty(p_base: int, p_depth: int, p_boss_depth: int) -> int:
@@ -59,6 +62,9 @@ func Serialize() -> Dictionary:
 	for node in nodes:
 		if node.is_complete:
 			completion_map[node.index] = true
+	var claim_paths: Array[String] = []
+	for claim: ContextUnique in unique_claims:
+		claim_paths.append(claim.resource_path)
 	return {
 		"current_node_index": current_node_index,
 		"completed_nodes": completion_map,
@@ -68,6 +74,7 @@ func Serialize() -> Dictionary:
 		"generation_seed": _generation_seed,
 		"active_buffs": active_buffs,
 		"active_debuffs": active_debuffs,
+		"unique_claims": claim_paths,
 	}
 
 func Deserialize(p_data: Dictionary) -> void:
@@ -79,10 +86,16 @@ func Deserialize(p_data: Dictionary) -> void:
 	if not adventure_path.is_empty() and ResourceLoader.exists(adventure_path):
 		adventure = load(adventure_path)
 
+	unique_claims.clear()
+	for path: String in p_data.get("unique_claims", []):
+		var claim: ContextUnique = load(path) as ContextUnique if ResourceLoader.exists(path) else null
+		if claim != null:
+			unique_claims.append(claim)
+
 	_generation_seed = p_data.get("generation_seed", -1)
 	if adventure != null and _generation_seed >= 0:
 		seed(_generation_seed)
-		nodes = adventure.BuildNodes()
+		nodes = adventure.BuildNodes(unique_claims)
 		randomize()
 	else:
 		is_active = false

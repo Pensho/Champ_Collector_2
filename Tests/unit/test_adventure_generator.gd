@@ -396,24 +396,97 @@ func test_mini_boss_drop_lands_in_its_slot() -> void:
 	for item in loot._drop_result._equipment:
 		assert_eq(item._slot, Types.Slot.OffHand)
 
-func test_at_most_one_mini_boss_per_depth() -> void:
-	_SetUpMiniBosses()
-	for _run in 20:
-		var depths: Array = _MiniBossNodes(AdventureGenerator.GenerateAdventure(_adventure)).map(
-				func(p_node: NodeData) -> int: return p_node.depth)
-		for depth: int in depths:
-			assert_eq(depths.count(depth), 1, "Depth %d holds more than one mini-boss." % depth)
-
 func test_mini_bosses_fall_back_to_unforked_depths_without_branches() -> void:
 	_SetUpMiniBosses()
 	_layout.branching_paths = AdventureLayout.Mechanic_Frequency.NONE
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
 	assert_gt(_MiniBossNodes(nodes).size(), 0)
 
-func test_place_mini_bosses_chooses_the_forked_depth() -> void:
-	var spine: Array[NodeData] = AdventureGenerator._BuildSpine(8)
-	var branch: Array[NodeData] = AdventureGenerator.CreateParallelBranch(spine[2], spine[4], 1)
-	AdventureGenerator._PlaceMiniBosses(spine + branch, 1)
-	var mini_bosses: Array[NodeData] = _MiniBossNodes(spine + branch)
-	assert_eq(mini_bosses.size(), 1)
-	assert_eq(mini_bosses[0].depth, 3, "Depth 3 is the only forked depth.")
+func _Entry(p_type: NodeData.Node_Type, p_rules: Array[NodePlacementRule] = []) -> NodePlacementEntry:
+	var entry: NodePlacementEntry = NodePlacementEntry.new()
+	entry.node_type = p_type
+	entry.rules = p_rules
+	return entry
+
+func _Line(p_length: int) -> NodePlacementMap:
+	return NodePlacementMap.new(AdventureGenerator._BuildSpine(p_length))
+
+## A line of p_length Fight nodes, with a one-node fork at depth 3.
+func _ForkedLine(p_length: int) -> NodePlacementMap:
+	var spine: Array[NodeData] = AdventureGenerator._BuildSpine(p_length)
+	return NodePlacementMap.new(spine + AdventureGenerator.CreateParallelBranch(spine[2], spine[4], 1))
+
+func test_placement_takes_only_fight_nodes_so_earlier_types_keep_their_spots() -> void:
+	var map: NodePlacementMap = _Line(2)
+	AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.REST_STOP), map)
+	AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.HINT), map)
+	assert_null(AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.GAMBLE), map), "No Fight node is left")
+	assert_eq(map.NodesOfType(NodeData.Node_Type.REST_STOP).size(), 1, "A later type never overwrites")
+
+func test_generated_boss_is_the_single_end_node() -> void:
+	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
+	var bosses: Array[NodeData] = nodes.filter(
+			func(p_node: NodeData) -> bool: return p_node.node_type == NodeData.Node_Type.BOSS)
+	assert_eq(bosses.size(), 1)
+	assert_true(bosses[0].next_node.is_empty(), "The boss ends the run")
+
+func test_end_node_rule_allows_only_the_end_node() -> void:
+	var map: NodePlacementMap = _ForkedLine(8)
+	var placed: NodeData = AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.BOSS, [EndNodeRule.new()]), map)
+	assert_eq(placed.depth, 7)
+
+func test_depth_band_rule_keeps_placements_inside_the_band() -> void:
+	var band: DepthBandRule = DepthBandRule.new()
+	band.minimum_fraction = 0.5
+	band.maximum_fraction = 0.55
+	var map: NodePlacementMap = _ForkedLine(11)
+	assert_eq(AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.HINT, [band]), map).depth, 5)
+
+func test_path_preference_picks_the_fork_and_falls_back_to_the_line() -> void:
+	var fork: PathRule = PathRule.new()
+	fork.path = PathRule.Path.FORK
+	fork.is_preference = true
+	var map: NodePlacementMap = _ForkedLine(8)
+	var entry: NodePlacementEntry = _Entry(NodeData.Node_Type.MINI_BOSS, [ForkChoiceRule.new(), fork])
+	assert_eq(AdventureGenerator.PlaceOne(entry, map).depth, 3, "Depth 3 is the only forked depth")
+	assert_ne(AdventureGenerator.PlaceOne(entry, map).depth, 3,
+			"The fork's other branch must stay free, so it falls back to the line")
+
+func test_fork_choice_rule_leaves_one_branch_free_of_the_type() -> void:
+	var map: NodePlacementMap = _ForkedLine(8)
+	var spine_branch: NodeData = map.nodes[3]
+	var side_branch: NodeData = map.nodes[8]
+	map.placing_type = NodeData.Node_Type.REST_STOP
+	var rule: ForkChoiceRule = ForkChoiceRule.new()
+	assert_eq(rule.Score(spine_branch, map), 1.0)
+	side_branch.node_type = NodeData.Node_Type.REST_STOP
+	assert_eq(rule.Score(spine_branch, map), 0.0, "Both branches holding it would leave no choice")
+
+func test_distance_rule_counts_nodes_between_along_a_route() -> void:
+	var map: NodePlacementMap = _ForkedLine(8)
+	map.nodes[8].node_type = NodeData.Node_Type.REST_STOP
+	var distance: DistanceRule = DistanceRule.new()
+	distance.other_type = NodeData.Node_Type.REST_STOP
+	distance.minimum_nodes_between = 1
+	assert_eq(distance.Score(map.nodes[3], map), 1.0, "A parallel branch shares no route")
+	assert_eq(distance.Score(map.nodes[4], map), 0.0, "Directly after it, with no node between")
+	assert_eq(distance.Score(map.nodes[5], map), 1.0, "One node between")
+
+func test_proximity_weight_rule_scores_nodes_behind_the_other_type() -> void:
+	var map: NodePlacementMap = _ForkedLine(8)
+	map.nodes[5].node_type = NodeData.Node_Type.MINI_BOSS
+	var proximity: ProximityWeightRule = ProximityWeightRule.new()
+	proximity.other_type = NodeData.Node_Type.MINI_BOSS
+	proximity.within_steps = 1
+	proximity.weight = 5.0
+	proximity.behind_only = true
+	assert_eq(proximity.Score(map.nodes[6], map), 5.0, "One step behind the mini-boss")
+	assert_eq(proximity.Score(map.nodes[4], map), 1.0, "Ahead of it is unweighted")
+
+func test_unique_claims_are_placed_carrying_their_variant() -> void:
+	var variant: ContextUnique = ContextUnique.new()
+	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure, [variant] as Array[ContextUnique])
+	var placed: Array[NodeData] = nodes.filter(
+			func(p_node: NodeData) -> bool: return p_node.node_type == NodeData.Node_Type.UNIQUE)
+	assert_eq(placed.size(), 1)
+	assert_eq(placed[0].scene_context, variant)

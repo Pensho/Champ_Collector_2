@@ -6,6 +6,7 @@ const BATTLE_SCENE_UID: String = "uid://cc883blynrgq2"
 ## Scene UID returned to from the post-battle screen after a debug-launched battle.
 const MAIN_MENU_SCENE_UID: String = "uid://c6c1o3oabj0pf"
 const QUESTS_FOLDER: String = "res://Data/Adventure_Data/Quests"
+const UNIQUE_NODES_FOLDER: String = "res://Data/Adventure_Data/Unique_Nodes"
 
 const ENEMY_CHARACTER_PRESETS: Dictionary[String, CharacterPreset] = {
 	"Militia": preload("res://Data/Character_Enemy_Variants/Militia.tres"),
@@ -78,9 +79,25 @@ static func GetReagentKey(p_family: String, p_rarity: Types.Rarity) -> String:
 ## Every quest in the quest folder, by name; boards are skipped.
 static func GetQuests() -> Array[QuestData]:
 	var quests: Array[QuestData] = []
-	for file_name: String in ResourceLoader.list_directory(QUESTS_FOLDER):
-		var quest: QuestData = load(QUESTS_FOLDER.path_join(file_name)) as QuestData
-		if quest != null:
-			quests.append(quest)
+	for resource: Resource in _LoadFolder(QUESTS_FOLDER):
+		if resource is QuestData:
+			quests.append(resource)
 	quests.sort_custom(func(p_a: QuestData, p_b: QuestData) -> bool: return p_a.display_name < p_b.display_name)
 	return quests
+
+static func GetUniqueNodes() -> Array[ContextUnique]:
+	var variants: Array[ContextUnique] = []
+	for resource: Resource in _LoadFolder(UNIQUE_NODES_FOLDER):
+		if resource is ContextUnique:
+			variants.append(resource)
+	variants.sort_custom(
+			func(p_a: ContextUnique, p_b: ContextUnique) -> bool: return p_a.display_name < p_b.display_name)
+	return variants
+
+static func _LoadFolder(p_folder: String) -> Array[Resource]:
+	var resources: Array[Resource] = []
+	for file_name: String in ResourceLoader.list_directory(p_folder):
+		var resource: Resource = load(p_folder.path_join(file_name))
+		if resource != null:
+			resources.append(resource)
+	return resources

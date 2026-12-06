@@ -1207,8 +1207,8 @@ An adventure is a generated graph of nodes the player steps through. Its combat 
 about 8%. A Mini-boss node has its own loot table with gear as the primary reward: one guaranteed
 drop from the adventure's gear pool, in a slot rolled at generation, and a budget weighted toward
 more gear. Each Mini-boss takes a random Fight
-node at a depth of its own, preferring depths where the path forks so the player can route
-around it. The following
+node, preferring forks. No fork holds the same node type on every branch, so the player can
+route around it. The following
 interactive node types resolve directly in the adventure scene without entering battle:
 
 - **Rest Stop**: each Rest Stop is generated with one fixed buff, drawn from the

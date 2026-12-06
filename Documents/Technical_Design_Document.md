@@ -2097,8 +2097,12 @@ launch and use it in place of `user://`.
 
 The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
 
-- `adventure_generator.gd` builds a node graph from an `AdventureData` (its layout, a boss node,
-  controlled branching). Each FIGHT node rolls one weighted `battle_variants` entry and the BOSS
+- `adventure_generator.gd` builds a node graph from an `AdventureData`: a line of FIGHT nodes, then
+  its forks, then replacement in the order of a `NodePlacementOrder` (`Placement/`; the layout's,
+  else `Default_Node_Placement_Order.tres`). Each entry names a node type and its
+  `NodePlacementRule`s, which filter and weight the remaining FIGHT nodes, measuring distance in
+  steps along walkable routes (`NodePlacementMap`), so parallel branches never block each other; the count comes from
+  the layout frequency, and the end node becomes the boss through `EndNodeRule`. Each FIGHT node rolls one weighted `battle_variants` entry and the BOSS
   node one `boss_battle_variants` entry; the node gets a copy of it
   (`duplicate_deep(DEEP_DUPLICATE_NONE)`, so its enemy lists are its own) carrying a copy of the
   adventure's loot table with its `gear_pool`, and the biome's stage when the variant names none.
@@ -2108,6 +2112,10 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   followed by `randomize()`, so nothing else rolls from it.
 - `adventure_state.gd` / `adventure_state_handler.gd` track current progress, adventure-spanning
   effects, and serialization; the handler is in the `"saveable"` group.
+- A Unique node comes only from a claim: `AdventureState.unique_claims` (`ContextUnique` variants,
+  each with its own name, description and map icon) is a generation input, saved with the seed.
+  The pre-adventure menu takes it from `AdventureStateHandler.pending_unique_claims`. Resolving the
+  node records the variant in `ProgressHandler`, which emits `unique_node_completed`.
 - Rewards flow through `LootManager` (`Scripts/Battle/loot_manager.gd`) and `LootTable` resources:
   a difficulty-scaled budget feeds primary (guaranteed) and secondary (weighted) loot. A gear
   drop picks a random `_gear_pool` preset, and a Relic roll swaps in a Relic for that slot;

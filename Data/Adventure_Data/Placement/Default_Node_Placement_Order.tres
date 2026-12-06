@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="NodePlacementOrder" format=3 uid="uid://dbgma4o0oapes"]
+
+[ext_resource type="Script" uid="uid://cr2buvf7wv6ig" path="res://Scripts/Adventure_Scripts/Placement/depth_band_rule.gd" id="band"]
+[ext_resource type="Script" uid="uid://cgcea4rdcrv58" path="res://Scripts/Adventure_Scripts/Placement/distance_rule.gd" id="distance"]
+[ext_resource type="Script" uid="uid://cwqcdcilj2uhn" path="res://Scripts/Adventure_Scripts/Placement/end_node_rule.gd" id="end"]
+[ext_resource type="Script" uid="uid://ygl6ivyd62ij" path="res://Scripts/Adventure_Scripts/Placement/node_placement_entry.gd" id="entry"]
+[ext_resource type="Script" uid="uid://cirglj0j2k81y" path="res://Scripts/Adventure_Scripts/Placement/fork_choice_rule.gd" id="fork_choice"]
+[ext_resource type="Script" uid="uid://nqtufgk5gv32" path="res://Scripts/Adventure_Scripts/Placement/node_placement_order.gd" id="order"]
+[ext_resource type="Script" uid="uid://7kgny2nibyv4" path="res://Scripts/Adventure_Scripts/Placement/path_rule.gd" id="path"]
+[ext_resource type="Script" uid="uid://cxrxnrq08bcn8" path="res://Scripts/Adventure_Scripts/Placement/node_placement_rule.gd" id="rule"]
+
+[sub_resource type="Resource" id="boss_end"]
+script = ExtResource("end")
+
+[sub_resource type="Resource" id="entry_boss"]
+script = ExtResource("entry")
+node_type = 2
+rules = Array[ExtResource("rule")]([SubResource("boss_end")])
+
+[sub_resource type="Resource" id="entry_unique"]
+script = ExtResource("entry")
+node_type = 7
+
+[sub_resource type="Resource" id="mini_boss_band"]
+script = ExtResource("band")
+minimum_fraction = 0.05
+maximum_fraction = 1.0
+
+[sub_resource type="Resource" id="fork_choice"]
+script = ExtResource("fork_choice")
+
+[sub_resource type="Resource" id="mini_boss_fork"]
+script = ExtResource("path")
+path = 1
+is_preference = true
+
+[sub_resource type="Resource" id="entry_mini_boss"]
+script = ExtResource("entry")
+node_type = 6
+rules = Array[ExtResource("rule")]([SubResource("mini_boss_band"), SubResource("fork_choice"), SubResource("mini_boss_fork")])
+
+[sub_resource type="Resource" id="rest_stop_band"]
+script = ExtResource("band")
+minimum_fraction = 0.05
+maximum_fraction = 0.95
+
+[sub_resource type="Resource" id="rest_stop_spacing"]
+script = ExtResource("distance")
+other_type = 1
+minimum_nodes_between = 2
+
+[sub_resource type="Resource" id="entry_rest_stop"]
+script = ExtResource("entry")
+node_type = 1
+rules = Array[ExtResource("rule")]([SubResource("rest_stop_band"), SubResource("rest_stop_spacing"), SubResource("fork_choice")])
+
+[sub_resource type="Resource" id="hint_band"]
+script = ExtResource("band")
+minimum_fraction = 0.05
+maximum_fraction = 0.95
+
+[sub_resource type="Resource" id="hint_spacing"]
+script = ExtResource("distance")
+other_type = 3
+minimum_nodes_between = 2
+
+[sub_resource type="Resource" id="entry_hint"]
+script = ExtResource("entry")
+node_type = 3
+rules = Array[ExtResource("rule")]([SubResource("hint_band"), SubResource("hint_spacing"), SubResource("fork_choice")])
+
+[sub_resource type="Resource" id="gamble_band"]
+script = ExtResource("band")
+minimum_fraction = 0.05
+maximum_fraction = 0.95
+
+[sub_resource type="Resource" id="gamble_spacing"]
+script = ExtResource("distance")
+other_type = 4
+minimum_nodes_between = 2
+
+[sub_resource type="Resource" id="entry_gamble"]
+script = ExtResource("entry")
+node_type = 4
+rules = Array[ExtResource("rule")]([SubResource("gamble_band"), SubResource("gamble_spacing"), SubResource("fork_choice")])
+
+[sub_resource type="Resource" id="escalate_band"]
+script = ExtResource("band")
+minimum_fraction = 0.05
+maximum_fraction = 0.95
+
+[sub_resource type="Resource" id="escalate_spacing"]
+script = ExtResource("distance")
+other_type = 5
+minimum_nodes_between = 2
+
+[sub_resource type="Resource" id="entry_escalate"]
+script = ExtResource("entry")
+node_type = 5
+rules = Array[ExtResource("rule")]([SubResource("escalate_band"), SubResource("escalate_spacing"), SubResource("fork_choice")])
+
+[resource]
+script = ExtResource("order")
+entries = Array[ExtResource("entry")]([SubResource("entry_boss"), SubResource("entry_unique"), SubResource("entry_mini_boss"), SubResource("entry_rest_stop"), SubResource("entry_hint"), SubResource("entry_gamble"), SubResource("entry_escalate")])

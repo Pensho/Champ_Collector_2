@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/Debug/pages/currencies_progression_page.gd" id="1_script"]
 
-[node name="CurrenciesProgressionPage" type="Control" node_paths=PackedStringArray("_silver_spin", "_supplies_spin", "_tallies_spin", "_fortunes_favor_bone_spin", "_fortunes_favor_brass_spin", "_fortunes_favor_parchment_spin", "_encounter_id_edit", "_difficulty_spin", "_encounters_label", "_quest_option")]
+[node name="CurrenciesProgressionPage" type="Control" node_paths=PackedStringArray("_silver_spin", "_supplies_spin", "_tallies_spin", "_fortunes_favor_bone_spin", "_fortunes_favor_brass_spin", "_fortunes_favor_parchment_spin", "_encounter_id_edit", "_difficulty_spin", "_encounters_label", "_quest_option", "_unique_node_option")]
 layout_mode = 2
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,6 +20,7 @@ _encounter_id_edit = NodePath("MarginContainer/ScrollContainer/VBoxContainer/Pro
 _difficulty_spin = NodePath("MarginContainer/ScrollContainer/VBoxContainer/ProgressionRow/SpinBox_Difficulty")
 _encounters_label = NodePath("MarginContainer/ScrollContainer/VBoxContainer/Label_Encounters")
 _quest_option = NodePath("MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/OptionButton_Quest")
+_unique_node_option = NodePath("MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow/OptionButton_UniqueNode")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
@@ -159,8 +160,25 @@ text = "Post Quest"
 layout_mode = 2
 text = "Clear Board"
 
+[node name="Label_UniqueNode" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Unique Node (next Adventure run)"
+
+[node name="UniqueNodeRow" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OptionButton_UniqueNode" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button_PlaceUniqueNode" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow"]
+layout_mode = 2
+text = "Queue for Next Run"
+
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_ApplyCurrencies" to="." method="_on_apply_currencies_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/ProgressionRow/Button_SetDifficulty" to="." method="_on_set_difficulty_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_SkipTutorial" to="." method="_on_skip_tutorial_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/Button_PostQuest" to="." method="_on_post_quest_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/Button_ClearQuestBoard" to="." method="_on_clear_quest_board_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow/Button_PlaceUniqueNode" to="." method="_on_place_unique_node_pressed"]

@@ -71,12 +71,29 @@ touch no code. Code steps follow the design steps they depend on.
     the run side: run start consumes active quests and claims their nodes, and completion
     pays through the target battle's drops and notifies. A Retrieval quest places its Unique
     node and completes on `unique_node_completed`; a main quest left incomplete stays posted.
-    Test consumption, stacking and the one-replacement-per-node rule.
+    Test consumption, stacking and the one-replacement-per-node rule. Builds on step 12.
 11. **Adventure modifiers (design).** A modifier applies across node types, changing node
     costs, encounter starting conditions, or node behavior, and is shown on the Adventure
     screen. It draws on the quest modifier parts settled in step 10. Settle:
     Adventure-wide or tied to biome zones (`AdventureBackgroundGenerator` already assigns
     zones); how many are active at once against the kit readability budget.
+12. **Done. Node placement order (code).** Generation runs in three phases: a line of Fight nodes,
+    then every fork, so the full node set exists, then replacement by a strict type order.
+    - Order: boss, quest-claimed nodes (Unique, authored battle), mini-boss, Rest Stop, Hint,
+      Gamble, Escalate. A new type is added by inserting an entry; nothing else changes.
+    - A replacing type takes only Fight nodes, so an earlier type is never overwritten. A type
+      with too few candidates places fewer.
+    - Each entry's count comes from the layout frequency, and its rules filter or weight the
+      candidates against the map placed so far: the boss takes the end node only; a depth
+      band; line or fork; a minimum distance from another type, which can be the same type;
+      a weight near or behind another type. The mini-boss's one-per-depth fork preference and
+      the even spacing of special nodes become rules.
+    - Rules are small `Resource` classes with exported values; the order is a resource,
+      shared by default and overridable per `AdventureLayout`.
+    - Quest claims are a generation input saved next to the seed, replacing step 7's
+      after-generation `PlaceUniqueNode`; the debug button queues its variant for the next run.
+    - Test: the order holds, only Fight nodes are replaced, each rule kind once, seeded
+      determinism, and the claim save round trip.
 
 ## Watch for
 

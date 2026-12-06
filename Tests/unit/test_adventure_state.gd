@@ -189,3 +189,23 @@ func test_adventure_effects_serialize_roundtrip() -> void:
 	restored.Deserialize(data)
 	assert_eq(restored.active_buffs[Types.Buff_Type.Empower], 3, "active_buffs must survive serialization.")
 	assert_eq(restored.active_debuffs[Types.Debuff_Type.Burning], 2, "active_debuffs must survive serialization.")
+
+
+const PLACEHOLDER_UNIQUE_NODE_PATH: String = "res://Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres"
+
+func test_unique_claims_survive_a_save_round_trip() -> void:
+	_state.adventure = load("res://Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres")
+	_state._generation_seed = 42
+	_state.unique_claims.append(load(PLACEHOLDER_UNIQUE_NODE_PATH))
+	seed(_state._generation_seed)
+	_state.nodes = _state.adventure.BuildNodes(_state.unique_claims)
+	_state.is_active = true
+
+	var restored: AdventureState = AdventureState.new()
+	restored.Deserialize(JSON.parse_string(JSON.stringify(_state.Serialize())))
+
+	var placed: Array[NodeData] = _state.nodes.filter(
+			func(p_node: NodeData) -> bool: return p_node.node_type == NodeData.Node_Type.UNIQUE)
+	var restored_node: NodeData = restored.nodes[placed[0].index]
+	assert_eq(restored_node.node_type, NodeData.Node_Type.UNIQUE, "The rebuilt run keeps the Unique node")
+	assert_eq(restored_node.scene_context, _state.unique_claims[0])

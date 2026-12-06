@@ -86,9 +86,10 @@ func _on_start_pressed() -> void:
 		var state: AdventureState = AdventureState.new()
 		state.adventure = _act.adventures[_selected_index]
 		state.difficulty = _self_context._arguments.get("Difficulty", 1)
+		state.unique_claims = handler.TakePendingUniqueClaims()
 		state._generation_seed = randi()
 		seed(state._generation_seed)
-		state.nodes = state.adventure.BuildNodes()
+		state.nodes = state.adventure.BuildNodes(state.unique_claims)
 		randomize()
 		state.is_active = true
 		handler._state = state

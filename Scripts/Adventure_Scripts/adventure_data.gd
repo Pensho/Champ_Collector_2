@@ -22,8 +22,8 @@ class_name AdventureData extends Resource
 @export var buff_pool: AdventureBuffPool
 
 
-func BuildNodes() -> Array[NodeData]:
-	return AdventureGenerator.GenerateAdventure(self)
+func BuildNodes(p_unique_claims: Array[ContextUnique] = []) -> Array[NodeData]:
+	return AdventureGenerator.GenerateAdventure(self, p_unique_claims)
 
 ## Every presentation asset this adventure needs, battle stages and environment effects included.
 func CollectBundlePaths() -> Array[String]:
