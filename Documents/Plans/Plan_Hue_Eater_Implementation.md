@@ -28,7 +28,6 @@ Build, with tests:
   starting at one part. Generalise the Hue-Eater's hexagon scene and trait logic to a part count
   rather than copying them.
 - **Pre-battle tooltip:** her text in `_thematic_hint`, shown on the pre-battle menu.
-- **Hint node** carrying her text.
 
 ### 5. Teaching playtest
 Playtest with players who do not know the solution (`Playtest_Checklist.md`). On failure, return to
@@ -64,7 +63,7 @@ and impact, Enfeeble crack, Hexed applied, translucent-to-solid shift, phase 2, 
 the slab toss and the chant; a boss music track if bosses get their own.
 
 #### 6.4. Placement
-Place her as the Magic Ruins adventure boss, with its fodder and Hint node, and set her tier weight.
+Place her as the Magic Ruins adventure boss, with its fodder, and set her tier weight.
 
 #### 6.5. Text
 - Replace the phase 2 line ("The light bends to me!").

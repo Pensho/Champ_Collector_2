@@ -160,31 +160,6 @@ func test_no_crash_with_empty_adventure_pools() -> void:
 
 # --- New interactive node types ---
 
-func test_hint_nodes_are_generated_with_context() -> void:
-	_layout.hint_nodes = AdventureLayout.Mechanic_Frequency.HIGH
-	_adventure.hint_rewards = LootTable.new()
-	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
-	var found: bool = false
-	for node in nodes:
-		if node.node_type == NodeData.Node_Type.HINT:
-			found = true
-			var ctx := node.scene_context as ContextHint
-			assert_true(ctx is ContextHint, "HINT node should have a ContextHint.")
-			assert_not_null(ctx._loot_table, "HINT node should have a loot table when the adventure has hint_rewards configured.")
-	assert_true(found, "HIGH hint_nodes frequency should generate at least one HINT node.")
-
-func test_hint_nodes_carry_the_boss_hint_text() -> void:
-	_layout.hint_nodes = AdventureLayout.Mechanic_Frequency.HIGH
-	var boss_variant: Context_Battle = _MakeVariant([CharacterPreset.new()])
-	boss_variant._hint_text = "Boss hint"
-	_adventure.boss_battle_variants.append(boss_variant)
-	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
-	var hint_nodes: Array[NodeData] = nodes.filter(
-			func(node: NodeData) -> bool: return node.node_type == NodeData.Node_Type.HINT)
-	assert_false(hint_nodes.is_empty(), "HIGH hint_nodes frequency should generate at least one HINT node.")
-	for node in hint_nodes:
-		assert_eq((node.scene_context as ContextHint).hint_text, "Boss hint")
-
 func test_gamble_nodes_are_generated_with_context() -> void:
 	_layout.gamble_nodes = AdventureLayout.Mechanic_Frequency.HIGH
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
@@ -296,20 +271,16 @@ func _NodeLootTables(p_nodes: Array[NodeData]) -> Array[LootTable]:
 	for node in p_nodes:
 		if node.scene_context is Context_Battle:
 			tables.append((node.scene_context as Context_Battle)._loot_table)
-		elif node.scene_context is ContextHint:
-			tables.append((node.scene_context as ContextHint)._loot_table)
 		elif node.scene_context is ContextEscalate:
 			tables.append((node.scene_context as ContextEscalate)._loot_table)
 	return tables
 
 func test_every_loot_node_carries_the_adventure_gear_pool_on_a_copy() -> void:
-	_layout.hint_nodes = AdventureLayout.Mechanic_Frequency.HIGH
 	_layout.escalate_nodes = AdventureLayout.Mechanic_Frequency.HIGH
 	_adventure.battle_variants[_MakeVariant([CharacterPreset.new()])] = 1
 	_adventure.boss_battle_variants.append(_MakeVariant([CharacterPreset.new()]))
 	_adventure.combat_rewards = LootTable.new()
 	_adventure.boss_rewards = LootTable.new()
-	_adventure.hint_rewards = LootTable.new()
 	_adventure.escalate_rewards = LootTable.new()
 	var pool: Array[EquipmentPreset] = [
 		EquipmentPresetRegistry.Get("Briar_Staff"), EquipmentPresetRegistry.Get("Seed_Lantern")]
@@ -317,11 +288,10 @@ func test_every_loot_node_carries_the_adventure_gear_pool_on_a_copy() -> void:
 
 	var tables: Array[LootTable] = _NodeLootTables(AdventureGenerator.GenerateAdventure(_adventure))
 
-	assert_gt(tables.size(), 3, "Fight, boss, hint and escalate nodes should all be generated")
+	assert_gt(tables.size(), 3, "Fight, boss and escalate nodes should all be generated")
 	for table in tables:
 		assert_eq(table._gear_pool, pool, "Every loot node should carry the adventure's gear pool")
-	for shared in [_adventure.combat_rewards, _adventure.boss_rewards,
-			_adventure.hint_rewards, _adventure.escalate_rewards]:
+	for shared in [_adventure.combat_rewards, _adventure.boss_rewards, _adventure.escalate_rewards]:
 		assert_true((shared as LootTable)._gear_pool.is_empty(), "The shared loot table must stay unchanged")
 
 
@@ -419,7 +389,7 @@ func _ForkedLine(p_length: int) -> NodePlacementMap:
 func test_placement_takes_only_fight_nodes_so_earlier_types_keep_their_spots() -> void:
 	var map: NodePlacementMap = _Line(2)
 	AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.REST_STOP), map)
-	AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.HINT), map)
+	AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.ESCALATE), map)
 	assert_null(AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.GAMBLE), map), "No Fight node is left")
 	assert_eq(map.NodesOfType(NodeData.Node_Type.REST_STOP).size(), 1, "A later type never overwrites")
 
@@ -440,7 +410,7 @@ func test_depth_band_rule_keeps_placements_inside_the_band() -> void:
 	band.minimum_fraction = 0.5
 	band.maximum_fraction = 0.55
 	var map: NodePlacementMap = _ForkedLine(11)
-	assert_eq(AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.HINT, [band]), map).depth, 5)
+	assert_eq(AdventureGenerator.PlaceOne(_Entry(NodeData.Node_Type.ESCALATE, [band]), map).depth, 5)
 
 func test_path_preference_picks_the_fork_and_falls_back_to_the_line() -> void:
 	var fork: PathRule = PathRule.new()

@@ -5,7 +5,6 @@
 [ext_resource type="Resource" uid="uid://xt35tgxgaknl" path="res://Data/Adventure_Data/Biome_Visuals/Node_Props/cluster_fight.tres" id="3_oc6kx"]
 [ext_resource type="Resource" uid="uid://bpw4fmxchvw4j" path="res://Data/Adventure_Data/Biome_Visuals/Node_Props/cluster_rest_stop.tres" id="4_6xr64"]
 [ext_resource type="Resource" uid="uid://cpn7y3uatumk8" path="res://Data/Adventure_Data/Biome_Visuals/Node_Props/cluster_boss.tres" id="5_55b52"]
-[ext_resource type="Resource" uid="uid://d2hrxsyl25gwf" path="res://Data/Adventure_Data/Biome_Visuals/Node_Props/cluster_hint.tres" id="6_cpd0c"]
 [ext_resource type="Resource" uid="uid://b0gepkb5m5ovq" path="res://Data/Adventure_Data/Biome_Visuals/Node_Props/cluster_gamble.tres" id="7_xjfcx"]
 [ext_resource type="Resource" uid="uid://cogeyb303k628" path="res://Data/Adventure_Data/Biome_Visuals/Node_Props/cluster_escalate.tres" id="8_y7116"]
 [ext_resource type="Script" uid="uid://btay6p6jc1rpo" path="res://Scripts/Adventure_Scripts/Visuals/biome_region_data.gd" id="9_2yuu7"]
@@ -37,7 +36,6 @@ node_props = Dictionary[int, ExtResource("2_58nid")]({
 0: ExtResource("3_oc6kx"),
 1: ExtResource("4_6xr64"),
 2: ExtResource("5_55b52"),
-3: ExtResource("6_cpd0c"),
 4: ExtResource("7_xjfcx"),
 5: ExtResource("8_y7116")
 })

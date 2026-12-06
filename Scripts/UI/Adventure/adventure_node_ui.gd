@@ -6,7 +6,6 @@ const ICON_FIGHT := preload("res://Assets/Champ_Collector/Creatures/Tidal_Corsai
 const ICON_BOSS := preload("res://Assets/Adventure/Node_UI/Node_Icon_Boss.png")
 const NODE_ICON_GAMBLE = preload("uid://ccshf1gvvumar")
 const NODE_ICON_REST = preload("uid://bsn1u4nb0l2el")
-const NODE_ICON_HINT = preload("uid://djln10dgso1ut")
 const NODE_ICON_ESCALATE = preload("uid://bj0oacuyl1oti")
 
 @export var _icon: TextureRect
@@ -31,8 +30,6 @@ func Init(p_node: NodeData, p_is_eligible: bool) -> void:
 			_icon.texture = ICON_BOSS
 		NodeData.Node_Type.REST_STOP:
 			_icon.texture = NODE_ICON_REST
-		NodeData.Node_Type.HINT:
-			_icon.texture = NODE_ICON_HINT
 		NodeData.Node_Type.GAMBLE:
 			_icon.texture = NODE_ICON_GAMBLE
 		NodeData.Node_Type.ESCALATE:

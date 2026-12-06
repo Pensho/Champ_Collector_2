@@ -59,9 +59,8 @@ touch no code. Code steps follow the design steps they depend on.
    saves the placement; completion is recorded once in `ProgressHandler`, which emits
    `unique_node_completed`. Placement is tried from the debug page. What each Unique node
    unlocks belongs to the progression plan.
-8. **Hint node (design).** Keep, rework or cut it. Cutting it removes one of the boss
-   hint's three channels (Encounter Design Document introduction), leaving the pre-battle
-   tooltip and combat text.
+8. **Done. Hint node (design).** Cut, with its code and data. The boss hint keeps the
+   pre-battle tooltip and combat text.
 9. **New node types (design).** A `/brainstorm`. A new type resolves in the Adventure scene
    or in combat, gives the player a real decision, interacts uniformly with every existing
    reader of node state, and is not a reskin of Rest Stop, Gamble or Escalate. Code steps

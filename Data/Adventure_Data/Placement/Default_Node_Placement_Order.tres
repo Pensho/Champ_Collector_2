@@ -54,21 +54,6 @@ script = ExtResource("entry")
 node_type = 1
 rules = Array[ExtResource("rule")]([SubResource("rest_stop_band"), SubResource("rest_stop_spacing"), SubResource("fork_choice")])
 
-[sub_resource type="Resource" id="hint_band"]
-script = ExtResource("band")
-minimum_fraction = 0.05
-maximum_fraction = 0.95
-
-[sub_resource type="Resource" id="hint_spacing"]
-script = ExtResource("distance")
-other_type = 3
-minimum_nodes_between = 2
-
-[sub_resource type="Resource" id="entry_hint"]
-script = ExtResource("entry")
-node_type = 3
-rules = Array[ExtResource("rule")]([SubResource("hint_band"), SubResource("hint_spacing"), SubResource("fork_choice")])
-
 [sub_resource type="Resource" id="gamble_band"]
 script = ExtResource("band")
 minimum_fraction = 0.05
@@ -101,4 +86,4 @@ rules = Array[ExtResource("rule")]([SubResource("escalate_band"), SubResource("e
 
 [resource]
 script = ExtResource("order")
-entries = Array[ExtResource("entry")]([SubResource("entry_boss"), SubResource("entry_unique"), SubResource("entry_mini_boss"), SubResource("entry_rest_stop"), SubResource("entry_hint"), SubResource("entry_gamble"), SubResource("entry_escalate")])
+entries = Array[ExtResource("entry")]([SubResource("entry_boss"), SubResource("entry_unique"), SubResource("entry_mini_boss"), SubResource("entry_rest_stop"), SubResource("entry_gamble"), SubResource("entry_escalate")])

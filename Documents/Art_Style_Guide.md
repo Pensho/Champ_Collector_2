@@ -3064,7 +3064,7 @@ plain flat background of one uniform color.
 ### 12.3 Node icon subjects (Adventure map)
 
 Keep these to one unmistakable object each: Fight — crossed blades; Boss — a
-skull; Rest Stop — a tent; Hint — a closed gate; Gamble — a bag of coins and some
+skull; Rest Stop — a tent; Gamble — a bag of coins and some
 dice; Escalate — a bloodied parchment contract.
 
 ### 12.4 Active skill art — the chiaroscuro print class

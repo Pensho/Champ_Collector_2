@@ -23,7 +23,7 @@ roster expected by then (Concept Document 5.4.1).
 2. Prototype them: the intended compositions win and unintended ones lose.
 3. Design the teaching. For each mechanic, list what the player must learn: notice the
    problem, see its cause, recognise the key, and find that key on their roster. Then
-   place hints carrying each link: the opponent's pre-battle tooltip, Hint nodes,
+   place hints carrying each link: the opponent's pre-battle tooltip,
    in-battle hints, and the adventure's fodder (Concept Document 1.2). Fodder may bring
    the key itself, showing it working on its own side.
 4. Prototype the fodder and hints, with their tests and the visuals the teaching needs.
@@ -294,8 +294,6 @@ answers. Enemies without a listed skill fall back on the universal Stab and Zap
 - **Teaching:**
     - **Pre-battle tooltip** (battle choice and inspecting her): "Light slips through her;
       only ill fortune makes her whole. The light she gathers is only as strong as she is."
-    - **Hint node:** "Nothing touched it until the curse took hold. Each time we weakened
-      it, its hoarded light cracked and fell like salt."
     - **Combat text,** once per battle, after 3 consecutive Prismatic Rains cast without
       Hexed on her: "All colour and chance falls to me."
     - **Fodder:** Lotlings (Hexed and chance), Chanter and Gatherers (Enfeeble and

@@ -72,7 +72,7 @@ func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Cho
 					p_preparation, main.GetInstance()._resources)
 			context_container._arguments[CombatPreparation.ARGUMENT_KEY] = preparation
 			context_container._arguments["Difficulty"] = difficulty + CombatPreparation.DifficultyIncrease(preparation)
-		NodeData.Node_Type.REST_STOP, NodeData.Node_Type.HINT, NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE, \
+		NodeData.Node_Type.REST_STOP, NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE, \
 				NodeData.Node_Type.UNIQUE:
 			_preview.visible = false
 			_GrantNodeLoot(p_node, difficulty)
@@ -85,9 +85,6 @@ func _GrantNodeLoot(p_node: NodeData, p_difficulty: int) -> void:
 	var loot_table: LootTable
 	var fraction: float
 	match p_node.node_type:
-		NodeData.Node_Type.HINT:
-			loot_table = (ctx as ContextHint)._loot_table
-			fraction = GameBalance.ADVENTURE_HINT_REWARD_BUDGET_FRACTION
 		NodeData.Node_Type.ESCALATE:
 			loot_table = (ctx as ContextEscalate)._loot_table
 			fraction = GameBalance.ADVENTURE_ESCALATE_REWARD_BUDGET_FRACTION

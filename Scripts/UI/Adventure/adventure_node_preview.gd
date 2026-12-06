@@ -22,8 +22,6 @@ func Show(p_node: NodeData) -> void:
 			_label_type.text = "Rest Stop"
 		NodeData.Node_Type.BOSS:
 			_label_type.text = "Boss"
-		NodeData.Node_Type.HINT:
-			_label_type.text = "Hint"
 		NodeData.Node_Type.GAMBLE:
 			_label_type.text = "Gamble"
 		NodeData.Node_Type.ESCALATE:

@@ -21,8 +21,8 @@ func test_bait_is_offered_only_on_boss_and_mini_boss_nodes() -> void:
 	assert_false(CombatPreparation.IsOffered(Choice.BAIT, NodeData.Node_Type.FIGHT))
 
 func test_nothing_is_offered_on_non_combat_nodes() -> void:
-	for node_type: NodeData.Node_Type in [NodeData.Node_Type.REST_STOP, NodeData.Node_Type.HINT,
-			NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE]:
+	for node_type: NodeData.Node_Type in [NodeData.Node_Type.REST_STOP, NodeData.Node_Type.GAMBLE,
+			NodeData.Node_Type.ESCALATE, NodeData.Node_Type.UNIQUE]:
 		assert_false(CombatPreparation.IsOffered(Choice.PREPARE, node_type))
 		assert_false(CombatPreparation.IsOffered(Choice.BAIT, node_type))
 

@@ -24,8 +24,6 @@ func Show(p_node: NodeData, p_state: AdventureState) -> void:
 	match p_node.node_type:
 		NodeData.Node_Type.REST_STOP:
 			_ShowRestStop(p_node.scene_context as ContextRestStop)
-		NodeData.Node_Type.HINT:
-			_ShowHint(p_node.scene_context as ContextHint)
 		NodeData.Node_Type.GAMBLE:
 			_ShowGamble(p_node.scene_context as ContextGamble)
 		NodeData.Node_Type.ESCALATE:
@@ -76,21 +74,6 @@ func _on_rest_stop_tier_chosen(p_context: ContextRestStop, p_cost: int, p_combat
 	if p_cost > 0 and not main.GetInstance()._resources.SpendSupplies(p_cost):
 		return
 	_state.AddAdventureBuff(p_context.granted_buff, p_combats)
-	_Resolve()
-
-func _ShowHint(p_context: ContextHint) -> void:
-	_label_type.text = "Hint"
-	_label_description.text = p_context.hint_text
-
-	_button_primary.text = "Continue"
-	_button_primary.disabled = false
-	_button_primary.show()
-	_button_primary.pressed.connect(_on_hint_acknowledged.bind(p_context), CONNECT_ONE_SHOT)
-
-func _on_hint_acknowledged(p_context: ContextHint) -> void:
-	if p_context._loot_table != null:
-		main.GetInstance()._resources._silver += p_context._loot_table._drop_result._silver
-		main.GetInstance()._resources.AddSupplies(p_context._loot_table._drop_result._supplies)
 	_Resolve()
 
 func _ShowGamble(p_context: ContextGamble) -> void:

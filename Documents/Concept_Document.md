@@ -1215,9 +1215,6 @@ interactive node types resolve directly in the adventure scene without entering 
   adventure's curated buff pool. The player chooses
   how long to receive it: 0 Supplies for the next combat, 6 Supplies for the next 3
   combats, or 18 Supplies for the rest of the adventure.
-- **Hint**: shows a configured hint (text and/or image) toward how the adventure's
-  boss works, and grants a small Silver/Supplies reward (5% of the encounter's reward
-  budget) on acknowledgement.
 - **Gamble**: a 50/50 choice. On a win, the player receives a buff from the same pool lasting 4 combats;
   on a loss, a debuff lasting 2 combats.
 - **Escalate**: offers Silver and/or Supplies (15% of the encounter's reward budget) plus a

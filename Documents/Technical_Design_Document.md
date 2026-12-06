@@ -316,8 +316,8 @@ Transition flow (`Main_Instance.change_scene` → `_deferred_change_scene`):
 
 `Static_Context` (`Scripts/Worldview/static_context.gd`) is the base for typed scene payloads;
 `Context_Battle` (`Scripts/Worldview/Context_Battle.gd`) extends it with battle-specific data
-(stage scene, lighting, enemy waves, environment effects, loot table, and a boss's hint text,
-which `AdventureGenerator` copies onto every Hint node of the adventure whose boss it picked), plus
+(stage scene, lighting, enemy waves, environment effects, loot table, and a boss's hint text, which
+nothing reads), plus
 guest champions, a scripted opening and an info box text (see 7.3). Combat reads this in
 `Battle.Init()` via `p_context._static_context as Context_Battle`.
 
@@ -2106,9 +2106,9 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   node one `boss_battle_variants` entry; the node gets a copy of it
   (`duplicate_deep(DEEP_DUPLICATE_NONE)`, so its enemy lists are its own) carrying a copy of the
   adventure's loot table with its `gear_pool`, and the biome's stage when the variant names none.
-  Hint and Escalate nodes get the same loot-table copy. The copy draws no random numbers, so
+  Escalate nodes get the same loot-table copy. The copy draws no random numbers, so
   seeded regeneration on load rebuilds the same nodes. A run's seed decides its map and
-  its Hint and Escalate rewards (`AdventureState.DistributeNodeRewards`); every `seed()` call is
+  its Escalate rewards (`AdventureState.DistributeNodeRewards`); every `seed()` call is
   followed by `randomize()`, so nothing else rolls from it.
 - `adventure_state.gd` / `adventure_state_handler.gd` track current progress, adventure-spanning
   effects, and serialization; the handler is in the `"saveable"` group.

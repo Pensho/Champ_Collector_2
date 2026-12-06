@@ -82,8 +82,6 @@ static func _PlacementCount(
 			return SetRestNumber(layout.mini_boss_nodes)
 		NodeData.Node_Type.REST_STOP:
 			return SetRestNumber(layout.rest_stops)
-		NodeData.Node_Type.HINT:
-			return SetRestNumber(layout.hint_nodes)
 		NodeData.Node_Type.GAMBLE:
 			return SetRestNumber(layout.gamble_nodes)
 		NodeData.Node_Type.ESCALATE:
@@ -225,13 +223,6 @@ static func _PopulateNodeContexts(p_nodes: Array[NodeData], p_adventure: Adventu
 				var rest_ctx := ContextRestStop.new()
 				rest_ctx.granted_buff = _PoolBuffType(p_adventure.buff_pool)
 				node.scene_context = rest_ctx
-			NodeData.Node_Type.HINT:
-				var hint_ctx := ContextHint.new()
-				if boss_variant != null:
-					hint_ctx.hint_text = boss_variant._hint_text
-				if p_adventure.hint_rewards != null:
-					hint_ctx._loot_table = _WithGearPool(p_adventure.hint_rewards, p_adventure)
-				node.scene_context = hint_ctx
 			NodeData.Node_Type.GAMBLE:
 				var gamble_ctx := ContextGamble.new()
 				gamble_ctx.win_buff = _PoolBuffType(p_adventure.buff_pool)

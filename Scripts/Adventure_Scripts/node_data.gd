@@ -1,15 +1,15 @@
 class_name NodeData extends Resource
 
+# Resources store these values, so a removed type leaves its number unused.
 enum Node_Type
 {
-	FIGHT,
-	REST_STOP,
-	BOSS,
-	HINT,
-	GAMBLE,
-	ESCALATE,
-	MINI_BOSS,
-	UNIQUE,
+	FIGHT = 0,
+	REST_STOP = 1,
+	BOSS = 2,
+	GAMBLE = 4,
+	ESCALATE = 5,
+	MINI_BOSS = 6,
+	UNIQUE = 7,
 }
 
 var scene_context: Static_Context
