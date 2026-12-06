@@ -30,6 +30,8 @@ func Show(p_node: NodeData) -> void:
 			_label_type.text = "Escalate Challenge"
 		NodeData.Node_Type.MINI_BOSS:
 			_label_type.text = "Mini-boss"
+		NodeData.Node_Type.UNIQUE:
+			_label_type.text = (p_node.scene_context as ContextUnique).display_name
 	_label_desc.text = ""
 	_preparation = CombatPreparation.Choice.NONE
 	_SetupPreparationCards()

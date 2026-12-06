@@ -55,3 +55,17 @@ func test_reset_starts_the_tutorial() -> void:
 	_progress.SetTutorialStage(ProgressHandler.Tutorial_Stage.COMPLETE)
 	_progress.Reset()
 	assert_eq(_progress.GetTutorialStage(), ProgressHandler.Tutorial_Stage.ADVENTURE)
+
+func test_unique_node_completion_is_recorded_once_and_saved() -> void:
+	var variant: ContextUnique = load("res://Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres")
+	watch_signals(_progress)
+
+	_progress.RecordUniqueNodeCompleted(variant)
+	_progress.RecordUniqueNodeCompleted(variant)
+	var restored: ProgressHandler = autofree(ProgressHandler.new())
+	restored.Deserialize(JSON.parse_string(JSON.stringify(_progress.Serialize())))
+
+	assert_signal_emit_count(_progress, "unique_node_completed", 1)
+	assert_eq(restored.GetCompletedUniqueNodes(), [variant.resource_path] as Array[String])
+	_progress.Reset()
+	assert_true(_progress.GetCompletedUniqueNodes().is_empty(), "A new game forgets completed Unique nodes")

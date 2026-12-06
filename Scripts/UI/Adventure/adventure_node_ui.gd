@@ -37,6 +37,8 @@ func Init(p_node: NodeData, p_is_eligible: bool) -> void:
 			_icon.texture = NODE_ICON_GAMBLE
 		NodeData.Node_Type.ESCALATE:
 			_icon.texture = NODE_ICON_ESCALATE
+		NodeData.Node_Type.UNIQUE:
+			_icon.texture = (p_node.scene_context as ContextUnique).icon
 
 func _on_button_pressed() -> void:
 	if not _node_data.is_complete:

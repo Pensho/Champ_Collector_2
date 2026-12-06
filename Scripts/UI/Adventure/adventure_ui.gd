@@ -72,7 +72,8 @@ func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Cho
 					p_preparation, main.GetInstance()._resources)
 			context_container._arguments[CombatPreparation.ARGUMENT_KEY] = preparation
 			context_container._arguments["Difficulty"] = difficulty + CombatPreparation.DifficultyIncrease(preparation)
-		NodeData.Node_Type.REST_STOP, NodeData.Node_Type.HINT, NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE:
+		NodeData.Node_Type.REST_STOP, NodeData.Node_Type.HINT, NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE, \
+				NodeData.Node_Type.UNIQUE:
 			_preview.visible = false
 			_GrantNodeLoot(p_node, difficulty)
 			_interaction_panel.Show(p_node, _state)

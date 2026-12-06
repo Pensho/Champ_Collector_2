@@ -9,6 +9,7 @@ enum Node_Type
 	GAMBLE,
 	ESCALATE,
 	MINI_BOSS,
+	UNIQUE,
 }
 
 var scene_context: Static_Context

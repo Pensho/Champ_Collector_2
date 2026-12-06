@@ -30,6 +30,8 @@ func Show(p_node: NodeData, p_state: AdventureState) -> void:
 			_ShowGamble(p_node.scene_context as ContextGamble)
 		NodeData.Node_Type.ESCALATE:
 			_ShowEscalate(p_node.scene_context as ContextEscalate)
+		NodeData.Node_Type.UNIQUE:
+			_ShowUnique(p_node.scene_context as ContextUnique)
 	visible = true
 
 func _DisconnectAll(p_signal: Signal) -> void:
@@ -152,6 +154,19 @@ func _on_escalate_accepted(p_context: ContextEscalate) -> void:
 		main.GetInstance()._resources.AddSupplies(p_context._loot_table._drop_result._supplies)
 		for reagent_key in p_context._loot_table._drop_result._reagents:
 			main.GetInstance()._reagent_collection.Add(reagent_key)
+	_Resolve()
+
+func _ShowUnique(p_context: ContextUnique) -> void:
+	_label_type.text = p_context.display_name
+	_label_description.text = p_context.description
+
+	_button_primary.text = "Continue"
+	_button_primary.disabled = false
+	_button_primary.show()
+	_button_primary.pressed.connect(_on_unique_acknowledged.bind(p_context), CONNECT_ONE_SHOT)
+
+func _on_unique_acknowledged(p_context: ContextUnique) -> void:
+	main.GetInstance()._progress.RecordUniqueNodeCompleted(p_context)
 	_Resolve()
 
 func _Resolve() -> void:

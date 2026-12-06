@@ -54,9 +54,11 @@ touch no code. Code steps follow the design steps they depend on.
    side) on placeholder art, and a detail panel with Accept or Withdraw, and Cancel.
    Quests are placeholder entries holding a name, kind and text. Test restock, the stopped
    countdown, the challenge slot replacement, withdrawal and note spacing.
-7. **Unique node (code).** The 3.9 Unique node type as the Retrieval quest's replacement
-   node: a quest can place it and its completion is recorded once, completing the quest.
-   What each Unique node unlocks belongs to the progression plan.
+7. **Done. Unique node (code).** `Node_Type.UNIQUE` with `ContextUnique` variants, each with its
+   own map icon. `AdventureState.PlaceUniqueNode` replaces any reachable node but the boss and
+   saves the placement; completion is recorded once in `ProgressHandler`, which emits
+   `unique_node_completed`. Placement is tried from the debug page. What each Unique node
+   unlocks belongs to the progression plan.
 8. **Hint node (design).** Keep, rework or cut it. Cutting it removes one of the boss
    hint's three channels (Encounter Design Document introduction), leaving the pre-battle
    tooltip and combat text.
@@ -67,8 +69,9 @@ touch no code. Code steps follow the design steps they depend on.
 10. **Quest types (design).** A `/brainstorm` against the `Quest_Design.md` entry format,
     including challenge quests. Code steps are added per new part; the first also builds
     the run side: run start consumes active quests and claims their nodes, and completion
-    pays through the target battle's drops and notifies. Test consumption, stacking and the
-    one-replacement-per-node rule.
+    pays through the target battle's drops and notifies. A Retrieval quest places its Unique
+    node and completes on `unique_node_completed`; a main quest left incomplete stays posted.
+    Test consumption, stacking and the one-replacement-per-node rule.
 11. **Adventure modifiers (design).** A modifier applies across node types, changing node
     costs, encounter starting conditions, or node behavior, and is shown on the Adventure
     screen. It draws on the quest modifier parts settled in step 10. Settle:

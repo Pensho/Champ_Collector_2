@@ -1,5 +1,7 @@
 class_name ProgressHandler extends Node
 
+signal unique_node_completed(p_variant: ContextUnique)
+
 enum Tutorial_Stage
 {
 	ADVENTURE,
@@ -12,6 +14,7 @@ const STARTING_ACT: ActData = preload("res://Data/Adventure_Data/Acts/act_reclai
 var _stage_difficulty: Dictionary[String, int]
 var _current_act: ActData = STARTING_ACT
 var _tutorial_stage: Tutorial_Stage = Tutorial_Stage.ADVENTURE
+var _completed_unique_nodes: Array[String]
 
 func _ready() -> void:
 	self.name = self.get_script().get_global_name()
@@ -22,12 +25,14 @@ func Serialize() -> Dictionary:
 		"stage_difficulty": _stage_difficulty.duplicate(true),
 		"current_act": _current_act.resource_path,
 		"tutorial_stage": _tutorial_stage,
+		"completed_unique_nodes": _completed_unique_nodes.duplicate(),
 	}
 
 func Deserialize(p_data: Dictionary) -> void:
 	_current_act = ActFromPath(p_data.get("current_act", ""))
 	# Saves from before the tutorial existed never enter it.
 	_tutorial_stage = int(p_data.get("tutorial_stage", Tutorial_Stage.COMPLETE)) as Tutorial_Stage
+	_completed_unique_nodes.assign(p_data.get("completed_unique_nodes", []))
 
 	if(not p_data.has("stage_difficulty")):
 		print("No stage difficulty found in save slot.")
@@ -41,6 +46,7 @@ func Reset() -> void:
 	_stage_difficulty.clear()
 	_current_act = STARTING_ACT
 	_tutorial_stage = Tutorial_Stage.ADVENTURE
+	_completed_unique_nodes.clear()
 
 ## The act path stored in a whole save's data, read without deserializing it.
 static func SavedActPath(p_save_data: Dictionary) -> String:
@@ -67,6 +73,15 @@ func GetTutorialStage() -> Tutorial_Stage:
 
 func SetTutorialStage(p_stage: Tutorial_Stage) -> void:
 	_tutorial_stage = p_stage
+
+func GetCompletedUniqueNodes() -> Array[String]:
+	return _completed_unique_nodes
+
+func RecordUniqueNodeCompleted(p_variant: ContextUnique) -> void:
+	if _completed_unique_nodes.has(p_variant.resource_path):
+		return
+	_completed_unique_nodes.append(p_variant.resource_path)
+	unique_node_completed.emit(p_variant)
 
 func RegisterEncounter(p_encounter_ID: String) -> void:
 	print("RegisterEncounter for: ", p_encounter_ID)
