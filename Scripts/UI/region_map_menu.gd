@@ -1,6 +1,7 @@
 extends Control
 
 const NO_ADVENTURES_TOOLTIP: String = "No adventures lead out from here yet."
+const QUEST_BOARD_SCENE: String = "res://Scenes/Hubs/Quest_Board/Quest_Board.tscn"
 
 @export var _adventure_button: TextureButton
 
@@ -23,9 +24,8 @@ func _on_adventure_pressed() -> void:
 	context_container._arguments["Act"] = main.GetInstance()._progress.GetCurrentAct()
 	main.GetInstance().change_scene(context_container)
 
-func _on_experience_quests_pressed() -> void:
+func _on_quest_board_pressed() -> void:
 	var context_container: ContextContainer = ContextContainer.new()
-	context_container._static_context = load("uid://dstgijwmiqvo1") # Battle Variant, Battle_Context
+	context_container._scene = QUEST_BOARD_SCENE
 	context_container._previous_scene = scene_file_path
-	context_container._scene = "uid://d3hg8jxy8xj8n"
 	main.GetInstance().change_scene(context_container)

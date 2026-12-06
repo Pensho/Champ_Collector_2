@@ -31,7 +31,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Button_Experience_Quests" type="TextureButton" parent="Navigation_Buttons" unique_id=2122147813]
+[node name="Button_Quest_Board" type="TextureButton" parent="Navigation_Buttons" unique_id=2122147813]
 layout_mode = 0
 offset_left = 1013.0
 offset_top = 249.0
@@ -41,7 +41,7 @@ scale = Vector2(1.2, 1.2)
 theme = ExtResource("2_75jl7")
 texture_hover = ExtResource("3_8g887")
 
-[node name="Label_Experience_Quests" type="Label" parent="Navigation_Buttons" unique_id=304526404]
+[node name="Label_Quest_Board" type="Label" parent="Navigation_Buttons" unique_id=304526404]
 layout_mode = 1
 offset_left = 1074.0
 offset_top = 182.0
@@ -122,14 +122,14 @@ offset_bottom = 20.0
 [node name="UISounds" type="Node" parent="." unique_id=1917753695]
 script = ExtResource("7_wk0q5")
 buttons = Dictionary[NodePath, ExtResource("8_b8286")]({
-NodePath("../Navigation_Buttons/Button_Experience_Quests"): ExtResource("9_tw051"),
+NodePath("../Navigation_Buttons/Button_Quest_Board"): ExtResource("9_tw051"),
 NodePath("../Navigation_Buttons/Button_Town"): ExtResource("9_tw051"),
 NodePath("../Navigation_Buttons/Button_Caravan"): ExtResource("9_tw051"),
 NodePath("../Navigation_Buttons/Button_Adventure"): ExtResource("9_tw051")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"
 
-[connection signal="pressed" from="Navigation_Buttons/Button_Experience_Quests" to="." method="_on_experience_quests_pressed"]
+[connection signal="pressed" from="Navigation_Buttons/Button_Quest_Board" to="." method="_on_quest_board_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Town" to="." method="_on_town_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Caravan" to="." method="_on_caravan_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Adventure" to="." method="_on_adventure_pressed"]

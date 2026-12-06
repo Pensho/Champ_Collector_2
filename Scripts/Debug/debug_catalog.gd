@@ -5,6 +5,7 @@ const BATTLE_SCENE_UID: String = "uid://cc883blynrgq2"
 
 ## Scene UID returned to from the post-battle screen after a debug-launched battle.
 const MAIN_MENU_SCENE_UID: String = "uid://c6c1o3oabj0pf"
+const QUESTS_FOLDER: String = "res://Data/Adventure_Data/Quests"
 
 const ENEMY_CHARACTER_PRESETS: Dictionary[String, CharacterPreset] = {
 	"Militia": preload("res://Data/Character_Enemy_Variants/Militia.tres"),
@@ -73,3 +74,13 @@ static func GetReagentRarities(p_family: String) -> Array[Types.Rarity]:
 
 static func GetReagentKey(p_family: String, p_rarity: Types.Rarity) -> String:
 	return p_family + "_" + Types.Rarity.find_key(p_rarity)
+
+## Every quest in the quest folder, by name; boards are skipped.
+static func GetQuests() -> Array[QuestData]:
+	var quests: Array[QuestData] = []
+	for file_name: String in ResourceLoader.list_directory(QUESTS_FOLDER):
+		var quest: QuestData = load(QUESTS_FOLDER.path_join(file_name)) as QuestData
+		if quest != null:
+			quests.append(quest)
+	quests.sort_custom(func(p_a: QuestData, p_b: QuestData) -> bool: return p_a.display_name < p_b.display_name)
+	return quests

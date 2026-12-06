@@ -110,6 +110,8 @@ func _IsBossComplete() -> bool:
 	return false
 
 func _on_finish_adventure_pressed() -> void:
+	if _act != null:
+		main.GetInstance()._quest_board.PostChallenge(_act)
 	_EndRun()
 
 func _on_abort_pressed() -> void:

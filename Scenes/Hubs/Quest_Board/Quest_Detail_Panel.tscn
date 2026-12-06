@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/quest_detail_panel.gd" id="1_detail_panel"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="3_ui_sounds"]
+[ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="4_sound_profile"]
+[ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="5_button_standard"]
+[ext_resource type="Shortcut" uid="uid://o4dnvex7lacs" path="res://Data/Cancel_Shortcut.tres" id="6_cancel_shortcut"]
+
+[node name="QuestDetailPanel" type="Control" node_paths=PackedStringArray("_label_kind", "_label_title", "_label_description", "_label_status", "_button_confirm")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_detail_panel")
+_label_kind = NodePath("Panel/Margin/Content/Label_Kind")
+_label_title = NodePath("Panel/Margin/Content/Label_Title")
+_label_description = NodePath("Panel/Margin/Content/Label_Description")
+_label_status = NodePath("Panel/Margin/Content/Label_Status")
+_button_confirm = NodePath("Panel/Margin/Content/Buttons/Button_Confirm")
+
+[node name="ColorRect_Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -270.0
+offset_top = -190.0
+offset_right = 270.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label_Kind" type="Label" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9019608, 0.8235294, 0.6196079, 1)
+text = "Side quest"
+
+[node name="Label_Title" type="Label" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "Quest name"
+autowrap_mode = 3
+
+[node name="Label_Description" type="Label" parent="Panel/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Quest description."
+autowrap_mode = 3
+
+[node name="Label_Status" type="Label" parent="Panel/Margin/Content"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 1, 0.62, 1)
+text = "Accepted: your next Adventure in this Act takes it along."
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Button_Confirm" type="Button" parent="Panel/Margin/Content/Buttons"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+text = "Accept"
+
+[node name="Button_Cancel" type="Button" parent="Panel/Margin/Content/Buttons"]
+custom_minimum_size = Vector2(140, 44)
+layout_mode = 2
+shortcut = ExtResource("6_cancel_shortcut")
+shortcut_in_tooltip = false
+text = "Cancel"
+
+[node name="UISounds" type="Node" parent="."]
+script = ExtResource("3_ui_sounds")
+buttons = Dictionary[NodePath, ExtResource("4_sound_profile")]({
+NodePath("../Panel/Margin/Content/Buttons/Button_Confirm"): ExtResource("5_button_standard"),
+NodePath("../Panel/Margin/Content/Buttons/Button_Cancel"): ExtResource("5_button_standard")
+})
+metadata/_custom_type_script = "uid://brborf0wdvmjy"
+
+[connection signal="pressed" from="Panel/Margin/Content/Buttons/Button_Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="pressed" from="Panel/Margin/Content/Buttons/Button_Cancel" to="." method="_on_cancel_pressed"]

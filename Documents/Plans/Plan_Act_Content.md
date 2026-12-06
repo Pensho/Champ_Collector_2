@@ -41,14 +41,19 @@ touch no code. Code steps follow the design steps they depend on.
    menu, refunding nothing. Test that the run state clears and difficulty progress stays.
 5. **Done. Quest board (design).** Concept Document 3.6.1, 5.1 and 5.2; parts and
    catalog in `Quest_Design.md`.
-6. **Quest board (code).** A `QuestBoard` state object on the shop and Tally Board pattern:
-   real-time restock up to the maximum, the challenge slot, active flags, `stock_changed`
-   to autosave, save serialization. A static board scene on the Region Map with a
-   preallocated pool of quest rows and an accept prompt, replacing
-   `_on_experience_quests_pressed`. Run start consumes active quests and claims their
-   nodes, filling `NodeData.modifier`; completion pays through the target battle's drops
-   and notifies. Swamp Battle is the end-to-end entry. Test restock and maximum, the
-   challenge slot replacement, consumption, stacking and the one-replacement-per-node rule.
+6. **Done. Quest board (code).** A `QuestBoardHandler` on the shop and Tally Board pattern, one
+   board per Act: real-time restock up to the maximum (10 minutes and 6 side quests to
+   start); on a full board the countdown stops at zero and the next quest posts as soon as
+   a spot frees. The challenge slot (a completed Adventure posts to it), the main quest,
+   active flags and withdrawal, `stock_changed` to autosave, save serialization. Each
+   posted quest keeps the board position rolled when it is posted; the main quest takes the
+   centre and pushes notes in its way radially outward. Active notes are tinted, with a
+   stamp node for the symbol art. A full-screen board scene with a Back button and no
+   resource bar, opened by each Region Map's Quests button in place of
+   `_on_experience_quests_pressed`: a preallocated pool of notes (1 main, 1 challenge, 6
+   side) on placeholder art, and a detail panel with Accept or Withdraw, and Cancel.
+   Quests are placeholder entries holding a name, kind and text. Test restock, the stopped
+   countdown, the challenge slot replacement, withdrawal and note spacing.
 7. **Unique node (code).** The 3.9 Unique node type as the Retrieval quest's replacement
    node: a quest can place it and its completion is recorded once, completing the quest.
    What each Unique node unlocks belongs to the progression plan.
@@ -60,7 +65,10 @@ touch no code. Code steps follow the design steps they depend on.
    reader of node state, and is not a reskin of Rest Stop, Gamble or Escalate. Code steps
    are added once types are chosen.
 10. **Quest types (design).** A `/brainstorm` against the `Quest_Design.md` entry format,
-    including challenge quests. Code steps are added per new part.
+    including challenge quests. Code steps are added per new part; the first also builds
+    the run side: run start consumes active quests and claims their nodes, and completion
+    pays through the target battle's drops and notifies. Test consumption, stacking and the
+    one-replacement-per-node rule.
 11. **Adventure modifiers (design).** A modifier applies across node types, changing node
     costs, encounter starting conditions, or node behavior, and is shown on the Adventure
     screen. It draws on the quest modifier parts settled in step 10. Settle:

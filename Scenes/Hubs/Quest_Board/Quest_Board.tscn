@@ -1,0 +1,165 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/quest_board_menu.gd" id="1_quest_board_menu"]
+[ext_resource type="PackedScene" path="res://Scenes/Hubs/Quest_Board/Quest_Note.tscn" id="2_quest_note"]
+[ext_resource type="PackedScene" path="res://Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn" id="3_detail_panel"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_theme"]
+[ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="5_ui_sounds"]
+[ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_sound_profile"]
+[ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_button_standard"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
+bg_color = Color(0.46, 0.33, 0.2, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.24, 0.16, 0.09, 1)
+
+[node name="QuestBoardMenu" type="Control" node_paths=PackedStringArray("_main_note", "_challenge_note", "_side_notes", "_detail_panel", "_label_restock", "_countdown_timer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_quest_board_menu")
+_main_note = NodePath("Notes/QuestNote_Main")
+_challenge_note = NodePath("Notes/QuestNote_Challenge")
+_side_notes = [NodePath("Notes/QuestNote_Side_1"), NodePath("Notes/QuestNote_Side_2"), NodePath("Notes/QuestNote_Side_3"), NodePath("Notes/QuestNote_Side_4"), NodePath("Notes/QuestNote_Side_5"), NodePath("Notes/QuestNote_Side_6")]
+_detail_panel = NodePath("QuestDetailPanel")
+_label_restock = NodePath("Label_Restock")
+_countdown_timer = NodePath("Timer_Countdown")
+
+[node name="ColorRect_Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.14, 0.09, 1)
+
+[node name="Panel_Board" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 1260.0
+offset_bottom = 710.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+
+[node name="Label_Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 14.0
+offset_right = 330.0
+offset_bottom = 54.0
+theme = ExtResource("4_theme")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 32
+text = "Quest Board"
+
+[node name="Label_Restock" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 56.0
+offset_right = 630.0
+offset_bottom = 82.0
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.9019608, 0.8235294, 0.6196079, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Next quest in 10 minutes"
+
+[node name="Button_Back" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme = ExtResource("4_theme")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "Back"
+
+[node name="Notes" type="Control" parent="."]
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="QuestNote_Main" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 530.0
+offset_top = 265.0
+offset_right = 750.0
+offset_bottom = 535.0
+
+[node name="QuestNote_Challenge" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 140.0
+offset_right = 1060.0
+offset_bottom = 340.0
+
+[node name="QuestNote_Side_1" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 130.0
+offset_right = 200.0
+offset_bottom = 280.0
+
+[node name="QuestNote_Side_2" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 160.0
+offset_right = 420.0
+offset_bottom = 310.0
+
+[node name="QuestNote_Side_3" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 480.0
+offset_right = 240.0
+offset_bottom = 630.0
+
+[node name="QuestNote_Side_4" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 520.0
+offset_right = 480.0
+offset_bottom = 670.0
+
+[node name="QuestNote_Side_5" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 470.0
+offset_right = 980.0
+offset_bottom = 620.0
+
+[node name="QuestNote_Side_6" parent="Notes" instance=ExtResource("2_quest_note")]
+layout_mode = 0
+offset_left = 1080.0
+offset_top = 300.0
+offset_right = 1200.0
+offset_bottom = 450.0
+
+[node name="QuestDetailPanel" parent="." instance=ExtResource("3_detail_panel")]
+layout_mode = 1
+
+[node name="Timer_Countdown" type="Timer" parent="."]
+autostart = true
+
+[node name="UISounds" type="Node" parent="."]
+script = ExtResource("5_ui_sounds")
+buttons = Dictionary[NodePath, ExtResource("6_sound_profile")]({
+NodePath("../Button_Back"): ExtResource("7_button_standard")
+})
+metadata/_custom_type_script = "uid://brborf0wdvmjy"
+
+[connection signal="pressed" from="Button_Back" to="." method="_on_back_pressed"]

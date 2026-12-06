@@ -16,6 +16,7 @@ var _resources: ResourceHandler
 var _progress: ProgressHandler
 var _shop: ShopHandler
 var _tally_board: TallyBoardHandler
+var _quest_board: QuestBoardHandler
 var _save_manager: SaveManager
 var _adventure_state_handler: AdventureStateHandler
 var _asset_cache: AssetCache = AssetCache.new()
@@ -43,6 +44,8 @@ func Init() -> void:
 	add_child(_shop)
 	_tally_board = TallyBoardHandler.new()
 	add_child(_tally_board)
+	_quest_board = QuestBoardHandler.new()
+	add_child(_quest_board)
 	_save_manager = SaveManager.new()
 	add_child(_save_manager)
 	_save_manager.PrepareSaveDirectory()
@@ -53,6 +56,7 @@ func Init() -> void:
 
 	_shop.stock_changed.connect(_save_manager.RequestAutosave)
 	_tally_board.stock_changed.connect(_save_manager.RequestAutosave)
+	_quest_board.stock_changed.connect(_save_manager.RequestAutosave)
 
 	_loading_screen = LOADING_SCREEN_SCENE.instantiate()
 	add_child(_loading_screen)
@@ -78,6 +82,7 @@ func StartNewGame() -> void:
 	_progress.Reset()
 	_shop.Reset()
 	_tally_board.Reset()
+	_quest_board.Reset()
 	_adventure_state_handler.Reset()
 	_save_manager.ClearSession()
 

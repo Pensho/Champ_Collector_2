@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/quest_data.gd" id="1_quest_data"]
+
+[resource]
+script = ExtResource("1_quest_data")
+display_name = "Placeholder Main Quest"
+kind = 2
+summary = "Main quest"
+description = "A placeholder quest. It has no effect on a run yet."

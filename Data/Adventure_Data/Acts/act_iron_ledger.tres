@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ActData" format=3]
 
 [ext_resource type="Script" uid="uid://db27iijleab1x" path="res://Scripts/Adventure_Scripts/act_data.gd" id="1_act_data"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Quest_Board_Iron_Ledger.tres" id="quest_board_1"]
 
 [resource]
 script = ExtResource("1_act_data")
@@ -9,3 +10,4 @@ music_track_path = "uid://dee44mex5cx7j"
 hub_scene = "res://Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn"
 region_map_scene = "res://Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn"
 pack_folders = Array[String](["res://Assets/Audio/Music/Iron_Ledger", "res://Scenes/Hubs/Iron_Ledger"])
+quest_board = ExtResource("quest_board_1")

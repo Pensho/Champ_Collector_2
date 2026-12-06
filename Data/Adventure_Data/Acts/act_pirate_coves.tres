@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ActData" format=3]
 
 [ext_resource type="Script" uid="uid://db27iijleab1x" path="res://Scripts/Adventure_Scripts/act_data.gd" id="1_act_data"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Quest_Board_Pirate_Coves.tres" id="quest_board_1"]
 
 [resource]
 script = ExtResource("1_act_data")
@@ -9,3 +10,4 @@ music_track_path = "uid://ssbtgitx8pl"
 hub_scene = "res://Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn"
 region_map_scene = "res://Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn"
 pack_folders = Array[String](["res://Assets/Audio/Music/Pirate_Coves", "res://Assets/Adventure/Background/pirate_coves", "res://Assets/Champ_Collector/Hubs/Pirate_Coves", "res://Scenes/Hubs/Pirate_Coves"])
+quest_board = ExtResource("quest_board_1")

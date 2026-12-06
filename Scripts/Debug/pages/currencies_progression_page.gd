@@ -9,11 +9,17 @@ extends DebugPage
 @export var _encounter_id_edit: LineEdit
 @export var _difficulty_spin: SpinBox
 @export var _encounters_label: Label
+@export var _quest_option: OptionButton
+
+var _quests: Array[QuestData] = []
 
 func _ready() -> void:
 	page_title = "Currencies & Progression"
 	_difficulty_spin.min_value = 1
 	_difficulty_spin.max_value = Game_Balance.MAX_DIFFICULTY
+	_quests = DebugCatalog.GetQuests()
+	for quest: QuestData in _quests:
+		_quest_option.add_item("%s (%s)" % [quest.display_name, QuestDetailPanel.KIND_NAMES[quest.kind]])
 
 func Refresh() -> void:
 	var resources: ResourceHandler = main.GetInstance()._resources
@@ -59,3 +65,16 @@ func _on_skip_tutorial_pressed() -> void:
 			instance._progress, GameModeRegistry.Active().tutorial_recruits)
 	instance._save_manager.RequestAutosave()
 	instance.EnterHub()
+
+func _on_post_quest_pressed() -> void:
+	if _quest_option.selected < 0:
+		return
+	var instance: Main_Instance = main.GetInstance()
+	var quest: QuestData = _quests[_quest_option.selected]
+	if not instance._quest_board.Post(instance._progress.GetCurrentAct(), quest):
+		Notification_Handler.Notify("No room for another %s on this board"
+				% QuestDetailPanel.KIND_NAMES[quest.kind].to_lower(), Types.Notification_Kind.Info)
+
+func _on_clear_quest_board_pressed() -> void:
+	var instance: Main_Instance = main.GetInstance()
+	instance._quest_board.ClearBoard(instance._progress.GetCurrentAct())

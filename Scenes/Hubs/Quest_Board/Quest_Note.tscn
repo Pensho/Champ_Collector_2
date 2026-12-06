@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/quest_note.gd" id="1_quest_note"]
+[ext_resource type="Script" uid="uid://bumae467d28vx" path="res://Scripts/UI/tooltip.gd" id="2_tooltip"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_side"]
+bg_color = Color(0.86, 0.78, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.35, 0.22, 1)
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 4
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_challenge"]
+bg_color = Color(0.2, 0.16, 0.14, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.62, 0.1, 0.08, 1)
+shadow_color = Color(0, 0, 0, 0.55)
+shadow_size = 5
+shadow_offset = Vector2(2, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main"]
+bg_color = Color(0.92, 0.86, 0.7, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.5, 0.38, 0.2, 1)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 6
+shadow_offset = Vector2(3, 4)
+
+[node name="QuestNote" type="Control" node_paths=PackedStringArray("_paper", "_pin", "_seal", "_dagger", "_stamp", "_tooltip")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 120.0
+offset_bottom = 150.0
+mouse_filter = 2
+script = ExtResource("1_quest_note")
+_paper = NodePath("Panel_Paper")
+_side_style = SubResource("StyleBoxFlat_side")
+_challenge_style = SubResource("StyleBoxFlat_challenge")
+_main_style = SubResource("StyleBoxFlat_main")
+_active_tint = Color(0.62, 1, 0.62, 1)
+_pin = NodePath("Pin")
+_seal = NodePath("Seal")
+_dagger = NodePath("Dagger")
+_stamp = NodePath("TextureRect_Stamp")
+_tooltip = NodePath("ToolTipArea")
+
+[node name="Panel_Paper" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_side")
+
+[node name="Scribbles" type="VBoxContainer" parent="Panel_Paper"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 28.0
+offset_right = -14.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Line_1" type="ColorRect" parent="Panel_Paper/Scribbles"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.36, 0.26, 0.6)
+
+[node name="Line_2" type="ColorRect" parent="Panel_Paper/Scribbles"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.36, 0.26, 0.6)
+
+[node name="Line_3" type="ColorRect" parent="Panel_Paper/Scribbles"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.36, 0.26, 0.6)
+
+[node name="Line_4" type="ColorRect" parent="Panel_Paper/Scribbles"]
+custom_minimum_size = Vector2(48, 3)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+color = Color(0.45, 0.36, 0.26, 0.6)
+
+[node name="Pin" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -6.0
+offset_top = 6.0
+offset_right = 6.0
+offset_bottom = 18.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.22, 0.22, 0.24, 1)
+
+[node name="Seal" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_top = -48.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.65, 0.08, 0.06, 1)
+
+[node name="Dagger" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -4.0
+offset_top = -20.0
+offset_right = 4.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.7, 0.72, 0.76, 1)
+
+[node name="TextureRect_Stamp" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Button_Select" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="ToolTipArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_tooltip")
+title_text = ""
+description_text = ""
+
+[connection signal="pressed" from="Button_Select" to="." method="_on_button_select_pressed"]

@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://byulx2i0268n3" path="res://Data/Item_Presets/Shard_Pike.tres" id="10_shard_pike"]
 [ext_resource type="Resource" uid="uid://deri0o1rplmuk" path="res://Data/Item_Presets/Pew_Shield.tres" id="11_pew_shield"]
 [ext_resource type="Resource" uid="uid://qt4nudon30jo" path="res://Data/Item_Presets/Hueless_Slippers.tres" id="12_hueless_slippers"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Quest_Board_Reclaimed_City.tres" id="quest_board_1"]
 
 [resource]
 script = ExtResource("1_act_data")
@@ -20,3 +21,4 @@ gear_pool = Array[ExtResource("6_preset_script")]([ExtResource("7_briar_staff"),
 music_track_path = "uid://fif7n18hj21q"
 hub_scene = "uid://cfdrcdtsx2jh7"
 region_map_scene = "uid://df6f1b4xoipjq"
+quest_board = ExtResource("quest_board_1")

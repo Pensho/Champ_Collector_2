@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestBoardData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/quest_board_data.gd" id="1_board"]
+[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/quest_data.gd" id="2_quest_data"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres" id="3_side_1"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres" id="4_side_2"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres" id="5_side_3"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres" id="6_challenge"]
+
+[resource]
+script = ExtResource("1_board")
+restock_interval_seconds = 600
+side_quest_maximum = 6
+first_visit_side_quests = 1
+side_quests = Array[ExtResource("2_quest_data")]([ExtResource("3_side_1"), ExtResource("4_side_2"), ExtResource("5_side_3")])
+challenge_quests = Array[ExtResource("2_quest_data")]([ExtResource("6_challenge")])

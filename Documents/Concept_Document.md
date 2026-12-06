@@ -1151,7 +1151,7 @@ The hub areas will be almost identical but for visual themes, minor differences 
 The biggest differences will come along the theme of the hub as it can be either neutral or run by one or more factions. This will affect the recruitment weighting of characters.
 
 #### 3.6.1. Region Map
-Reached from the hub. Leads to the Act's adventures (section 5.1), its quest board (section 5.2) and the Overworld (section 5.4).
+Reached from the hub. Leads to the Act's adventures (section 5.1), its quest board at least in the case of Act 1 (section 5.2) and the Overworld (section 5.4).
 
 #### 3.6.2. The Armory
 Where players can manage their character roster, equip gear, and upgrade skills.
@@ -1426,15 +1426,15 @@ Music
 Undecided
 
 ### 5.2. Quest Board
-Each Act has a quest board of posted quests. Clicking a posted quest asks the player to accept it. Accepted quests stay on the board, marked active, and any number can be active at once.
+Each Act has a quest board of posted quests, pinned as notes scattered at random with space between them. The main quest has the largest note, at the centre, pushing other notes radially outward to make room; then the challenge quest, then side quests. A note cannot be read from the board; its tooltip names the quest type in a few words. Clicking a note shows the full quest and asks the player to accept it. Accepted quests stay on the board, tinted and stamped with a symbol as active, and any number can be active at once. An active quest can be withdrawn until the next run starts.
 
 The next Adventure run started in an Act uses up every quest accepted there before it started, whichever of the Act's Adventures it is. A quest left incomplete in that run is lost. At run start each quest claims its target nodes and shows on them. Modifiers from several quests stack on one node; a node is replaced by at most one quest.
 
 A quest pays its reward the moment it completes, inside the run, with a "Quest complete" notification. A battle quest's reward changes that battle's drops (section 3.8), up to guaranteed gear or a reagent of a set rarity. A non-battle node pays when it resolves. Experience and Silver are the common rewards; gear, reagents and Supplies are rarer.
 
-* **Side quests** are posted on a real-world timer, up to a maximum on the board.
+* **Side quests** are posted on a real-world timer, up to a maximum on the board. A board's first visit posts one.
 * **The challenge quest** has its own slot, one at most. A completed Adventure posts a new one there, replacing the current one unless it is active. It sets a harsh restriction on the boss or on every battle of the run, for a much stronger reward such as high-rarity gear or a reagent.
-* **Main quests** sit outside the timer and maximum, and point to an objective in the Act: a battle replacing a node on the path to the boss, a Unique node to reach (section 3.9), or the boss itself. Only main quests unlock progression, which applies on completion.
+* **Main quests** sit outside the timer and maximum, one posted at a time, and point to an objective in the Act: a battle replacing a node on the path to the boss, a Unique node to reach (section 3.9), or the boss itself. Only main quests unlock progression, which applies on completion.
 
 Quest parts and the quest catalog are in `Quest_Design.md`.
 

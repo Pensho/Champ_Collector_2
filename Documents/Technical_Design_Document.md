@@ -61,6 +61,7 @@ SceneTree
         ├── ProgressHandler                        │ "saveable" group
         ├── ShopHandler                            │
         ├── TallyBoardHandler                      │
+        ├── QuestBoardHandler                      │
         ├── SaveManager                            │
         ├── AdventureStateHandler                  │
         ├── LoadingScreen, ActPackLoader (5.1)     │
@@ -99,8 +100,8 @@ main.GetInstance()._item_collection   # etc.
 `Scripts/main_instance.gd` (`class_name Main_Instance`) is the heart of the application. `Init()`:
 
 - Constructs and adds the long-lived state nodes: `CharacterCollection`, `ItemCollection`,
-  `ResourceHandler`, `ProgressHandler`, `ShopHandler`, `TallyBoardHandler`, `SaveManager`,
-  `AdventureStateHandler`.
+  `ResourceHandler`, `ProgressHandler`, `ShopHandler`, `TallyBoardHandler`, `QuestBoardHandler`,
+  `SaveManager`, `AdventureStateHandler`.
 - Adds `AdventureStateHandler` to the `SaveManager.GROUP_SAVEABLE` group.
 - Calls `StartNewGame()`, which resets every saveable node and grants the active `ContentPool`'s
   starting roster, reagents and resources.
@@ -222,6 +223,7 @@ Representative scenes:
 | `Scenes/Adventure_Scenes/Adventure.tscn` | `Control` (`adventure_ui.gd`) | Adventure run / node graph |
 | `Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn` | `Control` (`hub_menu.gd`) | Home base / resources; the Act 2–4 hubs (`Clockwork_Spire`, `Pirate_Coves`, `Iron_Ledger`) share its script and navigation |
 | `Scenes/Hubs/Region_Map/<Act>_Region_Map.tscn` | `Control` (`region_map_menu.gd`) | An act's navigation: its hub, Quests, Adventure, and the Caravan to the Overworld |
+| `Scenes/Hubs/Quest_Board/Quest_Board.tscn` | `Control` (`quest_board_menu.gd`) | The current act's quest board: eight preallocated `Quest_Note.tscn` notes placed by the static `QuestBoardLayout`, and a `Quest_Detail_Panel.tscn` to accept or withdraw |
 | `Scenes/Hubs/Overworld/Overworld.tscn` | `Control` (`overworld_menu.gd`) | Sets the current act and enters its hub |
 | `Scenes/ui/MainMenu.tscn` | `Control` | Top-level navigation |
 | `Scenes/Characters/Character.tscn` | `Node2D` (`character.gd`) | Character logic node |
@@ -266,6 +268,10 @@ single abstraction built in `Battle.Init` from the actual roster sizes:
 alive-filtering (`AliveMembers`), and random selection (`RandomAliveMember`, `-1` when no
 member lives). Targeting, zone checks, and battle-over scanning all go through it — no code
 outside `Battle.Init` assumes a fixed 3-versus-3 layout.
+
+**Dismissing windows.** A window's cancel or close button carries the shared
+`Data/Cancel_Shortcut.tres` (`ui_cancel`, Escape by default), so Escape dismisses the window
+as the button does.
 
 ### 4.1. UI positioning and viewport space
 
@@ -2036,6 +2042,11 @@ offline time (`Concept_Document.md` 3.6.4). Standard gear stock draws from the c
 `TallyBoardHandler` (`Scripts/Worldview/tally_board_handler.gd`) mirrors `ShopHandler`'s shape:
 owned by `Main_Instance`, in the saveable group, holding its three current champion offers plus
 a restock anchor in wall-clock unix seconds (`Concept_Document.md` 3.6.3).
+
+`QuestBoardHandler` (`Scripts/Worldview/quest_board_handler.gd`) has the same shape, with one
+board per Act keyed by the Act's resource path. A board holds its posted quests (the quest `.tres`
+path, active flag, note position and seed) and a restock anchor; each Act's `QuestBoardData`
+holds the interval, maximum and quest pools (`Concept_Document.md` 5.2).
 
 ### 10.2. Save format and ordering
 

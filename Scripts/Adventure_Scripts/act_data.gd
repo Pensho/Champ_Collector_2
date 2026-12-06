@@ -6,6 +6,7 @@ const ADVENTURE_COUNT: int = 2
 @export var display_name: String
 @export var adventures: Array[AdventureData]
 @export var gear_pool: Array[EquipmentPreset] = []
+@export var quest_board: QuestBoardData
 ## Plays in the act's hub and every scene outside an Adventure.
 @export_file("*.mp3", "*.ogg", "*.wav") var music_track_path: String
 @export_file("*.tscn") var hub_scene: String

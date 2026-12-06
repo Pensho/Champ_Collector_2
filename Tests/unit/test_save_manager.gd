@@ -325,11 +325,12 @@ func _MainInstanceWithHandlers() -> Main_Instance:
 	instance._progress = ProgressHandler.new()
 	instance._shop = ShopHandler.new()
 	instance._tally_board = TallyBoardHandler.new()
+	instance._quest_board = QuestBoardHandler.new()
 	instance._save_manager = SaveManager.new()
 	instance._adventure_state_handler = AdventureStateHandler.new()
 	for node: Node in [instance._character_collection, instance._item_collection, instance._reagent_collection,
 			instance._resources, instance._progress, instance._shop, instance._tally_board,
-			instance._save_manager, instance._adventure_state_handler]:
+			instance._quest_board, instance._save_manager, instance._adventure_state_handler]:
 		instance.add_child(node)
 	add_child_autoqfree(instance)
 	return instance
@@ -347,6 +348,7 @@ func test_start_new_game_replaces_everything_in_memory() -> void:
 	instance._shop._restock_anchor_unix = 100
 	instance._tally_board._offers.append({"sold_out": true})
 	instance._tally_board._restock_anchor_unix = 100
+	instance._quest_board.GetBoard(ProgressHandler.STARTING_ACT).restock_anchor_unix = 100
 	instance._item_collection._next_id = 40
 	instance._character_collection._current_max_amount = 500
 	instance._adventure_state_handler._state.is_active = true
@@ -364,6 +366,7 @@ func test_start_new_game_replaces_everything_in_memory() -> void:
 	assert_eq(instance._shop._restock_anchor_unix, 0)
 	assert_true(instance._tally_board._offers.is_empty())
 	assert_eq(instance._tally_board._restock_anchor_unix, 0)
+	assert_true(instance._quest_board._boards.is_empty())
 	assert_eq(instance._item_collection._next_id, 0)
 	assert_eq(instance._character_collection._current_max_amount, Game_Balance.COLLECTION_START_ROSTER_SIZE)
 	assert_eq(instance._character_collection.Size(), content_pool.starting_champions.size())

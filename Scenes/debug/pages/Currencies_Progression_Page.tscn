@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/Debug/pages/currencies_progression_page.gd" id="1_script"]
 
-[node name="CurrenciesProgressionPage" type="Control" node_paths=PackedStringArray("_silver_spin", "_supplies_spin", "_tallies_spin", "_fortunes_favor_bone_spin", "_fortunes_favor_brass_spin", "_fortunes_favor_parchment_spin", "_encounter_id_edit", "_difficulty_spin", "_encounters_label")]
+[node name="CurrenciesProgressionPage" type="Control" node_paths=PackedStringArray("_silver_spin", "_supplies_spin", "_tallies_spin", "_fortunes_favor_bone_spin", "_fortunes_favor_brass_spin", "_fortunes_favor_parchment_spin", "_encounter_id_edit", "_difficulty_spin", "_encounters_label", "_quest_option")]
 layout_mode = 2
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +19,7 @@ _fortunes_favor_parchment_spin = NodePath("MarginContainer/ScrollContainer/VBoxC
 _encounter_id_edit = NodePath("MarginContainer/ScrollContainer/VBoxContainer/ProgressionRow/LineEdit_EncounterID")
 _difficulty_spin = NodePath("MarginContainer/ScrollContainer/VBoxContainer/ProgressionRow/SpinBox_Difficulty")
 _encounters_label = NodePath("MarginContainer/ScrollContainer/VBoxContainer/Label_Encounters")
+_quest_option = NodePath("MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/OptionButton_Quest")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
@@ -138,6 +139,28 @@ layout_mode = 2
 layout_mode = 2
 text = "Skip Tutorial"
 
+[node name="Label_QuestBoard" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Quest Board (current act)"
+
+[node name="QuestBoardRow" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OptionButton_Quest" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button_PostQuest" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow"]
+layout_mode = 2
+text = "Post Quest"
+
+[node name="Button_ClearQuestBoard" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow"]
+layout_mode = 2
+text = "Clear Board"
+
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_ApplyCurrencies" to="." method="_on_apply_currencies_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/ProgressionRow/Button_SetDifficulty" to="." method="_on_set_difficulty_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_SkipTutorial" to="." method="_on_skip_tutorial_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/Button_PostQuest" to="." method="_on_post_quest_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/Button_ClearQuestBoard" to="." method="_on_clear_quest_board_pressed"]
