@@ -63,8 +63,8 @@ touch no code. Code steps follow the design steps they depend on.
    pre-battle tooltip and combat text.
 9. **New node types (design).** A `/brainstorm`. A new type resolves in the Adventure scene
    or in combat, gives the player a real decision, interacts uniformly with every existing
-   reader of node state, and is not a reskin of Rest Stop, Gamble or Escalate. Code steps
-   are added once types are chosen.
+   reader of node state, and is not a reskin of Rest Stop, Gamble or Escalate. Gauntlet
+   and step 13's Quiet node are chosen. Code steps are added once types are chosen.
 10. **Quest types (design).** A `/brainstorm` against the `Quest_Design.md` entry format,
     including challenge quests. Code steps are added per new part; the first also builds
     the run side: run start consumes active quests and claims their nodes, and completion
@@ -93,6 +93,26 @@ touch no code. Code steps follow the design steps they depend on.
       after-generation `PlaceUniqueNode`; the debug button queues its variant for the next run.
     - Test: the order holds, only Fight nodes are replaced, each rule kind once, seeded
       determinism, and the claim save round trip.
+13. **Done. Adventure pressure (design).** Concept Document 3.7, 3.9 and 5.1: the haul,
+    Attention and its danger markers, the lost-battle payment, the Quiet node. Settled before
+    steps 9 and 11 continue.
+14. **Haul (code).** `AdventureState` holds the run's Silver, gear and reagents; node rewards
+    go there and experience pays at once. Beating the boss and aborting pay it out. Save
+    serialization. Test routing, both payouts, and the save round trip.
+15. **Attention (code).** Attention on `AdventureState`, with per-action gains, thresholds
+    and the lost-battle payment in a `.tres`. Each threshold places a seeded danger marker
+    on a reachable node ahead; a node shows its marker count, and Ambush, Reinforced and
+    Hardened apply when it is engaged. A lost battle takes the payment, or part of the haul
+    when Supplies fall short, halves Attention, and clears its node's markers. Effects are
+    resources, so new ones are added as data. Test gains, placement, stacking, each effect
+    once, and the loss rule.
+16. **Quiet node (code).** `Node_Type.QUIET` as a placement order entry; resolving it
+    lowers Attention. Test the reduction.
+17. **Adventure pressure presentation (design).** How the player sees and hears the haul,
+    Attention and its name, danger markers and their stacked intensity, a marker's reveal on
+    engaging, the lost-battle payment and marker clearing, and the Quiet and Gauntlet nodes:
+    UI and flow, art, sound, animation and particles. Record in the Concept Document. Steps
+    14–16 build their mechanics first; their scenes and feedback follow this step.
 
 ## Watch for
 

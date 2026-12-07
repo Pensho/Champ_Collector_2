@@ -1182,7 +1182,7 @@ Favor slot instead waits out its own three-day cooldown after purchase. A purcha
 stays sold out until its next restock (or, for Favor, until its cooldown ends).
 
 ### 3.7 Supplies
-Supplies are a spendable resource with no cap and no regeneration over time; a new save starts with 0. Encounters and adventure nodes are free to enter. Supplies are spent only where a mechanic asks for them: the Rest Stop and the Prepare / Bait choice before a combat node (section 3.9).
+Supplies are a spendable resource with no cap and no regeneration over time; a new save starts with 0. Encounters and adventure nodes are free to enter. Supplies are spent only where a mechanic asks for them: the Rest Stop and the Prepare / Bait choice before a combat node (section 3.9), and a lost adventure battle (section 5.1).
 
 ### 3.8 Reward structure
 The idea is to have every encounter hold a "loot table" of possible drops. Some drops may always drop for certain encounters.
@@ -1220,6 +1220,7 @@ interactive node types resolve directly in the adventure scene without entering 
 - **Escalate**: offers Silver and/or Supplies (15% of the encounter's reward budget) plus a
   guaranteed reagent (Uncommon-Epic; Legendary is boss-exclusive, see section 3.3.3) in
   exchange for a permanent +1 to the adventure's difficulty for its remainder.
+- **Quiet** (working name): gives no reward and lowers Attention.
 - **Unique**: This nodes intent is mainly to be used for game progression purposes like unlocking future content. This node type is supposed to be instantiated by multiple variants but each variant should be a appear once only if completed, hence "unique".
 
 Before entering a combat node, the player may spend Supplies on at most one of:
@@ -1228,6 +1229,14 @@ Before entering a combat node, the player may spend Supplies on at most one of:
 - **Bait** (Boss and mini-boss nodes): 10 Supplies; that combat runs at +2 difficulty, raising
   both the opponents' level and the loot budget (section 3.8). The Supplies are spent whether
   or not the combat is won.
+
+**Attention** (working name; the player maybe only see a visual aid) rises with loud or rewarding
+actions: a won Fight adds least, then Rest Stop and Gamble, then Mini-boss and Bait, and
+Escalate most. A Quiet node and a lost battle (section 5.1) lower it. Each threshold places a
+danger marker on a node ahead. A node shows that markers affect it and how many are stacked;
+their effects show only when the player engages it. A lost battle clears its node's markers.
+The starting marker effects are **Ambush** (opponents start ahead on the turn bar),
+**Reinforced** (one more opponent from the adventure's pool) and **Hardened** (+1 difficulty).
 
 Buffs and debuffs granted by these nodes are **adventure-spanning effects**: they are
 tracked on `AdventureState` as combats-remaining (rather than turns) and are applied to
@@ -1369,8 +1378,8 @@ Centered there should be a difficulty option if the first one has been completed
 The player should be expected to click on either the left or right side to choose an adventure, then difficulty if available and lastly the start button. If an adventure is already in progress darken the difficulty option and do not allow edits, only to show which was the current difficulty.
 
 An adventures content is a series of connected nodes of various types where the player has to unlock following nodes by completing a currently available one. It will have branching paths of nodes, where completing a node on one path locks the other paths of that fork, and end in a boss battle to complete the Adventure at which point new difficulties will unlock and the player may start a new one.
-A lost battle does not end the Adventure, but a quest can react to it (section 5.2). The Adventure's state persists over sessions.
-An Abort button in the top left of the adventure screen ends the run in progress, so a new one can be started. Nothing spent in the run is refunded.
+Silver, gear and reagents won in a run go into its haul, paid out when the boss is beaten or the run is aborted; experience pays at once. A lost battle does not end the Adventure, but a quest can react to it (section 5.2). It takes a flat Supplies payment, or part of the haul when the player holds too few Supplies, and halves Attention (section 3.9). The Adventure's state persists over sessions.
+An Abort button in the top left of the adventure screen ends the run in progress and pays out the haul, so a new one can be started. Nothing spent in the run is refunded.
 
 #### 5.1.1. Adventures
 
