@@ -28,6 +28,10 @@ func Init(p_context_container: ContextContainer) -> void:
 		_heading.text = "Lost"
 		if(null != _reward_summary):
 			_reward_summary.hide()
+		_TakeLostBattlePayment()
+		if _context._adventure_state != null:
+			_RaiseBaitAttention()
+			_context._adventure_state.ResolveLostBattle()
 	elif(p_context_container._arguments["Battle_Result"] == "Victory"):
 		var adventure_path: String = _context._arguments.get("Adventure_Path", "")
 		if not adventure_path.is_empty():
@@ -39,23 +43,31 @@ func Init(p_context_container: ContextContainer) -> void:
 			main.GetInstance()._progress.MarkDifficultyCompleted(
 					_context._static_context.resource_path, _context._arguments["Difficulty"])
 		elif _context._arguments.get("Is_Boss", false):
-			# Bait raises the fight, not the player's adventure progress.
+			# Bait and Hardened raise the fight, not the player's adventure progress.
 			var bait_increase: int = CombatPreparation.DifficultyIncrease(
 					_context._arguments.get(CombatPreparation.ARGUMENT_KEY, CombatPreparation.Choice.NONE))
+			var danger_increase: int = DangerMarkers.DifficultyIncrease(
+					_context._adventure_state.MarkersOn(_context._adventure_state.current_node_index))
 			main.GetInstance()._progress.MarkDifficultyCompleted(
-					adventure_path, _context._arguments["Difficulty"] - bait_increase)
+					adventure_path, _context._arguments["Difficulty"] - bait_increase - danger_increase)
 		var battle_context: Context_Battle = p_context_container._static_context as Context_Battle
-		for tier in battle_context._loot_table._drop_result._fortunes_favor.keys():
-			main.GetInstance()._resources.AddFortunesFavor(tier, battle_context._loot_table._drop_result._fortunes_favor[tier])
-		main.GetInstance()._resources._silver += battle_context._loot_table._drop_result._silver
-		main.GetInstance()._resources.AddSupplies(battle_context._loot_table._drop_result._supplies)
-		for reagent_key in battle_context._loot_table._drop_result._reagents:
-			main.GetInstance()._reagent_collection.Add(reagent_key)
+		var drop_result: LootTable.DropResult = battle_context._loot_table._drop_result
+		main.GetInstance()._resources.AddSupplies(drop_result._supplies)
+		if _context._adventure_state != null:
+			_context._adventure_state.haul.Add(drop_result)
+		else:
+			for tier in drop_result._fortunes_favor.keys():
+				main.GetInstance()._resources.AddFortunesFavor(tier, drop_result._fortunes_favor[tier])
+			main.GetInstance()._resources._silver += drop_result._silver
+			for reagent_key in drop_result._reagents:
+				main.GetInstance()._reagent_collection.Add(reagent_key)
 		if(null != _reward_summary):
 			_reward_summary.SetRewards(battle_context._loot_table._drop_result)
 		if _context._adventure_state != null:
 			_context._adventure_state.MarkCurrentNodeComplete()
 			_context._adventure_state.DecrementAdventureEffects()
+			_RaiseBaitAttention()
+			_context._adventure_state.RaiseAttentionFor(_context._adventure_state.CurrentNode().node_type)
 	
 	var total_damage_dealt = 0
 	for character_ID in _context._player_battle_characters.size():
@@ -83,10 +95,23 @@ func _on_visibility_changed() -> void:
 	if visible:
 		focus_button()
 
-func _on_button_end_pressed() -> void:
-	if(TutorialFlow.IsFinished(_context._adventure_state)):
-		main.GetInstance().FinishTutorial()
+## Bait draws Attention whether the battle is won or lost.
+func _RaiseBaitAttention() -> void:
+	var settings: AttentionSettings = _context._adventure_state.AttentionSettingsOrNull()
+	var preparation: CombatPreparation.Choice = _context._arguments.get(
+			CombatPreparation.ARGUMENT_KEY, CombatPreparation.Choice.NONE)
+	if settings != null and CombatPreparation.Choice.BAIT == preparation:
+		_context._adventure_state.ChangeAttention(settings.bait_gain)
+
+func _TakeLostBattlePayment() -> void:
+	var state: AdventureState = _context._adventure_state
+	if null == state or null == state.adventure or null == state.adventure.lost_battle_payment:
 		return
+	var taken: LootTable.DropResult = state.adventure.lost_battle_payment.Take(main.GetInstance()._resources, state.haul)
+	if(null != _reward_summary):
+		_reward_summary.SetRewards(taken, "Losses")
+
+func _on_button_end_pressed() -> void:
 	_context._scene = _context._previous_scene
 	main.GetInstance().change_scene(_context)
 

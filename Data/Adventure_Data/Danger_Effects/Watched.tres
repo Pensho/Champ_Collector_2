@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DangerEffect" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/danger_effect.gd" id="1_effect"]
+
+[resource]
+script = ExtResource("1_effect")
+display_name = "Watched"
+description = "No Prepare or Bait, and your adventure buffs do not help here."
+max_stacks = 1
+blocks_preparation = true
+suppresses_adventure_buffs = true

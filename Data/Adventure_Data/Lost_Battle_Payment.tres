@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="LostBattlePayment" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/lost_battle_payment.gd" id="1_payment"]
+
+[resource]
+script = ExtResource("1_payment")
+supplies = 10
+max_haul_share = 0.5

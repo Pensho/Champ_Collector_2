@@ -19,6 +19,8 @@ class_name AdventureData extends Resource
 @export var gear_pool: Array[EquipmentPreset] = []
 
 @export var buff_pool: AdventureBuffPool
+@export var lost_battle_payment: LostBattlePayment
+@export var attention: AttentionSettings
 
 
 func BuildNodes(p_unique_claims: Array[ContextUnique] = []) -> Array[NodeData]:

@@ -4,9 +4,14 @@ extends Control
 @export var _preview: AdventureNodePreview
 @export var _interaction_panel: AdventureInteractionPanel
 @export var _label_effects: Label
+@export var _attention_panel: Control
+@export var _attention_bar_left: ProgressBar
+@export var _attention_bar_right: ProgressBar
 @export var _button_finish: Button
-@export var _button_abort: Button
-@export var _abort_confirm: ButtonWithOptions
+@export var _button_retreat: Button
+@export var _retreat_confirm: ButtonWithOptions
+@export var _haul_window: HaulWindow
+@export var _payout_window: HaulWindow
 
 var _state: AdventureState
 var _hub_scene: String
@@ -21,7 +26,7 @@ func Init(p_context: ContextContainer) -> void:
 		var visual_data: BiomeVisualData = main.GetInstance()._asset_cache.Get(
 				_state.adventure.biome.visual_data_path) as BiomeVisualData
 		_graph_ui.SetBiomeVisuals(visual_data, _state._generation_seed)
-	_graph_ui.Populate(_state.nodes)
+	_RefreshGraph()
 	_graph_ui.node_selected.connect(_on_node_selected)
 	_preview.engage_confirmed.connect(_on_engage_confirmed)
 	_preview.cancelled.connect(func(): _preview.visible = false)
@@ -29,13 +34,15 @@ func Init(p_context: ContextContainer) -> void:
 	if _IsBossComplete():
 		_button_finish.show()
 	if TutorialFlow.IsTutorial(_state):
-		_button_abort.text = "Skip Tutorial"
-		_abort_confirm.SetText("Skip Tutorial", "Skip the rest of the tutorial?")
-		_abort_confirm.SetLeftButton("Skip", main.GetInstance().FinishTutorial)
+		_button_retreat.text = "Skip Tutorial"
+		_retreat_confirm.SetText("Skip Tutorial", "Skip the rest of the tutorial?")
+		_retreat_confirm.SetLeftButton("Skip", _on_retreat_confirmed)
 	else:
-		_abort_confirm.SetText("Abort Adventure", "End this run?")
-		_abort_confirm.SetLeftButton("Abort", _on_abort_confirmed)
-	_abort_confirm.position = (get_viewport_rect().size - _abort_confirm.GetSize()) * 0.5
+		_retreat_confirm.SetText("Retreat", "End this run and take your haul home?")
+		_retreat_confirm.SetLeftButton("Retreat", _on_retreat_confirmed)
+	_retreat_confirm.position = (get_viewport_rect().size - _retreat_confirm.GetSize()) * 0.5
+	if TutorialFlow.IsFinished(_state):
+		_EndRun("Victorious")
 
 func _UpdateHeader() -> void:
 	var effect_parts: Array[String] = []
@@ -48,9 +55,32 @@ func _UpdateHeader() -> void:
 		var remaining: String = "rest of adventure" if combats >= GameBalance.ADVENTURE_PERMANENT_EFFECT else str(combats)
 		effect_parts.append("%s (%s)" % [Types.Debuff_Type.keys()[type], remaining])
 	_label_effects.text = "Active effects: " + ", ".join(effect_parts) if not effect_parts.is_empty() else ""
+	_UpdateAttentionBar()
+
+## The bar fills outward from its centre toward the next level.
+func _UpdateAttentionBar() -> void:
+	var settings: AttentionSettings = _state.AttentionSettingsOrNull()
+	var step: int = settings.level_step if settings != null else 0
+	_attention_panel.visible = 0 < step
+	if 0 >= step:
+		return
+	for bar: ProgressBar in [_attention_bar_left, _attention_bar_right]:
+		bar.max_value = step
+		bar.value = _state.attention % step
+
+## Marker counts on the map; newly marked nodes pulse once and the player is told.
+func _RefreshGraph() -> void:
+	var counts: Dictionary[int, int] = {}
+	for node_index: int in _state.danger_markers:
+		counts[node_index] = _state.danger_markers[node_index].size()
+	var pulse: Array[int] = _state.newly_marked_nodes.duplicate()
+	_state.newly_marked_nodes.clear()
+	if not pulse.is_empty():
+		Notification_Handler.Notify("Danger gathers ahead.")
+	_graph_ui.Populate(_state.nodes, counts, pulse)
 
 func _on_node_selected(p_node: NodeData) -> void:
-	_preview.Show(p_node)
+	_preview.Show(p_node, _state.MarkersOn(p_node.index))
 
 func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Choice) -> void:
 	_state.current_node_index = p_node.index
@@ -68,10 +98,13 @@ func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Cho
 	match p_node.node_type:
 		NodeData.Node_Type.FIGHT, NodeData.Node_Type.MINI_BOSS, NodeData.Node_Type.BOSS:
 			context_container._scene = "uid://d3hg8jxy8xj8n"
+			var markers: Array[DangerEffect] = _state.MarkersOn(p_node.index)
 			var preparation: CombatPreparation.Choice = CombatPreparation.Purchase(
-					p_preparation, main.GetInstance()._resources)
+					CombatPreparation.Choice.NONE if DangerMarkers.BlocksPreparation(markers) else p_preparation,
+					main.GetInstance()._resources)
 			context_container._arguments[CombatPreparation.ARGUMENT_KEY] = preparation
-			context_container._arguments["Difficulty"] = difficulty + CombatPreparation.DifficultyIncrease(preparation)
+			context_container._arguments["Difficulty"] = (difficulty + CombatPreparation.DifficultyIncrease(preparation)
+					+ DangerMarkers.DifficultyIncrease(markers))
 		NodeData.Node_Type.REST_STOP, NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE, \
 				NodeData.Node_Type.UNIQUE:
 			_preview.visible = false
@@ -97,7 +130,7 @@ func _GrantNodeLoot(p_node: NodeData, p_difficulty: int) -> void:
 
 func _on_interaction_resolved() -> void:
 	_state.MarkCurrentNodeComplete()
-	_graph_ui.Populate(_state.nodes)
+	_RefreshGraph()
 	_UpdateHeader()
 	main.GetInstance()._save_manager.RequestAutosave()
 
@@ -110,19 +143,35 @@ func _IsBossComplete() -> bool:
 func _on_finish_adventure_pressed() -> void:
 	if _act != null:
 		main.GetInstance()._quest_board.PostChallenge(_act)
-	_EndRun()
+	_EndRun("Victorious")
 
-func _on_abort_pressed() -> void:
-	_abort_confirm.show()
+func _on_retreat_pressed() -> void:
+	_retreat_confirm.show()
 
-func _on_abort_confirmed() -> void:
-	_abort_confirm.hide()
-	_EndRun()
+func _on_retreat_confirmed() -> void:
+	_retreat_confirm.hide()
+	_EndRun("Victorious" if TutorialFlow.IsTutorial(_state) else "Retreated")
 
-## Clears the run and returns to the pre-adventure menu; difficulty progress is kept.
-func _EndRun() -> void:
-	main.GetInstance()._adventure_state_handler.Reset()
-	main.GetInstance()._save_manager.RequestAutosave()
+func _on_haul_pressed() -> void:
+	_haul_window.Show(_state.haul.contents, "Haul", "Close")
+
+## Pays the haul out and saves before the payout window opens, so quitting there loses nothing.
+func _EndRun(p_title: String) -> void:
+	var instance: Main_Instance = main.GetInstance()
+	var paid: LootTable.DropResult = _state.haul.PayOut(
+			instance._resources, instance._item_collection, instance._reagent_collection)
+	var is_tutorial: bool = TutorialFlow.IsTutorial(_state)
+	if not is_tutorial:
+		instance._adventure_state_handler.Reset()
+	instance._save_manager.RequestAutosave()
+	_payout_window.closed.connect(_LeaveRun.bind(is_tutorial), CONNECT_ONE_SHOT)
+	_payout_window.Show(paid, p_title, "Continue")
+
+## Returns to the pre-adventure menu, or finishes the tutorial; difficulty progress is kept.
+func _LeaveRun(p_is_tutorial: bool) -> void:
+	if p_is_tutorial:
+		main.GetInstance().FinishTutorial()
+		return
 	var context_container: ContextContainer = ContextContainer.new()
 	context_container._scene = "uid://cwjabuf3kdtft"
 	context_container._previous_scene = _hub_scene

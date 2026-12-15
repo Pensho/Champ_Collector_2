@@ -106,9 +106,6 @@ func EnterTutorial() -> void:
 	if(not TutorialFlow.IsTutorial(_adventure_state_handler._state)):
 		_adventure_state_handler._state = TutorialFlow.StartAdventure(GameModeRegistry.Active().tutorial_adventure)
 		_save_manager.RequestAutosave()
-	if(TutorialFlow.IsFinished(_adventure_state_handler._state)):
-		FinishTutorial()
-		return
 	var context_container: ContextContainer = ContextContainer.new()
 	context_container._adventure_state = _adventure_state_handler._state
 	context_container._previous_scene = ADVENTURE_SCENE

@@ -13,8 +13,11 @@ signal cancelled
 var _node_data: NodeData
 var _preparation: CombatPreparation.Choice = CombatPreparation.Choice.NONE
 
-func Show(p_node: NodeData) -> void:
+var _markers: Array[DangerEffect] = []
+
+func Show(p_node: NodeData, p_markers: Array[DangerEffect] = []) -> void:
 	_node_data = p_node
+	_markers = p_markers
 	match p_node.node_type:
 		NodeData.Node_Type.FIGHT:
 			_label_type.text = "Battle"
@@ -30,7 +33,7 @@ func Show(p_node: NodeData) -> void:
 			_label_type.text = "Mini-boss"
 		NodeData.Node_Type.UNIQUE:
 			_label_type.text = (p_node.scene_context as ContextUnique).display_name
-	_label_desc.text = ""
+	_label_desc.text = DangerMarkers.Describe(p_markers)
 	_preparation = CombatPreparation.Choice.NONE
 	_SetupPreparationCards()
 	visible = true
@@ -43,8 +46,11 @@ func _SetupPreparationCards() -> void:
 			GameBalance.ADVENTURE_PREPARE_TURN_BAR_FRACTION * 100.0), prepare_cost, supplies >= prepare_cost)
 	_card_bait.Setup("Bait", "Fight at +%d difficulty for better loot" % (
 			GameBalance.ADVENTURE_BAIT_DIFFICULTY_INCREASE), bait_cost, supplies >= bait_cost)
-	_card_prepare.visible = CombatPreparation.IsOffered(CombatPreparation.Choice.PREPARE, _node_data.node_type)
-	_card_bait.visible = CombatPreparation.IsOffered(CombatPreparation.Choice.BAIT, _node_data.node_type)
+	var is_blocked: bool = DangerMarkers.BlocksPreparation(_markers)
+	_card_prepare.visible = (not is_blocked
+			and CombatPreparation.IsOffered(CombatPreparation.Choice.PREPARE, _node_data.node_type))
+	_card_bait.visible = (not is_blocked
+			and CombatPreparation.IsOffered(CombatPreparation.Choice.BAIT, _node_data.node_type))
 	_preparation_row.visible = _card_prepare.visible or _card_bait.visible
 	_RefreshPreparationChosen()
 

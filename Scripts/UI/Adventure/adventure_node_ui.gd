@@ -10,6 +10,8 @@ const NODE_ICON_ESCALATE = preload("uid://bj0oacuyl1oti")
 
 @export var _icon: TextureRect
 @export var _button: Button
+@export var _danger_badge: Control
+@export var _label_danger_count: Label
 
 var _node_data: NodeData
 
@@ -36,6 +38,16 @@ func Init(p_node: NodeData, p_is_eligible: bool) -> void:
 			_icon.texture = NODE_ICON_ESCALATE
 		NodeData.Node_Type.UNIQUE:
 			_icon.texture = (p_node.scene_context as ContextUnique).icon
+
+## Shows how many danger markers the node holds; a pulse points out a newly marked node.
+func SetDanger(p_count: int, p_pulse: bool) -> void:
+	_danger_badge.visible = 0 < p_count
+	_label_danger_count.text = str(p_count)
+	if p_pulse:
+		_danger_badge.pivot_offset = _danger_badge.size * 0.5
+		var tween: Tween = create_tween().set_loops(3)
+		tween.tween_property(_danger_badge, "scale", Vector2(1.6, 1.6), 0.25)
+		tween.tween_property(_danger_badge, "scale", Vector2.ONE, 0.25)
 
 func _on_button_pressed() -> void:
 	if not _node_data.is_complete:

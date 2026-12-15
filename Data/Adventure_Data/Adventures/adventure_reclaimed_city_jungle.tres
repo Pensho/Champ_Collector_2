@@ -20,6 +20,8 @@
 [ext_resource type="Resource" uid="uid://cxdmvnai74wnd" path="res://Data/Battle_Variants/Battle_Statue_Boots.tres" id="30_statue_boots"]
 [ext_resource type="Resource" uid="uid://dd77irpwqu5o8" path="res://Data/Battle_Variants/Battle_Statue_Weapon.tres" id="31_statue_weapon"]
 [ext_resource type="Resource" uid="uid://comvft2e4h5kt" path="res://Data/Battle_Variants/Battle_Statue_Shield.tres" id="32_statue_shield"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Lost_Battle_Payment.tres" id="lost_battle_payment"]
+[ext_resource type="Resource" path="res://Data/Adventure_Data/Attention_Settings.tres" id="attention_settings"]
 
 [resource]
 script = ExtResource("1_adventure")
@@ -45,3 +47,5 @@ boss_rewards = ExtResource("11_launh")
 escalate_rewards = ExtResource("13_kofhi")
 gear_pool = Array[ExtResource("20_preset_script")]([ExtResource("21_briar_staff"), ExtResource("22_seed_lantern"), ExtResource("23_scaled_greaves")])
 buff_pool = ExtResource("15_buff_pool")
+lost_battle_payment = ExtResource("lost_battle_payment")
+attention = ExtResource("attention_settings")

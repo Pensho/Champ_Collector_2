@@ -13,6 +13,16 @@ var active_debuffs: Dictionary[Types.Debuff_Type, int]
 # Generation input, saved with the seed so load rebuilds the same nodes.
 var unique_claims: Array[ContextUnique]
 
+var haul: AdventureHaul = AdventureHaul.new()
+
+var attention: int = 0
+## Node index -> the DangerEffects stacked on it.
+var danger_markers: Dictionary[int, Array] = {}
+## Nodes marked since the Adventure screen last showed them; not saved.
+var newly_marked_nodes: Array[int] = []
+
+var _markers_placed: int = 0
+
 var _generation_seed: int = -1
 
 static func CalculateScaledDifficulty(p_base: int, p_depth: int, p_boss_depth: int) -> int:
@@ -31,6 +41,91 @@ func MarkCurrentNodeComplete() -> void:
 		if node.index == current_node_index:
 			node.is_complete = true
 			break
+
+func CurrentNode() -> NodeData:
+	for node in nodes:
+		if node.index == current_node_index:
+			return node
+	return null
+
+func AttentionSettingsOrNull() -> AttentionSettings:
+	return adventure.attention if adventure != null else null
+
+func MarkersOn(p_node_index: int) -> Array[DangerEffect]:
+	var markers: Array[DangerEffect] = []
+	markers.assign(danger_markers.get(p_node_index, []))
+	return markers
+
+## Applies a resolved node's gain; call once the node is complete, so markers skip its locked siblings.
+func RaiseAttentionFor(p_node_type: NodeData.Node_Type) -> void:
+	var settings: AttentionSettings = AttentionSettingsOrNull()
+	if settings != null:
+		ChangeAttention(settings.GainFor(p_node_type))
+
+## Each level risen past places one danger marker; Attention never drops below 0.
+func ChangeAttention(p_amount: int) -> void:
+	var settings: AttentionSettings = AttentionSettingsOrNull()
+	var before: int = attention
+	attention = maxi(0, attention + p_amount)
+	if settings == null or settings.level_step <= 0:
+		return
+	for level: int in maxi(0, attention / settings.level_step - before / settings.level_step):
+		PlaceDangerMarker()
+
+## The current node's battle: adventure buffs unless a marker suppresses them.
+func BattleBuffTypes() -> Array[Types.Buff_Type]:
+	var buff_types: Array[Types.Buff_Type] = []
+	if not DangerMarkers.SuppressesAdventureBuffs(MarkersOn(current_node_index)):
+		buff_types.assign(active_buffs.keys())
+	return buff_types
+
+## The current node's battle: adventure debuffs plus those its markers add.
+func BattleDebuffTypes() -> Array[Types.Debuff_Type]:
+	var debuff_types: Array[Types.Debuff_Type] = []
+	debuff_types.assign(active_debuffs.keys())
+	debuff_types.append_array(DangerMarkers.TeamDebuffs(MarkersOn(current_node_index), debuff_types))
+	return debuff_types
+
+func OpponentHeadStart() -> float:
+	return DangerMarkers.OpponentHeadStart(MarkersOn(current_node_index))
+
+## A lost battle halves Attention and clears its node's markers.
+func ResolveLostBattle() -> void:
+	attention /= 2
+	danger_markers.erase(current_node_index)
+
+## Seeded from the run and the markers placed so far, so a reload places the same next marker.
+func PlaceDangerMarker() -> void:
+	var settings: AttentionSettings = AttentionSettingsOrNull()
+	seed(hash([_generation_seed, "danger_marker", _markers_placed]))
+	_markers_placed += 1
+	var candidates: Array[NodeData] = ReachableCombatNodes().filter(func(p_node: NodeData) -> bool:
+		return not _AddableEffects(settings, p_node.index).is_empty())
+	if not candidates.is_empty():
+		var node: NodeData = candidates.pick_random()
+		var markers: Array = danger_markers.get(node.index, [])
+		markers.append(_AddableEffects(settings, node.index).pick_random())
+		danger_markers[node.index] = markers
+		newly_marked_nodes.append(node.index)
+	randomize()
+
+## Incomplete combat nodes the player can still step onto, from the open nodes forward.
+func ReachableCombatNodes() -> Array[NodeData]:
+	var reachable: Array[NodeData] = []
+	var frontier: Array[NodeData] = nodes.filter(func(p_node: NodeData) -> bool:
+		return p_node.IsEligible() and not p_node.is_complete)
+	while not frontier.is_empty():
+		var node: NodeData = frontier.pop_back()
+		if node in reachable:
+			continue
+		reachable.append(node)
+		frontier.append_array(node.next_node)
+	return reachable.filter(func(p_node: NodeData) -> bool: return p_node.IsCombat())
+
+func _AddableEffects(p_settings: AttentionSettings, p_node_index: int) -> Array[DangerEffect]:
+	var markers: Array[DangerEffect] = MarkersOn(p_node_index)
+	return p_settings.effects.filter(func(p_effect: DangerEffect) -> bool:
+		return DangerMarkers.AddsTo(markers, p_effect))
 
 func DistributeNodeRewards(p_node: NodeData, p_loot_table: LootTable, p_difficulty: int) -> void:
 	seed(hash([_generation_seed, p_node.index]))
@@ -75,7 +170,20 @@ func Serialize() -> Dictionary:
 		"active_buffs": active_buffs,
 		"active_debuffs": active_debuffs,
 		"unique_claims": claim_paths,
+		"haul": haul.Serialize(),
+		"attention": attention,
+		"markers_placed": _markers_placed,
+		"danger_markers": _SerializeMarkers(),
 	}
+
+func _SerializeMarkers() -> Dictionary:
+	var data: Dictionary = {}
+	for node_index: int in danger_markers:
+		var paths: Array[String] = []
+		for effect: DangerEffect in danger_markers[node_index]:
+			paths.append(effect.resource_path)
+		data[node_index] = paths
+	return data
 
 func Deserialize(p_data: Dictionary) -> void:
 	current_node_index = p_data.get("current_node_index", 0)
@@ -105,6 +213,19 @@ func Deserialize(p_data: Dictionary) -> void:
 		completion_map[int(key)] = true
 	for node in nodes:
 		node.is_complete = completion_map.get(node.index, false)
+
+	haul.Deserialize(p_data.get("haul", {}))
+	attention = p_data.get("attention", 0)
+	_markers_placed = p_data.get("markers_placed", 0)
+	danger_markers.clear()
+	var marker_data: Dictionary = p_data.get("danger_markers", {})
+	for key in marker_data:
+		var markers: Array = []
+		for path: String in marker_data[key]:
+			var effect: DangerEffect = load(path) as DangerEffect if ResourceLoader.exists(path) else null
+			if effect != null:
+				markers.append(effect)
+		danger_markers[int(key)] = markers
 
 	active_buffs.clear()
 	for key in p_data.get("active_buffs", {}):

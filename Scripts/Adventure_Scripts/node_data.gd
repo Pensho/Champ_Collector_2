@@ -23,6 +23,9 @@ var depth: int
 # set by the generator that gets it from the biomes list
 var modifier
 
+func IsCombat() -> bool:
+	return node_type in [Node_Type.FIGHT, Node_Type.MINI_BOSS, Node_Type.BOSS]
+
 func IsEligible() -> bool:
 	if previous_node.is_empty():
 		return true

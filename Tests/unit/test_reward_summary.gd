@@ -2,6 +2,8 @@ extends GutTest
 
 func _MakeSummary() -> RewardSummaryUI:
 	var summary: RewardSummaryUI = RewardSummaryUI.new()
+	summary._label_heading = Label.new()
+	summary.add_child(summary._label_heading)
 	summary._label_experience = Label.new()
 	summary._label_silver = Label.new()
 	summary._label_supplies = Label.new()

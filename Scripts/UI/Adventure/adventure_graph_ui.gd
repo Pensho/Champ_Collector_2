@@ -27,7 +27,8 @@ func GetStructureLayout() -> StructureLayout:
 func GetGraphCanvas() -> Control:
 	return _graph_canvas
 
-func Populate(p_nodes: Array[NodeData]) -> void:
+## p_danger_counts maps a node index to its marker count; p_pulse lists newly marked node indices.
+func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = {}, p_pulse: Array[int] = []) -> void:
 	for child in _graph_canvas.get_children():
 		child.queue_free()
 	for child in _screen_effects_layer.get_children():
@@ -71,6 +72,7 @@ func Populate(p_nodes: Array[NodeData]) -> void:
 		_graph_canvas.add_child(node_ui)
 		node_ui.position = _node_positions[node]
 		node_ui.Init(node, is_eligible)
+		node_ui.SetDanger(p_danger_counts.get(node.index, 0), node.index in p_pulse)
 		node_ui.node_selected.connect(node_selected.emit)
 		if is_eligible and not node.is_complete:
 			eligible_y = minf(eligible_y, _node_positions[node].y)

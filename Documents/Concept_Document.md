@@ -1234,13 +1234,21 @@ Before entering a combat node, the player may spend Supplies on at most one of:
   both the opponents' level and the loot budget (section 3.8). The Supplies are spent whether
   or not the combat is won.
 
-**Attention** (working name; the player maybe only see a visual aid) rises with loud or rewarding
-actions: a won Fight adds least, then Rest Stop and Gamble, then Mini-boss, Gauntlet and Bait, and
-Escalate most. A Quiet node and a lost battle (section 5.1) lower it. Each threshold places a
-danger marker on a node ahead. A node shows that markers affect it and how many are stacked;
-their effects show only when the player engages it. A lost battle clears its node's markers.
-The starting marker effects are **Ambush** (opponents start ahead on the turn bar),
-**Reinforced** (one more opponent from the adventure's pool) and **Hardened** (+1 difficulty).
+**Attention** (working name) rises with loud or rewarding actions: a won Fight adds least, then
+Rest Stop and Gamble, then Mini-boss, Gauntlet and Bait, and Escalate most. A Quiet node and a lost
+battle (section 5.1) lower it. Each fixed level it rises past places a danger marker on a reachable
+combat node, picked at random; dropping below a level and rising past it again places another. A
+bar on the Adventure screen fills outward from its centre in both directions and marks the levels.
+Crossing a level notifies the player, and a marked node shows how many markers it holds; its
+preview lists their effects. A lost battle clears its node's markers. Each marker rolls one of the
+effects that would still add to its node, and stacked effects add up:
+
+- **Ambush**: opponents start ahead on the turn bar.
+- **Hardened**: +1 difficulty.
+- **Harried**: the team starts the battle with Expose Weakness for the whole battle; each further
+  stack, or a debuff the team already carries, moves to the next of Burning and Enfeeble.
+- **Watched**: no Prepare or Bait for this node, and the team's adventure-spanning buffs do not
+  apply in its battle, though they still count down.
 
 Buffs and debuffs granted by these nodes are **adventure-spanning effects**: they are
 tracked on `AdventureState` as combats-remaining (rather than turns) and are applied to
@@ -1382,8 +1390,8 @@ Centered there should be a difficulty option if the first one has been completed
 The player should be expected to click on either the left or right side to choose an adventure, then difficulty if available and lastly the start button. If an adventure is already in progress darken the difficulty option and do not allow edits, only to show which was the current difficulty.
 
 An adventures content is a series of connected nodes of various types where the player has to unlock following nodes by completing a currently available one. It will have branching paths of nodes, where completing a node on one path locks the other paths of that fork, and end in a boss battle to complete the Adventure at which point new difficulties will unlock and the player may start a new one.
-Silver, gear and reagents won in a run go into its haul, paid out when the boss is beaten or the run is aborted; experience pays at once. A lost battle does not end the Adventure, but a quest can react to it (section 5.2). It takes a flat Supplies payment, or part of the haul when the player holds too few Supplies, and halves Attention (section 3.9). The Adventure's state persists over sessions.
-An Abort button in the top left of the adventure screen ends the run in progress and pays out the haul, so a new one can be started. Nothing spent in the run is refunded.
+Silver, gear, reagents and Fortune's Favor won in a run go into its haul, paid out when the boss is beaten or the player retreats; experience and Supplies pay at once. A lost battle does not end the Adventure, but a quest can react to it (section 5.2). It takes 10 Supplies. A player holding fewer pays what they hold, and the haul loses the unpaid share of half its Silver and items, picked at random. It halves Attention (section 3.9). The loss screen shows the Supplies paid and what the haul lost. The Adventure's state persists over sessions.
+A Retreat button in the top left of the adventure screen ends the run in progress and pays out the haul, so a new one can be started. Nothing spent in the run is refunded. A backpack button below the header on the left opens the haul: a scrollable window with the Silver on top and the items in a grid below, closed by its Close button or a click outside it. When a run ends, by beating the boss, retreating or finishing the tutorial, the haul pays out and a window shows what it paid and how the run ended; closing it moves on to the next scene. Neither window ever runs out of room.
 
 #### 5.1.1. Adventures
 
@@ -1469,7 +1477,7 @@ A new save, in every build mode, starts with the Plague Doctor and 300 Silver an
 2. **Fork** — a Rest Stop and a Gamble, both granting Fortify. The Gamble always wins.
 3. **Fight** — the Bar Brawler joins as a guest for this fight only. Info boxes show the opponents targeting him over the Plague Doctor (section 3.2.1).
 
-Tutorial fights drop loot. In the tutorial the Abort button reads Skip Tutorial, and skipping ends it as a win does. Ending the tutorial grants 2 Bone Fortune's Favors and enters the Reclaimed City Hub. Until both are spent, everything except the path to the recruitment tent is locked, and the two Favors recruit the Diviner and the Thief.
+Tutorial fights drop loot. In the tutorial the Retreat button reads Skip Tutorial, and skipping ends it as a win does. Ending the tutorial grants 2 Bone Fortune's Favors and enters the Reclaimed City Hub. Until both are spent, everything except the path to the recruitment tent is locked, and the two Favors recruit the Diviner and the Thief.
 
 The overworld shows the 4 different acts in order:
 * 1. Reclaimed City

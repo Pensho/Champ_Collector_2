@@ -1,13 +1,9 @@
 class_name RewardSummaryUI extends Control
 
 const REWARD_ITEM_SLOT_SCENE: PackedScene = preload("res://Scenes/ui/Post_Battle_Menu/Reward_Item_Slot.tscn")
-const FORTUNES_FAVOR_ICONS: Dictionary[FortuneFavorTier.TierType, Texture2D] = {
-	FortuneFavorTier.TierType.BONE: ResourceHandler.FORTUNES_FAVOR_BONE_1,
-	FortuneFavorTier.TierType.BRASS: ResourceHandler.FORTUNES_FAVOR_BRASS_1,
-	FortuneFavorTier.TierType.PARCHMENT: ResourceHandler.FORTUNES_FAVOR_PARCHMENT_1,
-}
 const COUNT_UP_SECONDS: float = 0.8
 
+@export var _label_heading: Label
 @export var _label_experience: Label
 @export var _label_silver: Label
 @export var _label_supplies: Label
@@ -15,7 +11,8 @@ const COUNT_UP_SECONDS: float = 0.8
 
 var _count_up_tween: Tween
 
-func SetRewards(p_drop_result: LootTable.DropResult) -> void:
+func SetRewards(p_drop_result: LootTable.DropResult, p_heading: String = "Rewards") -> void:
+	_label_heading.text = p_heading
 	if _count_up_tween:
 		_count_up_tween.kill()
 		_count_up_tween = null
@@ -67,25 +64,16 @@ func _SetCountedLabelText(p_value: float, p_label: Label, p_prefix: String) -> v
 func _AddEquipmentSlot(p_equipment: EquipmentPreset) -> void:
 	var slot: RewardItemSlotUI = REWARD_ITEM_SLOT_SCENE.instantiate()
 	_h_box_container_items.add_child(slot)
-	slot.SetTexture(TextureCache.Get(p_equipment._texture_path))
-	slot.SetCount("")
-	slot.SetItemToolTip(
-			p_equipment._name + " (" + Types.RarityName(p_equipment._rarity) + ")",
-			ItemText.ForPreset(p_equipment, p_equipment._item_type, p_equipment._rarity, p_equipment._attributes))
+	slot.ShowEquipment(p_equipment)
 
 func _AddReagentSlot(p_reagent_key: String, p_count: int) -> void:
-	var reagent: ReagentData = ReagentRegistry.Get(p_reagent_key)
 	var slot: RewardItemSlotUI = REWARD_ITEM_SLOT_SCENE.instantiate()
 	_h_box_container_items.add_child(slot)
-	slot.SetTexture(reagent.icon)
-	slot.SetCount(str(p_count))
-	slot.SetToolTip(reagent.display_name, reagent.description)
+	slot.ShowReagent(p_reagent_key, p_count)
 
 func _AddFortunesFavorSlot(p_tier: FortuneFavorTier.TierType, p_count: int) -> void:
 	if(0 >= p_count):
 		return
 	var slot: RewardItemSlotUI = REWARD_ITEM_SLOT_SCENE.instantiate()
 	_h_box_container_items.add_child(slot)
-	slot.SetTexture(FORTUNES_FAVOR_ICONS[p_tier])
-	slot.SetCount(str(p_count))
-	slot.SetToolTip(FortuneFavorTier.TierType.keys()[p_tier], "Used to recruit new champions.")
+	slot.ShowFortunesFavor(p_tier, p_count)

@@ -94,29 +94,42 @@ touch no code. Code steps follow the design steps they depend on.
 13. **Done. Adventure pressure (design).** Concept Document 3.7, 3.9 and 5.1: the haul,
     Attention and its danger markers, the lost-battle payment, the Quiet node. Settled before
     steps 9 and 11 continue.
-14. **Haul (code).** `AdventureState` holds the run's Silver, gear and reagents; node rewards
-    go there and experience pays at once. Beating the boss and aborting pay it out. Save
-    serialization. Test routing, both payouts, and the save round trip.
-15. **Attention (code).** Attention on `AdventureState`, with per-action gains, thresholds
-    and the lost-battle payment in a `.tres`. Each threshold places a seeded danger marker
-    on a reachable node ahead; a node shows its marker count, and Ambush, Reinforced and
-    Hardened apply when it is engaged. A lost battle takes the payment, or part of the haul
-    when Supplies fall short, halves Attention, and clears its node's markers. Effects are
-    resources, so new ones are added as data. Test gains, placement, stacking, each effect
-    once, and the loss rule.
-16. **Quiet node (code).** `Node_Type.QUIET` as a placement order entry; resolving it
-    lowers Attention. Test the reduction.
-17. **Adventure pressure presentation (design).** How the player sees and hears the haul,
-    Attention and its name, danger markers and their stacked intensity, a marker's reveal on
-    engaging, the lost-battle payment and marker clearing, and the Quiet and Gauntlet nodes:
-    UI and flow, art, sound, animation and particles. Record in the Concept Document. Steps
-    14–16 and 18 build their mechanics first; their scenes and feedback follow this step.
-18. **Gauntlet (code).** `Node_Type.GAUNTLET` as a placement order entry; fight count and
+14. **Done. Haul (code).** To Concept Document 5.1. `AdventureState` holds the haul; every grant
+    point in a run routes to it. The backpack button and haul window (a 4-column grid of 30
+    preallocated slots that grows when full), the payout window on the Adventure screen for
+    completion, Retreat and the tutorial's end, and Abort renamed Retreat. Save
+    serialization. Test routing, every payout, and the save round trip.
+15. **Done. Attention (code).** To Concept Document 3.9. Attention on `AdventureState`, with
+    integer gains and the level step in a `.tres`: Fight 10, Rest Stop and Gamble 20,
+    Mini-boss, Gauntlet and Bait 30, Escalate 40, Quiet −30, a level every 50. Each level
+    crossed places a seeded marker on a reachable combat node; Ambush, Hardened, Harried and
+    Watched are resources, so new ones are added as data. A lost battle halves Attention and
+    clears its node's markers. UI: the mirrored level bar, a `NotificationHandler` notice on
+    crossing, a placeholder count badge that pulses on a newly marked node, and the effects
+    in the node preview. Test gains, placement, stacking, each effect once, and the loss
+    rule.
+16. **Quiet node (design, then code).** Its UI and flow first, then `Node_Type.QUIET` as a
+    placement order entry; resolving it lowers Attention. Test the reduction.
+17. **Adventure pressure polish (design, then code).** Art, sound, animation and particles,
+    once steps 14–16, 18 and 19 are playable:
+    - Haul: backpack button art; payout window effects that differ for Victorious and
+      Retreated.
+    - Lost-battle payment: how the loss screen presents what was lost.
+    - Attention: a themed representation in place of the bar (needs a brainstorm); visuals,
+      animation and sound on crossing a level.
+    - Danger markers: marker art and a stack's intensity.
+    - Quiet and Gauntlet nodes: map icons and feedback.
+18. **Gauntlet (design, then code).** Its UI and flow first, then `Node_Type.GAUNTLET` as a placement order entry; fight count and
     per-fight loot budget growth in a `.tres`. Its fights chain with the same team, carrying
     each champion's Health, and count as one combat for Adventure-spanning effects. Rewards go
     to the haul only after the last win; a loss pays nothing, takes the lost-battle payment
     and spends the node. Test the Health carry, the one-combat count, the all-or-nothing
-    payout and the loss rule. Builds on steps 14 and 15.
+    payout and the loss rule. Builds on steps 15 and 19.
+19. **Done. Lost-battle payment (code).** To Concept Document 5.1. The payment and the haul's
+    maximum loss share in a `.tres`. Each gear, reagent and Favor counts as one item; losses
+    round down. The post-battle loss screen shows the Supplies paid and the lost Silver and
+    items in its reward area. Test full payment, a partial payment's haul share, rounding,
+    and an empty haul. Comes before step 15.
 
 ## Watch for
 

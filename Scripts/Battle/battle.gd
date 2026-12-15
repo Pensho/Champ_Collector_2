@@ -90,13 +90,13 @@ var _pending_free_basic_delays: Array[float] = []
 func ApplyAdventureEffects(p_character_ID: int) -> void:
 	if _self_context._adventure_state == null:
 		return
-	for buff_type: Types.Buff_Type in _self_context._adventure_state.active_buffs.keys():
+	for buff_type: Types.Buff_Type in _self_context._adventure_state.BattleBuffTypes():
 		var buff: StatusEffects.Buff = StatusEffects.Buff.new()
 		buff.type = buff_type
 		buff.duration = GameBalance.ADVENTURE_BUFF_COMBAT_DURATION
 		buff.name = Types.Buff_Type.keys()[buff_type]
 		_resolver.GetStatusResolver().ApplyBuff(p_character_ID, buff)
-	for debuff_type: Types.Debuff_Type in _self_context._adventure_state.active_debuffs.keys():
+	for debuff_type: Types.Debuff_Type in _self_context._adventure_state.BattleDebuffTypes():
 		var debuff: StatusEffects.Debuff = StatusEffects.Debuff.new()
 		debuff.type = debuff_type
 		debuff.duration = GameBalance.ADVENTURE_BUFF_COMBAT_DURATION
@@ -106,13 +106,16 @@ func ApplyAdventureEffects(p_character_ID: int) -> void:
 	_character_representations[p_character_ID]._damage_trail_bar.SnapTo(_characters[p_character_ID]._current_health)
 	UpdateLifeBar(p_character_ID)
 
-func ApplyPreparationHeadStart(p_player_IDs: Array[int]) -> void:
-	var fraction: float = CombatPreparation.StartingTurnBarFraction(
+## Prepare starts the team ahead on the turn bar; Ambush markers start the opponents ahead.
+func ApplyHeadStarts() -> void:
+	var team_fraction: float = CombatPreparation.StartingTurnBarFraction(
 			_self_context._arguments.get(CombatPreparation.ARGUMENT_KEY, CombatPreparation.Choice.NONE))
-	if fraction <= 0.0:
-		return
-	for character_ID in p_player_IDs:
-		_battle_ui._turn_bar.BumpCharacter(character_ID, fraction)
+	var state: AdventureState = _self_context._adventure_state
+	var opponent_fraction: float = state.OpponentHeadStart() if state != null else 0.0
+	for character_ID: int in _characters:
+		var fraction: float = team_fraction if _sides.player.Has(character_ID) else opponent_fraction
+		if 0.0 < fraction:
+			_battle_ui._turn_bar.BumpCharacter(character_ID, fraction)
 
 func SetTargetingOrder() -> void:
 	var sorted_keys = _characters.keys()
@@ -228,7 +231,7 @@ func Init(p_context: ContextContainer) -> void:
 	_ReservePresentationPool()
 	_battle_ui.Init()
 	_battle_ui._turn_bar.Init(_characters, _on_turn_bar_zone_selected, _sides.player)
-	ApplyPreparationHeadStart(player_IDs)
+	ApplyHeadStarts()
 	RefreshTurnBarSpeeds()
 	_state = BattleState.Advancing
 	_initialized = true
@@ -983,8 +986,10 @@ func EndBattle(p_winner: BattleResolver.Winner) -> void:
 		for player_ID in _sides.player.members:
 			fielded_team.append(_characters[player_ID])
 		LootManager.DistributeRewards(_battlecontext._loot_table, _self_context._arguments["Difficulty"], fielded_team)
-		for equipment in _battlecontext._loot_table._drop_result._equipment:
-			main.GetInstance()._item_collection.AddPreset(equipment)
+		# An adventure's gear waits in its haul, added by the post-battle menu.
+		if _self_context._adventure_state == null:
+			for equipment in _battlecontext._loot_table._drop_result._equipment:
+				main.GetInstance()._item_collection.AddPreset(equipment)
 
 	for i in _characters.keys():
 		if(_sides.player.Has(i)):

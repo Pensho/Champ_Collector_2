@@ -74,6 +74,7 @@ func _on_rest_stop_tier_chosen(p_context: ContextRestStop, p_cost: int, p_combat
 	if p_cost > 0 and not main.GetInstance()._resources.SpendSupplies(p_cost):
 		return
 	_state.AddAdventureBuff(p_context.granted_buff, p_combats)
+	_CompleteAndRaiseAttention()
 	_Resolve()
 
 func _ShowGamble(p_context: ContextGamble) -> void:
@@ -103,7 +104,7 @@ func _on_gamble_resolved(p_context: ContextGamble) -> void:
 		_label_description.text = "You lost! Afflicted with %s for %d combats." % [
 			Types.Debuff_Type.keys()[p_context.loss_debuff], p_context.debuff_combats]
 	# Complete before saving, so a restart cannot reopen the node and roll again.
-	_state.MarkCurrentNodeComplete()
+	_CompleteAndRaiseAttention()
 	main.GetInstance()._save_manager.RequestAutosave()
 	_button_primary.hide()
 	_button_secondary.text = "Continue"
@@ -132,11 +133,10 @@ func _ShowEscalate(p_context: ContextEscalate) -> void:
 
 func _on_escalate_accepted(p_context: ContextEscalate) -> void:
 	_state.difficulty += p_context.difficulty_increase
+	_CompleteAndRaiseAttention()
 	if p_context._loot_table != null:
-		main.GetInstance()._resources._silver += p_context._loot_table._drop_result._silver
 		main.GetInstance()._resources.AddSupplies(p_context._loot_table._drop_result._supplies)
-		for reagent_key in p_context._loot_table._drop_result._reagents:
-			main.GetInstance()._reagent_collection.Add(reagent_key)
+		_state.haul.Add(p_context._loot_table._drop_result)
 	_Resolve()
 
 func _ShowUnique(p_context: ContextUnique) -> void:
@@ -151,6 +151,11 @@ func _ShowUnique(p_context: ContextUnique) -> void:
 func _on_unique_acknowledged(p_context: ContextUnique) -> void:
 	main.GetInstance()._progress.RecordUniqueNodeCompleted(p_context)
 	_Resolve()
+
+## Completing first keeps new danger markers off the branches this node locks.
+func _CompleteAndRaiseAttention() -> void:
+	_state.MarkCurrentNodeComplete()
+	_state.RaiseAttentionFor(_node_data.node_type)
 
 func _Resolve() -> void:
 	visible = false

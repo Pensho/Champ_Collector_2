@@ -2111,7 +2111,18 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   its Escalate rewards (`AdventureState.DistributeNodeRewards`); every `seed()` call is
   followed by `randomize()`, so nothing else rolls from it.
 - `adventure_state.gd` / `adventure_state_handler.gd` track current progress, adventure-spanning
-  effects, and serialization; the handler is in the `"saveable"` group.
+  effects, the haul, and serialization; the handler is in the `"saveable"` group.
+- `AdventureHaul` holds a run's Silver, gear, reagents and Fortune's Favor in a `DropResult`. The
+  post-battle menu and Escalate add to it; experience and Supplies pay at once. The Adventure
+  screen's `_EndRun` pays it out and saves before its `HaulWindow` shows the payout; the same
+  scene views the haul from the Haul button. On a loss the post-battle menu takes the
+  adventure's `LostBattlePayment` (`Lost_Battle_Payment.tres`): Supplies, then
+  `AdventureHaul.TakeShare` for the unpaid share, shown in its reward area.
+- Attention lives on `AdventureState`, tuned by the adventure's `AttentionSettings`
+  (`Attention_Settings.tres`): node-type gains, applied once a node completes, Bait's gain at
+  its battle's end, and the level step. Each level risen past places a seeded marker, a
+  `DangerEffect` resource (`Danger_Effects/`), on a reachable combat node; `DangerMarkers` reads
+  a node's stack for the battle, the preview and the map badge.
 - A Unique node comes only from a claim: `AdventureState.unique_claims` (`ContextUnique` variants,
   each with its own name, description and map icon) is a generation input, saved with the seed.
   The pre-adventure menu takes it from `AdventureStateHandler.pending_unique_claims`. Resolving the
@@ -2130,7 +2141,7 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   through `TutorialAdventureGenerator`, which rolls whatever a node leaves unset. A rigged
   Gamble is a `TutorialGamble`, overriding `ContextGamble.RollWin()`.
 
-Coverage: `test_adventure_state.gd`, `test_adventure_generator.gd`, `test_act_data.gd`,
+Coverage: `test_adventure_state.gd`, `test_adventure_haul.gd`, `test_lost_battle_payment.gd`, `test_attention.gd`, `test_adventure_generator.gd`, `test_act_data.gd`,
 `test_loot_manager.gd`, `test_gear_pool_invariants.gd`, `test_adventure_node_placement.gd`,
 `test_structure_layout_generator.gd`, `test_adventure_road_generator.gd`,
 `test_adventure_background_generator.gd`, `test_tutorial_adventure_generator.gd` (see
@@ -2144,8 +2155,8 @@ general code gains only calls into it.
 
 - `TutorialFlow` (static) starts the tutorial run, recognises and finishes it, and picks the
   forced recruit. `Main_Instance.EnterTutorial()` starts or resumes the run with the act's hub as
-  its hub. Winning its final fight (post-battle End) or Skip Tutorial (the adventure's Abort)
-  calls `FinishTutorial()`: the run resets, the pool's Bone Favors are granted and the stage
+  its hub. Winning its final fight or Skip Tutorial (the adventure's Retreat) pays out the
+  haul on the Adventure screen; closing the payout calls `FinishTutorial()`: the run resets, the pool's Bone Favors are granted and the stage
   becomes `RECRUITMENT`.
 - During `RECRUITMENT` a Bone Favor passes the first unowned tutorial recruit to
   `RecruitmentManager.ResolveUse` as a forced champion (first reward, pity untouched); owning
