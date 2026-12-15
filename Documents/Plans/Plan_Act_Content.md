@@ -61,10 +61,8 @@ touch no code. Code steps follow the design steps they depend on.
    unlocks belongs to the progression plan.
 8. **Done. Hint node (design).** Cut, with its code and data. The boss hint keeps the
    pre-battle tooltip and combat text.
-9. **New node types (design).** A `/brainstorm`. A new type resolves in the Adventure scene
-   or in combat, gives the player a real decision, interacts uniformly with every existing
-   reader of node state, and is not a reskin of Rest Stop, Gamble or Escalate. Gauntlet
-   and step 13's Quiet node are chosen. Code steps are added once types are chosen.
+9. **Done. New node types (design).** Gauntlet and Quiet, Concept Document 3.9; code in
+   steps 16 and 18.
 10. **Quest types (design).** A `/brainstorm` against the `Quest_Design.md` entry format,
     including challenge quests. Code steps are added per new part; the first also builds
     the run side: run start consumes active quests and claims their nodes, and completion
@@ -112,7 +110,13 @@ touch no code. Code steps follow the design steps they depend on.
     Attention and its name, danger markers and their stacked intensity, a marker's reveal on
     engaging, the lost-battle payment and marker clearing, and the Quiet and Gauntlet nodes:
     UI and flow, art, sound, animation and particles. Record in the Concept Document. Steps
-    14–16 build their mechanics first; their scenes and feedback follow this step.
+    14–16 and 18 build their mechanics first; their scenes and feedback follow this step.
+18. **Gauntlet (code).** `Node_Type.GAUNTLET` as a placement order entry; fight count and
+    per-fight loot budget growth in a `.tres`. Its fights chain with the same team, carrying
+    each champion's Health, and count as one combat for Adventure-spanning effects. Rewards go
+    to the haul only after the last win; a loss pays nothing, takes the lost-battle payment
+    and spends the node. Test the Health carry, the one-combat count, the all-or-nothing
+    payout and the loss rule. Builds on steps 14 and 15.
 
 ## Watch for
 

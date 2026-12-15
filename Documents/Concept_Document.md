@@ -372,7 +372,7 @@ Current roles, their identity and purpose exist as follows:
     - Fielded by: `Warlord.tres`
 
 ### 3.2. Combat
-The player fields a team of up to 3 characters in a battle, at most one per Role, and every character starts each battle at full Health. The party is ordered left to right, in the order the characters are picked in the pre-battle menu; some skills target by battlefield position (see the targeting types in section 3.2.4). Combat is turn based, using the Speed attribute of each character to move a representation across a "turn bar". When a characters representation has crossed the entire bar, the game will pause for input to resolve their turn and then finish by putting the representation of the character back to the beginning. Then the system keeps going. The player can leave a battle at any time from the battle menu; leaving counts as a loss.
+The player fields a team of up to 3 characters in a battle, at most one per Role, and every character starts each battle at full Health, except inside a Gauntlet (section 3.9). The party is ordered left to right, in the order the characters are picked in the pre-battle menu; some skills target by battlefield position (see the targeting types in section 3.2.4). Combat is turn based, using the Speed attribute of each character to move a representation across a "turn bar". When a characters representation has crossed the entire bar, the game will pause for input to resolve their turn and then finish by putting the representation of the character back to the beginning. Then the system keeps going. The player can leave a battle at any time from the battle menu; leaving counts as a loss.
 
 <br/>
 
@@ -1203,12 +1203,16 @@ A gear drop rolls between the best rarity the remaining buffer affords and a flo
 
 ### 3.9 Adventure node types
 An adventure is a generated graph of nodes the player steps through. Its combat nodes are
-**Fight**, **Mini-boss** and **Boss**. A Fight node drops gear only through a flat gear chance of
+**Fight**, **Mini-boss**, **Gauntlet** and **Boss**. A Fight node drops gear only through a flat gear chance of
 about 8%. A Mini-boss node has its own loot table with gear as the primary reward: one guaranteed
 drop from the adventure's gear pool, in a slot rolled at generation, and a budget weighted toward
 more gear. Each Mini-boss takes a random Fight
 node, preferring forks. No fork holds the same node type on every branch, so the player can
-route around it. The following
+route around it. A Gauntlet is 2 fights in a row, 3 later in the game, fought by the same team
+with only each champion's Health carried from one fight to the next, and a larger loot budget for
+each fight than the one before. It counts as one combat for adventure-spanning effects. Its
+rewards pay only when every fight is won; a loss pays nothing, takes the lost-battle payment
+(section 5.1), and the node cannot be retried. The following
 interactive node types resolve directly in the adventure scene without entering battle:
 
 - **Rest Stop**: each Rest Stop is generated with one fixed buff, drawn from the
@@ -1231,7 +1235,7 @@ Before entering a combat node, the player may spend Supplies on at most one of:
   or not the combat is won.
 
 **Attention** (working name; the player maybe only see a visual aid) rises with loud or rewarding
-actions: a won Fight adds least, then Rest Stop and Gamble, then Mini-boss and Bait, and
+actions: a won Fight adds least, then Rest Stop and Gamble, then Mini-boss, Gauntlet and Bait, and
 Escalate most. A Quiet node and a lost battle (section 5.1) lower it. Each threshold places a
 danger marker on a node ahead. A node shows that markers affect it and how many are stacked;
 their effects show only when the player engages it. A lost battle clears its node's markers.
