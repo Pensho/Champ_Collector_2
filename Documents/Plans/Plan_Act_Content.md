@@ -63,17 +63,16 @@ touch no code. Code steps follow the design steps they depend on.
    pre-battle tooltip and combat text.
 9. **Done. New node types (design).** Gauntlet and Quiet, Concept Document 3.9; code in
    steps 16 and 18.
-10. **Quest types (design).** A `/brainstorm` against the `Quest_Design.md` entry format,
-    including challenge quests. Code steps are added per new part; the first also builds
-    the run side: run start consumes active quests and claims their nodes, and completion
+10. **Done. Quest types (design).** Catalog and parts in `Quest_Design.md`. Code steps are
+    added per new part; the first also builds the run side: run start consumes active
+    quests and claims their nodes or areas, and completion
     pays through the target battle's drops and notifies. A Retrieval quest places its Unique
     node and completes on `unique_node_completed`; a main quest left incomplete stays posted.
     Test consumption, stacking and the one-replacement-per-node rule. Builds on step 12.
 11. **Adventure modifiers (design).** A modifier applies across node types, changing node
     costs, encounter starting conditions, or node behavior, and is shown on the Adventure
     screen. It draws on the quest modifier parts settled in step 10. Settle:
-    Adventure-wide or tied to biome zones (`AdventureBackgroundGenerator` already assigns
-    zones); how many are active at once against the kit readability budget.
+    Adventure-wide or on an area (`Quest_Design.md`); how many are active at once against the kit readability budget.
 12. **Done. Node placement order (code).** Generation runs in three phases: a line of Fight nodes,
     then every fork, so the full node set exists, then replacement by a strict type order.
     - Order: boss, quest-claimed nodes (Unique, authored battle), mini-boss, Rest Stop, Hint,
@@ -114,6 +113,7 @@ touch no code. Code steps follow the design steps they depend on.
     once steps 14–16, 18 and 19 are playable:
     - Haul: backpack button art; payout window effects that differ for Victorious and
       Retreated.
+    - Quest areas: outline, colour and particles.
     - Lost-battle payment: how the loss screen presents what was lost.
     - Attention: a themed representation in place of the bar (needs a brainstorm); visuals,
       animation and sound on crossing a level.
@@ -126,6 +126,10 @@ touch no code. Code steps follow the design steps they depend on.
     round down. The post-battle loss screen shows the Supplies paid and the lost Silver and
     items in its reward area. Test full payment, a partial payment's haul share, rounding,
     and an empty haul. Comes before step 15.
+20. **Attention levels (design, then code).** Concept Document 3.9: reaching level N places
+    N markers; dropping below a level removes that level's markers at random. The level step
+    rises to 75–100 and the gains are retuned to a target number of levels per run. Comes
+    before the Hunted and Marked Trail quests. Test placement per level and removal.
 
 ## Watch for
 
