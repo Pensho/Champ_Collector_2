@@ -45,23 +45,39 @@ func _MarkerCount() -> int:
 		count += _state.danger_markers[node_index].size()
 	return count
 
-func test_gains_place_one_marker_per_level_risen_past() -> void:
+func test_reaching_level_n_places_n_markers() -> void:
 	_state.RaiseAttentionFor(NodeData.Node_Type.ESCALATE)
 	assert_eq(_state.attention, 40)
 	assert_eq(_MarkerCount(), 0)
 	_state.RaiseAttentionFor(NodeData.Node_Type.FIGHT)
-	assert_eq(_MarkerCount(), 1, "Rising past 50 places a marker.")
+	assert_eq(_MarkerCount(), 1, "Level 1 places one marker.")
 	_state.ChangeAttention(100)
-	assert_eq(_MarkerCount(), 3, "Rising past 100 and 150 places two more.")
+	assert_eq(_MarkerCount(), 6, "Levels 2 and 3 place two and three more.")
 	_state.RaiseAttentionFor(NodeData.Node_Type.REST_STOP)
 	assert_eq(_state.attention, 150, "A type without a gain changes nothing.")
 
-func test_dropping_below_a_level_and_rising_again_places_another() -> void:
-	_state.ChangeAttention(60)
+func test_dropping_below_level_n_removes_n_markers_and_rising_again_places_them() -> void:
+	_state.ChangeAttention(100)
+	assert_eq(_MarkerCount(), 3)
+	_state.ChangeAttention(-10)
+	assert_eq(_MarkerCount(), 1, "Dropping below level 2 removes two markers.")
+	_state.ChangeAttention(10)
+	assert_eq(_MarkerCount(), 3)
+
+func test_removal_takes_only_markers_on_reachable_nodes() -> void:
+	_state.nodes[0].is_complete = true
+	_state.danger_markers = {0: [_hardened, _hardened], 2: [_hardened]}
+	_state.attention = 100
+	_state.ChangeAttention(-100)
+	assert_eq(_state.danger_markers, {0: [_hardened, _hardened]}, "The completed node's markers stay.")
+
+func test_a_loss_removes_the_markers_of_the_levels_its_halving_drops_below() -> void:
+	_state.danger_markers = {2: [_hardened, _hardened, _hardened]}
+	_state.current_node_index = 0
+	_state.attention = 100
 	_state.ResolveLostBattle()
-	assert_eq(_state.attention, 30)
-	_state.ChangeAttention(20)
-	assert_eq(_MarkerCount(), 2)
+	assert_eq(_state.attention, 50)
+	assert_eq(_MarkerCount(), 1, "Falling from level 2 to 1 removes two.")
 
 func test_attention_never_drops_below_zero() -> void:
 	_state.ChangeAttention(20)
@@ -70,8 +86,7 @@ func test_attention_never_drops_below_zero() -> void:
 
 func test_markers_land_only_on_reachable_incomplete_combat_nodes() -> void:
 	_state.nodes[0].is_complete = true
-	for level: int in 6:
-		_state.ChangeAttention(50)
+	_state.ChangeAttention(150)
 	assert_eq(_state.danger_markers.keys(), [2], "The rest stop and the completed fight take none.")
 	assert_eq(_state.newly_marked_nodes.size(), 6)
 
@@ -109,9 +124,9 @@ func test_placement_is_seeded() -> void:
 func test_a_loss_halves_attention_and_clears_its_nodes_markers() -> void:
 	_state.danger_markers = {0: [_hardened], 2: [_hardened]}
 	_state.current_node_index = 0
-	_state.attention = 75
+	_state.attention = 45
 	_state.ResolveLostBattle()
-	assert_eq(_state.attention, 37)
+	assert_eq(_state.attention, 22)
 	assert_false(_state.danger_markers.has(0))
 	assert_true(_state.danger_markers.has(2))
 
@@ -138,10 +153,12 @@ func test_attention_and_markers_survive_a_json_save_round_trip() -> void:
 	var hardened: DangerEffect = load("res://Data/Adventure_Data/Danger_Effects/Hardened.tres")
 	_state.attention = 65
 	_state._markers_placed = 1
+	_state._markers_removed = 2
 	_state.danger_markers = {2: [hardened]}
 	var json_data: Dictionary = JSON.parse_string(JSON.stringify(_state.Serialize()))
 	var restored := AdventureState.new()
 	restored.Deserialize(json_data)
 	assert_eq(restored.attention, 65)
 	assert_eq(restored._markers_placed, 1)
+	assert_eq(restored._markers_removed, 2)
 	assert_eq(restored.MarkersOn(2), [hardened])

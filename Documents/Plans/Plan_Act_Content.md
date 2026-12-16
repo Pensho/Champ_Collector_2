@@ -126,7 +126,7 @@ touch no code. Code steps follow the design steps they depend on.
     round down. The post-battle loss screen shows the Supplies paid and the lost Silver and
     items in its reward area. Test full payment, a partial payment's haul share, rounding,
     and an empty haul. Comes before step 15.
-20. **Attention levels (design, then code).** Concept Document 3.9: reaching level N places
+20. **Done. Attention levels (design, then code).** Concept Document 3.9: reaching level N places
     N markers; dropping below a level removes that level's markers at random. The level step
     rises to 75–100 and the gains are retuned to a target number of levels per run. Comes
     before the Hunted and Marked Trail quests. Test placement per level and removal.

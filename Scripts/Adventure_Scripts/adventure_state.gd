@@ -22,6 +22,7 @@ var danger_markers: Dictionary[int, Array] = {}
 var newly_marked_nodes: Array[int] = []
 
 var _markers_placed: int = 0
+var _markers_removed: int = 0
 
 var _generation_seed: int = -1
 
@@ -62,15 +63,22 @@ func RaiseAttentionFor(p_node_type: NodeData.Node_Type) -> void:
 	if settings != null:
 		ChangeAttention(settings.GainFor(p_node_type))
 
-## Each level risen past places one danger marker; Attention never drops below 0.
+## Reaching level N places N danger markers and dropping below it removes N; Attention never
+## drops below 0.
 func ChangeAttention(p_amount: int) -> void:
 	var settings: AttentionSettings = AttentionSettingsOrNull()
 	var before: int = attention
 	attention = maxi(0, attention + p_amount)
 	if settings == null or settings.level_step <= 0:
 		return
-	for level: int in maxi(0, attention / settings.level_step - before / settings.level_step):
-		PlaceDangerMarker()
+	var level_before: int = before / settings.level_step
+	var level_after: int = attention / settings.level_step
+	for level: int in range(level_before + 1, level_after + 1):
+		for marker: int in level:
+			PlaceDangerMarker()
+	for level: int in range(level_after + 1, level_before + 1):
+		for marker: int in level:
+			RemoveDangerMarker()
 
 ## The current node's battle: adventure buffs unless a marker suppresses them.
 func BattleBuffTypes() -> Array[Types.Buff_Type]:
@@ -91,8 +99,8 @@ func OpponentHeadStart() -> float:
 
 ## A lost battle halves Attention and clears its node's markers.
 func ResolveLostBattle() -> void:
-	attention /= 2
 	danger_markers.erase(current_node_index)
+	ChangeAttention(attention / 2 - attention)
 
 ## Seeded from the run and the markers placed so far, so a reload places the same next marker.
 func PlaceDangerMarker() -> void:
@@ -107,6 +115,22 @@ func PlaceDangerMarker() -> void:
 		markers.append(_AddableEffects(settings, node.index).pick_random())
 		danger_markers[node.index] = markers
 		newly_marked_nodes.append(node.index)
+	randomize()
+
+## Seeded like placement; only markers on reachable nodes are taken.
+func RemoveDangerMarker() -> void:
+	seed(hash([_generation_seed, "danger_marker_removal", _markers_removed]))
+	_markers_removed += 1
+	var marked: Array[int] = []
+	for node: NodeData in ReachableCombatNodes():
+		for marker: int in MarkersOn(node.index).size():
+			marked.append(node.index)
+	if not marked.is_empty():
+		var node_index: int = marked.pick_random()
+		var markers: Array = danger_markers[node_index]
+		markers.remove_at(randi() % markers.size())
+		if markers.is_empty():
+			danger_markers.erase(node_index)
 	randomize()
 
 ## Incomplete combat nodes the player can still step onto, from the open nodes forward.
@@ -173,6 +197,7 @@ func Serialize() -> Dictionary:
 		"haul": haul.Serialize(),
 		"attention": attention,
 		"markers_placed": _markers_placed,
+		"markers_removed": _markers_removed,
 		"danger_markers": _SerializeMarkers(),
 	}
 
@@ -217,6 +242,7 @@ func Deserialize(p_data: Dictionary) -> void:
 	haul.Deserialize(p_data.get("haul", {}))
 	attention = p_data.get("attention", 0)
 	_markers_placed = p_data.get("markers_placed", 0)
+	_markers_removed = p_data.get("markers_removed", 0)
 	danger_markers.clear()
 	var marker_data: Dictionary = p_data.get("danger_markers", {})
 	for key in marker_data:

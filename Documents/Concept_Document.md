@@ -1241,8 +1241,9 @@ Before entering a combat node, the player may spend Supplies on at most one of:
 
 **Attention** (working name) rises with loud or rewarding actions: a won Fight adds least, then
 Rest Stop and Gamble, then Mini-boss, Gauntlet and Bait, and Escalate most. A Quiet node and a lost
-battle (section 5.1) lower it. Each fixed level it rises past places a danger marker on a reachable
-combat node, picked at random; dropping below a level and rising past it again places another. A
+battle (section 5.1) lower it. Reaching level N places N danger markers on reachable combat nodes,
+picked at random; dropping below it removes N markers from reachable nodes at random, and reaching
+it again places N anew. A
 bar on the Adventure screen fills outward from its centre in both directions and marks the levels.
 Crossing a level notifies the player, and a marked node shows how many markers it holds; its
 preview lists their effects. A lost battle clears its node's markers. Each marker rolls one of the

@@ -19,5 +19,5 @@ node_gains = Dictionary[int, int]({
 9: 30
 })
 bait_gain = 30
-level_step = 50
+level_step = 75
 effects = Array[ExtResource("6_effect")]([ExtResource("2_ambush"), ExtResource("3_hardened"), ExtResource("4_harried"), ExtResource("5_watched")])

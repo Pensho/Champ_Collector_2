@@ -2125,8 +2125,9 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   holds rewards and experience until the player leaves after a win or wins the last fight.
 - Attention lives on `AdventureState`, tuned by the adventure's `AttentionSettings`
   (`Attention_Settings.tres`): node-type gains, applied once a node completes, Bait's gain at
-  its battle's end, and the level step. Each level risen past places a seeded marker, a
-  `DangerEffect` resource (`Danger_Effects/`), on a reachable combat node; `DangerMarkers` reads
+  its battle's end, and the level step. Reaching level N places N seeded markers, each a
+  `DangerEffect` resource (`Danger_Effects/`) on a reachable combat node, and dropping below it
+  removes N seeded markers from reachable nodes; `DangerMarkers` reads
   a node's stack for the battle, the preview and the map badge.
 - A Unique node comes only from a claim: `AdventureState.unique_claims` (`ContextUnique` variants,
   each with its own name, description and map icon) is a generation input, saved with the seed.
