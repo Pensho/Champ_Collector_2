@@ -1,0 +1,83 @@
+Web export with separately loaded act packs
+===========================================
+
+The web build ships in two parts:
+- index.pck: everything except the later acts' art and music.
+- act_<name>_<version>.pck: one pack per act that lists pack folders (currently
+  Clockwork Spire, Pirate Coves and Iron Ledger). The game downloads a pack the
+  first time the player enters that act and keeps it in browser storage.
+
+Always export with the script below. The editor's Export dialog alone produces
+index.* without the act packs, and the later acts then cannot load on the web.
+Desktop and Android exports are unaffected: they keep every act in one pack.
+
+
+1. Before exporting
+-------------------
+Raise application/config/version in Project Settings when the build should
+replace an earlier one. Pack file names carry the version, and the game deletes
+packs of other versions from the player's browser storage.
+
+
+2. Export
+---------
+From the project root:
+
+    Tools/export_web.sh release/web/v<N>
+
+This runs the Web export preset into that folder, then builds the act packs next
+to it. The editor can stay open. It should end with one line per act:
+
+    Built .../act_clockwork_spire_<version>.pck with <count> resources.
+
+The folder then holds index.html, index.js, index.wasm, index.pck, the
+index.* icon, image and worklet files, and the act_*.pck files.
+
+To use another Godot binary: GODOT=/path/to/godot Tools/export_web.sh <folder>
+
+
+3. Test locally
+---------------
+    cd release/web/v<N>
+    python3 -m http.server 8000
+
+Open http://localhost:8000/index.html in the browser.
+
+To test an act pack download, enter a packed act. The loading screen fills
+while the pack downloads, then the act's hub shows.
+
+Clear the site's stored data between builds, so an old pack or save does not
+interfere. In Firefox: Ctrl+Shift+I (click the address bar first if the game has
+keyboard focus), Storage tab, Indexed DB, right-click http://localhost:8000,
+Delete All, then reload the page.
+
+The console is Ctrl+Shift+K in Firefox.
+
+
+4. Upload
+---------
+Upload every file in the folder together, act packs included. The game
+downloads a pack from the same folder as index.html.
+
+
+5. Adding art or music to an act pack
+-------------------------------------
+A folder belongs to an act's pack when both of these list it:
+- pack_folders on the act's resource in Data/Adventure_Data/Acts/
+- the Web preset's "Filters to exclude files/folders", as <folder>/*
+
+test_act_pack_boundary.gd fails when the two disagree, or when something
+outside a pack loads a file inside one directly. Only art, music and the act's
+own scenes go in a pack: game data stays in index.pck.
+
+
+6. When an act does not load
+----------------------------
+The loading screen stays up and a "Could not download <act>, trying again"
+notice shows. The console then names the cause:
+- "Downloading act_... failed: result N, response code 404": the pack is
+  missing from the folder, or its version does not match index.pck. Export
+  again with the script.
+- "Could not mount the resource pack ... (N bytes, starting ...)": the saved
+  file is not a valid pack. A pack file starts with 47445043 ("GDPC").
+- "Could not request <url>": the game could not build the download address.
