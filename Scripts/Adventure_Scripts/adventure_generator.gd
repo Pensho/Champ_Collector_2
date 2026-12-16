@@ -86,6 +86,8 @@ static func _PlacementCount(
 			return SetRestNumber(layout.gamble_nodes)
 		NodeData.Node_Type.ESCALATE:
 			return SetRestNumber(layout.escalate_nodes)
+		NodeData.Node_Type.QUIET:
+			return SetRestNumber(layout.quiet_nodes)
 		_:
 			return 0
 

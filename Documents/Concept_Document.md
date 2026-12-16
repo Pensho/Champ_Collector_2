@@ -1224,7 +1224,8 @@ interactive node types resolve directly in the adventure scene without entering 
 - **Escalate**: offers Silver and/or Supplies (15% of the encounter's reward budget) plus a
   guaranteed reagent (Uncommon-Epic; Legendary is boss-exclusive, see section 3.3.3) in
   exchange for a permanent +1 to the adventure's difficulty for its remainder.
-- **Quiet** (working name): gives no reward and lowers Attention.
+- **Quiet** (working name): gives no reward. The player chooses to lie low, lowering Attention,
+  or to move on; its text hints at the effect without numbers.
 - **Unique**: This nodes intent is mainly to be used for game progression purposes like unlocking future content. This node type is supposed to be instantiated by multiple variants but each variant should be a appear once only if completed, hence "unique".
 
 Before entering a combat node, the player may spend Supplies on at most one of:

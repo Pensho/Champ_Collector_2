@@ -31,6 +31,8 @@ func Show(p_node: NodeData, p_markers: Array[DangerEffect] = []) -> void:
 			_label_type.text = "Escalate Challenge"
 		NodeData.Node_Type.MINI_BOSS:
 			_label_type.text = "Mini-boss"
+		NodeData.Node_Type.QUIET:
+			_label_type.text = "Quiet"
 		NodeData.Node_Type.UNIQUE:
 			_label_type.text = (p_node.scene_context as ContextUnique).display_name
 	_label_desc.text = DangerMarkers.Describe(p_markers)

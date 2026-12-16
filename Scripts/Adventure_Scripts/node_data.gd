@@ -10,6 +10,7 @@ enum Node_Type
 	ESCALATE = 5,
 	MINI_BOSS = 6,
 	UNIQUE = 7,
+	QUIET = 8,
 }
 
 var scene_context: Static_Context

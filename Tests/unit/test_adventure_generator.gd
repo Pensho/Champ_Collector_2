@@ -186,6 +186,12 @@ func test_escalate_nodes_are_generated_with_context() -> void:
 			assert_not_null(ctx._loot_table, "ESCALATE node should have a loot table when the adventure has escalate_rewards configured.")
 	assert_true(found, "HIGH escalate_nodes frequency should generate at least one ESCALATE node.")
 
+func test_quiet_nodes_are_placed_from_the_layout() -> void:
+	_layout.quiet_nodes = AdventureLayout.Mechanic_Frequency.HIGH
+	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)
+	var found: bool = nodes.any(func(p_node: NodeData) -> bool: return p_node.node_type == NodeData.Node_Type.QUIET)
+	assert_true(found, "HIGH quiet_nodes frequency should generate at least one QUIET node.")
+
 func test_rest_stop_nodes_have_granted_buff() -> void:
 	_layout.rest_stops = AdventureLayout.Mechanic_Frequency.HIGH
 	var nodes: Array[NodeData] = AdventureGenerator.GenerateAdventure(_adventure)

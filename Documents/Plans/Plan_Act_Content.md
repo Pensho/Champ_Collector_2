@@ -108,8 +108,8 @@ touch no code. Code steps follow the design steps they depend on.
     crossing, a placeholder count badge that pulses on a newly marked node, and the effects
     in the node preview. Test gains, placement, stacking, each effect once, and the loss
     rule.
-16. **Quiet node (design, then code).** Its UI and flow first, then `Node_Type.QUIET` as a
-    placement order entry; resolving it lowers Attention. Test the reduction.
+16. **Done. Quiet node (design, then code).** Concept Document 3.9; `Node_Type.QUIET` as a
+    placement order entry, with Lie low and Move on.
 17. **Adventure pressure polish (design, then code).** Art, sound, animation and particles,
     once steps 14–16, 18 and 19 are playable:
     - Haul: backpack button art; payout window effects that differ for Victorious and

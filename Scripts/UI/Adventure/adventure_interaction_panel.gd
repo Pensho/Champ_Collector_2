@@ -30,6 +30,8 @@ func Show(p_node: NodeData, p_state: AdventureState) -> void:
 			_ShowEscalate(p_node.scene_context as ContextEscalate)
 		NodeData.Node_Type.UNIQUE:
 			_ShowUnique(p_node.scene_context as ContextUnique)
+		NodeData.Node_Type.QUIET:
+			_ShowQuiet()
 	visible = true
 
 func _DisconnectAll(p_signal: Signal) -> void:
@@ -150,6 +152,26 @@ func _ShowUnique(p_context: ContextUnique) -> void:
 
 func _on_unique_acknowledged(p_context: ContextUnique) -> void:
 	main.GetInstance()._progress.RecordUniqueNodeCompleted(p_context)
+	_Resolve()
+
+func _ShowQuiet() -> void:
+	_label_type.text = "Quiet"
+	_label_description.text = (
+			"A sheltered hollow, well off the trail. Nothing to gain here, but lying low for a while"
+			+ " lets the attention on you fade.")
+
+	_button_primary.text = "Lie low"
+	_button_primary.disabled = false
+	_button_primary.show()
+	_button_primary.pressed.connect(_on_quiet_accepted, CONNECT_ONE_SHOT)
+
+	_button_secondary.text = "Move on"
+	_button_secondary.disabled = false
+	_button_secondary.show()
+	_button_secondary.pressed.connect(_Resolve, CONNECT_ONE_SHOT)
+
+func _on_quiet_accepted() -> void:
+	_CompleteAndRaiseAttention()
 	_Resolve()
 
 ## Completing first keeps new danger markers off the branches this node locks.

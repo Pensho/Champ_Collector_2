@@ -14,7 +14,8 @@ node_gains = Dictionary[int, int]({
 1: 20,
 4: 20,
 5: 40,
-6: 30
+6: 30,
+8: -30
 })
 bait_gain = 30
 level_step = 50

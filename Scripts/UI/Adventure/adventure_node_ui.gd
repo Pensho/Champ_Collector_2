@@ -7,6 +7,7 @@ const ICON_BOSS := preload("res://Assets/Adventure/Node_UI/Node_Icon_Boss.png")
 const NODE_ICON_GAMBLE = preload("uid://ccshf1gvvumar")
 const NODE_ICON_REST = preload("uid://bsn1u4nb0l2el")
 const NODE_ICON_ESCALATE = preload("uid://bj0oacuyl1oti")
+const NODE_ICON_QUIET := preload("res://Assets/Adventure/Node_UI/Node_Icon_Hint.png")
 
 @export var _icon: TextureRect
 @export var _button: Button
@@ -36,6 +37,8 @@ func Init(p_node: NodeData, p_is_eligible: bool) -> void:
 			_icon.texture = NODE_ICON_GAMBLE
 		NodeData.Node_Type.ESCALATE:
 			_icon.texture = NODE_ICON_ESCALATE
+		NodeData.Node_Type.QUIET:
+			_icon.texture = NODE_ICON_QUIET
 		NodeData.Node_Type.UNIQUE:
 			_icon.texture = (p_node.scene_context as ContextUnique).icon
 
