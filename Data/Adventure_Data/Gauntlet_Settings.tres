@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="GauntletSettings" format=3 uid="uid://bb87iq3cogwgm"]
+
+[ext_resource type="Script" uid="uid://dn23b3f7yrou1" path="res://Scripts/Adventure_Scripts/gauntlet_settings.gd" id="1_settings"]
+
+[resource]
+script = ExtResource("1_settings")
+fight_count = 3
+budget_growth = 0.5

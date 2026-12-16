@@ -166,3 +166,73 @@ func test_10_init_populates_character_result_UI_calls():
 
 	# Verify the reward summary was populated with the battle's drop result
 	assert_call_count(reward_summary_mock, "SetRewards", 1)
+
+# --- Gauntlet ---
+
+func _GauntletContext(p_result: String, p_fight_count: int) -> MockContextContainer:
+	for button_name: String in ["_button_end", "_button_keep_fighting", "_button_replay", "_button_edit_team"]:
+		var button := Button.new()
+		screen.add_child(button)
+		screen.set(button_name, button)
+	var loss_background := TextureRect.new()
+	screen.add_child(loss_background)
+	screen._texture_rect_loss_background = loss_background
+	var state := AdventureState.new()
+	var node := NodeData.new()
+	node.node_type = NodeData.Node_Type.GAUNTLET
+	state.nodes = [node]
+	state.AddAdventureBuff(Types.Buff_Type.Empower, 3)
+	var gauntlet := ContextGauntlet.new()
+	for _fight: int in p_fight_count:
+		var fight := Context_Battle.new()
+		fight._loot_table = LootTable.new()
+		fight._loot_table._drop_result._silver = 10
+		gauntlet.fights.append(fight)
+	var gauntlet_context := MockContextContainer.new()
+	gauntlet_context._adventure_state = state
+	gauntlet_context._arguments["Battle_Result"] = p_result
+	gauntlet_context._arguments["Adventure_Path"] = "res://adventure.tres"
+	gauntlet_context._arguments[GauntletRun.ARGUMENT_KEY] = GauntletRun.new(gauntlet)
+	gauntlet_context._static_context = gauntlet.fights[0]
+	return gauntlet_context
+
+func test_a_gauntlet_win_before_the_last_holds_its_rewards_and_offers_both_choices() -> void:
+	var gauntlet_context: MockContextContainer = _GauntletContext("Victory", 2)
+	screen.Init(gauntlet_context)
+	var state: AdventureState = gauntlet_context._adventure_state
+	assert_eq(state.haul.contents._silver, 0, "Rewards wait for the last win.")
+	assert_eq(state.active_buffs[Types.Buff_Type.Empower], 3, "Adventure-spanning effects do not count down yet.")
+	assert_true(screen._button_keep_fighting.visible, "Keep fighting is offered.")
+	assert_true(screen._button_end.visible, "The player may leave after any win.")
+	gauntlet_context.free()
+
+func test_leaving_after_a_gauntlet_win_pays_what_was_won_and_counts_one_combat() -> void:
+	var gauntlet_context: MockContextContainer = _GauntletContext("Victory", 3)
+	screen.Init(gauntlet_context)
+	screen._on_button_end_pressed()
+	var state: AdventureState = gauntlet_context._adventure_state
+	assert_eq(state.haul.contents._silver, 10, "Leaving pays the rewards won so far.")
+	assert_eq(state.active_buffs[Types.Buff_Type.Empower], 2, "The gauntlet counts as one combat.")
+	assert_null(GauntletRun.Of(gauntlet_context), "The gauntlet run ends when the player leaves.")
+	gauntlet_context.free()
+
+func test_winning_the_last_gauntlet_fight_pays_every_fight_and_counts_one_combat() -> void:
+	var gauntlet_context: MockContextContainer = _GauntletContext("Victory", 2)
+	var gauntlet_run: GauntletRun = GauntletRun.Of(gauntlet_context)
+	gauntlet_run.SetAside(gauntlet_run.CurrentFight()._loot_table._drop_result)
+	gauntlet_run.Advance()
+	gauntlet_context._static_context = gauntlet_run.CurrentFight()
+	screen.Init(gauntlet_context)
+	var state: AdventureState = gauntlet_context._adventure_state
+	assert_eq(state.haul.contents._silver, 20, "Both fights pay into the haul.")
+	assert_eq(state.active_buffs[Types.Buff_Type.Empower], 2, "The gauntlet counts as one combat.")
+	gauntlet_context.free()
+
+func test_a_lost_gauntlet_pays_nothing_and_cannot_be_refought() -> void:
+	var gauntlet_context: MockContextContainer = _GauntletContext("Loss", 2)
+	GauntletRun.Of(gauntlet_context).SetAside(LootTable.new()._drop_result)
+	screen.Init(gauntlet_context)
+	assert_eq(gauntlet_context._adventure_state.haul.contents._silver, 0, "A lost gauntlet pays nothing.")
+	assert_false(screen._button_replay.visible, "A lost gauntlet offers no replay.")
+	assert_null(GauntletRun.Of(gauntlet_context), "The gauntlet run ends with the loss.")
+	gauntlet_context.free()

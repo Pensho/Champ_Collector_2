@@ -4,6 +4,8 @@ extends Control
 @export var _reward_summary: RewardSummaryUI
 @export var _button_edit_team: Button
 @export var _button_replay: Button
+@export var _button_end: Button
+@export var _button_keep_fighting: Button
 @export var _texture_rect_loss_background: TextureRect
 
 var _context: ContextContainer = ContextContainer.new()
@@ -29,6 +31,11 @@ func Init(p_context_container: ContextContainer) -> void:
 		if(null != _reward_summary):
 			_reward_summary.hide()
 		_TakeLostBattlePayment()
+		if GauntletRun.Of(_context) != null:
+			# A lost gauntlet is spent, so none of its fights can be refought.
+			_button_replay.hide()
+			_button_edit_team.hide()
+			_context._arguments.erase(GauntletRun.ARGUMENT_KEY)
 		if _context._adventure_state != null:
 			_RaiseBaitAttention()
 			_context._adventure_state.ResolveLostBattle()
@@ -50,24 +57,17 @@ func Init(p_context_container: ContextContainer) -> void:
 					_context._adventure_state.MarkersOn(_context._adventure_state.current_node_index))
 			main.GetInstance()._progress.MarkDifficultyCompleted(
 					adventure_path, _context._arguments["Difficulty"] - bait_increase - danger_increase)
-		var battle_context: Context_Battle = p_context_container._static_context as Context_Battle
-		var drop_result: LootTable.DropResult = battle_context._loot_table._drop_result
-		main.GetInstance()._resources.AddSupplies(drop_result._supplies)
-		if _context._adventure_state != null:
-			_context._adventure_state.haul.Add(drop_result)
+		var drop_result: LootTable.DropResult = (
+				(p_context_container._static_context as Context_Battle)._loot_table._drop_result)
+		var gauntlet_run: GauntletRun = GauntletRun.Of(_context)
+		if gauntlet_run == null:
+			_PayVictory(drop_result)
 		else:
-			for tier in drop_result._fortunes_favor.keys():
-				main.GetInstance()._resources.AddFortunesFavor(tier, drop_result._fortunes_favor[tier])
-			main.GetInstance()._resources._silver += drop_result._silver
-			for reagent_key in drop_result._reagents:
-				main.GetInstance()._reagent_collection.Add(reagent_key)
-		if(null != _reward_summary):
-			_reward_summary.SetRewards(battle_context._loot_table._drop_result)
-		if _context._adventure_state != null:
-			_context._adventure_state.MarkCurrentNodeComplete()
-			_context._adventure_state.DecrementAdventureEffects()
-			_RaiseBaitAttention()
-			_context._adventure_state.RaiseAttentionFor(_context._adventure_state.CurrentNode().node_type)
+			gauntlet_run.SetAside(drop_result)
+			if gauntlet_run.IsLastFight():
+				_FinishGauntlet(gauntlet_run)
+			else:
+				_ShowGauntletProgress(gauntlet_run)
 	
 	var total_damage_dealt = 0
 	for character_ID in _context._player_battle_characters.size():
@@ -83,6 +83,36 @@ func Init(p_context_container: ContextContainer) -> void:
 		_character_result_UI[character_ID].show()
 
 	main.GetInstance()._save_manager.RequestAutosave()
+
+func _PayVictory(p_drop_result: LootTable.DropResult) -> void:
+	main.GetInstance()._resources.AddSupplies(p_drop_result._supplies)
+	if _context._adventure_state != null:
+		_context._adventure_state.haul.Add(p_drop_result)
+	else:
+		for tier in p_drop_result._fortunes_favor.keys():
+			main.GetInstance()._resources.AddFortunesFavor(tier, p_drop_result._fortunes_favor[tier])
+		main.GetInstance()._resources._silver += p_drop_result._silver
+		for reagent_key in p_drop_result._reagents:
+			main.GetInstance()._reagent_collection.Add(reagent_key)
+	if(null != _reward_summary):
+		_reward_summary.SetRewards(p_drop_result)
+	if _context._adventure_state != null:
+		_context._adventure_state.MarkCurrentNodeComplete()
+		_context._adventure_state.DecrementAdventureEffects()
+		_RaiseBaitAttention()
+		_context._adventure_state.RaiseAttentionFor(_context._adventure_state.CurrentNode().node_type)
+
+func _ShowGauntletProgress(p_gauntlet_run: GauntletRun) -> void:
+	if(null != _reward_summary):
+		_reward_summary.SetRewards(p_gauntlet_run.HeldRewards(), "Won so far")
+	_button_end.text = "Leave"
+	_button_keep_fighting.show()
+	focus_button()
+
+## Leaving after a win or winning the last fight pays every held reward and completes the node.
+func _FinishGauntlet(p_gauntlet_run: GauntletRun) -> void:
+	_PayVictory(p_gauntlet_run.Finish())
+	_context._arguments.erase(GauntletRun.ARGUMENT_KEY)
 
 func focus_button() -> void:
 	if _h_box_container:
@@ -112,7 +142,19 @@ func _TakeLostBattlePayment() -> void:
 		_reward_summary.SetRewards(taken, "Losses")
 
 func _on_button_end_pressed() -> void:
+	var gauntlet_run: GauntletRun = GauntletRun.Of(_context)
+	if gauntlet_run != null:
+		_FinishGauntlet(gauntlet_run)
+		main.GetInstance()._save_manager.RequestAutosave()
 	_context._scene = _context._previous_scene
+	main.GetInstance().change_scene(_context)
+
+func _on_button_keep_fighting_pressed() -> void:
+	var gauntlet_run: GauntletRun = GauntletRun.Of(_context)
+	_context._player_battle_characters = gauntlet_run.Advance()
+	_context._static_context = gauntlet_run.CurrentFight()
+	_context._arguments.erase("Battle_Result")
+	_context._scene = "uid://cc883blynrgq2"
 	main.GetInstance().change_scene(_context)
 
 func _on_button_replay_pressed() -> void:

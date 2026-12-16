@@ -106,6 +106,16 @@ func ApplyAdventureEffects(p_character_ID: int) -> void:
 	_character_representations[p_character_ID]._damage_trail_bar.SnapTo(_characters[p_character_ID]._current_health)
 	UpdateLifeBar(p_character_ID)
 
+## A gauntlet's later fights start each champion at the Health carried from the fight before.
+func ApplyCarriedHealth(p_character_ID: int) -> void:
+	var gauntlet_run: GauntletRun = GauntletRun.Of(_self_context)
+	if gauntlet_run == null:
+		return
+	var character: Character = _characters[p_character_ID]
+	character._current_health = gauntlet_run.CarriedHealth(character, character._current_health)
+	_character_representations[p_character_ID]._damage_trail_bar.SnapTo(character._current_health)
+	UpdateLifeBar(p_character_ID)
+
 ## Prepare starts the team ahead on the turn bar; Ambush markers start the opponents ahead.
 func ApplyHeadStarts() -> void:
 	var team_fraction: float = CombatPreparation.StartingTurnBarFraction(
@@ -129,9 +139,11 @@ func SetTargetingOrder() -> void:
 # adventure (mirroring how adventure generation is seeded); -1 randomizes otherwise.
 func BattleSeed() -> int:
 	if(_self_context._adventure_state != null and _self_context._adventure_state._generation_seed >= 0):
-		return abs(hash([
-				_self_context._adventure_state._generation_seed,
-				_self_context._adventure_state.current_node_index]))
+		var seed_parts: Array = [
+				_self_context._adventure_state._generation_seed, _self_context._adventure_state.current_node_index]
+		if GauntletRun.Of(_self_context) != null:
+			seed_parts.append(GauntletRun.Of(_self_context).fight_index)
+		return abs(hash(seed_parts))
 	return -1
 
 func BuildStage() -> void:
@@ -196,6 +208,7 @@ func Init(p_context: ContextContainer) -> void:
 		_self_context._arguments["character_dmg_" + str(i)] = 0
 		VisualizeCharacter(i)
 		ApplyAdventureEffects(i)
+		ApplyCarriedHealth(i)
 
 	var difficulty: int = 1
 	if(_self_context._arguments.has("Difficulty")):
@@ -976,32 +989,18 @@ func EndBattle(p_winner: BattleResolver.Winner) -> void:
 	_state = BattleState.Battle_Over
 	_battle_ui.DisableBattleMenu()
 	_battle_ui.CleanUp()
+	var fielded_team: Array[Character] = []
+	for player_ID in _sides.player.members:
+		fielded_team.append(_characters[player_ID])
 
 	if(p_winner == BattleResolver.Winner.Monsters_Won):
 		_self_context._arguments["Battle_Result"] = "Loss"
 	elif(p_winner == BattleResolver.Winner.Player_Won):
 		_self_context._arguments["Battle_Result"] = "Victory"
-		_battlecontext._loot_table._budget = LootManager.CalculateBudget(_self_context._arguments["Difficulty"])
-		var fielded_team: Array[Character] = []
-		for player_ID in _sides.player.members:
-			fielded_team.append(_characters[player_ID])
-		LootManager.DistributeRewards(_battlecontext._loot_table, _self_context._arguments["Difficulty"], fielded_team)
-		# An adventure's gear waits in its haul, added by the post-battle menu.
-		if _self_context._adventure_state == null:
-			for equipment in _battlecontext._loot_table._drop_result._equipment:
-				main.GetInstance()._item_collection.AddPreset(equipment)
-
-	for i in _characters.keys():
-		if(_sides.player.Has(i)):
-			_characters[i]._active_buffs.clear()
-			_characters[i]._active_debuffs.clear()
-			for j in _characters[i]._skills.size():
-				_characters[i]._skills[j].cooldown_left = 0
-
-			if(p_winner == BattleResolver.Winner.Player_Won and _characters[i].IsInRoster()):
-				LevelSystem.AddExperience(_characters[i], _battlecontext._loot_table._drop_result._experience)
-			_characters[i]._current_health = (_characters[i].GetTotalAttribute(Types.Attribute.Health) *
-				Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER)
+		BattleSettlement.RollVictoryRewards(
+				_battlecontext._loot_table, _self_context._arguments["Difficulty"], fielded_team, _self_context)
+	BattleSettlement.ResetTeam(fielded_team, p_winner == BattleResolver.Winner.Player_Won,
+			_battlecontext._loot_table._drop_result._experience, _self_context)
 
 	_self_context._battle_reagents = _reagent_loadout.GetReagentsForContext()
 

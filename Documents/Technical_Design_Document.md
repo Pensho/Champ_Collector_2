@@ -2118,6 +2118,11 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   scene views the haul from the Haul button. On a loss the post-battle menu takes the
   adventure's `LostBattlePayment` (`Lost_Battle_Payment.tres`): Supplies, then
   `AdventureHaul.TakeShare` for the unpaid share, shown in its reward area.
+- A GAUNTLET node's `ContextGauntlet` holds its fights, rolled at generation from the
+  adventure's `GauntletSettings`. Engaging it puts a `GauntletRun` in the `ContextContainer`
+  arguments, in memory only: it marks the node complete when the first fight starts, and
+  through `BattleSettlement` it records carried Health, scales each fight's loot budget and
+  holds rewards and experience until the player leaves after a win or wins the last fight.
 - Attention lives on `AdventureState`, tuned by the adventure's `AttentionSettings`
   (`Attention_Settings.tres`): node-type gains, applied once a node completes, Bait's gain at
   its battle's end, and the level step. Each level risen past places a seeded marker, a

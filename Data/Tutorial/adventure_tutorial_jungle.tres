@@ -11,8 +11,8 @@
 [ext_resource type="Resource" uid="uid://c3g7cshxhg0rw" path="res://Data/Item_Presets/Scaled_Greaves.tres" id="9_scaled_greaves"]
 [ext_resource type="Resource" path="res://Data/Tutorial/Battle_Tutorial_Sporeback_Matron.tres" id="10_matron_fight"]
 [ext_resource type="Resource" path="res://Data/Tutorial/Battle_Tutorial_Spore_Hounds.tres" id="11_hounds_fight"]
+[ext_resource type="Resource" uid="uid://davk2kmqfps5b" path="res://Data/Adventure_Data/Attention_Settings.tres" id="attention_settings"]
 [ext_resource type="Resource" path="res://Data/Adventure_Data/Lost_Battle_Payment.tres" id="lost_battle_payment"]
-[ext_resource type="Resource" path="res://Data/Adventure_Data/Attention_Settings.tres" id="attention_settings"]
 
 [sub_resource type="Resource" id="Resource_zone_fight"]
 script = ExtResource("2_authored_node")
@@ -41,11 +41,11 @@ battle_variant = ExtResource("11_hounds_fight")
 
 [resource]
 script = ExtResource("1_adventure")
-lost_battle_payment = ExtResource("lost_battle_payment")
-attention = ExtResource("attention_settings")
 authored_nodes = Array[ExtResource("2_authored_node")]([SubResource("Resource_zone_fight"), SubResource("Resource_rest_stop"), SubResource("Resource_gamble"), SubResource("Resource_targeting_fight")])
 display_name = "Tutorial"
 biome = ExtResource("3_biome")
 music_track_path = "uid://3g6mjhqeimix"
 combat_rewards = ExtResource("5_combat_loot")
 gear_pool = Array[ExtResource("6_preset_script")]([ExtResource("7_briar_staff"), ExtResource("8_seed_lantern"), ExtResource("9_scaled_greaves")])
+lost_battle_payment = ExtResource("lost_battle_payment")
+attention = ExtResource("attention_settings")

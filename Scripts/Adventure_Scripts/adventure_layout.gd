@@ -17,5 +17,6 @@ enum Mechanic_Frequency
 @export var escalate_nodes: Mechanic_Frequency
 @export var mini_boss_nodes: Mechanic_Frequency
 @export var quiet_nodes: Mechanic_Frequency
+@export var gauntlet_nodes: Mechanic_Frequency
 ## Empty uses the shared default order.
 @export var placement_order: NodePlacementOrder

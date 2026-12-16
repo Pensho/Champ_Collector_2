@@ -1208,11 +1208,15 @@ about 8%. A Mini-boss node has its own loot table with gear as the primary rewar
 drop from the adventure's gear pool, in a slot rolled at generation, and a budget weighted toward
 more gear. Each Mini-boss takes a random Fight
 node, preferring forks. No fork holds the same node type on every branch, so the player can
-route around it. A Gauntlet is 2 fights in a row, 3 later in the game, fought by the same team
+route around it. A Gauntlet is up to 3 fights in a row, fought by the same team
 with only each champion's Health carried from one fight to the next, and a larger loot budget for
-each fight than the one before. It counts as one combat for adventure-spanning effects. Its
-rewards pay only when every fight is won; a loss pays nothing, takes the lost-battle payment
-(section 5.1), and the node cannot be retried. The following
+each fight than the one before. It counts as one combat for adventure-spanning effects. After each
+win the player either leaves with the rewards won so far or fights on, without being told how many
+fights remain; a loss pays nothing, takes the lost-battle payment
+(section 5.1), and the node cannot be retried. Its team, reagents and Prepare are set before the
+first fight and hold for every fight; a knocked-out champion stays down, and danger markers apply
+to every fight. The node is spent once its first fight starts; leaving the game mid-gauntlet ends
+it with nothing paid out. The following
 interactive node types resolve directly in the adventure scene without entering battle:
 
 - **Rest Stop**: each Rest Stop is generated with one fixed buff, drawn from the

@@ -228,6 +228,9 @@ func _on_start_pressed() -> void:
 	_self_context._scene = "uid://cc883blynrgq2"
 	_self_context._player_battle_characters = _chosen_characters.values()
 	_self_context._battle_reagents.assign(_chosen_reagents.values())
+	var gauntlet_run: GauntletRun = GauntletRun.Of(_self_context)
+	if gauntlet_run != null:
+		gauntlet_run.Start(_self_context._adventure_state, _self_context._player_battle_characters)
 
 	main.GetInstance()._save_manager.RequestAutosave()
 	Audio_Handler.Play(_battle_start_cue)

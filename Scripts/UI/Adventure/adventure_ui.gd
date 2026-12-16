@@ -96,8 +96,13 @@ func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Cho
 	context_container._arguments["Is_Boss"] = p_node.node_type == NodeData.Node_Type.BOSS
 	var difficulty: int = context_container._arguments["Difficulty"]
 	match p_node.node_type:
-		NodeData.Node_Type.FIGHT, NodeData.Node_Type.MINI_BOSS, NodeData.Node_Type.BOSS:
+		NodeData.Node_Type.FIGHT, NodeData.Node_Type.MINI_BOSS, NodeData.Node_Type.BOSS, \
+				NodeData.Node_Type.GAUNTLET:
 			context_container._scene = "uid://d3hg8jxy8xj8n"
+			if p_node.node_type == NodeData.Node_Type.GAUNTLET:
+				var gauntlet_run := GauntletRun.new(p_node.scene_context as ContextGauntlet)
+				context_container._arguments[GauntletRun.ARGUMENT_KEY] = gauntlet_run
+				context_container._static_context = gauntlet_run.CurrentFight()
 			var markers: Array[DangerEffect] = _state.MarkersOn(p_node.index)
 			var preparation: CombatPreparation.Choice = CombatPreparation.Purchase(
 					CombatPreparation.Choice.NONE if DangerMarkers.BlocksPreparation(markers) else p_preparation,

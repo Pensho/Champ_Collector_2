@@ -11,6 +11,7 @@ enum Node_Type
 	MINI_BOSS = 6,
 	UNIQUE = 7,
 	QUIET = 8,
+	GAUNTLET = 9,
 }
 
 var scene_context: Static_Context

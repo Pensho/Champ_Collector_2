@@ -119,12 +119,8 @@ touch no code. Code steps follow the design steps they depend on.
       animation and sound on crossing a level.
     - Danger markers: marker art and a stack's intensity.
     - Quiet and Gauntlet nodes: map icons and feedback.
-18. **Gauntlet (design, then code).** Its UI and flow first, then `Node_Type.GAUNTLET` as a placement order entry; fight count and
-    per-fight loot budget growth in a `.tres`. Its fights chain with the same team, carrying
-    each champion's Health, and count as one combat for Adventure-spanning effects. Rewards go
-    to the haul only after the last win; a loss pays nothing, takes the lost-battle payment
-    and spends the node. Test the Health carry, the one-combat count, the all-or-nothing
-    payout and the loss rule. Builds on steps 15 and 19.
+18. **Done. Gauntlet (design, then code).** Concept Document 3.9; `Node_Type.GAUNTLET` as a
+    placement order entry, `GauntletSettings` in a `.tres`, an in-memory `GauntletRun`.
 19. **Done. Lost-battle payment (code).** To Concept Document 5.1. The payment and the haul's
     maximum loss share in a `.tres`. Each gear, reagent and Favor counts as one item; losses
     round down. The post-battle loss screen shows the Supplies paid and the lost Silver and

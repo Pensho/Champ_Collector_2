@@ -88,6 +88,11 @@ static func _PlacementCount(
 			return SetRestNumber(layout.escalate_nodes)
 		NodeData.Node_Type.QUIET:
 			return SetRestNumber(layout.quiet_nodes)
+		NodeData.Node_Type.GAUNTLET:
+			if p_adventure.gauntlet == null or p_adventure.gauntlet.fight_count < 1 \
+					or p_adventure.battle_variants.is_empty():
+				return 0
+			return SetRestNumber(layout.gauntlet_nodes)
 		_:
 			return 0
 
@@ -235,6 +240,22 @@ static func _PopulateNodeContexts(p_nodes: Array[NodeData], p_adventure: Adventu
 				if p_adventure.escalate_rewards != null:
 					escalate_ctx._loot_table = _WithGearPool(p_adventure.escalate_rewards, p_adventure)
 				node.scene_context = escalate_ctx
+			NodeData.Node_Type.GAUNTLET:
+				node.scene_context = BuildGauntletContext(p_adventure)
+
+## Each fight draws its own Fight variant, repeating one only once the pool runs out.
+static func BuildGauntletContext(p_adventure: AdventureData) -> ContextGauntlet:
+	var context := ContextGauntlet.new()
+	context.budget_growth = p_adventure.gauntlet.budget_growth
+	var pool: Dictionary[Context_Battle, int] = {}
+	for _fight: int in p_adventure.gauntlet.fight_count:
+		if pool.is_empty():
+			pool = p_adventure.battle_variants.duplicate()
+		var variant: Context_Battle = _WeightedRandomPick(pool)
+		pool.erase(variant)
+		context.fights.append(_BuildBattleContext(
+				variant, _WithGearPool(p_adventure.combat_rewards, p_adventure), p_adventure.biome))
+	return context
 
 static func _WithGearPool(p_loot_table: LootTable, p_adventure: AdventureData) -> LootTable:
 	if(null == p_loot_table):

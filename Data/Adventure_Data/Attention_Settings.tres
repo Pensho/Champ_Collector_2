@@ -1,11 +1,11 @@
-[gd_resource type="Resource" script_class="AttentionSettings" format=3]
+[gd_resource type="Resource" script_class="AttentionSettings" format=3 uid="uid://davk2kmqfps5b"]
 
-[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/attention_settings.gd" id="1_settings"]
-[ext_resource type="Script" path="res://Scripts/Adventure_Scripts/danger_effect.gd" id="6_effect"]
+[ext_resource type="Script" uid="uid://ccgjmld1c6h4a" path="res://Scripts/Adventure_Scripts/attention_settings.gd" id="1_settings"]
 [ext_resource type="Resource" path="res://Data/Adventure_Data/Danger_Effects/Ambush.tres" id="2_ambush"]
 [ext_resource type="Resource" path="res://Data/Adventure_Data/Danger_Effects/Hardened.tres" id="3_hardened"]
 [ext_resource type="Resource" path="res://Data/Adventure_Data/Danger_Effects/Harried.tres" id="4_harried"]
 [ext_resource type="Resource" path="res://Data/Adventure_Data/Danger_Effects/Watched.tres" id="5_watched"]
+[ext_resource type="Script" uid="uid://cjb6lcacalkdl" path="res://Scripts/Adventure_Scripts/danger_effect.gd" id="6_effect"]
 
 [resource]
 script = ExtResource("1_settings")
@@ -15,7 +15,8 @@ node_gains = Dictionary[int, int]({
 4: 20,
 5: 40,
 6: 30,
-8: -30
+8: -30,
+9: 30
 })
 bait_gain = 30
 level_step = 50
