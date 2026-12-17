@@ -13,8 +13,8 @@ decided by a separate progression and story plan.
 - Mini-boss nodes appear in Adventures and guarantee a gear drop from one slot, which the
   pre-battle drop preview shows. They sit on forked depths where possible, so the player
   opts into them.
-- Quests attach to the next Adventure run in their Act; the rules are Concept Document
-  5.2 and the catalog is `Quest_Design.md`.
+- Quests attach to the next Adventure run in their Act; the rules and catalog are
+  `Quest_Design.md`.
 - An Adventure has a top-left button that aborts the current run so a new one can start.
 
 ## Steps
@@ -69,10 +69,8 @@ touch no code. Code steps follow the design steps they depend on.
     pays through the target battle's drops and notifies. A Retrieval quest places its Unique
     node and completes on `unique_node_completed`; a main quest left incomplete stays posted.
     Test consumption, stacking and the one-replacement-per-node rule. Builds on step 12.
-11. **Adventure modifiers (design).** A modifier applies across node types, changing node
-    costs, encounter starting conditions, or node behavior, and is shown on the Adventure
-    screen. It draws on the quest modifier parts settled in step 10. Settle:
-    Adventure-wide or on an area (`Quest_Design.md`); how many are active at once against the kit readability budget.
+11. **Done. Adventure modifiers (design).** Covered by step 10: modifiers are quest changes
+    on a node, an area or the run, and active quests stack.
 12. **Done. Node placement order (code).** Generation runs in three phases: a line of Fight nodes,
     then every fork, so the full node set exists, then replacement by a strict type order.
     - Order: boss, quest-claimed nodes (Unique, authored battle), mini-boss, Rest Stop, Hint,

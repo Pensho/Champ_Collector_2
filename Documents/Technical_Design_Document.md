@@ -2046,7 +2046,7 @@ a restock anchor in wall-clock unix seconds (`Concept_Document.md` 3.6.3).
 `QuestBoardHandler` (`Scripts/Worldview/quest_board_handler.gd`) has the same shape, with one
 board per Act keyed by the Act's resource path. A board holds its posted quests (the quest `.tres`
 path, active flag, note position and seed) and a restock anchor; each Act's `QuestBoardData`
-holds the interval, maximum and quest pools (`Concept_Document.md` 5.2).
+holds the interval, maximum and quest pools (`Quest_Design.md`).
 
 ### 10.2. Save format and ordering
 

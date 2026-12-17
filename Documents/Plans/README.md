@@ -49,10 +49,9 @@ Code plans:
   through translation.
 - `Plan_Reagent_Attunement.md` — an account-wide Attunement experience track earned by
   consuming reagents, capping obtainable reagent rarity, plus lower reagent sell values.
-- `Plan_Act_Content.md` — what an Act contains: Statues area removed, mini-boss nodes with
-  a shown gear slot, an Adventure abort button, the quest board, the Unique node, the
-  Hint node's removal, and design steps for new node types and Adventure modifiers. Access and
-  ordering are left to a later progression plan.
+- `Plan_Act_Content.md` — what an Act contains: mini-boss, Unique, Quiet and Gauntlet
+  nodes, the quest board and quest types, and Adventure pressure (haul, Attention,
+  lost-battle payment). Access and ordering are left to a later progression plan.
 - `Plan_Tutorial_Adventure.md` — the new-save tutorial and the forced recruitment after it.
 
 Deprecated (rewrite before scheduling):

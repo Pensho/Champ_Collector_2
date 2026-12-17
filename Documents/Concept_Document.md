@@ -1450,17 +1450,9 @@ Music
 Undecided
 
 ### 5.2. Quest Board
-Each Act has a quest board of posted quests, pinned as notes scattered at random with space between them. The main quest has the largest note, at the centre, pushing other notes radially outward to make room; then the challenge quest, then side quests. A note cannot be read from the board; its tooltip names the quest type in a few words. Clicking a note shows the full quest and asks the player to accept it. Accepted quests stay on the board, tinted and stamped with a symbol as active, and any number can be active at once. An active quest can be withdrawn until the next run starts.
+Quests let the player take on extra risk in the next Adventure run for a better reward. They make each run differ from the last, and main quests carry the Act forward. Each Act posts its quests on a quest board in its hub.
 
-The next Adventure run started in an Act uses up every quest accepted there before it started, whichever of the Act's Adventures it is. A side or challenge quest left incomplete in that run is lost; a main quest stays posted for a later run. At run start each quest claims its target nodes or area and shows on them. Modifiers from several quests stack on one node; a node is replaced by at most one quest.
-
-A quest pays its reward the moment it completes, inside the run, with a "Quest complete" notification. A battle quest's reward changes that battle's drops (section 3.8), up to a raised gear floor or an extra gear roll. A non-battle node pays when it resolves; a quest can also pay with an effect in the run itself. Experience and Silver are the common rewards; gear, reagents and Supplies are rarer.
-
-* **Side quests** are posted on a real-world timer, up to a maximum on the board. A board's first visit posts one.
-* **The challenge quest** has its own slot, one at most. A completed Adventure posts a new one there, replacing the current one unless it is active. It sets a harsh restriction on the boss or on every battle of the run, for a much stronger reward.
-* **Main quests** sit outside the timer and maximum, one posted at a time, and point to an objective in the Act: a battle replacing a node on the path to the boss, a Unique node to reach (section 3.9), or the boss itself. Only main quests unlock progression, which applies on completion.
-
-Quest parts and the quest catalog are in `Quest_Design.md`.
+The board, how a run uses quests, and the quest catalog are in `Quest_Design.md`.
 
 ### 5.3. Encounter tiers
 
