@@ -1,19 +1,24 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/Adventure/flying_stake.gd" id="1_script"]
+[ext_resource type="Material" path="res://Assets/Champ_Collector/Material/danger_marker_glint.tres" id="3_glint"]
+[ext_resource type="Texture2D" uid="uid://bfd1ex3edakaa" path="res://Assets/Adventure/Node_UI/adventure_danger_marker.png" id="2_marker"]
 
-[node name="FlyingStake" type="Control" node_paths=PackedStringArray("_body", "_dust")]
+[node name="FlyingStake" type="Control" node_paths=PackedStringArray("_body", "_shadow", "_dust")]
 visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 8.0
-offset_bottom = 28.0
+offset_bottom = 32.0
 mouse_filter = 2
 script = ExtResource("1_script")
 _body = NodePath("Body")
+_shadow = NodePath("Body/Shadow")
+_shadow_offset = Vector2(2, 2)
 _dust = NodePath("Dust")
 
-[node name="Body" type="ColorRect" parent="."]
+[node name="Body" type="TextureRect" parent="."]
+material = ExtResource("3_glint")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,10 +26,23 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.75, 0.1, 0.08, 1)
+texture = ExtResource("2_marker")
+stretch_mode = 5
+
+[node name="Shadow" type="TextureRect" parent="Body"]
+show_behind_parent = true
+self_modulate = Color(0, 0, 0, 0.55)
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 10.0
+offset_bottom = 34.0
+mouse_filter = 2
+texture = ExtResource("2_marker")
+stretch_mode = 5
 
 [node name="Dust" type="CPUParticles2D" parent="."]
-position = Vector2(4, 28)
+position = Vector2(4, 32)
 emitting = false
 amount = 10
 lifetime = 0.4

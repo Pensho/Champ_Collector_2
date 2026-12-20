@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dyp78cgnet1tj"]
+
+[ext_resource type="Shader" uid="uid://ddefkptidkt2k" path="res://Assets/Champ_Collector/Shaders/Adventure_Shaders/danger_marker_glint.gdshader" id="1_glint"]
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_glint")
+shader_parameter/period = 4.0
+shader_parameter/sweep_seconds = 0.35
+shader_parameter/band_width = 0.12
+shader_parameter/slant = 0.25
+shader_parameter/glint_color = Color(0.85490197, 0.36862746, 0.2784314, 1)
+shader_parameter/strength = 0.650000030875
+shader_parameter/phase = 0.0

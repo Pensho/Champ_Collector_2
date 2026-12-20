@@ -2,9 +2,20 @@
 class_name MarkerStake extends Control
 
 @export var _body: CanvasItem
+@export var _shadow: Control
+## Where the shadow falls on screen, whichever way the stake is turned.
+@export var _shadow_offset: Vector2 = Vector2.ZERO
 @export var _chips: CPUParticles2D
 
 var _tween: Tween
+
+func _ready() -> void:
+	set_notify_local_transform(true)
+	DangerMarkerLook.OffsetGlint(_body, get_instance_id())
+
+func _notification(p_what: int) -> void:
+	if p_what == NOTIFICATION_LOCAL_TRANSFORM_CHANGED:
+		_shadow.position = DangerMarkerLook.ShadowPosition(_shadow_offset, rotation)
 
 func Place(p_tip: Vector2, p_rotation: float) -> void:
 	_Stop()
