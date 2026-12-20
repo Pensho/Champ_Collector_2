@@ -1,69 +1,67 @@
 # Adventure Pressure Art Draft
 
-Throwaway first draft of the Adventure pressure visuals and sounds. What works after
+Throwaway first draft of the Adventure pressure assets to generate. What works after
 generation moves into `Art_Style_Guide.md`; then this file is deleted.
 
-## Attention: the waystone
+## Images
 
-- A low, wide carved stone band in the current Attention bar's place. Three worn god marks
-  at the centre: a balance (Rules), a compass star (Adventure), a cracked spiral (Magic).
-  A carved groove runs from the marks to both ends. No numbers.
-- Rising Attention: a red glow slides along the groove outward from the centre on both sides.
-  Filling it to the ends gains a level and the glow resets; falling Attention drains it. While
-  it rises, a small gradient ellipse rides each leading edge, fading in and out quickly.
-- Crossing a level:
-  1. Spawn: a red gradient glow pulses behind the stone; one red stake per placed marker
-     appears at the groove's outer ends, in turn.
-  2. Travel: each stake swings out toward its side of the screen, then homes in on its node at
-     an even, unhurried pace, tip always pointing at the node; past the map edge if the node is
-     off screen.
-  3. Land: the flying stake vanishes in a dust puff and the node's marker stake drops into
-     place with a thud.
+### Map border
+- **Purpose:** a carved stone border along the top of the Adventure map, covering the seam
+  between the black header area and the map. The waystone grows out of it at the centre.
+- **Placement:** spans the full screen width along the map's top edge.
+- **Size:** 1280×12, one image; the game always renders 1280 wide.
 
-## Danger markers
+### Waystone
+- **Purpose:** the Attention meter, a raised section of the map border. Three worn god marks at
+  the centre: a balance (Rules), a compass star (Adventure), a cracked spiral (Magic). A carved
+  groove runs from the marks out to both ends; a red glow fills it outward from the centre.
+  Stakes appear at the groove's outer ends on their way to the map.
+- **Placement:** top centre over the map, merging into the border on both sides and extending
+  below it into the map.
+- **Size:** ~520×48. Each groove half is 224×6, mirrored from the centre.
 
-- One red stake per marker, spaced evenly around the node. A new one drops in.
-- A removed or cleared marker's stake crumbles into stone chips.
-- No numbers; a node shows at most 8 stakes.
+### Groove glow
+- **Purpose:** the red glow filling one groove half; mirrored for the other.
+- **Size:** 224×6.
 
-## Haul payout
+### Pulse glow
+- **Purpose:** a red glow behind the waystone that flares when Attention reaches a new level.
+- **Placement:** behind the waystone, reaching ~60 px past each side and ~36 px above and below.
+- **Size:** ~640×120, soft-edged all round.
 
-- Same for Victorious and Retreated.
-- Slots pop in over a fixed total time, with a cap per slot.
-- Each slot plays a short tick; pitch rises linearly from a minimum to a maximum across the
-  items, so the last always lands on the maximum.
-- Silver counts up from 0 while its line grows, snaps back at the final value, bursts
-  `Silver_Reward_Particles.tscn` and plays a chime.
+### Stake
+- **Purpose:** a danger marker. It flies from the waystone to its node and stands in a ring
+  around the node, always tip-first toward the node, so one short end must read clearly as
+  the point.
+- **Placement:** up to 8 in a ring 60 px from the centre of an 80 px node icon, over any
+  biome's ground.
+- **Size:** ~8×28, drawn tip-down.
 
-## Loss screen
+### Dust puff
+- **Purpose:** particle where a flying stake lands at its node.
+- **Size:** small.
 
-- Supplies paid first. Lost items tint red, drop out of their slots and fade; Silver counts
-  down. One sad sting plays once.
+### Stone chips
+- **Purpose:** particles a removed stake crumbles into.
+- **Size:** small.
 
-## Node icons
+### Node icons
+- **Purpose:** map and preview icons, following the `Art_Style_Guide.md` 12.2 pattern. Quiet: a
+  doused lantern. Gauntlet: an armoured gauntlet fist, distinct from the Fight node's crossed
+  blades. Mini-boss: a horned helm, distinct from the Boss skull.
+- **Size:** 64 px.
 
-- Quiet: a doused lantern. Lie low plays a hush.
-- Gauntlet: an armoured gauntlet fist.
-- Mini-boss: a horned helm.
+### Backpack satchel
+- **Purpose:** the Haul button's icon, opening the haul collected so far.
+- **Placement:** on the 80×56 Haul button at the map's top left.
+- **Size:** 48 px.
 
-## Quest areas
+## Sounds
 
-- An irregular outline around the area's nodes, a highly transparent fill inside it, and
-  particles themed by the quest. Each quest supplies its own colours and particle scene.
-- Placeholder: neutral colour, no particles.
-
-## Assets
-
-| Asset | Size |
-|---|---|
-| Waystone band: god marks and groove | ~520×48 |
-| Groove glow fill | groove size |
-| Pulse glow behind the stone | ~640×120 |
-| Leading-edge ellipse | ~16×32 |
-| Red stake, flying and on the map | ~16×40 |
-| Dust puff and stone chip particles | small |
-| Node icons: doused lantern, gauntlet fist, horned helm (`Art_Style_Guide.md` 12.2 pattern) | 64 px |
-| Backpack satchel | 48 px |
-
-Sounds: stake spawn, stake thud, stake crumble, hush, item tick (placeholder
-`soft_tick.wav`), payout chime, loss sting.
+- **Stake spawn:** a stake appears at the waystone; short and light.
+- **Stake thud:** a stake lands in the ground by its node.
+- **Stake crumble:** a stake breaks into stone chips.
+- **Item tick:** each haul item appearing in the payout; very short, and must still sound
+  right pitched from 0.8× to 1.5×.
+- **Payout chime:** the payout's Silver reaching its total.
+- **Loss sting:** a short sad phrase, played once when the Lost screen opens.

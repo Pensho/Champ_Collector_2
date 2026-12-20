@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="6_resourcebar"]
 [ext_resource type="PackedScene" uid="uid://c7smqpmfvs0ih" path="res://Scenes/ui/General_UI/Button_With_Options.tscn" id="7_confirm"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Haul_Window.tscn" id="8_haul"]
-[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Attention_Waystone.tscn" id="9_waystone"]
+[ext_resource type="PackedScene" uid="uid://b5kf5u007w8kv" path="res://Scenes/Adventure_Scenes/Attention_Waystone.tscn" id="9_waystone"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Stake_Flight_Layer.tscn" id="10_stakes"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
@@ -17,6 +17,11 @@ content_margin_top = 6.0
 content_margin_right = 8.0
 content_margin_bottom = 6.0
 bg_color = Color(0, 0, 0, 0.3019608)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_border"]
+bg_color = Color(0.36, 0.34, 0.37, 1)
+border_width_bottom = 3
+border_color = Color(0.08, 0.07, 0.1, 1)
 
 [node name="Adventure" type="Control" unique_id=93246272 node_paths=PackedStringArray("_graph_ui", "_preview", "_interaction_panel", "_label_effects", "_waystone", "_stake_layer", "_button_finish", "_button_retreat", "_retreat_confirm", "_haul_window", "_payout_window")]
 layout_mode = 3
@@ -104,44 +109,48 @@ theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 2
 horizontal_alignment = 1
 
-[node name="MapArea" type="Control" parent="MarginContainer/VBoxContainer"]
+[node name="MapArea" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1860465410]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 
 [node name="AdventureGraphUi" parent="MarginContainer/VBoxContainer/MapArea" unique_id=200000006 instance=ExtResource("3_graph")]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="AttentionWaystone" parent="MarginContainer/VBoxContainer/MapArea" instance=ExtResource("9_waystone")]
+[node name="MapBorder" type="Panel" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1218917415]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -6.0
+offset_bottom = 6.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_map_border")
+
+[node name="AttentionWaystone" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1385127480 instance=ExtResource("9_waystone")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -260.0
-offset_top = 6.0
+offset_top = -3.0
 offset_right = 260.0
-offset_bottom = 54.0
+offset_bottom = 45.0
 grow_horizontal = 2
 
-[node name="Button_Haul" type="Button" parent="MarginContainer/VBoxContainer/MapArea"]
+[node name="Button_Haul" type="Button" parent="MarginContainer/VBoxContainer/MapArea" unique_id=832047285]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 8.0
+offset_top = 20.0
 offset_right = 88.0
-offset_bottom = 64.0
+offset_bottom = 76.0
 tooltip_text = "Haul"
 theme = ExtResource("1_theme")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 text = "Haul"
 
-
-[node name="StakeFlightLayer" parent="MarginContainer/VBoxContainer/MapArea" instance=ExtResource("10_stakes")]
+[node name="StakeFlightLayer" parent="MarginContainer/VBoxContainer/MapArea" unique_id=24276992 instance=ExtResource("10_stakes")]
 layout_mode = 1
 
 [node name="Button_Finish" type="Button" parent="MarginContainer/VBoxContainer" unique_id=200000010]
@@ -177,14 +186,14 @@ offset_top = 0.0
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="HaulWindow" parent="." instance=ExtResource("8_haul")]
+[node name="HaulWindow" parent="." unique_id=1647015596 instance=ExtResource("8_haul")]
 layout_mode = 1
 _close_on_outside_click = true
 
-[node name="PayoutWindow" parent="." instance=ExtResource("8_haul")]
+[node name="PayoutWindow" parent="." unique_id=1775102619 instance=ExtResource("8_haul")]
 layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/Button_Retreat" to="." method="_on_retreat_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/HBoxContainer_Back/Button_Hub" to="." method="_on_hub_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Button_Finish" to="." method="_on_finish_adventure_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MapArea/Button_Haul" to="." method="_on_haul_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Button_Finish" to="." method="_on_finish_adventure_pressed"]
