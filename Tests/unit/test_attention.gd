@@ -64,12 +64,20 @@ func test_dropping_below_level_n_removes_n_markers_and_rising_again_places_them(
 	_state.ChangeAttention(10)
 	assert_eq(_MarkerCount(), 3)
 
-func test_removal_takes_only_markers_on_reachable_nodes() -> void:
+func test_an_attention_change_clears_markers_the_player_can_no_longer_reach() -> void:
+	_state.nodes[0].is_complete = true
+	_state.danger_markers = {0: [_hardened, _hardened], 2: [_hardened]}
+	_state.ChangeAttention(10)
+	assert_eq(_state.danger_markers, {2: [_hardened]}, "The completed node's markers are cleared.")
+
+func test_a_drop_removing_more_markers_than_remain_ahead_clears_them_all() -> void:
 	_state.nodes[0].is_complete = true
 	_state.danger_markers = {0: [_hardened, _hardened], 2: [_hardened]}
 	_state.attention = 100
 	_state.ChangeAttention(-100)
-	assert_eq(_state.danger_markers, {0: [_hardened, _hardened]}, "The completed node's markers stay.")
+	assert_eq(_state.danger_markers, {}, "Three removals find one marker ahead.")
+	_state.ChangeAttention(50)
+	assert_eq(_MarkerCount(), 1, "Reaching level 1 again places one anew.")
 
 func test_a_loss_removes_the_markers_of_the_levels_its_halving_drops_below() -> void:
 	_state.danger_markers = {2: [_hardened, _hardened, _hardened]}

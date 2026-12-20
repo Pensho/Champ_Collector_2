@@ -2127,7 +2127,8 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   (`Attention_Settings.tres`): node-type gains, applied once a node completes, Bait's gain at
   its battle's end, and the level step. Reaching level N places N seeded markers, each a
   `DangerEffect` resource (`Danger_Effects/`) on a reachable combat node, and dropping below it
-  removes N seeded markers from reachable nodes; `DangerMarkers` reads
+  removes up to N seeded markers; every Attention change first clears the markers on unreachable
+  nodes. `DangerMarkers` reads
   a node's stack for the battle and the preview. `AttentionWaystone` shows the level,
   `StakeFlightLayer` flies each newly placed marker to its node, and the node plants one stake per
   marker; stakes lost since the screen last showed the map crumble.

@@ -70,8 +70,10 @@ func RaiseAttentionFor(p_node_type: NodeData.Node_Type) -> void:
 		ChangeAttention(settings.GainFor(p_node_type))
 
 ## Reaching level N places N danger markers and dropping below it removes N; Attention never
-## drops below 0.
+## drops below 0. Markers the player can no longer reach are cleared first, so removals only count
+## the ones ahead; a drop with fewer left than it removes clears them all.
 func ChangeAttention(p_amount: int) -> void:
+	_ClearUnreachableMarkers()
 	var settings: AttentionSettings = AttentionSettingsOrNull()
 	var before: int = attention
 	attention = maxi(0, attention + p_amount)
@@ -151,6 +153,14 @@ func ReachableCombatNodes() -> Array[NodeData]:
 		reachable.append(node)
 		frontier.append_array(node.next_node)
 	return reachable.filter(func(p_node: NodeData) -> bool: return p_node.IsCombat())
+
+func _ClearUnreachableMarkers() -> void:
+	var reachable: Array[int] = []
+	for node: NodeData in ReachableCombatNodes():
+		reachable.append(node.index)
+	for node_index: int in danger_markers.keys():
+		if node_index not in reachable:
+			danger_markers.erase(node_index)
 
 func _AddableEffects(p_settings: AttentionSettings, p_node_index: int) -> Array[DangerEffect]:
 	var markers: Array[DangerEffect] = MarkersOn(p_node_index)
