@@ -7,7 +7,9 @@ const ICON_BOSS := preload("res://Assets/Adventure/Node_UI/Node_Icon_Boss.png")
 const NODE_ICON_GAMBLE = preload("uid://ccshf1gvvumar")
 const NODE_ICON_REST = preload("uid://bsn1u4nb0l2el")
 const NODE_ICON_ESCALATE = preload("uid://bj0oacuyl1oti")
-const NODE_ICON_QUIET := preload("res://Assets/Adventure/Node_UI/Node_Icon_Hint.png")
+const NODE_ICON_QUIET := preload("res://Assets/Adventure/Node_UI/Node_Icon_Quiet.png")
+const NODE_ICON_MINI_BOSS := preload("res://Assets/Adventure/Node_UI/Node_Icon_Mini_Boss.png")
+const NODE_ICON_GAUNTLET := preload("res://Assets/Adventure/Node_UI/Node_Icon_Gauntlet.png")
 
 @export var _icon: TextureRect
 @export var _button: Button
@@ -37,8 +39,12 @@ func Init(p_node: NodeData, p_is_eligible: bool) -> void:
 	match p_node.node_type:
 		NodeData.Node_Type.FIGHT:
 			_icon.texture = ICON_FIGHT
-		NodeData.Node_Type.BOSS, NodeData.Node_Type.MINI_BOSS, NodeData.Node_Type.GAUNTLET:
+		NodeData.Node_Type.BOSS:
 			_icon.texture = ICON_BOSS
+		NodeData.Node_Type.MINI_BOSS:
+			_icon.texture = NODE_ICON_MINI_BOSS
+		NodeData.Node_Type.GAUNTLET:
+			_icon.texture = NODE_ICON_GAUNTLET
 		NodeData.Node_Type.REST_STOP:
 			_icon.texture = NODE_ICON_REST
 		NodeData.Node_Type.GAMBLE:
