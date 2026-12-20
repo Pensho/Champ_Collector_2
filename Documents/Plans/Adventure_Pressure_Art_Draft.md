@@ -32,7 +32,7 @@ generation moves into `Art_Style_Guide.md`; then this file is deleted.
 - Slots pop in over a fixed total time, with a cap per slot.
 - Each slot plays a short tick; pitch rises linearly from a minimum to a maximum across the
   items, so the last always lands on the maximum.
-- Silver counts up from 0 while its font grows, snaps back at the final value, bursts
+- Silver counts up from 0 while its line grows, snaps back at the final value, bursts
   `Silver_Reward_Particles.tscn` and plays a chime.
 
 ## Loss screen

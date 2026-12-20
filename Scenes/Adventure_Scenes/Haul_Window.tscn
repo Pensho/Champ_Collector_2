@@ -3,6 +3,9 @@
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_theme"]
 [ext_resource type="Script" path="res://Scripts/UI/Adventure/haul_window.gd" id="2_script"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/Post_Battle_Menu/Reward_Item_Slot.tscn" id="3_slot"]
+[ext_resource type="PackedScene" path="res://Scenes/Hubs/Adventurers_Guild/Silver_Reward_Particles.tscn" id="4_particles"]
+[ext_resource type="Resource" path="res://Data/Sound_Cues/haul_item_tick_cue.tres" id="5_tick"]
+[ext_resource type="Resource" path="res://Data/Sound_Cues/haul_payout_chime_cue.tres" id="6_chime"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.08, 0.07, 0.06, 0.95)
@@ -16,7 +19,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[node name="HaulWindow" type="Control" node_paths=PackedStringArray("_label_title", "_label_silver", "_label_empty", "_grid", "_button_close")]
+[node name="HaulWindow" type="Control" node_paths=PackedStringArray("_label_title", "_label_silver", "_label_empty", "_grid", "_button_close", "_scroll", "_silver_particles")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -32,6 +35,18 @@ _label_silver = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Sil
 _label_empty = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Empty")
 _grid = NodePath("PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer")
 _button_close = NodePath("PanelContainer/MarginContainer/VBoxContainer/Button_Close")
+_scroll = NodePath("PanelContainer/MarginContainer/VBoxContainer/ScrollContainer")
+_silver_particles = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Silver/SilverRewardParticles")
+_reveal_seconds = 2.0
+_maximum_item_interval = 0.25
+_pop_seconds = 0.2
+_item_tick_cue = ExtResource("5_tick")
+_tick_pitch_minimum = 0.8
+_tick_pitch_maximum = 1.5
+_silver_count_seconds = 1.2
+_silver_peak_scale = 1.5
+_silver_snap_seconds = 0.25
+_payout_chime_cue = ExtResource("6_chime")
 
 [node name="Backdrop" type="ColorRect" parent="."]
 layout_mode = 1
@@ -81,6 +96,9 @@ layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 text = "Silver: 0"
+horizontal_alignment = 1
+
+[node name="SilverRewardParticles" parent="PanelContainer/MarginContainer/VBoxContainer/Label_Silver" instance=ExtResource("4_particles")]
 
 [node name="Label_Empty" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 visible = false

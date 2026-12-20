@@ -116,7 +116,7 @@ touch no code. Code steps follow the design steps they depend on.
     - Done. Marker stakes: a preallocated ring of 8 stakes on the node in place of the count
       badge, with no numbers; drop-in on landing and crumble on removal. Test the stake
       positions and which markers were removed between refreshes.
-    - Haul payout: timed pop-in with a rising tick pitch, the Silver count-up, particle burst
+    - Done. Haul payout: timed pop-in with a rising tick pitch, the Silver count-up, particle burst
       and chime, for the payout only; the backpack view stays instant. Test the interval and
       pitch curves.
     - Loss screen: Supplies paid first, lost items tint, drop and fade, Silver counts down,

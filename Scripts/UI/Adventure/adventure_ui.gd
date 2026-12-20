@@ -191,7 +191,7 @@ func _EndRun(p_title: String) -> void:
 		instance._adventure_state_handler.Reset()
 	instance._save_manager.RequestAutosave()
 	_payout_window.closed.connect(_LeaveRun.bind(is_tutorial), CONNECT_ONE_SHOT)
-	_payout_window.Show(paid, p_title, "Continue")
+	_payout_window.ShowPayout(paid, p_title, "Continue")
 
 ## Returns to the pre-adventure menu, or finishes the tutorial; difficulty progress is kept.
 func _LeaveRun(p_is_tutorial: bool) -> void:
