@@ -127,7 +127,8 @@ touch no code. Code steps follow the design steps they depend on.
       and a presentation resource (outline and fill colours, particle scene, fade on
       completion); a seeded node pick by map distance; a pooled zone layer in the graph UI; a
       pure outline function; a debug button adds a placeholder zone to the current run. Area
-      quests bring their own presentation. Test the seeded pick, that the outline encloses its nodes, and the save round trip.
+      quests bring their own presentation. Test the seeded pick, that the outline encloses its
+      nodes, and the save round trip.
 18. **Done. Gauntlet (design, then code).** Concept Document 3.9; `Node_Type.GAUNTLET` as a
     placement order entry, `GauntletSettings` in a `.tres`, an in-memory `GauntletRun`.
 19. **Done. Lost-battle payment (code).** To Concept Document 5.1. The payment and the haul's
