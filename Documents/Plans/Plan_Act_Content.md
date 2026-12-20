@@ -119,7 +119,7 @@ touch no code. Code steps follow the design steps they depend on.
     - Done. Haul payout: timed pop-in with a rising tick pitch, the Silver count-up, particle burst
       and chime, for the payout only; the backpack view stays instant. Test the interval and
       pitch curves.
-    - Loss screen: Supplies paid first, lost items tint, drop and fade, Silver counts down,
+    - Done. Loss screen: Supplies paid first, lost items tint, drop and fade, Silver counts down,
       one sting.
     - Node icons: Quiet, Gauntlet and Mini-boss; Lie low plays the hush.
     - Quest areas: a saved `QuestArea` of node indices and a presentation resource (outline

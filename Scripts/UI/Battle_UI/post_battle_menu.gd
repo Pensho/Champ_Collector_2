@@ -7,6 +7,7 @@ extends Control
 @export var _button_end: Button
 @export var _button_keep_fighting: Button
 @export var _texture_rect_loss_background: TextureRect
+@export var _loss_sting_cue: SoundCue
 
 var _context: ContextContainer = ContextContainer.new()
 
@@ -28,6 +29,7 @@ func Init(p_context_container: ContextContainer) -> void:
 		_texture_rect_background.hide()
 		_texture_rect_loss_background.show()
 		_heading.text = "Lost"
+		Audio_Handler.Play(_loss_sting_cue)
 		if(null != _reward_summary):
 			_reward_summary.hide()
 		_TakeLostBattlePayment()
@@ -139,7 +141,7 @@ func _TakeLostBattlePayment() -> void:
 		return
 	var taken: LootTable.DropResult = state.adventure.lost_battle_payment.Take(main.GetInstance()._resources, state.haul)
 	if(null != _reward_summary):
-		_reward_summary.SetRewards(taken, "Losses")
+		_reward_summary.ShowLosses(taken, state.haul.contents._silver)
 
 func _on_button_end_pressed() -> void:
 	var gauntlet_run: GauntletRun = GauntletRun.Of(_context)

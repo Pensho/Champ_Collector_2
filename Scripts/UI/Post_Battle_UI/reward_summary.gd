@@ -8,6 +8,14 @@ const COUNT_UP_SECONDS: float = 0.8
 @export var _label_silver: Label
 @export var _label_supplies: Label
 @export var _h_box_container_items: HBoxContainer
+@export_group("Losses")
+@export var _loss_tint: Color = Color.WHITE
+@export var _loss_start_delay: float = 0.0
+@export var _loss_tint_seconds: float = 0.0
+@export var _loss_drop_distance: float = 0.0
+@export var _loss_drop_seconds: float = 0.0
+@export var _loss_stagger_seconds: float = 0.0
+@export var _silver_count_down_seconds: float = 0.0
 
 var _count_up_tween: Tween
 
@@ -41,6 +49,33 @@ func SetRewards(p_drop_result: LootTable.DropResult, p_heading: String = "Reward
 			or not p_drop_result._equipment.is_empty()
 			or not reagent_counts.is_empty()
 			or _HasAnyFortunesFavor(p_drop_result))
+
+## What a lost battle took: the Supplies paid show first, then each lost item tints, drops and
+## fades, then the haul's Silver counts down to p_haul_silver_left.
+func ShowLosses(p_taken: LootTable.DropResult, p_haul_silver_left: int) -> void:
+	SetRewards(p_taken, "Losses")
+	if _count_up_tween:
+		_count_up_tween.kill()
+	_label_supplies.text = "Supplies: %d" % p_taken._supplies
+	var silver_before: int = p_haul_silver_left + p_taken._silver
+	_SetCountedLabelText(silver_before, _label_silver, "Haul Silver: ")
+	var slots: Array[Node] = _h_box_container_items.get_children().filter(
+			func(p_slot: Node) -> bool: return not p_slot.is_queued_for_deletion())
+	for index: int in slots.size():
+		var slot: Control = slots[index] as Control
+		var tween: Tween = slot.create_tween()
+		tween.tween_interval(_loss_start_delay + index * _loss_stagger_seconds)
+		tween.tween_property(slot, "modulate", _loss_tint, _loss_tint_seconds)
+		tween.tween_property(slot, "position:y", _loss_drop_distance, _loss_drop_seconds).as_relative() \
+				.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tween.parallel().tween_property(slot, "modulate:a", 0.0, _loss_drop_seconds)
+	if 0 >= p_taken._silver:
+		return
+	_count_up_tween = create_tween()
+	_count_up_tween.tween_interval(_loss_start_delay + slots.size() * _loss_stagger_seconds
+			+ (_loss_tint_seconds + _loss_drop_seconds if not slots.is_empty() else 0.0))
+	_count_up_tween.tween_method(_SetCountedLabelText.bind(_label_silver, "Haul Silver: "),
+			float(silver_before), float(p_haul_silver_left), _silver_count_down_seconds)
 
 func _HasAnyFortunesFavor(p_drop_result: LootTable.DropResult) -> bool:
 	for tier in p_drop_result._fortunes_favor.keys():

@@ -14,6 +14,13 @@ _label_experience = NodePath("VBoxContainer/MarginContainer/HBoxContainer/VBoxCo
 _label_silver = NodePath("VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer_Text/Label_Silver")
 _label_supplies = NodePath("VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer_Text/Label_Supplies")
 _h_box_container_items = NodePath("VBoxContainer/MarginContainer/HBoxContainer/HBoxContainer_Items")
+_loss_tint = Color(1, 0.3, 0.3, 1)
+_loss_start_delay = 0.6
+_loss_tint_seconds = 0.25
+_loss_drop_distance = 40.0
+_loss_drop_seconds = 0.5
+_loss_stagger_seconds = 0.2
+_silver_count_down_seconds = 1.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1277893763]
 layout_mode = 0
