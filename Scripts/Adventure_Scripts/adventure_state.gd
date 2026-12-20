@@ -20,6 +20,9 @@ var attention: int = 0
 var danger_markers: Dictionary[int, Array] = {}
 ## Nodes marked since the Adventure screen last showed them; not saved.
 var newly_marked_nodes: Array[int] = []
+## The Attention the Adventure screen last showed, so it can animate the change; -1 until it
+## first shows. Not saved.
+var shown_attention: int = -1
 
 var _markers_placed: int = 0
 var _markers_removed: int = 0

@@ -13,6 +13,7 @@ const BackgroundScene := preload("res://Scripts/UI/Adventure/adventure_backgroun
 @export var _screen_effects_layer: Control
 
 var _node_positions: Dictionary = {}
+var _node_uis: Dictionary[int, AdventureNodeUi] = {}
 var _visual_data: BiomeVisualData
 var _generation_seed: int = -1
 var _structure_layout: StructureLayout
@@ -27,13 +28,14 @@ func GetStructureLayout() -> StructureLayout:
 func GetGraphCanvas() -> Control:
 	return _graph_canvas
 
-## p_danger_counts maps a node index to its marker count; p_pulse lists newly marked node indices.
-func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = {}, p_pulse: Array[int] = []) -> void:
+## p_danger_counts maps a node index to its marker count.
+func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = {}) -> void:
 	for child in _graph_canvas.get_children():
 		child.queue_free()
 	for child in _screen_effects_layer.get_children():
 		child.queue_free()
 	_node_positions.clear()
+	_node_uis.clear()
 
 	await get_tree().process_frame
 
@@ -72,7 +74,8 @@ func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = 
 		_graph_canvas.add_child(node_ui)
 		node_ui.position = _node_positions[node]
 		node_ui.Init(node, is_eligible)
-		node_ui.SetDanger(p_danger_counts.get(node.index, 0), node.index in p_pulse)
+		node_ui.SetDanger(p_danger_counts.get(node.index, 0), false)
+		_node_uis[node.index] = node_ui
 		node_ui.node_selected.connect(node_selected.emit)
 		if is_eligible and not node.is_complete:
 			eligible_y = minf(eligible_y, _node_positions[node].y)
@@ -84,6 +87,12 @@ func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = 
 	await get_tree().process_frame
 	_scroll_container.scroll_vertical = int(eligible_y - _scroll_container.size.y * 0.6)
 
+func NodeUi(p_node_index: int) -> AdventureNodeUi:
+	return _node_uis[p_node_index]
+
+## A pulse points out a newly marked node.
+func ShowDanger(p_node_index: int, p_count: int, p_pulse: bool) -> void:
+	_node_uis[p_node_index].SetDanger(p_count, p_pulse)
 
 func _AddAmbientEffects(p_map_size: Vector2) -> void:
 	for effect_scene: PackedScene in _visual_data.ambient_effects:

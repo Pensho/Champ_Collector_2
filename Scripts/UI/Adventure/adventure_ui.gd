@@ -4,9 +4,8 @@ extends Control
 @export var _preview: AdventureNodePreview
 @export var _interaction_panel: AdventureInteractionPanel
 @export var _label_effects: Label
-@export var _attention_panel: Control
-@export var _attention_bar_left: ProgressBar
-@export var _attention_bar_right: ProgressBar
+@export var _waystone: AttentionWaystone
+@export var _stake_layer: StakeFlightLayer
 @export var _button_finish: Button
 @export var _button_retreat: Button
 @export var _retreat_confirm: ButtonWithOptions
@@ -55,29 +54,41 @@ func _UpdateHeader() -> void:
 		var remaining: String = "rest of adventure" if combats >= GameBalance.ADVENTURE_PERMANENT_EFFECT else str(combats)
 		effect_parts.append("%s (%s)" % [Types.Debuff_Type.keys()[type], remaining])
 	_label_effects.text = "Active effects: " + ", ".join(effect_parts) if not effect_parts.is_empty() else ""
-	_UpdateAttentionBar()
 
-## The bar fills outward from its centre toward the next level.
-func _UpdateAttentionBar() -> void:
-	var settings: AttentionSettings = _state.AttentionSettingsOrNull()
-	var step: int = settings.level_step if settings != null else 0
-	_attention_panel.visible = 0 < step
-	if 0 >= step:
-		return
-	for bar: ProgressBar in [_attention_bar_left, _attention_bar_right]:
-		bar.max_value = step
-		bar.value = _state.attention % step
-
-## Marker counts on the map; newly marked nodes pulse once and the player is told.
+## Marker counts on the map, then the waystone's change. At the last level gained, each newly
+## placed marker still held flies from the waystone as a stake, and its node's count rises as it lands.
 func _RefreshGraph() -> void:
 	var counts: Dictionary[int, int] = {}
 	for node_index: int in _state.danger_markers:
 		counts[node_index] = _state.danger_markers[node_index].size()
-	var pulse: Array[int] = _state.newly_marked_nodes.duplicate()
+	var arrivals: Array[int] = AttentionGauge.PendingArrivals(_state.newly_marked_nodes, counts)
 	_state.newly_marked_nodes.clear()
-	if not pulse.is_empty():
-		Notification_Handler.Notify("Danger gathers ahead.")
-	_graph_ui.Populate(_state.nodes, counts, pulse)
+	var shown: Dictionary[int, int] = counts.duplicate()
+	for node_index: int in arrivals:
+		shown[node_index] -= 1
+	await _graph_ui.Populate(_state.nodes, shown)
+	var settings: AttentionSettings = _state.AttentionSettingsOrNull()
+	var from: int = _state.attention if 0 > _state.shown_attention else _state.shown_attention
+	_state.shown_attention = _state.attention
+	var unlaunched: Array[int] = arrivals.duplicate()
+	var launch: Callable = func() -> void:
+		unlaunched.clear()
+		_LaunchStakes(arrivals, shown)
+	await _waystone.Animate(from, _state.attention, settings.level_step if settings != null else 0, launch)
+	if not unlaunched.is_empty():
+		launch.call()
+
+func _LaunchStakes(p_arrivals: Array[int], p_shown: Dictionary[int, int]) -> void:
+	if p_arrivals.is_empty():
+		return
+	Notification_Handler.Notify("Danger gathers ahead.")
+	var targets: Array[Control] = []
+	for node_index: int in p_arrivals:
+		targets.append(_graph_ui.NodeUi(node_index))
+	_stake_layer.Launch(_waystone.StakeOrigins(p_arrivals.size()), targets, func(p_index: int) -> void:
+		var node_index: int = p_arrivals[p_index]
+		p_shown[node_index] += 1
+		_graph_ui.ShowDanger(node_index, p_shown[node_index], true))
 
 func _on_node_selected(p_node: NodeData) -> void:
 	_preview.Show(p_node, _state.MarkersOn(p_node.index))

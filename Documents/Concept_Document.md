@@ -1244,7 +1244,7 @@ Rest Stop and Gamble, then Mini-boss, Gauntlet and Bait, and Escalate most. A Qu
 battle (section 5.1) lower it. Reaching level N places N danger markers on reachable combat nodes,
 picked at random; dropping below it removes N markers from reachable nodes at random, and reaching
 it again places N anew. A
-bar on the Adventure screen fills outward from its centre in both directions and marks the levels.
+meter on the Adventure screen shows the progress toward the next level.
 Crossing a level notifies the player, and a marked node shows how many markers it holds; its
 preview lists their effects. A lost battle clears its node's markers. Each marker rolls one of the
 effects that would still add to its node, and stacked effects add up:

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Adventure/stake_flight_layer.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Flying_Stake.tscn" id="2_stake"]
+[ext_resource type="Resource" path="res://Data/Sound_Cues/attention_stake_rise_cue.tres" id="3_rise"]
+[ext_resource type="Resource" path="res://Data/Sound_Cues/attention_stake_land_cue.tres" id="4_land"]
+
+[node name="StakeFlightLayer" type="Control" node_paths=PackedStringArray("_stakes")]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+_stakes = [NodePath("FlyingStake_1"), NodePath("FlyingStake_2"), NodePath("FlyingStake_3"), NodePath("FlyingStake_4"), NodePath("FlyingStake_5"), NodePath("FlyingStake_6"), NodePath("FlyingStake_7"), NodePath("FlyingStake_8"), NodePath("FlyingStake_9"), NodePath("FlyingStake_10"), NodePath("FlyingStake_11"), NodePath("FlyingStake_12")]
+_spawn_cue = ExtResource("3_rise")
+_land_cue = ExtResource("4_land")
+_spawn_seconds = 0.3
+_travel_seconds = 1.4
+_outward_distance = 220.0
+_stagger_seconds = 0.15
+
+[node name="FlyingStake_1" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_2" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_3" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_4" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_5" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_6" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_7" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_8" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_9" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_10" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_11" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0
+
+[node name="FlyingStake_12" parent="." instance=ExtResource("2_stake")]
+layout_mode = 0

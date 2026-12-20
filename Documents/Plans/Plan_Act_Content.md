@@ -107,16 +107,26 @@ touch no code. Code steps follow the design steps they depend on.
     rule.
 16. **Done. Quiet node (design, then code).** Concept Document 3.9; `Node_Type.QUIET` as a
     placement order entry, with Lie low and Move on.
-17. **Adventure pressure polish (design, then code).** Art, sound, animation and particles,
-    once steps 14–16, 18 and 19 are playable:
-    - Haul: backpack button art; payout window effects that differ for Victorious and
-      Retreated.
-    - Quest areas: outline, colour and particles.
-    - Lost-battle payment: how the loss screen presents what was lost.
-    - Attention: a themed representation in place of the bar (needs a brainstorm); visuals,
-      animation and sound on crossing a level.
-    - Danger markers: marker art and a stack's intensity.
-    - Quiet and Gauntlet nodes: map icons and feedback.
+17. **Adventure pressure polish (code).** Looks and sounds are drafted in
+    `Adventure_Pressure_Art_Draft.md`; the code runs on placeholder textures and sound cues
+    until the art exists. One code step each:
+    - Done. Waystone: replaces the Attention bar with a groove glow that resets at each level,
+      pulses on a crossing and plays the spawn, travel and land sequence for each marker
+      placed. Test the glow fraction and which placed markers still fly.
+    - Marker stakes: a preallocated stake ring on the node in place of the count badge, the
+      count shown past the ring's size, drop-in and crumble. Test the stake positions and
+      which markers were removed between refreshes.
+    - Haul payout: timed pop-in with a rising tick pitch, the Silver count-up, particle burst
+      and chime, for the payout only; the backpack view stays instant. Test the interval and
+      pitch curves.
+    - Loss screen: Supplies paid first, lost items tint, drop and fade, Silver counts down,
+      one sting.
+    - Node icons: Quiet, Gauntlet and Mini-boss; Lie low plays the hush.
+    - Quest areas: a saved `QuestArea` of node indices and a presentation resource (outline
+      and fill colours, particle scene, fade on completion); a seeded node pick by map
+      distance; a pooled area layer in the graph UI; a pure outline function; a debug button
+      queues a placeholder area. Area quests bring their own presentation. Test the seeded
+      pick, that the outline encloses its nodes, and the save round trip.
 18. **Done. Gauntlet (design, then code).** Concept Document 3.9; `Node_Type.GAUNTLET` as a
     placement order entry, `GauntletSettings` in a `.tres`, an in-memory `GauntletRun`.
 19. **Done. Lost-battle payment (code).** To Concept Document 5.1. The payment and the haul's
