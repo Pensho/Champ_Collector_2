@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Adventure/modifier_zone_view.gd" id="1_script"]
+
+[sub_resource type="Gradient" id="Gradient_soft_edge"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_soft_edge"]
+gradient = SubResource("Gradient_soft_edge")
+width = 4
+height = 64
+fill_to = Vector2(0, 1)
+
+[node name="ModifierZoneView" type="Control" node_paths=PackedStringArray("_fill", "_outline", "_particle_holder")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+_fill = NodePath("Fill")
+_outline = NodePath("Outline")
+_particle_holder = NodePath("Particles")
+_padding = 70.0
+_wobble = 0.3
+_particle_points = 64
+
+[node name="Fill" type="Polygon2D" parent="."]
+
+[node name="Outline" type="Line2D" parent="."]
+closed = true
+width = 14.0
+texture = SubResource("GradientTexture2D_soft_edge")
+texture_mode = 2
+joint_mode = 2
+
+[node name="Particles" type="Node2D" parent="."]

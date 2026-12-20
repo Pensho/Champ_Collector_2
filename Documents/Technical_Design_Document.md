@@ -2135,6 +2135,11 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   each with its own name, description and map icon) is a generation input, saved with the seed.
   The pre-adventure menu takes it from `AdventureStateHandler.pending_unique_claims`. Resolving the
   node records the variant in `ProgressHandler`, which emits `unique_node_completed`.
+- A modifier zone is a saved `ModifierZone` on `AdventureState.modifier_zones`: node indices,
+  heart first, and a `ModifierZoneDefinition` (size, reach, colours, particles).
+  `ModifierZonePicker` picks by node distance on the `AdventureNodePlacement` layout at a fixed
+  width. `ModifierZoneOutline` builds the outline; the graph UI's pooled `ModifierZoneView`s draw
+  it between the ground and the nodes.
 - Rewards flow through `LootManager` (`Scripts/Battle/loot_manager.gd`) and `LootTable` resources:
   a difficulty-scaled budget feeds primary (guaranteed) and secondary (weighted) loot. A gear
   drop picks a random `_gear_pool` preset, and a Relic roll swaps in a Relic for that slot;

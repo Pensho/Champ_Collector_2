@@ -11,6 +11,9 @@ const BackgroundScene := preload("res://Scripts/UI/Adventure/adventure_backgroun
 @export var _graph_canvas: Control
 ## Holds ambient effects that stay fixed on screen while the map scrolls beneath them.
 @export var _screen_effects_layer: Control
+## Kept across rebuilds and drawn between the ground and the nodes.
+@export var _zone_layer: Control
+@export var _zone_views: Array[ModifierZoneView] = []
 
 var _node_positions: Dictionary = {}
 var _node_uis: Dictionary[int, AdventureNodeUi] = {}
@@ -31,7 +34,8 @@ func GetGraphCanvas() -> Control:
 ## p_danger_counts maps a node index to its marker count.
 func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = {}) -> void:
 	for child in _graph_canvas.get_children():
-		child.queue_free()
+		if child != _zone_layer:
+			child.queue_free()
 	for child in _screen_effects_layer.get_children():
 		child.queue_free()
 	_node_positions.clear()
@@ -67,6 +71,7 @@ func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = 
 		background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		background.Generate(_visual_data, _node_positions, _generation_seed, _structure_layout)
 
+	_graph_canvas.move_child(_zone_layer, -1)
 	var eligible_y: float = canvas_height
 	for node in p_nodes:
 		var is_eligible: bool = node.IsEligible()
@@ -86,6 +91,21 @@ func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = 
 
 	await get_tree().process_frame
 	_scroll_container.scroll_vertical = int(eligible_y - _scroll_container.size.y * 0.6)
+
+## Zones past the pool are not drawn; a zone that fades on completion hides once its heart is done.
+func ShowModifierZones(p_zones: Array[ModifierZone]) -> void:
+	for view: ModifierZoneView in _zone_views:
+		view.hide()
+	for index: int in mini(p_zones.size(), _zone_views.size()):
+		var zone: ModifierZone = p_zones[index]
+		var centres: Array[Vector2] = []
+		var heart_done: bool = false
+		for node: NodeData in _node_positions:
+			if zone.node_indices.has(node.index):
+				centres.append(_node_positions[node] + Vector2.ONE * AdventureNodePlacement.NODE_SIZE * 0.5)
+				heart_done = heart_done or (node.index == zone.Heart() and node.is_complete)
+		if not (zone.definition.fade_on_completion and heart_done):
+			_zone_views[index].ShowArea(zone, centres)
 
 func NodeUi(p_node_index: int) -> AdventureNodeUi:
 	return _node_uis[p_node_index]

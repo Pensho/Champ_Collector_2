@@ -209,3 +209,14 @@ func test_unique_claims_survive_a_save_round_trip() -> void:
 	var restored_node: NodeData = restored.nodes[placed[0].index]
 	assert_eq(restored_node.node_type, NodeData.Node_Type.UNIQUE, "The rebuilt run keeps the Unique node")
 	assert_eq(restored_node.scene_context, _state.unique_claims[0])
+
+func test_modifier_zones_survive_a_save_round_trip() -> void:
+	var zone: ModifierZone = ModifierZone.new()
+	zone.definition = preload("res://Data/Adventure_Data/Modifier_Zones/Placeholder_Modifier_Zone.tres")
+	zone.node_indices = [4, 2, 7]
+	_state.modifier_zones.append(zone)
+	var restored: AdventureState = AdventureState.new()
+	restored.Deserialize(JSON.parse_string(JSON.stringify(_state.Serialize())))
+	assert_eq(restored.modifier_zones.size(), 1)
+	assert_eq(restored.modifier_zones[0].definition, zone.definition)
+	assert_eq(restored.modifier_zones[0].node_indices, zone.node_indices)

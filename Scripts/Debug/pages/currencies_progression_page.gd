@@ -1,5 +1,8 @@
 extends DebugPage
 
+const PLACEHOLDER_MODIFIER_ZONE: ModifierZoneDefinition = preload(
+		"res://Data/Adventure_Data/Modifier_Zones/Placeholder_Modifier_Zone.tres")
+
 @export var _silver_spin: SpinBox
 @export var _supplies_spin: SpinBox
 @export var _tallies_spin: SpinBox
@@ -109,3 +112,15 @@ func _on_fill_haul_pressed() -> void:
 	state.haul.Add(DebugActions.build_test_haul(int(_haul_items_spin.value)))
 	instance._save_manager.RequestAutosave()
 	Notification_Handler.Notify("Test loot added to the haul", Types.Notification_Kind.Info)
+
+func _on_add_modifier_zone_pressed() -> void:
+	var instance: Main_Instance = main.GetInstance()
+	var state: AdventureState = instance._adventure_state_handler._state
+	if state.adventure == null:
+		Notification_Handler.Notify("Start an Adventure run first", Types.Notification_Kind.Info)
+	elif state.AddModifierZone(PLACEHOLDER_MODIFIER_ZONE) == null:
+		Notification_Handler.Notify("No nodes left for another zone", Types.Notification_Kind.Info)
+	else:
+		instance._save_manager.RequestAutosave()
+		Notification_Handler.Notify("Placeholder zone added; it shows when the map is next drawn",
+				Types.Notification_Kind.Info)

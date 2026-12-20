@@ -26,6 +26,7 @@ var shown_attention: int = -1
 ## Node index -> the marker stakes the Adventure screen last showed. Not saved.
 var shown_marker_counts: Dictionary[int, int] = {}
 
+var modifier_zones: Array[ModifierZone] = []
 var _markers_placed: int = 0
 var _markers_removed: int = 0
 
@@ -181,6 +182,20 @@ func DecrementAdventureEffects() -> void:
 		if active_debuffs[type] <= 0:
 			active_debuffs.erase(type)
 
+## Claims a zone for p_definition clear of the zones already claimed; null when no node can host one.
+func AddModifierZone(p_definition: ModifierZoneDefinition) -> ModifierZone:
+	var taken: Array[int] = []
+	for zone: ModifierZone in modifier_zones:
+		taken.append_array(zone.node_indices)
+	var zone: ModifierZone = ModifierZone.new()
+	zone.definition = p_definition
+	zone.node_indices = ModifierZonePicker.Pick(
+			nodes, p_definition, hash([_generation_seed, "modifier_zone", modifier_zones.size()]), taken)
+	if zone.node_indices.is_empty():
+		return null
+	modifier_zones.append(zone)
+	return zone
+
 func Serialize() -> Dictionary:
 	var completion_map: Dictionary[int, bool]
 	for node in nodes:
@@ -204,6 +219,7 @@ func Serialize() -> Dictionary:
 		"markers_placed": _markers_placed,
 		"markers_removed": _markers_removed,
 		"danger_markers": _SerializeMarkers(),
+		"modifier_zones": modifier_zones.map(func(p_zone: ModifierZone) -> Dictionary: return p_zone.Serialize()),
 	}
 
 func _SerializeMarkers() -> Dictionary:
@@ -257,6 +273,12 @@ func Deserialize(p_data: Dictionary) -> void:
 			if effect != null:
 				markers.append(effect)
 		danger_markers[int(key)] = markers
+
+	modifier_zones.clear()
+	for zone_data: Dictionary in p_data.get("modifier_zones", []):
+		var zone: ModifierZone = ModifierZone.FromData(zone_data)
+		if zone != null:
+			modifier_zones.append(zone)
 
 	active_buffs.clear()
 	for key in p_data.get("active_buffs", {}):

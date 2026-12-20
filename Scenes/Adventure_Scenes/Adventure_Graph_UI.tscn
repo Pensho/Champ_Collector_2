@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c874u6k1fq1gw" path="res://Scripts/UI/Adventure/adventure_graph_ui.gd" id="1_graphui"]
 [ext_resource type="PackedScene" uid="uid://bssm5jp0ijped" path="res://Scenes/Adventure_Scenes/Adventure_Node_UI.tscn" id="2_nodeui"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Modifier_Zone_View.tscn" id="3_area"]
 
 [sub_resource type="Gradient" id="Gradient_edge_fade"]
 colors = PackedColorArray(0, 0, 0, 0.85, 0, 0, 0, 0)
@@ -10,7 +11,7 @@ colors = PackedColorArray(0, 0, 0, 0.85, 0, 0, 0, 0)
 gradient = SubResource("Gradient_edge_fade")
 fill_to = Vector2(1, 0)
 
-[node name="AdventureGraphUi" type="Control" unique_id=1198365855 node_paths=PackedStringArray("_scroll_container", "_graph_canvas", "_screen_effects_layer")]
+[node name="AdventureGraphUi" type="Control" unique_id=1198365855 node_paths=PackedStringArray("_scroll_container", "_graph_canvas", "_screen_effects_layer", "_zone_layer", "_zone_views")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +23,8 @@ _node_ui_scene = ExtResource("2_nodeui")
 _scroll_container = NodePath("VScrollBar")
 _graph_canvas = NodePath("VScrollBar/GraphCanvas")
 _screen_effects_layer = NodePath("ScreenEffects")
+_zone_layer = NodePath("VScrollBar/GraphCanvas/ModifierZoneLayer")
+_zone_views = [NodePath("VScrollBar/GraphCanvas/ModifierZoneLayer/ModifierZoneView_1"), NodePath("VScrollBar/GraphCanvas/ModifierZoneLayer/ModifierZoneView_2"), NodePath("VScrollBar/GraphCanvas/ModifierZoneLayer/ModifierZoneView_3"), NodePath("VScrollBar/GraphCanvas/ModifierZoneLayer/ModifierZoneView_4")]
 
 [node name="VScrollBar" type="ScrollContainer" parent="." unique_id=344890161]
 layout_mode = 1
@@ -36,6 +39,27 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
+
+[node name="ModifierZoneLayer" type="Control" parent="VScrollBar/GraphCanvas"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ModifierZoneView_1" parent="VScrollBar/GraphCanvas/ModifierZoneLayer" instance=ExtResource("3_area")]
+layout_mode = 1
+
+[node name="ModifierZoneView_2" parent="VScrollBar/GraphCanvas/ModifierZoneLayer" instance=ExtResource("3_area")]
+layout_mode = 1
+
+[node name="ModifierZoneView_3" parent="VScrollBar/GraphCanvas/ModifierZoneLayer" instance=ExtResource("3_area")]
+layout_mode = 1
+
+[node name="ModifierZoneView_4" parent="VScrollBar/GraphCanvas/ModifierZoneLayer" instance=ExtResource("3_area")]
+layout_mode = 1
 
 [node name="ScreenEffects" type="Control" parent="." unique_id=1640528317]
 clip_contents = true

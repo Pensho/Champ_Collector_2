@@ -179,7 +179,7 @@ text = "Queue for Next Run"
 
 [node name="Label_Haul" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
-text = "Adventure Haul (current run)"
+text = "Adventure (current run)"
 
 [node name="HaulRow" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
@@ -196,6 +196,10 @@ prefix = "Items"
 layout_mode = 2
 text = "Add Test Loot"
 
+[node name="Button_AddModifierZone" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/HaulRow"]
+layout_mode = 2
+text = "Add Placeholder Zone"
+
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_ApplyCurrencies" to="." method="_on_apply_currencies_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/ProgressionRow/Button_SetDifficulty" to="." method="_on_set_difficulty_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_SkipTutorial" to="." method="_on_skip_tutorial_pressed"]
@@ -203,3 +207,4 @@ text = "Add Test Loot"
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/QuestBoardRow/Button_ClearQuestBoard" to="." method="_on_clear_quest_board_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow/Button_PlaceUniqueNode" to="." method="_on_place_unique_node_pressed"]
 [connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/HaulRow/Button_FillHaul" to="." method="_on_fill_haul_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/HaulRow/Button_AddModifierZone" to="." method="_on_add_modifier_zone_pressed"]

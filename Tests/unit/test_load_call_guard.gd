@@ -5,6 +5,7 @@ extends GutTest
 const KNOWN_LOAD_CALLS: Dictionary[String, int] = {
 	"res://Scripts/Adventure_Scripts/adventure_haul.gd": 1,
 	"res://Scripts/Adventure_Scripts/adventure_state.gd": 3,
+	"res://Scripts/Adventure_Scripts/modifier_zone.gd": 1,
 	"res://Scripts/Character/character_collection.gd": 2,
 	"res://Scripts/Character/character_traits/CharacterSpecificTraits/ash_offering_trait.gd": 1,
 	"res://Scripts/Character/character_traits/CharacterSpecificTraits/between_the_plates_trait.gd": 1,

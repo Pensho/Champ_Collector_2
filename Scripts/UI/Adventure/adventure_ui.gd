@@ -81,6 +81,7 @@ func _RefreshGraph() -> void:
 	await _graph_ui.Populate(_state.nodes, drawn)
 	if refresh != _refresh_count:
 		return
+	_graph_ui.ShowModifierZones(_state.modifier_zones)
 	for node_index: int in removed:
 		_graph_ui.NodeUi(node_index).CrumbleStakes(removed[node_index])
 	var settings: AttentionSettings = _state.AttentionSettingsOrNull()
