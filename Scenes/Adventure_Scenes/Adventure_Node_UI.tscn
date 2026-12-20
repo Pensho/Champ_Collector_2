@@ -3,8 +3,10 @@
 [ext_resource type="Material" uid="uid://btoxlv6hhnxp6" path="res://Assets/Champ_Collector/Material/SkillMaterialShader.tres" id="1_hgc4y"]
 [ext_resource type="Script" uid="uid://dx5l3g1mg7xq" path="res://Scripts/UI/Adventure/adventure_node_ui.gd" id="2_nodeui"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_xir8b"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Marker_Stake.tscn" id="3_stake"]
+[ext_resource type="Resource" path="res://Data/Sound_Cues/attention_stake_crumble_cue.tres" id="4_crumble"]
 
-[node name="AdventureNodeUi" type="Control" unique_id=2088828898 node_paths=PackedStringArray("_icon", "_button", "_danger_badge", "_label_danger_count")]
+[node name="AdventureNodeUi" type="Control" unique_id=2088828898 node_paths=PackedStringArray("_icon", "_button", "_stakes")]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 3
 anchors_preset = 0
@@ -12,8 +14,12 @@ mouse_filter = 1
 script = ExtResource("2_nodeui")
 _icon = NodePath("Button/TextureRect")
 _button = NodePath("Button")
-_danger_badge = NodePath("DangerBadge")
-_label_danger_count = NodePath("DangerBadge/Label_Count")
+_stakes = [NodePath("MarkerStake_1"), NodePath("MarkerStake_2"), NodePath("MarkerStake_3"), NodePath("MarkerStake_4"), NodePath("MarkerStake_5"), NodePath("MarkerStake_6"), NodePath("MarkerStake_7"), NodePath("MarkerStake_8")]
+_ring_radius = Vector2(60, 60)
+_drop_height = 40.0
+_drop_seconds = 0.25
+_shift_seconds = 0.2
+_crumble_cue = ExtResource("4_crumble")
 
 [node name="Button" type="Button" parent="." unique_id=1000000001]
 layout_mode = 1
@@ -59,28 +65,28 @@ offset_bottom = 64.0
 expand_mode = 1
 stretch_mode = 5
 
-[node name="DangerBadge" type="ColorRect" parent="."]
-visible = false
+[node name="MarkerStake_1" parent="." unique_id=292807741 instance=ExtResource("3_stake")]
 layout_mode = 0
-offset_left = 56.0
-offset_top = -8.0
-offset_right = 88.0
-offset_bottom = 24.0
-mouse_filter = 2
-color = Color(0.75, 0.1, 0.08, 1)
 
-[node name="Label_Count" type="Label" parent="DangerBadge"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_xir8b")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-text = "1"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="MarkerStake_2" parent="." unique_id=1404294554 instance=ExtResource("3_stake")]
+layout_mode = 0
+
+[node name="MarkerStake_3" parent="." unique_id=2137902435 instance=ExtResource("3_stake")]
+layout_mode = 0
+
+[node name="MarkerStake_4" parent="." unique_id=1815340007 instance=ExtResource("3_stake")]
+layout_mode = 0
+
+[node name="MarkerStake_5" parent="." unique_id=1708169976 instance=ExtResource("3_stake")]
+layout_mode = 0
+
+[node name="MarkerStake_6" parent="." unique_id=1386483305 instance=ExtResource("3_stake")]
+layout_mode = 0
+
+[node name="MarkerStake_7" parent="." unique_id=1719913367 instance=ExtResource("3_stake")]
+layout_mode = 0
+
+[node name="MarkerStake_8" parent="." unique_id=2051082553 instance=ExtResource("3_stake")]
+layout_mode = 0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

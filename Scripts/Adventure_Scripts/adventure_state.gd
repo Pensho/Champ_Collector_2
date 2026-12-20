@@ -23,6 +23,8 @@ var newly_marked_nodes: Array[int] = []
 ## The Attention the Adventure screen last showed, so it can animate the change; -1 until it
 ## first shows. Not saved.
 var shown_attention: int = -1
+## Node index -> the marker stakes the Adventure screen last showed. Not saved.
+var shown_marker_counts: Dictionary[int, int] = {}
 
 var _markers_placed: int = 0
 var _markers_removed: int = 0

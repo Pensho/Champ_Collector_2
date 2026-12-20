@@ -2128,8 +2128,9 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   its battle's end, and the level step. Reaching level N places N seeded markers, each a
   `DangerEffect` resource (`Danger_Effects/`) on a reachable combat node, and dropping below it
   removes N seeded markers from reachable nodes; `DangerMarkers` reads
-  a node's stack for the battle, the preview and the map badge. `AttentionWaystone` shows the level
-  and `StakeFlightLayer` flies each newly placed marker to its node before its badge counts it.
+  a node's stack for the battle and the preview. `AttentionWaystone` shows the level,
+  `StakeFlightLayer` flies each newly placed marker to its node, and the node plants one stake per
+  marker; stakes lost since the screen last showed the map crumble.
 - A Unique node comes only from a claim: `AdventureState.unique_claims` (`ContextUnique` variants,
   each with its own name, description and map icon) is a generation input, saved with the seed.
   The pre-adventure menu takes it from `AdventureStateHandler.pending_unique_claims`. Resolving the

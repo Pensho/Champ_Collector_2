@@ -12,30 +12,50 @@ class_name AttentionWaystone extends Control
 ## Seconds every Attention change takes to show, however far it moves the groove.
 @export var _fill_seconds: float = 0.0
 
-## Moves the groove from p_from to p_to Attention, pulsing at each level gained;
-## p_on_last_gain is called at the last one.
-func Animate(p_from: int, p_to: int, p_level_step: int, p_on_last_gain: Callable) -> void:
+var _fill_tween: Tween
+var _edge_tweens: Array[Tween] = []
+
+## Moves the groove from p_from to p_to Attention, pulsing at each level gained. p_on_done is
+## called at the last level gained, or at the end when none is. A new call cancels the running one,
+## its p_on_done included.
+func Animate(p_from: int, p_to: int, p_level_step: int, p_on_done: Callable) -> void:
+	Stop()
 	visible = 0 < p_level_step
 	var segments: Array[Vector2] = AttentionGauge.FillSegments(p_from, p_to, p_level_step)
+	if segments.is_empty():
+		p_on_done.call()
+		return
 	var gains_left: int = segments.filter(func(p_segment: Vector2) -> bool:
 		return 1.0 == p_segment.y and p_segment.x < 1.0).size()
 	var total_length: float = 0.0
 	for segment: Vector2 in segments:
 		total_length += absf(segment.y - segment.x)
+	_fill_tween = create_tween()
 	for segment: Vector2 in segments:
-		_SetGlow(segment.x)
+		_fill_tween.tween_callback(_SetGlow.bind(segment.x))
 		if segment.x != segment.y:
 			var seconds: float = absf(segment.y - segment.x) / total_length * _fill_seconds
 			if segment.x < segment.y:
-				_ShowEdgeGlows(seconds)
-			var tween: Tween = create_tween()
-			tween.tween_method(_SetGlow, segment.x, segment.y, seconds)
-			await tween.finished
+				_fill_tween.tween_callback(_ShowEdgeGlows.bind(seconds))
+			_fill_tween.tween_method(_SetGlow, segment.x, segment.y, seconds)
 		if 1.0 == segment.y and segment.x < 1.0:
-			_Pulse()
+			_fill_tween.tween_callback(_Pulse)
 			gains_left -= 1
 			if 0 == gains_left:
-				p_on_last_gain.call()
+				_fill_tween.tween_callback(p_on_done)
+	if 0 == segments.filter(func(p_segment: Vector2) -> bool:
+			return 1.0 == p_segment.y and p_segment.x < 1.0).size():
+		_fill_tween.tween_callback(p_on_done)
+
+## Cancels a running change, leaving the groove where it is and the edge glows hidden.
+func Stop() -> void:
+	if _fill_tween != null:
+		_fill_tween.kill()
+	for tween: Tween in _edge_tweens:
+		tween.kill()
+	_edge_tweens.clear()
+	for edge: Control in _edge_glows:
+		edge.modulate.a = 0.0
 
 ## Where each of p_count stakes rises: the groove's outer ends, in turn.
 func StakeOrigins(p_count: int) -> Array[Vector2]:
@@ -62,8 +82,10 @@ func _SetGlow(p_fraction: float) -> void:
 ## Fades the edge glows in quickly and out again by the end of a p_seconds rise.
 func _ShowEdgeGlows(p_seconds: float) -> void:
 	var fade: float = minf(_edge_fade_seconds, p_seconds * 0.5)
+	_edge_tweens.clear()
 	for edge: Control in _edge_glows:
 		var tween: Tween = create_tween()
+		_edge_tweens.append(tween)
 		tween.tween_property(edge, "modulate:a", 1.0, fade)
 		tween.tween_interval(p_seconds - fade * 2.0)
 		tween.tween_property(edge, "modulate:a", 0.0, fade)

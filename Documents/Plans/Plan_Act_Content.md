@@ -113,9 +113,9 @@ touch no code. Code steps follow the design steps they depend on.
     - Done. Waystone: replaces the Attention bar with a groove glow that resets at each level,
       pulses on a crossing and plays the spawn, travel and land sequence for each marker
       placed. Test the glow fraction and which placed markers still fly.
-    - Marker stakes: a preallocated stake ring on the node in place of the count badge, the
-      count shown past the ring's size, drop-in and crumble. Test the stake positions and
-      which markers were removed between refreshes.
+    - Done. Marker stakes: a preallocated ring of 8 stakes on the node in place of the count
+      badge, with no numbers; drop-in on landing and crumble on removal. Test the stake
+      positions and which markers were removed between refreshes.
     - Haul payout: timed pop-in with a rising tick pitch, the Silver count-up, particle burst
       and chime, for the payout only; the backpack view stays instant. Test the interval and
       pitch curves.

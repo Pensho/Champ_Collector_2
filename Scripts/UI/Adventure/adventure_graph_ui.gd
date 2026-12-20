@@ -74,7 +74,7 @@ func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = 
 		_graph_canvas.add_child(node_ui)
 		node_ui.position = _node_positions[node]
 		node_ui.Init(node, is_eligible)
-		node_ui.SetDanger(p_danger_counts.get(node.index, 0), false)
+		node_ui.SetStakes(p_danger_counts.get(node.index, 0))
 		_node_uis[node.index] = node_ui
 		node_ui.node_selected.connect(node_selected.emit)
 		if is_eligible and not node.is_complete:
@@ -89,10 +89,6 @@ func Populate(p_nodes: Array[NodeData], p_danger_counts: Dictionary[int, int] = 
 
 func NodeUi(p_node_index: int) -> AdventureNodeUi:
 	return _node_uis[p_node_index]
-
-## A pulse points out a newly marked node.
-func ShowDanger(p_node_index: int, p_count: int, p_pulse: bool) -> void:
-	_node_uis[p_node_index].SetDanger(p_count, p_pulse)
 
 func _AddAmbientEffects(p_map_size: Vector2) -> void:
 	for effect_scene: PackedScene in _visual_data.ambient_effects:

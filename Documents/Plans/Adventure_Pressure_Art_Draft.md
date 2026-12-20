@@ -24,7 +24,7 @@ generation moves into `Art_Style_Guide.md`; then this file is deleted.
 
 - One red stake per marker, spaced evenly around the node. A new one drops in.
 - A removed or cleared marker's stake crumbles into stone chips.
-- The count badge only shows past about 6 stakes.
+- No numbers; a node shows at most 8 stakes.
 
 ## Haul payout
 

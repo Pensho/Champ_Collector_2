@@ -15,6 +15,7 @@ extends Control
 var _state: AdventureState
 var _hub_scene: String
 var _act: ActData
+var _refresh_count: int = 0
 
 func Init(p_context: ContextContainer) -> void:
 	_state = p_context._adventure_state
@@ -55,30 +56,39 @@ func _UpdateHeader() -> void:
 		effect_parts.append("%s (%s)" % [Types.Debuff_Type.keys()[type], remaining])
 	_label_effects.text = "Active effects: " + ", ".join(effect_parts) if not effect_parts.is_empty() else ""
 
-## Marker counts on the map, then the waystone's change. At the last level gained, each newly
-## placed marker still held flies from the waystone as a stake, and its node's count rises as it lands.
+## Marker stakes on the map, then the waystone's change. Stakes lost since the screen last showed
+## the map crumble; at the last level gained, each newly placed marker still held flies from the
+## waystone and is planted by its node as it lands. A new refresh cancels the previous one's
+## animation and flights; its map draws their markers already planted.
 func _RefreshGraph() -> void:
 	var counts: Dictionary[int, int] = {}
 	for node_index: int in _state.danger_markers:
 		counts[node_index] = _state.danger_markers[node_index].size()
 	var arrivals: Array[int] = AttentionGauge.PendingArrivals(_state.newly_marked_nodes, counts)
 	_state.newly_marked_nodes.clear()
-	var shown: Dictionary[int, int] = counts.duplicate()
+	var removed: Dictionary[int, int] = MarkerStakeRing.Removed(_state.shown_marker_counts, counts)
+	_state.shown_marker_counts = counts.duplicate()
+	var drawn: Dictionary[int, int] = counts.duplicate()
 	for node_index: int in arrivals:
-		shown[node_index] -= 1
-	await _graph_ui.Populate(_state.nodes, shown)
+		drawn[node_index] -= 1
+	for node_index: int in removed:
+		drawn[node_index] = drawn.get(node_index, 0) + removed[node_index]
+	_waystone.Stop()
+	_stake_layer.Cancel()
+	_refresh_count += 1
+	var refresh: int = _refresh_count
+	await _graph_ui.Populate(_state.nodes, drawn)
+	if refresh != _refresh_count:
+		return
+	for node_index: int in removed:
+		_graph_ui.NodeUi(node_index).CrumbleStakes(removed[node_index])
 	var settings: AttentionSettings = _state.AttentionSettingsOrNull()
 	var from: int = _state.attention if 0 > _state.shown_attention else _state.shown_attention
 	_state.shown_attention = _state.attention
-	var unlaunched: Array[int] = arrivals.duplicate()
-	var launch: Callable = func() -> void:
-		unlaunched.clear()
-		_LaunchStakes(arrivals, shown)
-	await _waystone.Animate(from, _state.attention, settings.level_step if settings != null else 0, launch)
-	if not unlaunched.is_empty():
-		launch.call()
+	_waystone.Animate(from, _state.attention, settings.level_step if settings != null else 0,
+			_LaunchStakes.bind(arrivals))
 
-func _LaunchStakes(p_arrivals: Array[int], p_shown: Dictionary[int, int]) -> void:
+func _LaunchStakes(p_arrivals: Array[int]) -> void:
 	if p_arrivals.is_empty():
 		return
 	Notification_Handler.Notify("Danger gathers ahead.")
@@ -86,9 +96,9 @@ func _LaunchStakes(p_arrivals: Array[int], p_shown: Dictionary[int, int]) -> voi
 	for node_index: int in p_arrivals:
 		targets.append(_graph_ui.NodeUi(node_index))
 	_stake_layer.Launch(_waystone.StakeOrigins(p_arrivals.size()), targets, func(p_index: int) -> void:
-		var node_index: int = p_arrivals[p_index]
-		p_shown[node_index] += 1
-		_graph_ui.ShowDanger(node_index, p_shown[node_index], true))
+		var node_ui: AdventureNodeUi = targets[p_index] as AdventureNodeUi
+		if is_instance_valid(node_ui):
+			node_ui.AddStake())
 
 func _on_node_selected(p_node: NodeData) -> void:
 	_preview.Show(p_node, _state.MarkersOn(p_node.index))
