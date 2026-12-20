@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bwtbg7vbkxg8o"]
+
+[ext_resource type="Shader" uid="uid://dx3bfm2d72ojo" path="res://Assets/Champ_Collector/Shaders/Adventure_Shaders/danger_marker_glow.gdshader" id="1_glow"]
+
+[resource]
+shader = ExtResource("1_glow")
+shader_parameter/glow_color = Color(1, 0.3019608, 0.14901961, 0.45882353)
+shader_parameter/intensity = 2.0
+shader_parameter/radius = 6

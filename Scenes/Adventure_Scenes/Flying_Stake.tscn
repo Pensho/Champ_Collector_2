@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://Scripts/UI/Adventure/flying_stake.gd" id="1_script"]
 [ext_resource type="Material" path="res://Assets/Champ_Collector/Material/danger_marker_glint.tres" id="3_glint"]
 [ext_resource type="Texture2D" uid="uid://bfd1ex3edakaa" path="res://Assets/Adventure/Node_UI/adventure_danger_marker.png" id="2_marker"]
+[ext_resource type="Material" path="res://Assets/Champ_Collector/Material/danger_marker_glow.tres" id="4_glow"]
 
 [node name="FlyingStake" type="Control" node_paths=PackedStringArray("_body", "_shadow", "_dust")]
 visible = false
@@ -40,6 +41,18 @@ offset_bottom = 34.0
 mouse_filter = 2
 texture = ExtResource("2_marker")
 stretch_mode = 5
+
+[node name="Glow" type="TextureRect" parent="Body"]
+show_behind_parent = true
+material = ExtResource("4_glow")
+layout_mode = 0
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 14.0
+offset_bottom = 38.0
+mouse_filter = 2
+texture = ExtResource("2_marker")
+expand_mode = 1
 
 [node name="Dust" type="CPUParticles2D" parent="."]
 position = Vector2(4, 32)
