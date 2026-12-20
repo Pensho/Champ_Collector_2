@@ -37,6 +37,25 @@ static func grant_reagent(p_reagent_collection: ReagentCollection, p_family: Str
 	p_reagent_collection.Add(reagent_key, p_quantity)
 	return true
 
+## A haul with p_item_count items, gear and reagent stacks in turn, rolled the way loot rolls
+## them, plus one Bone Fortune's Favor and some Silver, to try the haul views quickly.
+static func build_test_haul(p_item_count: int) -> LootTable.DropResult:
+	var haul: LootTable.DropResult = LootTable.DropResult.new()
+	var gear: Array[EquipmentPreset] = EquipmentPresetRegistry.PRESETS.values()
+	var reagent_keys: Array[String] = ReagentRegistry.REAGENTS.keys()
+	reagent_keys.shuffle()
+	for index: int in p_item_count:
+		if 0 == index % 2:
+			var preset: EquipmentPreset = gear.pick_random().duplicate(true)
+			preset._rarity = randi_range(Types.Rarity.Common, Types.Rarity.Legendary) as Types.Rarity
+			preset.Setup()
+			haul._equipment.append(preset)
+		else:
+			haul._reagents.append(reagent_keys[(index / 2) % reagent_keys.size()])
+	haul._fortunes_favor[FortuneFavorTier.TierType.BONE] = 1
+	haul._silver = 25 * maxi(p_item_count, 1)
+	return haul
+
 ## Builds a standard equipment preset of p_base_preset's sub-type with exact attribute values,
 ## bypassing the random rolls in EquipmentPreset.Setup(), so the debug item construction
 ## page can hand the collection an item with precisely chosen stats.

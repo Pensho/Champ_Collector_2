@@ -11,6 +11,7 @@ extends DebugPage
 @export var _encounters_label: Label
 @export var _quest_option: OptionButton
 @export var _unique_node_option: OptionButton
+@export var _haul_items_spin: SpinBox
 
 var _quests: Array[QuestData] = []
 var _unique_nodes: Array[ContextUnique] = []
@@ -98,3 +99,13 @@ func _on_place_unique_node_pressed() -> void:
 		pending.append(variant)
 		Notification_Handler.Notify("%s joins the next Adventure run" % variant.display_name,
 				Types.Notification_Kind.Info)
+
+func _on_fill_haul_pressed() -> void:
+	var instance: Main_Instance = main.GetInstance()
+	var state: AdventureState = instance._adventure_state_handler._state
+	if state.adventure == null:
+		Notification_Handler.Notify("Start an Adventure run first", Types.Notification_Kind.Info)
+		return
+	state.haul.Add(DebugActions.build_test_haul(int(_haul_items_spin.value)))
+	instance._save_manager.RequestAutosave()
+	Notification_Handler.Notify("Test loot added to the haul", Types.Notification_Kind.Info)

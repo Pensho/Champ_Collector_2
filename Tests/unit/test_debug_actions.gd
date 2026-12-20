@@ -99,3 +99,9 @@ func test_grant_reagent_rejects_a_rarity_the_family_lacks() -> void:
 	assert_false(DebugActions.grant_reagent(collection, "Sigil_Speed", Types.Rarity.Common, 3))
 	assert_true(collection.GetAllOwned().is_empty(), "An unregistered key should add nothing")
 	collection.free()
+
+func test_build_test_haul_holds_the_requested_items() -> void:
+	var haul: LootTable.DropResult = DebugActions.build_test_haul(7)
+	assert_eq(haul._equipment.size(), 4, "Even-numbered items should be gear")
+	assert_eq(haul._reagents.size(), 3, "Odd-numbered items should be reagents")
+	assert_gt(haul._silver, 0, "The haul should hold Silver")
