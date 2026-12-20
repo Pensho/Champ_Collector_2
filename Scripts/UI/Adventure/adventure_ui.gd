@@ -33,6 +33,7 @@ func Init(p_context: ContextContainer) -> void:
 	_interaction_panel.resolved.connect(_on_interaction_resolved)
 	if _IsBossComplete():
 		_button_finish.show()
+		_button_retreat.hide()
 	if TutorialFlow.IsTutorial(_state):
 		_button_retreat.text = "Skip Tutorial"
 		_retreat_confirm.SetText("Skip Tutorial", "Skip the rest of the tutorial?")
