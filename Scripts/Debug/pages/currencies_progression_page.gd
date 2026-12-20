@@ -1,8 +1,5 @@
 extends DebugPage
 
-const PLACEHOLDER_MODIFIER_ZONE: ModifierZoneDefinition = preload(
-		"res://Data/Adventure_Data/Modifier_Zones/Placeholder_Modifier_Zone.tres")
-
 @export var _silver_spin: SpinBox
 @export var _supplies_spin: SpinBox
 @export var _tallies_spin: SpinBox
@@ -13,11 +10,8 @@ const PLACEHOLDER_MODIFIER_ZONE: ModifierZoneDefinition = preload(
 @export var _difficulty_spin: SpinBox
 @export var _encounters_label: Label
 @export var _quest_option: OptionButton
-@export var _unique_node_option: OptionButton
-@export var _haul_items_spin: SpinBox
 
 var _quests: Array[QuestData] = []
-var _unique_nodes: Array[ContextUnique] = []
 
 func _ready() -> void:
 	page_title = "Currencies & Progression"
@@ -26,9 +20,6 @@ func _ready() -> void:
 	_quests = DebugCatalog.GetQuests()
 	for quest: QuestData in _quests:
 		_quest_option.add_item("%s (%s)" % [quest.display_name, QuestDetailPanel.KIND_NAMES[quest.kind]])
-	_unique_nodes = DebugCatalog.GetUniqueNodes()
-	for variant: ContextUnique in _unique_nodes:
-		_unique_node_option.add_item(variant.display_name)
 
 func Refresh() -> void:
 	var resources: ResourceHandler = main.GetInstance()._resources
@@ -87,40 +78,3 @@ func _on_post_quest_pressed() -> void:
 func _on_clear_quest_board_pressed() -> void:
 	var instance: Main_Instance = main.GetInstance()
 	instance._quest_board.ClearBoard(instance._progress.GetCurrentAct())
-
-func _on_place_unique_node_pressed() -> void:
-	if _unique_node_option.selected < 0:
-		return
-	var instance: Main_Instance = main.GetInstance()
-	var variant: ContextUnique = _unique_nodes[_unique_node_option.selected]
-	var pending: Array[ContextUnique] = instance._adventure_state_handler.pending_unique_claims
-	if instance._progress.GetCompletedUniqueNodes().has(variant.resource_path):
-		Notification_Handler.Notify("%s is already completed" % variant.display_name, Types.Notification_Kind.Info)
-	elif pending.has(variant):
-		Notification_Handler.Notify("%s is already queued" % variant.display_name, Types.Notification_Kind.Info)
-	else:
-		pending.append(variant)
-		Notification_Handler.Notify("%s joins the next Adventure run" % variant.display_name,
-				Types.Notification_Kind.Info)
-
-func _on_fill_haul_pressed() -> void:
-	var instance: Main_Instance = main.GetInstance()
-	var state: AdventureState = instance._adventure_state_handler._state
-	if state.adventure == null:
-		Notification_Handler.Notify("Start an Adventure run first", Types.Notification_Kind.Info)
-		return
-	state.haul.Add(DebugActions.build_test_haul(int(_haul_items_spin.value)))
-	instance._save_manager.RequestAutosave()
-	Notification_Handler.Notify("Test loot added to the haul", Types.Notification_Kind.Info)
-
-func _on_add_modifier_zone_pressed() -> void:
-	var instance: Main_Instance = main.GetInstance()
-	var state: AdventureState = instance._adventure_state_handler._state
-	if state.adventure == null:
-		Notification_Handler.Notify("Start an Adventure run first", Types.Notification_Kind.Info)
-	elif state.AddModifierZone(PLACEHOLDER_MODIFIER_ZONE) == null:
-		Notification_Handler.Notify("No nodes left for another zone", Types.Notification_Kind.Info)
-	else:
-		instance._save_manager.RequestAutosave()
-		Notification_Handler.Notify("Placeholder zone added; it shows when the map is next drawn",
-				Types.Notification_Kind.Info)

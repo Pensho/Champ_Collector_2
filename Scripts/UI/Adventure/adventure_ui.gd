@@ -1,4 +1,4 @@
-extends Control
+class_name AdventureUi extends Control
 
 @export var _graph_ui: AdventureGraphUi
 @export var _preview: AdventureNodePreview
@@ -44,6 +44,11 @@ func Init(p_context: ContextContainer) -> void:
 	_retreat_confirm.position = (get_viewport_rect().size - _retreat_confirm.GetSize()) * 0.5
 	if TutorialFlow.IsFinished(_state):
 		_EndRun("Victorious")
+
+## Shows state changed from outside the screen's own flow, such as a debug tool's.
+func Redraw() -> void:
+	_UpdateHeader()
+	_RefreshGraph()
 
 func _UpdateHeader() -> void:
 	var effect_parts: Array[String] = []

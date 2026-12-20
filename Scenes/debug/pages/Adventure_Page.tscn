@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Debug/pages/adventure_page.gd" id="1_script"]
+
+[node name="AdventurePage" type="Control" node_paths=PackedStringArray("_unique_node_option", "_attention_label", "_attention_spin", "_haul_items_spin")]
+layout_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+_unique_node_option = NodePath("MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow/OptionButton_UniqueNode")
+_attention_label = NodePath("MarginContainer/ScrollContainer/VBoxContainer/Label_Attention")
+_attention_spin = NodePath("MarginContainer/ScrollContainer/VBoxContainer/AttentionRow/SpinBox_Attention")
+_haul_items_spin = NodePath("MarginContainer/ScrollContainer/VBoxContainer/HaulRow/SpinBox_HaulItems")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="Label_NextRun" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Unique Node (next Adventure run)"
+
+[node name="UniqueNodeRow" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="OptionButton_UniqueNode" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button_PlaceUniqueNode" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow"]
+layout_mode = 2
+text = "Queue for Next Run"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label_CurrentRun" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Current run"
+
+[node name="Label_Attention" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+text = "Attention: no run"
+
+[node name="AttentionRow" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpinBox_Attention" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/AttentionRow"]
+layout_mode = 2
+min_value = 1.0
+max_value = 1000.0
+value = 10.0
+prefix = "Amount"
+
+[node name="Button_AddAttention" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/AttentionRow"]
+layout_mode = 2
+text = "Add Attention"
+
+[node name="Button_RemoveAttention" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/AttentionRow"]
+layout_mode = 2
+text = "Remove Attention"
+
+[node name="HaulRow" type="HBoxContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SpinBox_HaulItems" type="SpinBox" parent="MarginContainer/ScrollContainer/VBoxContainer/HaulRow"]
+layout_mode = 2
+min_value = 1.0
+max_value = 60.0
+value = 10.0
+prefix = "Items"
+
+[node name="Button_FillHaul" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/HaulRow"]
+layout_mode = 2
+text = "Add Test Loot"
+
+[node name="Button_AddModifierZone" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Add Placeholder Zone"
+
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/UniqueNodeRow/Button_PlaceUniqueNode" to="." method="_on_place_unique_node_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/AttentionRow/Button_AddAttention" to="." method="_on_add_attention_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/AttentionRow/Button_RemoveAttention" to="." method="_on_remove_attention_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/HaulRow/Button_FillHaul" to="." method="_on_fill_haul_pressed"]
+[connection signal="pressed" from="MarginContainer/ScrollContainer/VBoxContainer/Button_AddModifierZone" to="." method="_on_add_modifier_zone_pressed"]
