@@ -3,15 +3,16 @@
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://vckjy7op21li" path="res://Scripts/UI/Adventure/adventure_ui.gd" id="2_advui"]
 [ext_resource type="PackedScene" uid="uid://c5vokw1b0pp1g" path="res://Scenes/Adventure_Scenes/Adventure_Graph_UI.tscn" id="3_graph"]
-[ext_resource type="Texture2D" uid="uid://cg8ge3kl12gou" path="res://Assets/Adventure/adventure_border_2.png" id="4_0g13c"]
 [ext_resource type="PackedScene" uid="uid://c8b05sjr2m25s" path="res://Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn" id="4_preview"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn" id="5_interaction"]
+[ext_resource type="Texture2D" uid="uid://ctb0disjmmegi" path="res://Assets/Adventure/adventure_border_1.png" id="5_wvauf"]
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="6_resourcebar"]
 [ext_resource type="PackedScene" uid="uid://c7smqpmfvs0ih" path="res://Scenes/ui/General_UI/Button_With_Options.tscn" id="7_confirm"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Haul_Window.tscn" id="8_haul"]
 [ext_resource type="PackedScene" uid="uid://b5kf5u007w8kv" path="res://Scenes/Adventure_Scenes/Attention_Waystone.tscn" id="9_waystone"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Stake_Flight_Layer.tscn" id="10_stakes"]
 [ext_resource type="PackedScene" uid="uid://ur0rwmktmlxc" path="res://Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn" id="11_statuses"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Haul_Button.tscn" id="12_haulbutton"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 content_margin_left = 8.0
@@ -104,6 +105,13 @@ mouse_filter = 2
 [node name="AdventureGraphUi" parent="MarginContainer/VBoxContainer/MapArea" unique_id=200000006 instance=ExtResource("3_graph")]
 layout_mode = 1
 
+[node name="HaulButton" parent="MarginContainer/VBoxContainer/MapArea" unique_id=832047285 instance=ExtResource("12_haulbutton")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 7.0
+offset_right = 100.0
+offset_bottom = 114.0
+
 [node name="MapBorder" type="TextureRect" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1218917415]
 layout_mode = 1
 anchors_preset = 10
@@ -112,7 +120,7 @@ offset_top = -10.5
 offset_bottom = 14.5
 grow_horizontal = 2
 mouse_filter = 2
-texture = ExtResource("4_0g13c")
+texture = ExtResource("5_wvauf")
 
 [node name="AttentionWaystone" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1385127480 instance=ExtResource("9_waystone")]
 layout_mode = 1
@@ -124,18 +132,6 @@ offset_top = 15.0
 offset_right = 260.0
 offset_bottom = 63.0
 grow_horizontal = 2
-
-[node name="Button_Haul" type="Button" parent="MarginContainer/VBoxContainer/MapArea" unique_id=832047285]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 20.0
-offset_right = 88.0
-offset_bottom = 76.0
-tooltip_text = "Haul"
-theme = ExtResource("1_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-text = "Haul"
 
 [node name="StakeFlightLayer" parent="MarginContainer/VBoxContainer/MapArea" unique_id=24276992 instance=ExtResource("10_stakes")]
 layout_mode = 1
@@ -185,5 +181,5 @@ layout_mode = 1
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/Button_Retreat" to="." method="_on_retreat_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/HBoxContainer_Back/Button_Hub" to="." method="_on_hub_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MapArea/Button_Haul" to="." method="_on_haul_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MapArea/HaulButton" to="." method="_on_haul_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Button_Finish" to="." method="_on_finish_adventure_pressed"]

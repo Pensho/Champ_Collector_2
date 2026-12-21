@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cg8ge3kl12gou"
-path="res://.godot/imported/adventure_border_2.png-349c5fa1f8297467d189a0342ec22341.ctex"
+uid="uid://ctb0disjmmegi"
+path="res://.godot/imported/adventure_border_1.png-fac4ee2c440b036988a10930ccfd827f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Adventure/adventure_border_2.png"
-dest_files=["res://.godot/imported/adventure_border_2.png-349c5fa1f8297467d189a0342ec22341.ctex"]
+source_file="res://Assets/Adventure/adventure_border_1.png"
+dest_files=["res://.godot/imported/adventure_border_1.png-fac4ee2c440b036988a10930ccfd827f.ctex"]
 
 [params]
 

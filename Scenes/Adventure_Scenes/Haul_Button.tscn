@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Adventure/haul_button.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://vaw5y65cop1t" path="res://Assets/Adventure/chains.png" id="2_chains"]
+[ext_resource type="Texture2D" uid="uid://dyswj2ajb8l71" path="res://Assets/Adventure/haul_button_2.png" id="3_plaque"]
+
+[node name="HaulButton" type="Control" node_paths=PackedStringArray("_button")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 6.0
+offset_right = 104.0
+offset_bottom = 123.0
+pivot_offset = Vector2(42, 0)
+mouse_filter = 2
+script = ExtResource("1_script")
+_button = NodePath("Button_Haul")
+_hover_angle_degrees = 2.0
+_hover_brightness = 1.1
+_press_drop = 3.0
+_press_brightness = 0.9
+_press_seconds = 0.06
+_release_overshoot = 2.0
+_release_swing_degrees = 2.0
+_swing_seconds = 0.8
+
+[node name="Chains_1_TextureRect" type="TextureRect" parent="."]
+self_modulate = Color(0.74978, 0.74978, 0.74977994, 1)
+layout_mode = 0
+offset_left = 7.0
+offset_right = 24.0
+offset_bottom = 128.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_chains")
+
+[node name="Chains_2_TextureRect" type="TextureRect" parent="."]
+self_modulate = Color(0.7490196, 0.7490196, 0.7490196, 1)
+layout_mode = 0
+offset_left = 68.0
+offset_right = 85.0
+offset_bottom = 128.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_chains")
+
+[node name="Button_Haul" type="TextureButton" parent="."]
+layout_mode = 0
+offset_top = 37.0
+offset_right = 80.0
+offset_bottom = 117.0
+tooltip_text = "Haul"
+texture_normal = ExtResource("3_plaque")
