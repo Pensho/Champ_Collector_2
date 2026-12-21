@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Haul_Window.tscn" id="8_haul"]
 [ext_resource type="PackedScene" uid="uid://b5kf5u007w8kv" path="res://Scenes/Adventure_Scenes/Attention_Waystone.tscn" id="9_waystone"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Stake_Flight_Layer.tscn" id="10_stakes"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn" id="11_statuses"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 content_margin_left = 8.0
@@ -23,7 +24,7 @@ bg_color = Color(0.36, 0.34, 0.37, 1)
 border_width_bottom = 3
 border_color = Color(0.08, 0.07, 0.1, 1)
 
-[node name="Adventure" type="Control" unique_id=93246272 node_paths=PackedStringArray("_graph_ui", "_preview", "_interaction_panel", "_label_effects", "_waystone", "_stake_layer", "_button_finish", "_button_retreat", "_retreat_confirm", "_haul_window", "_payout_window")]
+[node name="Adventure" type="Control" unique_id=93246272 node_paths=PackedStringArray("_graph_ui", "_preview", "_interaction_panel", "_status_panel", "_waystone", "_stake_layer", "_button_finish", "_button_retreat", "_retreat_confirm", "_haul_window", "_payout_window")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -34,7 +35,7 @@ script = ExtResource("2_advui")
 _graph_ui = NodePath("MarginContainer/VBoxContainer/MapArea/AdventureGraphUi")
 _preview = NodePath("AdventureNodePreview")
 _interaction_panel = NodePath("AdventureInteractionPanel")
-_label_effects = NodePath("MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/Label_Effects")
+_status_panel = NodePath("MarginContainer/VBoxContainer/MapArea/AdventureStatusPanel")
 _waystone = NodePath("MarginContainer/VBoxContainer/MapArea/AttentionWaystone")
 _stake_layer = NodePath("MarginContainer/VBoxContainer/MapArea/StakeFlightLayer")
 _button_finish = NodePath("MarginContainer/VBoxContainer/Button_Finish")
@@ -99,16 +100,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 text = "Back"
 
-[node name="Label_Effects" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header" unique_id=60694682]
-layout_mode = 2
-theme = ExtResource("1_theme")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.40392157)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/outline_size = 2
-horizontal_alignment = 1
-
 [node name="MapArea" type="Control" parent="MarginContainer/VBoxContainer" unique_id=1860465410]
 layout_mode = 2
 size_flags_vertical = 3
@@ -151,6 +142,9 @@ theme_override_constants/outline_size = 3
 text = "Haul"
 
 [node name="StakeFlightLayer" parent="MarginContainer/VBoxContainer/MapArea" unique_id=24276992 instance=ExtResource("10_stakes")]
+layout_mode = 1
+
+[node name="AdventureStatusPanel" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1309584231 instance=ExtResource("11_statuses")]
 layout_mode = 1
 
 [node name="Button_Finish" type="Button" parent="MarginContainer/VBoxContainer" unique_id=200000010]

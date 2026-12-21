@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://ur0rwmktmlxc"]
+
+[ext_resource type="Script" uid="uid://b2plm6w5h6y84" path="res://Scripts/UI/Adventure/adventure_status_panel.gd" id="1_panel"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Status_Icon.tscn" id="2_icon"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Status_Row.tscn" id="3_row"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_open"]
+content_margin_left = 10.0
+content_margin_top = 8.0
+content_margin_right = 10.0
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 0.8784314)
+
+[node name="AdventureStatusPanel" type="Control" unique_id=1309584221 node_paths=PackedStringArray("_button_statuses", "_collapsed_column", "_collapsed_icons", "_open_holder", "_panel_open", "_rows")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("4_theme")
+script = ExtResource("1_panel")
+_button_statuses = NodePath("Button_Statuses")
+_collapsed_column = NodePath("VBoxContainer_Collapsed")
+_collapsed_icons = [NodePath("VBoxContainer_Collapsed/AdventureStatusIcon1"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon2"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon3"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon4"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon5"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon6"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon7"), NodePath("VBoxContainer_Collapsed/AdventureStatusIcon8")]
+_open_holder = NodePath("Clip_Open")
+_panel_open = NodePath("Clip_Open/Panel_Open")
+_rows = [NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow1"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow2"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow3"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow4"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow5"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow6"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow7"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow8")]
+
+[node name="Button_Statuses" type="Button" parent="." unique_id=1309584222]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 20.0
+offset_right = -8.0
+offset_bottom = 76.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Statuses <"
+
+[node name="VBoxContainer_Collapsed" type="VBoxContainer" parent="." unique_id=1309584223]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -25.0
+offset_top = 84.0
+offset_bottom = 300.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="AdventureStatusIcon1" parent="VBoxContainer_Collapsed" unique_id=1309584401 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon2" parent="VBoxContainer_Collapsed" unique_id=1309584402 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon3" parent="VBoxContainer_Collapsed" unique_id=1309584403 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon4" parent="VBoxContainer_Collapsed" unique_id=1309584404 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon5" parent="VBoxContainer_Collapsed" unique_id=1309584405 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon6" parent="VBoxContainer_Collapsed" unique_id=1309584406 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon7" parent="VBoxContainer_Collapsed" unique_id=1309584407 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="AdventureStatusIcon8" parent="VBoxContainer_Collapsed" unique_id=1309584408 instance=ExtResource("2_icon")]
+layout_mode = 2
+
+[node name="Clip_Open" type="Control" parent="." unique_id=1309584224]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 84.0
+offset_bottom = 560.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Panel_Open" type="PanelContainer" parent="Clip_Open" unique_id=1309584225]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_right = 300.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_open")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Clip_Open/Panel_Open" unique_id=1309584226]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label_Heading" type="Label" parent="Clip_Open/Panel_Open/VBoxContainer" unique_id=1309584227]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Battles left"
+horizontal_alignment = 1
+
+[node name="VBoxContainer_Rows" type="VBoxContainer" parent="Clip_Open/Panel_Open/VBoxContainer" unique_id=1309584228]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="AdventureStatusRow1" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584301 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow2" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584302 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow3" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584303 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow4" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584304 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow5" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584305 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow6" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584306 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow7" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584307 instance=ExtResource("3_row")]
+layout_mode = 2
+
+[node name="AdventureStatusRow8" parent="Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows" unique_id=1309584308 instance=ExtResource("3_row")]
+layout_mode = 2

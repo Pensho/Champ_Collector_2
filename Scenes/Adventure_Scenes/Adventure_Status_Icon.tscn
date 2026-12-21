@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[node name="AdventureStatusIcon" type="TextureRect" unique_id=1309584201]
+custom_minimum_size = Vector2(25, 25)
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

@@ -3,7 +3,7 @@ class_name AdventureUi extends Control
 @export var _graph_ui: AdventureGraphUi
 @export var _preview: AdventureNodePreview
 @export var _interaction_panel: AdventureInteractionPanel
-@export var _label_effects: Label
+@export var _status_panel: AdventureStatusPanel
 @export var _waystone: AttentionWaystone
 @export var _stake_layer: StakeFlightLayer
 @export var _button_finish: Button
@@ -21,7 +21,7 @@ func Init(p_context: ContextContainer) -> void:
 	_state = p_context._adventure_state
 	_hub_scene = p_context._arguments.get("Hub_Scene", "")
 	_act = p_context._arguments.get("Act")
-	_UpdateHeader()
+	_RefreshStatuses()
 	if _state.adventure != null and _state.adventure.biome != null:
 		var visual_data: BiomeVisualData = main.GetInstance()._asset_cache.Get(
 				_state.adventure.biome.visual_data_path) as BiomeVisualData
@@ -47,20 +47,11 @@ func Init(p_context: ContextContainer) -> void:
 
 ## Shows state changed from outside the screen's own flow, such as a debug tool's.
 func Redraw() -> void:
-	_UpdateHeader()
+	_RefreshStatuses()
 	_RefreshGraph()
 
-func _UpdateHeader() -> void:
-	var effect_parts: Array[String] = []
-	for type: Types.Buff_Type in _state.active_buffs:
-		var combats: int = _state.active_buffs[type]
-		var remaining: String = "rest of adventure" if combats >= GameBalance.ADVENTURE_PERMANENT_EFFECT else str(combats)
-		effect_parts.append("%s (%s)" % [Types.Buff_Type.keys()[type], remaining])
-	for type: Types.Debuff_Type in _state.active_debuffs:
-		var combats: int = _state.active_debuffs[type]
-		var remaining: String = "rest of adventure" if combats >= GameBalance.ADVENTURE_PERMANENT_EFFECT else str(combats)
-		effect_parts.append("%s (%s)" % [Types.Debuff_Type.keys()[type], remaining])
-	_label_effects.text = "Active effects: " + ", ".join(effect_parts) if not effect_parts.is_empty() else ""
+func _RefreshStatuses() -> void:
+	_status_panel.Refresh(_state)
 
 ## Marker stakes on the map, then the waystone's change. Stakes lost since the screen last showed
 ## the map crumble; at the last level gained, each newly placed marker still held flies from the
@@ -112,7 +103,7 @@ func _on_node_selected(p_node: NodeData) -> void:
 
 func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Choice) -> void:
 	_state.current_node_index = p_node.index
-	_UpdateHeader()
+	_RefreshStatuses()
 	var context_container: ContextContainer = ContextContainer.new()
 	context_container._static_context = p_node.scene_context
 	context_container._previous_scene = "uid://mtv6bnpp8kjx"
@@ -164,7 +155,7 @@ func _GrantNodeLoot(p_node: NodeData, p_difficulty: int) -> void:
 func _on_interaction_resolved() -> void:
 	_state.MarkCurrentNodeComplete()
 	_RefreshGraph()
-	_UpdateHeader()
+	_RefreshStatuses()
 	main.GetInstance()._save_manager.RequestAutosave()
 
 func _IsBossComplete() -> bool:
