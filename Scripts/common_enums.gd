@@ -274,10 +274,68 @@ enum Notification_Kind
 }
 
 func RarityName(p_rarity: Types.Rarity) -> String:
-	return Types.Rarity.keys()[p_rarity - 1]
+	var display_name: String = tr("Legendary")
+	match p_rarity:
+		Types.Rarity.Common:
+			display_name = tr("Common")
+		Types.Rarity.Uncommon:
+			display_name = tr("Uncommon")
+		Types.Rarity.Rare:
+			display_name = tr("Rare")
+		Types.Rarity.Epic:
+			display_name = tr("Epic")
+	return display_name
 
 func BuffName(p_type: Types.Buff_Type) -> String:
-	return Types.Buff_Type.keys()[p_type].replace("_", " ")
+	var data: StatusEffectData = StatusEffectRegistry.BuffData(p_type)
+	return tr(data.display_name) if null != data else ""
 
 func DebuffName(p_type: Types.Debuff_Type) -> String:
-	return Types.Debuff_Type.keys()[p_type].replace("_", " ")
+	var data: StatusEffectData = StatusEffectRegistry.DebuffData(p_type)
+	return tr(data.display_name) if null != data else ""
+
+func AttributeName(p_attribute: Types.Attribute) -> String:
+	var display_name: String = tr("Critical Damage")
+	match p_attribute:
+		Types.Attribute.Health:
+			display_name = tr("Health")
+		Types.Attribute.Speed:
+			display_name = tr("Speed")
+		Types.Attribute.Attack:
+			display_name = tr("Attack")
+		Types.Attribute.Defence:
+			display_name = tr("Defence")
+		Types.Attribute.Accuracy:
+			display_name = tr("Accuracy")
+		Types.Attribute.Resistance:
+			display_name = tr("Resistance")
+		Types.Attribute.Mysticism:
+			display_name = tr("Mysticism")
+		Types.Attribute.Knowledge:
+			display_name = tr("Knowledge")
+		Types.Attribute.CritChance:
+			display_name = tr("Critical Chance")
+	return display_name
+
+func SlotName(p_slot: Types.Slot) -> String:
+	var display_name: String = tr("Trinket")
+	match p_slot:
+		Types.Slot.Helmet:
+			display_name = tr("Helmet")
+		Types.Slot.Weapon:
+			display_name = tr("Weapon")
+		Types.Slot.OffHand:
+			display_name = tr("Off-Hand")
+		Types.Slot.Chest:
+			display_name = tr("Chest")
+		Types.Slot.Pants:
+			display_name = tr("Pants")
+		Types.Slot.Boots:
+			display_name = tr("Boots")
+		Types.Slot.Gloves:
+			display_name = tr("Gloves")
+		Types.Slot.Ring:
+			display_name = tr("Ring")
+		Types.Slot.Amulet:
+			display_name = tr("Amulet")
+	return display_name

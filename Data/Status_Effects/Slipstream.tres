@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Slipstream"
 applies_on_self_tick = false
 icon = ExtResource("1_q1v7w")
 description = "The character passes through enemy-placed zones without triggering them."

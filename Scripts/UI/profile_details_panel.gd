@@ -19,7 +19,7 @@ func SetProfile(p_meta: Dictionary) -> void:
 	_highest_difficulty_label.text = _FormatStat(
 		p_meta, "highest_difficulty", "%s / " + str(Game_Balance.MAX_DIFFICULTY))
 	_highest_character_level_label.text = _FormatStat(
-		p_meta, "highest_character_level", "Lv %s")
+		p_meta, "highest_character_level", tr("Lv %s"))
 	_character_count_label.text = _FormatCount(
 		p_meta, "character_count", "character_capacity")
 	_unique_characters_label.text = _FormatStat(p_meta, "unique_characters", "%s")

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Wanderlust"
 magnitude_kind = 13
 magnitude = 0.2
 icon = ExtResource("2_icon")

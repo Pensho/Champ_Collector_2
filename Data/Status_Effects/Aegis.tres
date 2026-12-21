@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Aegis"
 applies_on_self_tick = false
 icon = ExtResource("1_00m6r")
 description = "Blocks the next debuff that would land on the character, then the buff is consumed."

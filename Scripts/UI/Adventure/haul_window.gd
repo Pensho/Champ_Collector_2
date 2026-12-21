@@ -38,7 +38,7 @@ func Show(p_contents: LootTable.DropResult, p_title: String, p_close_text: Strin
 	_StopPayout()
 	_label_title.text = p_title
 	_button_close.text = p_close_text
-	_label_silver.text = "Silver: %d" % p_contents._silver
+	_label_silver.text = tr("Silver: {amount}").format({"amount": p_contents._silver})
 	var slot_index: int = 0
 	for equipment: EquipmentPreset in p_contents._equipment:
 		_Slot(slot_index).ShowEquipment(equipment)
@@ -107,7 +107,7 @@ func _PopSlot(p_slot: Control, p_pitch: float) -> void:
 	Audio_Handler.Play(_item_tick_cue, p_pitch)
 
 func _ShowSilverCount(p_progress: float, p_silver: int) -> void:
-	_label_silver.text = "Silver: %d" % roundi(p_silver * p_progress)
+	_label_silver.text = tr("Silver: {amount}").format({"amount": roundi(p_silver * p_progress)})
 	_label_silver.scale = Vector2.ONE * lerpf(1.0, _silver_peak_scale, p_progress)
 
 func _BurstSilver() -> void:

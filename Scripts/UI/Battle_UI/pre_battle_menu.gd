@@ -75,12 +75,13 @@ func Init(p_context_container: ContextContainer) -> void:
 	if _self_context._adventure_state != null:
 		_difficulty_option.visible = false
 	elif encounter_id.is_empty():
-		_difficulty_option.add_item("Difficulty " + str(_self_context._arguments.get("Difficulty", 1)), 1)
+		_difficulty_option.add_item(
+				tr("Difficulty {level}").format({"level": _self_context._arguments.get("Difficulty", 1)}), 1)
 		_difficulty_option.select(_difficulty_option.item_count - 1)
 		_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
 	else:
 		for i in range(1, main.GetInstance()._progress.GetCurrentEncounterDifficulty(encounter_id) + 1):
-			_difficulty_option.add_item("Difficulty " + str(i), i)
+			_difficulty_option.add_item(tr("Difficulty {level}").format({"level": i}), i)
 		_difficulty_option.select(_difficulty_option.item_count - 1)
 		_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
 
@@ -239,7 +240,8 @@ func _on_start_pressed() -> void:
 
 func _on_remove_char_pressed(p_char_slot: int) -> void:
 	if (_guest_slots.has(p_char_slot)):
-		Notification_Handler.Notify("%s joins this battle as a guest" % _chosen_characters[p_char_slot]._name,
+		Notification_Handler.Notify(tr("{champion} joins this battle as a guest").format(
+				{"champion": tr(_chosen_characters[p_char_slot]._name)}),
 				Types.Notification_Kind.Info)
 		return
 	if (_chosen_characters.has(p_char_slot)):

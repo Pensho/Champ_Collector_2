@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Hemorrhage"
 magnitude_kind = 18
 magnitude = 0.6
 duration_default = 3

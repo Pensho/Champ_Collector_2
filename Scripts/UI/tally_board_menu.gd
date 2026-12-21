@@ -75,7 +75,7 @@ func _on_countdown_tick() -> void:
 
 	var now: int = int(Time.get_unix_time_from_system())
 	var seconds_left: int = TallyBoardHandler.GetSecondsUntilRestock(board._restock_anchor_unix, now)
-	_label_restock.text = "Restocks in " + ShopMenu.FormatRestockCountdown(seconds_left)
+	_label_restock.text = tr("Restocks in {time}").format({"time": ShopMenu.FormatRestockCountdown(seconds_left)})
 
 func _on_slot_pressed(p_slot_index: int) -> void:
 	var board: TallyBoardHandler = main.GetInstance()._tally_board
@@ -90,7 +90,8 @@ func _on_slot_pressed(p_slot_index: int) -> void:
 		return
 
 	_pending_slot_index = p_slot_index
-	_confirm_option.SetText("Confirm Recruitment", "Recruit this champion for " + str(entry["price"]) + " Tallies?")
+	_confirm_option.SetText("Confirm Recruitment",
+			tr("Recruit this champion for {price} Tallies?").format({"price": entry["price"]}))
 	_confirm_option.show()
 
 func _on_confirm_buy() -> void:

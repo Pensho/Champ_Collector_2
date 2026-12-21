@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Warped"
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
 description = "The character's damage dealt scales with Mysticism instead of the skill's normal attribute."

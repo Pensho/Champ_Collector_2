@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Cracked Facet"
 magnitude_kind = 8
 attribute_modifiers = Dictionary[int, float]({
 7: 1.0

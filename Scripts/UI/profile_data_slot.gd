@@ -9,10 +9,10 @@ func ConnectButton(p_callable: Callable) -> void:
 	_button.connect("pressed", p_callable)
 
 func SetProfile(p_slot_number: int, p_meta: Dictionary) -> void:
-	_name_input.placeholder_text = "Save slot " + str(p_slot_number + 1)
+	_name_input.placeholder_text = tr("Save slot {number}").format({"number": p_slot_number + 1})
 	_name_input.text = p_meta.get("profile_name", "")
 	if (p_meta.has("saved_at")):
-		_saved_at_label.text = "Last saved: " + str(p_meta["saved_at"])
+		_saved_at_label.text = tr("Last saved: {time}").format({"time": p_meta["saved_at"]})
 	else:
 		_saved_at_label.text = "Empty"
 

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Spotlight"
 magnitude_kind = 16
 magnitude = 0.2
 applies_on_self_tick = false

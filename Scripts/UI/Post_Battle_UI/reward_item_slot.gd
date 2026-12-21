@@ -28,7 +28,8 @@ func ShowEquipment(p_equipment: EquipmentPreset) -> void:
 	SetTexture(TextureCache.Get(p_equipment._texture_path))
 	SetCount("")
 	SetItemToolTip(
-			p_equipment._name + " (" + Types.RarityName(p_equipment._rarity) + ")",
+			tr("{item} ({rarity})").format(
+					{"item": tr(p_equipment._name), "rarity": Types.RarityName(p_equipment._rarity)}),
 			ItemText.ForPreset(p_equipment, p_equipment._item_type, p_equipment._rarity, p_equipment._attributes))
 
 func ShowReagent(p_reagent_key: String, p_count: int) -> void:
@@ -40,4 +41,4 @@ func ShowReagent(p_reagent_key: String, p_count: int) -> void:
 func ShowFortunesFavor(p_tier: FortuneFavorTier.TierType, p_count: int) -> void:
 	SetTexture(FORTUNES_FAVOR_ICONS[p_tier])
 	SetCount(str(p_count))
-	SetToolTip(FortuneFavorTier.TierType.keys()[p_tier], "Used to recruit new champions.")
+	SetToolTip(FortuneFavorTier.TierName(p_tier), "Used to recruit new champions.")

@@ -79,7 +79,7 @@ func _on_countdown_tick() -> void:
 	if seconds_left <= 0 and handler.IsSideQuestMaximumReached(_act):
 		_label_restock.text = "Next quest when a spot frees up"
 	else:
-		_label_restock.text = "Next quest in " + ShopMenu.FormatRestockCountdown(seconds_left)
+		_label_restock.text = tr("Next quest in {time}").format({"time": ShopMenu.FormatRestockCountdown(seconds_left)})
 
 func _on_quest_accepted(p_posted: QuestBoardHandler.PostedQuest) -> void:
 	main.GetInstance()._quest_board.Accept(_act, p_posted)

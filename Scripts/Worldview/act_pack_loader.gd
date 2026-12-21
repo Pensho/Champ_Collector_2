@@ -111,7 +111,7 @@ func _on_download_completed(p_result: int, p_response_code: int, _p_headers: Pac
 
 func _RetryDownload() -> void:
 	var act: ActData = _downloading_act
-	Notification_Handler.Notify("Could not download %s, trying again" % act.display_name,
+	Notification_Handler.Notify(tr("Could not download {act}, trying again").format({"act": tr(act.display_name)}),
 			Types.Notification_Kind.Failure)
 	await get_tree().create_timer(RETRY_SECONDS).timeout
 	if _downloading_act == act:

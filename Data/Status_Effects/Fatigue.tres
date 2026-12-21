@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Fatigue"
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
 description = "The character's skill cooldowns do not tick down."

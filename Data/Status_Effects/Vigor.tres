@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Vigor"
 magnitude_kind = 5
 magnitude = 0.3
 applies_on_self_tick = false

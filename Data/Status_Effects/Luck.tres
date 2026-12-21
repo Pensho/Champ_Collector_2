@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Luck"
 applies_on_self_tick = false
 icon = ExtResource("1_n1cgb")
 description = "Roll calculations twice and take the better result."

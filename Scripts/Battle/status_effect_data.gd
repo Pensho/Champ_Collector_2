@@ -38,6 +38,8 @@ enum Effect_Moment {
 	Triggered,
 }
 
+## The English name shown to the player; translated where it is displayed.
+@export var display_name: String = ""
 @export var magnitude_kind: MagnitudeKind
 # Attributes this effect touches, mapped to their sign (+1.0 / -1.0). Applied with the
 # shared `magnitude` below by AttributePercent and AttributePercentagePointAdd.
@@ -74,7 +76,7 @@ enum Effect_Moment {
 ## fraction; {attribute_percent} scales it by attribute_modifiers' own weight, and
 ## {attacker_damage_percent} shows the attacker damage bucket built from the raw value.
 func FormatDescription(p_amount: int, p_fraction: float, p_status_value: float) -> String:
-	return (description.replace("{value}", str(p_amount))
+	return (tr(description).replace("{value}", str(p_amount))
 			.replace("{attribute_percent}", str(roundi(p_fraction * AttributeModifierWeight() * 100.0)))
 			.replace("{attacker_damage_percent}",
 					str(roundi(p_status_value * attacker_damage_value_multiple * 100.0)))

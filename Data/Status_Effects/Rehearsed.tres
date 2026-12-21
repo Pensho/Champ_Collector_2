@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Rehearsed"
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
 description = "The character's next non-basic skill does not go on cooldown, then the buff is consumed."

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Sanction"
 attribute_modifiers = Dictionary[int, float]({
 1: -0.5,
 2: -0.5,

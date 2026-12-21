@@ -82,7 +82,7 @@ func _on_countdown_tick() -> void:
 
 	var now: int = int(Time.get_unix_time_from_system())
 	var seconds_left: int = ShopHandler.GetSecondsUntilRestock(shop._restock_anchor_unix, now)
-	_label_restock.text = "Restocks in " + FormatRestockCountdown(seconds_left)
+	_label_restock.text = tr("Restocks in {time}").format({"time": FormatRestockCountdown(seconds_left)})
 
 	if(_favor_slot != null and is_instance_valid(_favor_slot)):
 		_RefreshFavorCooldownDisplay(shop, now)
@@ -91,12 +91,13 @@ static func FormatRestockCountdown(p_seconds_left: int) -> String:
 	if(p_seconds_left <= 3600):
 		@warning_ignore("integer_division")
 		var minutes_only: int = (p_seconds_left + 59) / 60
-		return str(minutes_only) + " minutes"
+		return TranslationServer.translate_plural("{count} minute", "{count} minutes", minutes_only).format(
+				{"count": minutes_only})
 	@warning_ignore("integer_division")
 	var hours: int = p_seconds_left / 3600
 	@warning_ignore("integer_division")
 	var remaining_minutes: int = (p_seconds_left % 3600) / 60
-	return str(hours) + "h " + str(remaining_minutes) + "m"
+	return TranslationServer.translate("{hours}h {minutes}m").format({"hours": hours, "minutes": remaining_minutes})
 
 func _on_slot_pressed(p_slot_index: int) -> void:
 	var shop: ShopHandler = main.GetInstance()._shop
@@ -108,7 +109,8 @@ func _on_slot_pressed(p_slot_index: int) -> void:
 		return
 
 	_pending_slot_index = p_slot_index
-	_confirm_option.SetText("Confirm Purchase", "Buy this for " + str(entry["price"]) + " Silver?")
+	_confirm_option.SetText(
+			"Confirm Purchase", tr("Buy this for {price} Silver?").format({"price": entry["price"]}))
 	_confirm_option.show()
 
 func _on_confirm_buy() -> void:

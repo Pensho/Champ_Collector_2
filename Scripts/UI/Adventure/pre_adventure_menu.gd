@@ -56,7 +56,7 @@ func _RefreshDifficultyOptions() -> void:
 	var adventure: AdventureData = _act.adventures[_selected_index]
 	var max_diff: int = main.GetInstance()._progress.GetCurrentEncounterDifficulty(adventure.resource_path)
 	for i in range(1, max_diff + 1):
-		_difficulty_option.add_item("Difficulty " + str(i), i)
+		_difficulty_option.add_item(tr("Difficulty {level}").format({"level": i}), i)
 	_difficulty_option.select(_difficulty_option.item_count - 1)
 	_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
 

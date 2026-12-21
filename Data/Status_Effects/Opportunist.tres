@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Opportunist"
 magnitude_kind = 6
 magnitude = 0.1
 applies_on_self_tick = false

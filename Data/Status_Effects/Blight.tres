@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Blight"
 magnitude_kind = 10
 magnitude = 0.5
 applies_on_self_tick = false

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Barrier"
 magnitude_kind = 12
 applies_on_self_tick = false
 icon = ExtResource("2_icon")

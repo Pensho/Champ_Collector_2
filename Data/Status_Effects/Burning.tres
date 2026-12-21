@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Burning"
 magnitude_kind = 1
 magnitude = 0.02
 magnitude_max = 0.1

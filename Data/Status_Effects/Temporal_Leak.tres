@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Temporal Leak"
 magnitude_kind = 11
 magnitude = 0.05
 applies_on_self_tick = false

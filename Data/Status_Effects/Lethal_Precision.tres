@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Lethal Precision"
 magnitude_kind = 4
 attribute_modifiers = Dictionary[int, float]({
 9: 1.0

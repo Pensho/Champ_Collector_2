@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Hexed"
 applies_on_self_tick = false
 icon = ExtResource("1_7lcg7")
 description = "Roll calculations twice and take the worse result."

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Regeneration"
 magnitude_kind = 1
 magnitude = 0.04
 icon = ExtResource("1_k8bai")

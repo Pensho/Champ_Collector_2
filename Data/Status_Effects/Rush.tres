@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Rush"
 attribute_modifiers = Dictionary[int, float]({
 1: 1.0,
 2: 1.0,

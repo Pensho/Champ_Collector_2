@@ -15,8 +15,9 @@ func Refresh(p_character: Character) -> void:
 		var current_rank: int = p_character.GetRenownRankFor(attribute)
 		var current_percent: int = p_character.GetRenownPercentBonus(attribute)
 		var next_percent: int = current_percent + p_character.GetRenownPercentPerRank(attribute)
-		button.text = "%s (Rank %d)   +%d%% -> +%d%%" % [
-				Types.Attribute.keys()[attribute], current_rank, current_percent, next_percent]
+		button.text = tr("{attribute} (Rank {rank})   +{current}% -> +{next}%").format({
+				"attribute": Types.AttributeName(attribute), "rank": current_rank,
+				"current": current_percent, "next": next_percent})
 
 func _on_attribute_pressed(p_attribute: Types.Attribute) -> void:
 	attribute_selected.emit(p_attribute)

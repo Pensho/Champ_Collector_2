@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Sea Legs"
 magnitude_kind = 19
 overwritable = false
 permanent = true

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Dead Weight"
 magnitude_kind = 14
 magnitude = 0.03
 applies_on_self_tick = false

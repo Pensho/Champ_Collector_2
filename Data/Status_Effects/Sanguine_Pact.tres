@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Sanguine Pact"
 magnitude_kind = 17
 magnitude = 1.2
 duration_default = 3

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Unravel"
 attribute_modifiers = Dictionary[int, float]({
 5: -1.0
 })

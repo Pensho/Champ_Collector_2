@@ -56,7 +56,7 @@ func ShowLosses(p_taken: LootTable.DropResult, p_haul_silver_left: int) -> void:
 	SetRewards(p_taken, "Losses")
 	if _count_up_tween:
 		_count_up_tween.kill()
-	_label_supplies.text = "Supplies: %d" % p_taken._supplies
+	_label_supplies.text = tr("Supplies: {amount}").format({"amount": p_taken._supplies})
 	var silver_before: int = p_haul_silver_left + p_taken._silver
 	_SetCountedLabelText(silver_before, _label_silver, "Haul Silver: ")
 	var slots: Array[Node] = _h_box_container_items.get_children().filter(

@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Battle Orders"
 magnitude_kind = 15
 magnitude = 0.05
 applies_on_self_tick = false

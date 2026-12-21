@@ -11,7 +11,7 @@ const STANCE_COLOR: Dictionary[WeftAndWarpTrait.Thread_Type, Color] = {
 
 func RefreshVisual(p_thread: WeftAndWarpTrait.Thread_Type) -> void:
 	self_modulate = STANCE_COLOR.get(p_thread, Color.WHITE)
-	_stance_label.text = WeftAndWarpTrait.Thread_Type.keys()[p_thread]
+	_stance_label.text = WeftAndWarpTrait.ThreadName(p_thread)
 
 func SetToolTip(p_title: String, p_description: String) -> void:
 	_tooltip.title_text = p_title

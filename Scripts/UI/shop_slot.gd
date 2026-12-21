@@ -56,19 +56,19 @@ func SetSoldOut(p_sold_out: bool) -> void:
 func SetFavorCooldownDisplay(p_seconds_left: int) -> void:
 	SetSoldOut(true)
 	_label_price.text = ""
-	_label_cooldown.text = _FormatCooldown(p_seconds_left) + " left"
+	_label_cooldown.text = tr("{time} left").format({"time": _FormatCooldown(p_seconds_left)})
 	_label_cooldown.visible = true
 
 func _FormatCooldown(p_seconds_left: int) -> String:
 	if(p_seconds_left >= SECONDS_PER_DAY):
 		@warning_ignore("integer_division")
 		var days: int = (p_seconds_left + SECONDS_PER_DAY - 1) / SECONDS_PER_DAY
-		return str(days) + (" day" if days == 1 else " days")
+		return tr_n("{count} day", "{count} days", days).format({"count": days})
 	@warning_ignore("integer_division")
 	var hours: int = p_seconds_left / SECONDS_PER_HOUR
 	@warning_ignore("integer_division")
 	var minutes: int = (p_seconds_left % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE
-	return str(hours) + "h " + str(minutes) + "m"
+	return tr("{hours}h {minutes}m").format({"hours": hours, "minutes": minutes})
 
 func ConnectButton(p_callback: Callable) -> void:
 	_button_buy.connect("pressed", p_callback.bind(_ID))
@@ -123,7 +123,7 @@ func _DescriptionFor(p_entry: Dictionary) -> String:
 		Types.Category.Reagent:
 			return ReagentRegistry.Get(p_entry["payload"]).description
 		Types.Category.Supplies:
-			return "Grants " + str(p_entry["amount"]) + " Supplies."
+			return tr("Grants {amount} Supplies.").format({"amount": p_entry["amount"]})
 		Types.Category.FortunesFavor:
 			return "Used to recruit new champions."
 	return ""

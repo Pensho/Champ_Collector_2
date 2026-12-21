@@ -32,3 +32,11 @@ func RecruitableChampions(p_content_pool: ContentPool = GameModeRegistry.Active(
 		if(p_content_pool.AllowsChampion(preset)):
 			champions.append(preset)
 	return champions
+
+static func TierName(p_tier: TierType) -> String:
+	match p_tier:
+		TierType.BONE:
+			return TranslationServer.translate("Bone")
+		TierType.BRASS:
+			return TranslationServer.translate("Brass")
+	return TranslationServer.translate("Parchment")

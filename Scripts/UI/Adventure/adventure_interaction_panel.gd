@@ -40,10 +40,11 @@ func _DisconnectAll(p_signal: Signal) -> void:
 
 func _ShowRestStop(p_context: ContextRestStop) -> void:
 	_label_type.text = "Rest Stop"
-	var buff_name: String = Types.Buff_Type.keys()[p_context.granted_buff]
-	_label_description.text = "Choose how long to receive %s." % buff_name
+	var buff_name: String = Types.BuffName(p_context.granted_buff)
+	_label_description.text = tr("Choose how long to receive {status}.").format({"status": buff_name})
 
-	_button_primary.text = "%s for next combat (%d Supplies)" % [buff_name, GameBalance.ADVENTURE_REST_STOP_TIER_1_COST]
+	_button_primary.text = tr("{status} for next combat ({cost} Supplies)").format(
+			{"status": buff_name, "cost": GameBalance.ADVENTURE_REST_STOP_TIER_1_COST})
 	_button_primary.disabled = false
 	_button_primary.show()
 	_button_primary.pressed.connect(
@@ -52,7 +53,8 @@ func _ShowRestStop(p_context: ContextRestStop) -> void:
 			CONNECT_ONE_SHOT)
 
 	_button_secondary.text = (
-			"%s for next 3 combats (%d Supplies)" % [buff_name, GameBalance.ADVENTURE_REST_STOP_TIER_2_COST])
+			tr("{status} for next 3 combats ({cost} Supplies)").format(
+					{"status": buff_name, "cost": GameBalance.ADVENTURE_REST_STOP_TIER_2_COST}))
 	_button_secondary.disabled = not _CanAfford(GameBalance.ADVENTURE_REST_STOP_TIER_2_COST)
 	_button_secondary.show()
 	_button_secondary.pressed.connect(
@@ -61,7 +63,8 @@ func _ShowRestStop(p_context: ContextRestStop) -> void:
 			CONNECT_ONE_SHOT)
 
 	_button_tertiary.text = (
-			"%s for rest of adventure (%d Supplies)" % [buff_name, GameBalance.ADVENTURE_REST_STOP_TIER_3_COST])
+			tr("{status} for rest of adventure ({cost} Supplies)").format(
+					{"status": buff_name, "cost": GameBalance.ADVENTURE_REST_STOP_TIER_3_COST}))
 	_button_tertiary.disabled = not _CanAfford(GameBalance.ADVENTURE_REST_STOP_TIER_3_COST)
 	_button_tertiary.show()
 	_button_tertiary.pressed.connect(
@@ -81,10 +84,12 @@ func _on_rest_stop_tier_chosen(p_context: ContextRestStop, p_cost: int, p_combat
 
 func _ShowGamble(p_context: ContextGamble) -> void:
 	_label_type.text = "Gamble"
-	var buff_name: String = Types.Buff_Type.keys()[p_context.win_buff]
-	var debuff_name: String = Types.Debuff_Type.keys()[p_context.loss_debuff]
-	_label_description.text = "50/50: win %s for %d combats, or lose with %s for %d combats." % [
-		buff_name, p_context.buff_combats, debuff_name, p_context.debuff_combats]
+	var buff_name: String = Types.BuffName(p_context.win_buff)
+	var debuff_name: String = Types.DebuffName(p_context.loss_debuff)
+	_label_description.text = tr(
+			"50/50: win {buff} for {buff_combats} combats, or lose with {debuff} for {debuff_combats} combats."
+	).format({"buff": buff_name, "buff_combats": p_context.buff_combats,
+			"debuff": debuff_name, "debuff_combats": p_context.debuff_combats})
 
 	_button_primary.text = "Take the gamble"
 	_button_primary.disabled = false
@@ -99,12 +104,15 @@ func _ShowGamble(p_context: ContextGamble) -> void:
 func _on_gamble_resolved(p_context: ContextGamble) -> void:
 	if p_context.RollWin():
 		_state.AddAdventureBuff(p_context.win_buff, p_context.buff_combats)
-		_label_description.text = "You won! Gained %s for %d combats." % [
-			Types.Buff_Type.keys()[p_context.win_buff], p_context.buff_combats]
+		_label_description.text = tr_n(
+				"You won! Gained {status} for {count} combat.", "You won! Gained {status} for {count} combats.",
+				p_context.buff_combats).format({"status": Types.BuffName(p_context.win_buff), "count": p_context.buff_combats})
 	else:
 		_state.AddAdventureDebuff(p_context.loss_debuff, p_context.debuff_combats)
-		_label_description.text = "You lost! Afflicted with %s for %d combats." % [
-			Types.Debuff_Type.keys()[p_context.loss_debuff], p_context.debuff_combats]
+		_label_description.text = tr_n(
+				"You lost! Afflicted with {status} for {count} combat.",
+				"You lost! Afflicted with {status} for {count} combats.", p_context.debuff_combats).format(
+						{"status": Types.DebuffName(p_context.loss_debuff), "count": p_context.debuff_combats})
 	# Complete before saving, so a restart cannot reopen the node and roll again.
 	_CompleteAndRaiseAttention()
 	main.GetInstance()._save_manager.RequestAutosave()
@@ -118,10 +126,10 @@ func _ShowEscalate(p_context: ContextEscalate) -> void:
 	_label_type.text = "Escalate Challenge"
 	var reward_silver: int = p_context._loot_table._drop_result._silver if p_context._loot_table != null else 0
 	var reward_supplies: int = p_context._loot_table._drop_result._supplies if p_context._loot_table != null else 0
-	var description_format: String = (
-			"Gain %d Silver, %d Supplies, and a Reagent, but the rest of this adventure becomes permanently harder"
-			+ " (+%d difficulty).")
-	_label_description.text = description_format % [reward_silver, reward_supplies, p_context.difficulty_increase]
+	_label_description.text = tr(
+			"Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes"
+			+ " permanently harder (+{difficulty} difficulty).").format(
+					{"silver": reward_silver, "supplies": reward_supplies, "difficulty": p_context.difficulty_increase})
 
 	_button_primary.text = "Accept"
 	_button_primary.disabled = false

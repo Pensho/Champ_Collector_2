@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Mirror Coat"
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
 description = "When a debuff lands on the character, a copy is applied to the attacker."

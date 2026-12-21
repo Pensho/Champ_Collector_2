@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Exposed Facet"
 magnitude_kind = 7
 magnitude = 15.0
 applies_on_self_tick = false

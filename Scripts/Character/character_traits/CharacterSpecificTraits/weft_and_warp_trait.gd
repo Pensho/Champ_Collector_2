@@ -84,13 +84,21 @@ func StartOfBattle(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 	var body_with_state: String = (_body + "\n\n" +
-			"Current Thread: " + Thread_Type.keys()[_current_thread] + "\n" +
+			"Current Thread: " + ThreadName(_current_thread) + "\n" +
 			"Current Tension: " + str(_tension))
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_state, 0)
 
 func GetCurrentThread() -> Thread_Type:
 	return _current_thread
+
+static func ThreadName(p_thread: Thread_Type) -> String:
+	match p_thread:
+		Thread_Type.Silver:
+			return TranslationServer.translate("Silver")
+		Thread_Type.Golden:
+			return TranslationServer.translate("Golden")
+	return TranslationServer.translate("Black")
 
 func AdvanceThread() -> void:
 	match _current_thread:

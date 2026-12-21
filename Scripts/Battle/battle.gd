@@ -373,7 +373,8 @@ func _SkillTooltipDescription(p_caster_ID: int, p_skill: Skill) -> String:
 	var ramp_bonus: float = _resolver.SkillRampBonus(p_caster_ID, p_skill)
 	if(ramp_bonus <= 0.0):
 		return p_skill.description
-	return "%s\nCurrent bonus: +%d%% damage." % [p_skill.description, roundi(ramp_bonus * 100.0)]
+	return tr(p_skill.description) + "\n" + tr("Current bonus: +{percent}% damage.").format(
+			{"percent": roundi(ramp_bonus * 100.0)})
 
 func SelectEnemySkillID() -> int:
 	var skills: Array[Skill] = _characters[_turn_character_ID]._skills
@@ -924,7 +925,7 @@ func ShowStatusApplied(p_result: CombatResult) -> void:
 				data.icon, p_result.duration, p_result.stacks, title, description)
 	if("" != p_result.text):
 		_battle_ui.SpawnCombatText(
-				p_result.text, CombatTextPosition(p_result.target_ID), text_color,
+				title, CombatTextPosition(p_result.target_ID), text_color,
 				BurstPacing.StepForDepth(_cascade_instance_ordinal, p_result.cascade_depth))
 
 func _MaxHealthDisplay(p_characterID: int) -> int:

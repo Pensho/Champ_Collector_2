@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Fortify"
 attribute_modifiers = Dictionary[int, float]({
 3: 1.0
 })

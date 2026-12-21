@@ -6,7 +6,7 @@ class_name ConfirmDeleteDialog extends Control
 var _confirm_func: Callable
 
 func Init(p_profile_name: String) -> void:
-	_message_label.text = "Delete \"" + p_profile_name + "\"? This cannot be undone."
+	_message_label.text = tr("Delete \"{profile}\"? This cannot be undone.").format({"profile": p_profile_name})
 
 func GetSize() -> Vector2:
 	return Vector2(_background.get_rect().size.x, _background.get_rect().size.y)

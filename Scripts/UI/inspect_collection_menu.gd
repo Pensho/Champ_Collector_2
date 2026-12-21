@@ -96,8 +96,8 @@ func Init(_p_context_container: ContextContainer) -> void:
 
 	_buy_roster_slot.SetHeldObjectTexture(ROSTER_SLOT_PLUS_TEXTURE)
 	_buy_roster_slot.ConnectButton(BuyRosterSlotButton)
-	_buy_roster_slot.SetToolTip("Expand Roster", "Increase your roster capacity by "
-			+ str(Game_Balance.COLLECTION_SIZE_INCREMENT) + " for Silver.")
+	_buy_roster_slot.SetToolTip("Expand Roster", tr("Increase your roster capacity by {count} for Silver.").format(
+			{"count": Game_Balance.COLLECTION_SIZE_INCREMENT}))
 
 	_item_slots_equipped.append_array(GetMenuItemSlotChildren(v_box_container_equipped_items))
 	for i in _item_slots_equipped.size():
@@ -174,22 +174,22 @@ func ShowSelectedCharacter(p_instance_ID: int) -> void:
 		var renown_percent: int = character.GetRenownPercentBonus(attr)
 		_attribute_renown_labels[attr].text = "+" + str(renown_percent) + "%" if renown_percent > 0 else ""
 	_selected_char_label.text = _character_collection[p_instance_ID]._name
-	_selected_char_level.text = "Level: " + str(_character_collection[p_instance_ID]._level)
+	_selected_char_level.text = tr("Level: {level}").format({"level": _character_collection[p_instance_ID]._level})
 	UpdateSelectedCharacterRenownPips(_character_collection[p_instance_ID].GetRenownRank())
 	if(not _character_collection[p_instance_ID].CanGainRenown()):
 		_ascend_button.hide()
 	else:
 		_ascend_button.show()
-	_selected_char_nature.text = "Nature: " + str(_character_collection[p_instance_ID]._attributes_weights._name)
-	_selected_char_nature_tooltip.title_text = str(
-			_character_collection[p_instance_ID]._attributes_weights._name) + " Nature"
+	var nature_name: String = tr(_character_collection[p_instance_ID]._attributes_weights._name)
+	_selected_char_nature.text = tr("Nature: {nature}").format({"nature": nature_name})
+	_selected_char_nature_tooltip.title_text = tr("{nature} Nature").format({"nature": nature_name})
 	_selected_char_nature_tooltip.description_text = str(
 			_character_collection[p_instance_ID]._attributes_weights._description)
 
 	_experience_bar.max_value = LevelSystem.GetExperienceRequirement(_character_collection[p_instance_ID]._level)
 	_experience_bar.value = _character_collection[p_instance_ID]._experience
-	_experience_bar_text.text = "experience: " + (str(_character_collection[p_instance_ID]._experience)
-			+ " / " + str(int(_experience_bar.max_value)))
+	_experience_bar_text.text = tr("experience: {current} / {required}").format(
+			{"current": _character_collection[p_instance_ID]._experience, "required": int(_experience_bar.max_value)})
 	
 	if(_character_collection[p_instance_ID]._held_items.has(Types.Slot.Weapon)):
 		var weapon_ID: int = _character_collection[p_instance_ID]._held_items[Types.Slot.Weapon]
@@ -398,7 +398,8 @@ func AvailableItemButton(p_slot_ID: int) -> void:
 func TrySell() -> void:
 	var sell_value: int = LootManager.GetSellValue(_item_collection[_displayed_item_ids[_selected_item_slot_ID]]._rarity)
 	_confirm_option.SetText(
-			"Sell", "Are you sure you want to sell this item? You will gain " + str(sell_value) + " silver.")
+			"Sell", tr("Are you sure you want to sell this item? You will gain {silver} silver.").format(
+					{"silver": sell_value}))
 	_confirm_option.SetLeftButton("Sell", SellItem, Color(0.863, 0.0, 0.0, 1.0))
 	_confirm_option.show()
 
@@ -421,9 +422,8 @@ func TryRelease() -> void:
 	var character: Character = _character_collection[_selected_character_ID]
 	var payout: Dictionary = LootManager.GetReleaseValue(character._rarity, character._level)
 	_confirm_option.SetText(
-			"Release", "Are you sure you want to release this champion? You will gain "
-			+ str(payout["silver"]) + " silver, " + str(payout["supplies"]) + " supplies, and "
-			+ str(payout["tallies"]) + " tallies.")
+			"Release", tr("Are you sure you want to release this champion? You will gain {silver} silver,"
+					+ " {supplies} supplies, and {tallies} tallies.").format(payout))
 	_confirm_option.SetLeftButton("Release", ReleaseCharacter, Color(0.863, 0.0, 0.0, 1.0))
 	_confirm_option.show()
 
@@ -490,8 +490,9 @@ func SacrificeCharacterButton(p_slot_ID: int) -> void:
 	_picker_selected_candidate_id = _picker_candidate_ids[p_slot_ID]
 	var candidate: Character = _character_collection[_picker_selected_candidate_id]
 	_confirm_option.SetText(
-			"Ascend", "Ascend using " + candidate._name + " (Level " + str(candidate._level) + ", "
-			+ str(candidate._attributes_weights._name) + " Nature)? It is spent once you choose the bonus.")
+			"Ascend", tr("Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose"
+					+ " the bonus.").format({"champion": tr(candidate._name), "level": candidate._level,
+					"nature": tr(candidate._attributes_weights._name)}))
 	_confirm_option.SetLeftButton("Continue", OpenRenownWindow)
 	_confirm_option.show()
 
@@ -551,7 +552,8 @@ func TryUpgrade() -> void:
 		return
 
 	var cost: int = LootManager.GetUpgradeCost(item._rarity, item._level)
-	_confirm_option.SetText("Upgrade", "Upgrade to level " + str(item._level + 1) + " for " + str(cost) + " silver.")
+	_confirm_option.SetText("Upgrade", tr("Upgrade to level {level} for {silver} silver.").format(
+			{"level": item._level + 1, "silver": cost}))
 	_confirm_option.SetLeftButton("Upgrade", UpgradeItem)
 	_confirm_option.show()
 
@@ -602,7 +604,8 @@ func TryReagentSell() -> void:
 	var reagent_data: ReagentData = ReagentRegistry.Get(_selected_reagent_key)
 	var sell_value: int = LootManager.GetReagentSellValue(reagent_data.rarity)
 	_reagent_confirm_option.SetText(
-			"Sell", "Are you sure you want to sell this reagent? You will gain " + str(sell_value) + " silver.")
+			"Sell", tr("Are you sure you want to sell this reagent? You will gain {silver} silver.").format(
+					{"silver": sell_value}))
 	_reagent_confirm_option.show()
 
 func SellReagent() -> void:
@@ -627,8 +630,8 @@ func TryBuyRosterSlot() -> void:
 
 	var price: int = CharacterCollection.GetRosterSlotPrice(collection._current_max_amount)
 	_confirm_option.SetText(
-			"Expand Roster", "Increase your roster capacity by "
-			+ str(Game_Balance.COLLECTION_SIZE_INCREMENT) + " for " + str(price) + " silver?")
+			"Expand Roster", tr("Increase your roster capacity by {count} for {silver} silver?").format(
+					{"count": Game_Balance.COLLECTION_SIZE_INCREMENT, "silver": price}))
 	_confirm_option.SetLeftButton("Buy", BuyRosterSlot)
 	_confirm_option.show()
 

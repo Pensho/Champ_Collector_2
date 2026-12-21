@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Keen Edge"
 magnitude_kind = 4
 attribute_modifiers = Dictionary[int, float]({
 8: 1.0

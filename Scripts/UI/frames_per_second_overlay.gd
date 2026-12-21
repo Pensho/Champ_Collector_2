@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 	if frames_per_second == _shown_frames_per_second:
 		return
 	_shown_frames_per_second = frames_per_second
-	_label.text = "FPS: %d" % frames_per_second
+	_label.text = tr("FPS: {count}").format({"count": frames_per_second})
 
 func SetOverlayEnabled(p_enabled: bool) -> void:
 	visible = p_enabled

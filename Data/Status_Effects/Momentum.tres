@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Momentum"
 magnitude_kind = 20
 magnitude = 0.15
 permanent = true

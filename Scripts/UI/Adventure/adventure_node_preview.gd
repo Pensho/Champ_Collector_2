@@ -48,10 +48,11 @@ func _SetupPreparationCards() -> void:
 	var supplies: int = main.GetInstance()._resources.GetSupplies()
 	var prepare_cost: int = CombatPreparation.Cost(CombatPreparation.Choice.PREPARE)
 	var bait_cost: int = CombatPreparation.Cost(CombatPreparation.Choice.BAIT)
-	_card_prepare.Setup("Prepare", "Team starts with +%d%% turn bar" % roundi(
-			GameBalance.ADVENTURE_PREPARE_TURN_BAR_FRACTION * 100.0), prepare_cost, supplies >= prepare_cost)
-	_card_bait.Setup("Bait", "Fight at +%d difficulty for better loot" % (
-			GameBalance.ADVENTURE_BAIT_DIFFICULTY_INCREASE), bait_cost, supplies >= bait_cost)
+	_card_prepare.Setup("Prepare", tr("Team starts with +{percent}% turn bar").format(
+			{"percent": roundi(GameBalance.ADVENTURE_PREPARE_TURN_BAR_FRACTION * 100.0)}),
+			prepare_cost, supplies >= prepare_cost)
+	_card_bait.Setup("Bait", tr("Fight at +{difficulty} difficulty for better loot").format(
+			{"difficulty": GameBalance.ADVENTURE_BAIT_DIFFICULTY_INCREASE}), bait_cost, supplies >= bait_cost)
 	var is_blocked: bool = DangerMarkers.BlocksPreparation(_markers)
 	_card_prepare.visible = (not is_blocked
 			and CombatPreparation.IsOffered(CombatPreparation.Choice.PREPARE, _node_data.node_type))
@@ -64,7 +65,7 @@ func _RefreshPreparationChosen() -> void:
 	_card_prepare.SetChosen(_preparation == CombatPreparation.Choice.PREPARE)
 	_card_bait.SetChosen(_preparation == CombatPreparation.Choice.BAIT)
 	var cost: int = CombatPreparation.Cost(_preparation)
-	_button_engage.text = "Engage (-%d Supplies)" % cost if cost > 0 else "Engage"
+	_button_engage.text = tr("Engage (-{cost} Supplies)").format({"cost": cost}) if cost > 0 else "Engage"
 
 func _on_prepare_pressed() -> void:
 	_preparation = CombatPreparation.Toggle(_preparation, CombatPreparation.Choice.PREPARE)

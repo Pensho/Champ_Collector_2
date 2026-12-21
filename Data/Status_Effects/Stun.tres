@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Stun"
 duration_default = 1
 applies_on_self_tick = false
 icon = ExtResource("1_6vjea")

@@ -67,13 +67,24 @@ static func ResourceDescription(p_type: LootManager.LootType) -> String:
 			return ""
 
 static func TypeLabel(p_type: LootManager.LootType) -> String:
-	return LootManager.LootType.keys()[p_type].replace("_", " ")
+	match p_type:
+		LootManager.LootType.Experience:
+			return TranslationServer.translate("Experience")
+		LootManager.LootType.Silver:
+			return TranslationServer.translate("Silver")
+		LootManager.LootType.Equipment:
+			return TranslationServer.translate("Equipment")
+		LootManager.LootType.Fortunes_Favor:
+			return TranslationServer.translate("Fortune's Favor")
+		LootManager.LootType.Supplies:
+			return TranslationServer.translate("Supplies")
+	return TranslationServer.translate("Reagent")
 
 static func BandLabel(p_entry: Dictionary) -> String:
 	match p_entry["type"]:
 		LootManager.LootType.Equipment, LootManager.LootType.Reagent:
 			return Types.RarityName(p_entry["rarity"] as Types.Rarity)
 		LootManager.LootType.Fortunes_Favor:
-			return FortuneFavorTier.TierType.keys()[p_entry["rarity"]]
+			return FortuneFavorTier.TierName(p_entry["rarity"] as FortuneFavorTier.TierType)
 		_:
 			return ""

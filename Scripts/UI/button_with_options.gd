@@ -18,7 +18,7 @@ const KEYWORD_COLORS = preload("uid://bgywi0cu4mkig")
 
 func SetText(p_title: String, p_body: String) -> void:
 	label_title.text = p_title
-	rich_text_label_info.text = _apply_keyword_colors(p_body)
+	rich_text_label_info.text = _apply_keyword_colors(tr(p_body))
 	_label_subtitle.visible = false
 	_rich_text_label_implicit.visible = false
 	_separator_implicit.visible = false

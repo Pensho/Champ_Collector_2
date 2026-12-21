@@ -52,8 +52,8 @@ func BuildTierSection(p_tier: FortuneFavorTier) -> VBoxContainer:
 			(1.0 - pow(1.0 - RecruitmentManager.CHAMPION_CHANCE_PER_REWARD, p_tier.reward_count)) * 100.0)
 
 	var header: Label = Label.new()
-	header.text = ("%s Fortune's Favor - %.1f%%"
-			% [FortuneFavorTier.TierType.keys()[p_tier.tier_type], champion_chance])
+	header.text = tr("{tier} Fortune's Favor - {chance}%").format(
+			{"tier": FortuneFavorTier.TierName(p_tier.tier_type), "chance": "%.1f" % champion_chance})
 	header.add_theme_font_size_override("font_size", 18)
 	section.add_child(header)
 
@@ -81,13 +81,16 @@ func RefreshPity() -> void:
 		var unowned_count: int = RecruitmentManager.UnownedPresets(tier.RecruitableChampions(), owned_names).size()
 
 		pity_rows[tier.tier_type].text = PityRowText(
-				FortuneFavorTier.TierType.keys()[tier.tier_type], counter, bonus, unowned_count)
+				FortuneFavorTier.TierName(tier.tier_type), counter, bonus, unowned_count)
 
 static func PityRowText(p_tier_name: String, p_counter: int, p_bonus: float, p_unowned_count: int) -> String:
 	if p_unowned_count == 0:
-		return "%s - %d duplicates in a row (all Champions owned)" % [p_tier_name, p_counter]
-	return "%s - %d duplicates in a row, +%.0f%% bonus, %d unowned" % [
-			p_tier_name, p_counter, p_bonus * 100.0, p_unowned_count]
+		return TranslationServer.translate("{tier} - {count} duplicates in a row (all Champions owned)").format(
+				{"tier": p_tier_name, "count": p_counter})
+	return TranslationServer.translate(
+			"{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned").format(
+					{"tier": p_tier_name, "count": p_counter, "bonus": "%.0f" % (p_bonus * 100.0),
+					"unowned": p_unowned_count})
 
 func BuildNatureList(p_preset: AttributeWeightPreset) -> void:
 	for child in _nature_attribute_list.get_children():
@@ -112,11 +115,12 @@ func BuildNatureList(p_preset: AttributeWeightPreset) -> void:
 		var weight: int = weights[attribute_index]
 		var descriptor: String = DescribeWeight(weight, min_nonzero, max_nonzero)
 		var attribute_name: String = attribute_names[attribute_index]
+		var display_name: String = Types.AttributeName(attribute_index)
 
 		var row: HBoxContainer = HBoxContainer.new()
 
 		var name_label: Label = Label.new()
-		name_label.text = attribute_name
+		name_label.text = display_name
 		name_label.custom_minimum_size.x = 140
 		if KeyWordColors.KEYWORDS.has(attribute_name):
 			name_label.add_theme_color_override("font_color", KeyWordColors.KEYWORDS[attribute_name])
@@ -183,8 +187,8 @@ func BuildGlossaryRow(p_data: StatusEffectData, p_display_name: String) -> HBoxC
 
 	var name_label: Label = Label.new()
 	name_label.text = p_display_name
-	if KeyWordColors.KEYWORDS.has(p_display_name):
-		name_label.add_theme_color_override("font_color", KeyWordColors.KEYWORDS[p_display_name])
+	if KeyWordColors.KEYWORDS.has(p_data.display_name):
+		name_label.add_theme_color_override("font_color", KeyWordColors.KEYWORDS[p_data.display_name])
 	text_column.add_child(name_label)
 
 	var description_label: Label = Label.new()
@@ -196,7 +200,7 @@ func BuildGlossaryRow(p_data: StatusEffectData, p_display_name: String) -> HBoxC
 	return row
 
 static func GlossaryDescription(p_data: StatusEffectData) -> String:
-	var description: String = p_data.description
+	var description: String = TranslationServer.translate(p_data.description)
 	if 0.0 != p_data.magnitude:
 		var no_riders: Dictionary[StringName, Variant] = {}
 		var fraction: float = Skills.DisplayedAttributeModifierFraction(p_data, 0.0, no_riders)

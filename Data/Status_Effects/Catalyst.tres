@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_script")
+display_name = "Catalyst"
 magnitude = 0.5
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
