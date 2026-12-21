@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 display_name = "Fractured Idol"
-description = "Takes 14% max Health as damage (cannot kill) and grants +13% bonus to damage dealt."
+description = "Takes 14% max [keyword]Health[/keyword] as damage (cannot kill) and grants +13% bonus to damage dealt."
 icon = ExtResource("2_icon")
 rarity = 3
 effect_kind = 8

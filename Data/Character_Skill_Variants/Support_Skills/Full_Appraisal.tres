@@ -26,7 +26,7 @@ target = 13
 [resource]
 script = ExtResource("1_skill")
 name = "Full Appraisal"
-description = "Consigns the caster's own Critical Chance and Critical Damage to an ally for 3 turns as Keen Edge and Lethal Precision, zeroing both in the caster's own hands meanwhile."
+description = "Consigns the caster's own [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage to an ally for 3 turns as Keen Edge and Lethal Precision, zeroing both in the caster's own hands meanwhile."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Full_Appraisal/full_appraisal.jpg"
 target = 9
 cooldown = 4

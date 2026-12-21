@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 display_name = "Lesser Restorative Brew"
-description = "Heals for 10% of their max Health."
+description = "Heals for 10% of their max [keyword]Health[/keyword]."
 icon = ExtResource("2_icon")
 rarity = 2
 effect_kind = 1

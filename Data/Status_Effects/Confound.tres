@@ -13,4 +13,4 @@ magnitude = 0.5
 applies_on_self_tick = false
 applies_on_target_snapshot = true
 icon = ExtResource("1_udkh5")
-description = "Reduces Knowledge by {percent}%."
+description = "Reduces [keyword]Knowledge[/keyword] by {percent}%."

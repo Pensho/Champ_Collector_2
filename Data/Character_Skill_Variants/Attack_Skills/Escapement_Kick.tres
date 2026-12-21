@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Escapement Kick"
-description = "Deals damage to a single enemy, scaled by Speed."
+description = "Deals damage to a single enemy, scaled by [keyword]Speed[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Escapement_Kick/Escapement_Kick.png"
 effects = Array[ExtResource("1_6gci8")]([SubResource("Resource_damage")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

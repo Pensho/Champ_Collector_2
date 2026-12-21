@@ -5,8 +5,8 @@ const HEALTH_DRAWBACK: float = 0.30
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.25, 0.30, 0.35, 0.45, 0.60]
-	_body = ("While the wearer holds a Barrier, damaging skills deal +{magnitude}% damage.\n"
-			+ "The wearer's max Health is reduced by 30%.")
+	_body = ("While the wearer holds a [keyword]Barrier[/keyword], damaging skills deal +{magnitude}% damage.\n"
+			+ "The wearer's max [keyword]Health[/keyword] is reduced by 30%.")
 	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 
 func GetOutgoingDamageBonus(p_owner_ID: int, _p_target_ID: int, p_resolver: BattleResolver) -> float:

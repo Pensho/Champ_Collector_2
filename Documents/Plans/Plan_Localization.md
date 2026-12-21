@@ -9,9 +9,9 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Step 1 is done; its plan awaits the completion review. Each step below gets its own detailed plan, written when the
-step before it completes, so it builds on what that step shipped. Step 1's plan is
-`Plan_Localization_Text_Preparation.md`.
+Step 1 is done; step 2 is in progress. Each step below gets its own detailed plan, written
+when the step before it completes, so it builds on what that step shipped. Step 2's plan is
+`Plan_Localization_Keyword_Markup.md`.
 
 ## Conventions (confirmed decisions)
 
@@ -32,7 +32,7 @@ step before it completes, so it builds on what that step shipped. Step 1's plan 
 
 ## Steps
 
-### 1. Text preparation
+### 1. Text preparation — done
 Every player-facing string reaches the screen through translation: enum display names,
 sentences built by scripts, data text (names, descriptions) and literal strings in
 scripts. Adds a sweep test that blocks raw enum names as display text.

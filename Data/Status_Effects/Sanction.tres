@@ -20,4 +20,4 @@ attribute_modifiers = Dictionary[int, float]({
 applies_on_target_snapshot = true
 attacker_damage_value_multiple = 2.0
 icon = ExtResource("2_icon")
-description = "Attacks against the holder deal {attacker_damage_percent}% more damage, and its primary attributes except Health are reduced by {attribute_percent}%."
+description = "Attacks against the holder deal {attacker_damage_percent}% more damage, and its primary attributes except [keyword]Health[/keyword] are reduced by {attribute_percent}%."

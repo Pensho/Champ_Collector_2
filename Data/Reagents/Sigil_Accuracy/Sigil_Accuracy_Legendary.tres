@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 display_name = "Sigil of Accuracy"
-description = "+15% increase to Accuracy."
+description = "+15% increase to [keyword]Accuracy[/keyword]."
 icon = ExtResource("2_icon")
 rarity = 5
 affected_attribute = 4

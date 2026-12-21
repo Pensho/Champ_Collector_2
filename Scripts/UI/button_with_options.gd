@@ -79,19 +79,9 @@ func SetSize(p_width: int, p_height: int) -> void:
 	base_rect.size.y = p_height
 
 func _apply_keyword_colors(original_text: String) -> String:
-	var regex = RegEx.new()
-	var processed_text = original_text
-	
-	for keyword in KEYWORD_COLORS.KEYWORDS.keys():
-		var color_code = KEYWORD_COLORS.KEYWORDS[keyword].to_html()
-		var pattern = "(?i)\\b(" + keyword + ")\\b"
-		regex.compile(pattern)
-		
-		# $1 inserts the text found in the first set of parentheses
-		var replacement = "[color=" + color_code + "]$1[/color]"
-		
-		processed_text = regex.sub(processed_text, replacement, true)
-	
+	var regex: RegEx = RegEx.new()
+	var processed_text: String = KEYWORD_COLORS.Resolve(original_text)
+
 	regex.compile("\\+(\\d+\\.?\\d*)")
 	processed_text = regex.sub(processed_text, "+[color=#44FF44]$1[/color]", true)
 

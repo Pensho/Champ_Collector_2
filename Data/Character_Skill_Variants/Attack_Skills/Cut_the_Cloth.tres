@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Cut the Cloth"
-description = "Deals damage to a single enemy, scaled by Mysticism.
+description = "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].
 Echoes once per Tension held, then spends all Tension."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Cut_the_Cloth/Cut_the_Cloth.png"
 cooldown = 4

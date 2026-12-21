@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_msr0v")
 name = "Saltwater Shot"
-description = "Deals damage to a single enemy, scaled by Attack, and gains a Sea stack."
+description = "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Sea [keyword]stack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Saltwater_Shot/saltwater_shot_3.jpg"
 effects = Array[ExtResource("1_flais")]([SubResource("Resource_axw41")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

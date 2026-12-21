@@ -20,4 +20,4 @@ attribute_modifiers = Dictionary[int, float]({
 magnitude = 0.3
 applies_on_target_snapshot = true
 icon = ExtResource("1_lks87")
-description = "Increases all primary attributes except Health by {percent}%. When the buff expires, it applies Stun to the character for 1 turn; this Stun cannot be resisted."
+description = "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%. When the buff expires, it applies Stun to the character for 1 turn; this Stun cannot be resisted."

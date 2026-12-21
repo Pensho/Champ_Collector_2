@@ -18,9 +18,10 @@ func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_regeneration_duration = REGENERATION_DURATION_PER_RARITY.get(p_rarity, 1)
 	_title = "Overgrowth"
-	_body = ("At the start of each of its turns, gains an Overgrowth stack and heals 1% of its"
-			+ " max Health per stack held. At 6 stacks, every ally gains Regeneration for "
-			+ "{duration} turn(s) and the stacks reset.")
+	_body = ("At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its"
+			+ " max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally"
+			+ " gains Regeneration for "
+			+ "{duration} turn(s) and the [keyword]stacks[/keyword] reset.")
 	_body_values = {"duration": _regeneration_duration}
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
 
@@ -31,7 +32,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 	var body_with_stacks: String = (Body() + "\n\n"
-			+ tr("Current Stacks: {count}").format({"count": _stacks}))
+			+ tr("Current [keyword]Stacks[/keyword]: {count}").format({"count": _stacks}))
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_stacks, 0)
 

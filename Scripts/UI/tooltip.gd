@@ -76,10 +76,10 @@ func _ShowToolTip() -> void:
 	label_subtitle.text = subtitle_text
 	label_subtitle.visible = not subtitle_text.is_empty()
 	var label_implicit: RichTextLabel = active_tooltip.get_node(box + "RichTextLabel_Implicit")
-	label_implicit.text = _Centered(KEYWORD_COLORS.ApplyKeywordColors(tr(implicit_text)))
+	label_implicit.text = _Centered(KEYWORD_COLORS.Resolve(tr(implicit_text)))
 	label_implicit.visible = not implicit_text.is_empty()
 	var label_description: RichTextLabel = active_tooltip.get_node(box + "Label_Description")
-	label_description.text = _Centered(KEYWORD_COLORS.ApplyKeywordColors(tr(description_text)))
+	label_description.text = _Centered(KEYWORD_COLORS.Resolve(tr(description_text)))
 	label_description.visible = not description_text.is_empty()
 	active_tooltip.get_node(box + "ColorRect_Implicit_Divider").visible = (
 			label_implicit.visible and label_description.visible)

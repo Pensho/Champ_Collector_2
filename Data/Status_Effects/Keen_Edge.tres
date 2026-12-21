@@ -13,4 +13,4 @@ attribute_modifiers = Dictionary[int, float]({
 magnitude = 1.0
 caster_scaled = true
 icon = ExtResource("1_x6hrv")
-description = "Increases Critical Chance by the applier's own Critical Chance ({value} percentage points)."
+description = "Increases [keyword]Critical[/keyword] Chance by the applier's own [keyword]Critical[/keyword] Chance ({value} percentage points)."

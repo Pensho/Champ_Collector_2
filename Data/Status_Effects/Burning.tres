@@ -13,4 +13,4 @@ overwritable = false
 stackable = true
 icon = ExtResource("1_dr0hv")
 effect_moment = 1
-description = "Deals 2-10% of max Health as damage per stack each turn."
+description = "Deals 2-10% of max [keyword]Health[/keyword] as damage per [keyword]stack[/keyword] each turn."

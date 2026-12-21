@@ -317,6 +317,12 @@ func AttributeName(p_attribute: Types.Attribute) -> String:
 			display_name = tr("Critical Chance")
 	return display_name
 
+## The KeyWordColors entry that colours an attribute's name.
+func AttributeKeyword(p_attribute: Types.Attribute) -> String:
+	if Types.Attribute.CritChance == p_attribute or Types.Attribute.CritDamage == p_attribute:
+		return "Critical"
+	return Types.Attribute.keys()[p_attribute]
+
 func SlotName(p_slot: Types.Slot) -> String:
 	var display_name: String = tr("Trinket")
 	match p_slot:

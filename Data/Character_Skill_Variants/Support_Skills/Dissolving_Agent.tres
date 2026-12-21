@@ -26,7 +26,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Dissolving Agent"
-description = "Deals damage to a single enemy, scaled by Knowledge, and applies the Unravel and Expose Weakness debuffs for 2 turns."
+description = "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies the Unravel and Expose Weakness debuffs for 2 turns."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Dissolving_Agent/Dissolving_Agent.png"
 cooldown = 3
 effects = Array[ExtResource("1_xg8gh")]([SubResource("Resource_gic27"), SubResource("Resource_expose"), SubResource("Resource_damage")])

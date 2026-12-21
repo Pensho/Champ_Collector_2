@@ -18,7 +18,7 @@ visual_scene = ExtResource("4_visual")
 [resource]
 script = ExtResource("1_rsthfrm")
 name = "Raise the Frame"
-description = "Constructs a zone that grants Barrier to allies, scaled by Knowledge and Calibration charges."
+description = "Constructs a zone that grants [keyword]Barrier[/keyword] to allies, scaled by [keyword]Knowledge[/keyword] and Calibration [keyword]charges[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Raise_the_Frame/Raise_the_Frame_1.jpg"
 target = 7
 cooldown = 2

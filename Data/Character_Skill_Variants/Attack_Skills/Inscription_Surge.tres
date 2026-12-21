@@ -16,7 +16,7 @@ bonus_per = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Inscription Surge"
-description = "Deals damage to all enemies, scaling with Mysticism, increased by 30% per zone standing on the turn bar -- regardless of who placed it."
+description = "Deals damage to all enemies, scaling with [keyword]Mysticism[/keyword], increased by 30% per zone standing on the turn bar -- regardless of who placed it."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Inscription_Surge/Inscription_Surge.png"
 target = 1
 cooldown = 3

@@ -31,7 +31,8 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 
 	_title = "Shield Wall"
-	_body = ("Allies within 15% on the turn bar pass {redirect}% of attack damage and 1 turn of enemy debuffs "
+	_body = ("Allies within 15% on the turn bar pass {redirect}% of [keyword]attack[/keyword] damage and 1 turn of enemy"
+			+ " debuffs "
 			+ "to the Warlord, keeping at least 1 turn.")
 	_body_values = {"redirect": roundi(_redirect_fraction * 100.0)}
 

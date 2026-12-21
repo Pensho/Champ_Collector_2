@@ -24,7 +24,7 @@ target = 13
 [resource]
 script = ExtResource("1_skill")
 name = "Liquid Courage"
-description = "Gain Vigor for 2 turns, heal 15% of max Health, and remove one random debuff."
+description = "Gain Vigor for 2 turns, heal 15% of max [keyword]Health[/keyword], and remove one random debuff."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Liquid_Courage/liquid_courage_1.jpg"
 target = 13
 cooldown = 3

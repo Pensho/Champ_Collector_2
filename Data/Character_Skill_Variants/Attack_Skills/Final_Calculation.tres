@@ -13,9 +13,9 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_fnlclc")
 name = "Final Calculation"
-description = "Deals damage to a single enemy, scaled by Knowledge and Calibration charges.
-At 5+ charges: also applies Expose Weakness, 2% stronger per charge above 5.
-At 9+ charges: also rebuilds your zone, or refills it to 8 charges if it still stands."
+description = "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword] and Calibration [keyword]charges[/keyword].
+At 5+ [keyword]charges[/keyword]: also applies Expose Weakness, 2% stronger per [keyword]charge[/keyword] above 5.
+At 9+ [keyword]charges[/keyword]: also rebuilds your zone, or refills it to 8 [keyword]charges[/keyword] if it still stands."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Final_Calculation/Final_Calculation_1.jpg"
 cooldown = 3
 effects = Array[ExtResource("1_ff23i")]([SubResource("Resource_k3ihl")])

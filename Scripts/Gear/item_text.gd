@@ -45,4 +45,5 @@ static func ForPreset(
 
 static func AttributeLine(p_attribute: Types.Attribute, p_value: int) -> String:
 	return TranslationServer.translate("{attribute} {value}").format(
-			{"attribute": Types.AttributeName(p_attribute), "value": "%+d" % p_value})
+			{"attribute": KeyWordColors.Mark(Types.AttributeKeyword(p_attribute), Types.AttributeName(p_attribute)),
+				"value": "%+d" % p_value})

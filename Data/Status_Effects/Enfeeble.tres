@@ -11,4 +11,4 @@ attribute_modifiers = Dictionary[int, float]({
 })
 magnitude = 0.3
 icon = ExtResource("1_0t7dl")
-description = "Reduces Attack by {percent}%."
+description = "Reduces [keyword]Attack[/keyword] by {percent}%."

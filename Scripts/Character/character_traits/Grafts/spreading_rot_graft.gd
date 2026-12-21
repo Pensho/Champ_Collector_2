@@ -21,8 +21,9 @@ var _blight_debuff: StatusEffects.Debuff
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_title = "Spreading Rot"
-	_body = ("Attacks apply Blight to their targets for {duration} turn(s). Gaining {health}% Health."
-			+ " At the start of each of its turns, the Symbiote takes rot damage equal to 3% of its max Health.")
+	_body = ("Attacks apply Blight to their targets for {duration} turn(s). Gaining {health}% [keyword]Health[/keyword]."
+			+ " At the start of each of its turns, the Symbiote takes rot damage equal to 3% of its max"
+			+ " [keyword]Health[/keyword].")
 	_body_values = {"duration": BLIGHT_DURATION_PER_RARITY.get(p_rarity, 1),
 			"health": roundi(HEALTH_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100)}
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")

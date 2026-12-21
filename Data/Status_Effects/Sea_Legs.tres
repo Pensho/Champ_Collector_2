@@ -12,4 +12,4 @@ permanent = true
 max_stacks_in_place = 5
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
-description = "+{percent_decimal}% to the holder's highest attribute other than Health. Gained by stopping on The Gilded Deck Zone, up to 5 times."
+description = "+{percent_decimal}% to the holder's highest attribute other than [keyword]Health[/keyword]. Gained by stopping on The Gilded Deck Zone, up to 5 times."

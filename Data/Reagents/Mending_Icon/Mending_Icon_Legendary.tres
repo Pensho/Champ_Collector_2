@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 display_name = "Mending Icon"
-description = "Heals for 30% of max Health."
+description = "Heals for 30% of max [keyword]Health[/keyword]."
 icon = ExtResource("2_icon")
 rarity = 5
 effect_kind = 1

@@ -13,7 +13,7 @@ target = 13
 [resource]
 script = ExtResource("1_skill")
 name = "Brace for Impact"
-description = "Gain Rush for 1 turn. Until it ends, this character takes every attack on allies at 50% damage, and attackers gain Enfeeble for 2 turns."
+description = "Gain Rush for 1 turn. Until it ends, this character takes every [keyword]attack[/keyword] on allies at 50% damage, and attackers gain Enfeeble for 2 turns."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Brace_for_Impact/brace_for_impact.jpg"
 target = 13
 cooldown = 4

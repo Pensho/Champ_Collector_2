@@ -20,7 +20,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Vault Slam"
-description = "Deals heavy damage to a single enemy, scaled by Attack, and applies Dead Weight for 2 turns."
+description = "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Dead Weight for 2 turns."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Vault_Slam/Vault_Slam.png"
 cooldown = 3
 effects = Array[ExtResource("1_pxex2")]([SubResource("Resource_amx1x"), SubResource("Resource_sytf4")])

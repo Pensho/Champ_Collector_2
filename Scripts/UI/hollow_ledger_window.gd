@@ -192,7 +192,7 @@ func BuildGlossaryRow(p_data: StatusEffectData, p_display_name: String) -> HBoxC
 	text_column.add_child(name_label)
 
 	var description_label: Label = Label.new()
-	description_label.text = GlossaryDescription(p_data)
+	description_label.text = KeyWordColors.Strip(GlossaryDescription(p_data))
 	description_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_column.add_child(description_label)
 

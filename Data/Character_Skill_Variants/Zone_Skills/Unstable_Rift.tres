@@ -36,7 +36,7 @@ visual_scene = ExtResource("5_visual")
 script = ExtResource("1_skill")
 name = "Unstable Rift"
 description = "Creates a zone.
-Every character it affects, ally or enemy, gains Warped for 2 turns and takes damage scaled by Mysticism; allies take half as much."
+Every character it affects, ally or enemy, gains Warped for 2 turns and takes damage scaled by [keyword]Mysticism[/keyword]; allies take half as much."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Unstable_Rift/Unstable_Rift.png"
 target = 6
 cooldown = 3

@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Flank Cut"
-description = "Deals damage to the right-most enemy, scaled by Attack."
+description = "Deals damage to the right-most enemy, scaled by [keyword]Attack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Flank_Cut/Flank_Cut.png"
 target = 16
 effects = Array[ExtResource("1_vfeyu")]([SubResource("Resource_fqbos")])

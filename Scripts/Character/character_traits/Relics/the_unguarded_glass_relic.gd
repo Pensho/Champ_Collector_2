@@ -6,7 +6,8 @@ var _resolver: BattleResolver = null
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.35, 0.45, 0.55, 0.70, 0.80]
-	_body = ("While the wearer holds a buff granted by an ally, critical hits deal +{magnitude}% Critical Damage.\n"
+	_body = ("While the wearer holds a buff granted by an ally, [keyword]critical[/keyword] hits deal +{magnitude}%"
+			+ " [keyword]Critical[/keyword] Damage.\n"
 			+ "The wearer can hold at most one buff at a time; a new buff replaces the one they hold.")
 	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Buff_Applied] = Callable(self, "OnBuffGained")

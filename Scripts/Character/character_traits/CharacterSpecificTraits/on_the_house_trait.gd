@@ -24,7 +24,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 
 	_title = "On the House!"
 	_body = ("Whenever the Bar Brawler gains a buff, all living player characters heal {heal}% of their own max"
-			+ " Health. This can happen at most once between his turns.")
+			+ " [keyword]Health[/keyword]. This can happen at most once between his turns.")
 	_body_values = {"heal": _heal_fraction * 100}
 
 func StartOfTurn(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:

@@ -8,4 +8,4 @@ script = ExtResource("1_script")
 display_name = "Deathward"
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
-description = "The next hit that would be fatal instead leaves the character at 1 Health, then the buff is consumed."
+description = "The next hit that would be fatal instead leaves the character at 1 [keyword]Health[/keyword], then the buff is consumed."

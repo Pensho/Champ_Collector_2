@@ -39,8 +39,8 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_expose_weakness_debuff.name = "Expose Weakness"
 
 	_title = "Calibration"
-	_body = ("Cornerstone and each use of your zone grant 1 Calibration charge, up to {max_charges}.\n"
-			+ "Each charge spent adds {potency}% to the skill spending it. "
+	_body = ("Cornerstone and each use of your zone grant 1 Calibration [keyword]charge[/keyword], up to {max_charges}.\n"
+			+ "Each [keyword]charge[/keyword] spent adds {potency}% to the skill spending it. "
 			+ "Raise the Frame spends up to {frame_cap}; Final Calculation spends all.")
 	_body_values = {"max_charges": MAX_CHARGES, "potency": roundi(100.0 * _per_charge_potency),
 			"frame_cap": RAISE_THE_FRAME_CONSUME_CAP}
@@ -51,7 +51,7 @@ func StartOfBattle(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 	var body_with_charges: String = (Body() + "\n\n"
-			+ tr("Current Charges: {count}").format({"count": _charges}))
+			+ tr("Current [keyword]Charges[/keyword]: {count}").format({"count": _charges}))
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_charges, 0)
 

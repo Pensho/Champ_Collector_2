@@ -22,8 +22,9 @@ func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_heal_fraction = HEAL_FRACTION_PER_RARITY.get(p_rarity, 0.0)
 	_title = "Carrion Bloom"
-	_body = ("Gains {health}% max Health."
-			+ "\nAt the start of its turn, heals the lowest-Health living ally for {heal}% of that ally's max Health."
+	_body = ("Gains {health}% max [keyword]Health[/keyword]."
+			+ "\nAt the start of its turn, heals the lowest-[keyword]Health[/keyword] living ally for {heal}% of that ally's"
+			+ " max [keyword]Health[/keyword]."
 			+ "\nHealing it receives itself is reduced by {reduction}%.")
 	_body_values = {"health": roundi(HEALTH_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100),
 			"heal": roundi(_heal_fraction * 100), "reduction": roundi((1.0 - SELF_HEAL_MULTIPLIER) * 100)}

@@ -20,6 +20,6 @@ target = 20
 [resource]
 script = ExtResource("1_skill")
 name = "Spotting Shot"
-description = "Deals damage to a single enemy, scaled by Attack, and applies Spotted for 2 turns to the lowest-priority enemy."
+description = "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Spotted for 2 turns to the lowest-priority enemy."
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_damage"), SubResource("Resource_spotted")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

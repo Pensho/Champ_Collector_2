@@ -10,4 +10,4 @@ magnitude_kind = 7
 magnitude = 15.0
 applies_on_self_tick = false
 icon = ExtResource("1_muk3p")
-description = "Attacks against the character gain +15 percentage points Critical Chance."
+description = "Attacks against the character gain +15 percentage points [keyword]Critical[/keyword] Chance."

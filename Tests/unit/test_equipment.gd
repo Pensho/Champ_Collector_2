@@ -151,7 +151,7 @@ func test_instantiated_item_carries_its_preset_sub_type() -> void:
 
 func test_item_text_shows_the_implicit_only_for_a_standard_item() -> void:
 	var eq: Equipment = _sub_typed_item(Types.Attribute.Attack, Types.Rarity.Epic)
-	assert_eq(eq.GetItemText().implicit, "Attack +%d" % roundi(6 * GameBalance.ITEM_IMPLICIT_RARITY_MULTIPLIER[3]))
+	assert_eq(KeyWordColors.Strip(eq.GetItemText().implicit), "Attack +%d" % roundi(6 * GameBalance.ITEM_IMPLICIT_RARITY_MULTIPLIER[3]))
 	eq._item_type = Types.Item_Type.Relic
 	assert_eq(eq.GetItemText().implicit, "", "A Relic shows no implicit line")
 	eq.free()
@@ -160,7 +160,7 @@ func test_item_text_splits_type_and_signed_attributes() -> void:
 	var attributes: Dictionary[Types.Attribute, int] = {Types.Attribute.Speed: -3, Types.Attribute.Attack: 5}
 	var standard: ItemText = ItemText.Build(Types.Slot.Weapon, Types.Item_Type.Standard, Types.Rarity.Common, attributes)
 	assert_eq(standard.subtitle, "Weapon")
-	assert_string_contains(standard.body, "Speed -3")
+	assert_string_contains(KeyWordColors.Strip(standard.body), "Speed -3")
 	assert_false(standard.body.contains("--"), "A negative attribute shows a single minus")
 	var relic: ItemText = ItemText.Build(Types.Slot.Weapon, Types.Item_Type.Relic, Types.Rarity.Common, attributes)
 	assert_eq(relic.subtitle, "Relic Weapon")

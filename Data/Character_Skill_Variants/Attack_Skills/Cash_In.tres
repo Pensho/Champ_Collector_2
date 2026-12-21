@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Cash In"
-description = "Deals heavy damage to a single enemy, scaled by Attack."
+description = "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword]."
 cooldown = 3
 effects = Array[ExtResource("1_effect")]([SubResource("Resource_damage")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

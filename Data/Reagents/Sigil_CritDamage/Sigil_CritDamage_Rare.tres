@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 display_name = "Sigil of Critical Damage"
-description = "+9% increase to Critical Damage."
+description = "+9% increase to [keyword]Critical[/keyword] Damage."
 icon = ExtResource("2_icon")
 rarity = 3
 affected_attribute = 9

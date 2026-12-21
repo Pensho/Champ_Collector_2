@@ -64,7 +64,7 @@ func test_item_text_fills_translated_templates_with_translated_names() -> void:
 	var attributes: Dictionary[Types.Attribute, int] = {Types.Attribute.Speed: 4}
 	var item_text: ItemText = ItemText.Build(Types.Slot.Weapon, Types.Item_Type.Relic, Types.Rarity.Common, attributes)
 	assert_eq(item_text.subtitle, "Armilo (Relikvo)")
-	assert_eq(item_text.body, "+4 Rapido")
+	assert_eq(item_text.body, "+4 [keyword=Speed]Rapido[/keyword]")
 
 func _gd_files(p_folder: String) -> Array[String]:
 	var found: Array[String] = []

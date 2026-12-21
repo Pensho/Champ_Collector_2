@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Signal Strike"
-description = "Deals damage to a single enemy, scaled by Attack."
+description = "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Signal_Strike/signal_strike.jpg"
 effects = Array[ExtResource("1_oprsw")]([SubResource("Resource_rfq5d")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

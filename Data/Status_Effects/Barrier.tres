@@ -9,4 +9,4 @@ display_name = "Barrier"
 magnitude_kind = 12
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
-description = "A shield that absorbs damage up to a set amount before Health is touched. Barriers do not stack; a new Barrier replaces an existing one only if it is larger."
+description = "A shield that absorbs damage up to a set amount before [keyword]Health[/keyword] is touched. Barriers do not [keyword]stack[/keyword]; a new [keyword]Barrier[/keyword] replaces an existing one only if it is larger."

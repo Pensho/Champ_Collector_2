@@ -15,5 +15,5 @@ _weights = Dictionary[int, int]({
 6: 0,
 7: 5
 })
-_description = "Body made to endure, Resistance & Health high and decent Accuracy."
+_description = "Body made to endure, [keyword]Resistance[/keyword] & [keyword]Health[/keyword] high and decent [keyword]Accuracy[/keyword]."
 metadata/_custom_type_script = "uid://bs3pmrrpk00vu"

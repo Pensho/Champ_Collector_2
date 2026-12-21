@@ -12,4 +12,4 @@ permanent = true
 max_stacks_in_place = 10
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
-description = "Increases damage dealt by 15% per stack. Stacks up to 10 times."
+description = "Increases damage dealt by 15% per [keyword]stack[/keyword]. [keyword]Stacks[/keyword] up to 10 times."

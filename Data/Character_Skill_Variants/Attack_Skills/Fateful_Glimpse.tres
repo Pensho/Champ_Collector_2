@@ -21,7 +21,7 @@ target = 14
 [resource]
 script = ExtResource("1_skill")
 name = "Fateful Glimpse"
-description = "Deals damage to a single enemy, scaled by Mysticism, and restores Health to the most injured ally."
+description = "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and restores [keyword]Health[/keyword] to the most injured ally."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Fateful_Glimpse/fateful_glimpse.jpg"
 effects = Array[ExtResource("1_76l2e")]([SubResource("Resource_0lykd"), SubResource("Resource_n81kv")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

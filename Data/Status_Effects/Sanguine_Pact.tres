@@ -12,4 +12,4 @@ duration_default = 3
 applies_on_self_tick = false
 damage_redirect_to_applier_fraction = 0.3
 icon = ExtResource("2_icon")
-description = "Damage rises 12% per 10% of missing Health, Echoes excepted. 30% of damage taken goes to whoever applied this Pact."
+description = "Damage rises 12% per 10% of missing [keyword]Health[/keyword], Echoes excepted. 30% of damage taken goes to whoever applied this Pact."

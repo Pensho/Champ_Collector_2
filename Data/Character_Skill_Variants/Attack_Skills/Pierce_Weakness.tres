@@ -15,8 +15,8 @@ defence_ignore_multiple = 2.5
 script = ExtResource("1_paq84")
 name = "Pierce Weakness"
 description = "Through precise means, finding the weak spot to circumvent defences.
-Ignores 2.5x the Thief's usual Defence bypass.
-Based on attack."
+Ignores 2.5x the Thief's usual [keyword]Defence[/keyword] bypass.
+Based on [keyword]attack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Pierce_Weakness/Pierce_Weakness_2.jpg"
 cooldown = 2
 effects = Array[ExtResource("1_iupiq")]([SubResource("Resource_l17rk")])

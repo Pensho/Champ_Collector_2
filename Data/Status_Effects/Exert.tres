@@ -22,4 +22,4 @@ applies_on_target_snapshot = true
 self_tick_max_health_cost_percent = 0.05
 icon = ExtResource("2_icon")
 effect_moment = 1
-description = "Increases all primary attributes except Health by {percent}%, but the character loses 5% of their max Health every time they take a turn."
+description = "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%, but the character loses 5% of their max [keyword]Health[/keyword] every time they take a turn."

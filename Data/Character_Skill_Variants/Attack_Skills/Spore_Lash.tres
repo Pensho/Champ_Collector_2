@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Spore Lash"
-description = "Deals damage to a single enemy, scaled by Resistance."
+description = "Deals damage to a single enemy, scaled by [keyword]Resistance[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Spore_Lash/Spore_Lash.png"
 effects = Array[ExtResource("1_d8ghm")]([SubResource("Resource_cnexl")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

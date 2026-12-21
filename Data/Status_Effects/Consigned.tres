@@ -14,4 +14,4 @@ magnitude = 1.0
 duration_default = 3
 applies_on_self_tick = false
 icon = ExtResource("1_0uy73")
-description = "Critical Chance and Critical Damage are zero."
+description = "[keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are zero."

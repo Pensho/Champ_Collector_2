@@ -58,12 +58,13 @@ func Init(p_rarity: Types.Rarity) -> void:
 
 	_steel_description = StackDescription.new()
 	_steel_description._title = "Steel Stack"
-	_steel_description._body = "When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel stack."
+	_steel_description._body = ("When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel"
+			+ " [keyword]stack[/keyword].")
 	_steel_description._body_values = {"damage": roundi(100.0 * _damage_per_steel_stack)}
 
 	_sea_description = StackDescription.new()
 	_sea_description._title = "Sea Stack"
-	_sea_description._body = ("Corsair's Reckoning spends it for Gilded Deck charges. " +
+	_sea_description._body = ("Corsair's Reckoning spends it for Gilded Deck [keyword]charges[/keyword]. " +
 			"If no Deck stands, it is raised on the section holding the most allies.")
 
 	_blank_description = StackDescription.new()

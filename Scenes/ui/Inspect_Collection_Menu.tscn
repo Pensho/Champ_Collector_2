@@ -1192,7 +1192,7 @@ theme = ExtResource("1_riq8p")
 text = "Knowledge: "
 script = ExtResource("9_lgjj3")
 title_text = "Knowledge"
-description_text = "Increases effect of Zones & reduces damage received from Critical Strikes."
+description_text = "Increases effect of Zones & reduces damage received from [keyword]Critical[/keyword] Strikes."
 
 [node name="Label_Crit_Chance" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1416594088]
 layout_mode = 2
@@ -1200,7 +1200,7 @@ theme = ExtResource("1_riq8p")
 text = "Crit Chance: "
 script = ExtResource("9_lgjj3")
 title_text = "Critical Strike Chance"
-description_text = "Increases the chance to deal a critical strike."
+description_text = "Increases the chance to deal a [keyword]critical[/keyword] strike."
 
 [node name="Label_Crit_Damage" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=739655977]
 layout_mode = 2
@@ -1208,7 +1208,7 @@ theme = ExtResource("1_riq8p")
 text = "Crit Damage: "
 script = ExtResource("9_lgjj3")
 title_text = "Critical Strike Damage"
-description_text = "Increases the damage dealt with critical strikes."
+description_text = "Increases the damage dealt with [keyword]critical[/keyword] strikes."
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1642701620]
 layout_mode = 2

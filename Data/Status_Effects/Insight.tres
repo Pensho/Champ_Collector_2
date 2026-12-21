@@ -13,4 +13,4 @@ magnitude = 0.3
 applies_on_self_tick = false
 applies_on_target_snapshot = true
 icon = ExtResource("1_ofx3k")
-description = "Increases Knowledge by {percent}%."
+description = "Increases [keyword]Knowledge[/keyword] by {percent}%."

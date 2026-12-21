@@ -17,9 +17,11 @@ var _tethered_ally_ID: int = -1
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_title = "Symbiotic Anchor"
-	_body = ("Tethers to a random living ally, sharing {share}% of this Symbiote's Resistance and Attack."
-			+ " Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% Resistance, but loses "
-			+ "{defence}% Defence and {critical}% Crit Damage.")
+	_body = ("Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and"
+			+ " [keyword]Attack[/keyword]."
+			+ " Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but"
+			+ " loses "
+			+ "{defence}% [keyword]Defence[/keyword] and {critical}% Crit Damage.")
 	_body_values = {"share": roundi(SHARE_FRACTION * 100),
 			"resistance": roundi(RESISTANCE_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100),
 			"defence": roundi(-DEFENCE_PENALTY * 100), "critical": roundi(-CRIT_DAMAGE_PENALTY * 100)}

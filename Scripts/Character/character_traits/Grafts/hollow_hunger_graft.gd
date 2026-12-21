@@ -13,7 +13,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_lifesteal_fraction = LIFESTEAL_FRACTION_PER_RARITY.get(p_rarity, 0.0)
 	_title = "Hollow Hunger"
-	_body = "Heals for {lifesteal}% of the damage it deals. Losing 15% max Health."
+	_body = "Heals for {lifesteal}% of the damage it deals. Losing 15% max [keyword]Health[/keyword]."
 	_body_values = {"lifesteal": roundi(_lifesteal_fraction * 100)}
 	_execution_steps[Types.Combat_Event.Damage_Dealt] = Callable(self, "OnDamageDealt")
 

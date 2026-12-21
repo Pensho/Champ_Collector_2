@@ -15,5 +15,5 @@ _weights = Dictionary[int, int]({
 6: 5,
 7: 5
 })
-_description = "Hit hard, hit once. Very high Attack and decent Accuracy."
+_description = "Hit hard, hit once. Very high [keyword]Attack[/keyword] and decent [keyword]Accuracy[/keyword]."
 metadata/_custom_type_script = "uid://bs3pmrrpk00vu"

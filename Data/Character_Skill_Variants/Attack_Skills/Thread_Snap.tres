@@ -20,7 +20,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Thread Snap"
-description = "Deals damage to a single enemy, scaled by Mysticism, and applies Suppress for 1 turn."
+description = "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Suppress for 1 turn."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Thread_Snap/Thread_Snap.png"
 effects = Array[ExtResource("1_nlevt")]([SubResource("Resource_dbf"), SubResource("Resource_fii10")])
 metadata/_custom_type_script = "uid://glh06y3wvchj"

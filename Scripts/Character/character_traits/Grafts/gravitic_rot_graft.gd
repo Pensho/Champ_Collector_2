@@ -20,7 +20,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/Plan_Trait/Plan_Trait_Turnbar_Texture_2.jpg"))
 	_title = "Gravitic Rot"
 	_body = ("At the start of its turn, every enemy within {proximity}% behind on the turn bar loses "
-			+ "{drain}% turn bar. Losing {speed}% Speed.")
+			+ "{drain}% turn bar. Losing {speed}% [keyword]Speed[/keyword].")
 	_body_values = {"proximity": roundi(REAR_PROXIMITY * 100), "drain": roundi(_drain * 100),
 			"speed": roundi(-SPEED_DRAWBACK * 100)}
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")

@@ -14,9 +14,10 @@ const RESISTANCE_DRAWBACK: float = -0.40
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_title = "Glass Refraction"
-	_body = ("When hit by an attack, a chaotic backlash strikes the attacker for damage"
-			+ " equal to {backlash}% of its own Mysticism. Gains {mysticism}% Mysticism, at the cost of "
-			+ "{resistance}% Resistance.")
+	_body = ("When hit by an [keyword]attack[/keyword], a chaotic backlash strikes the attacker for damage"
+			+ " equal to {backlash}% of its own [keyword]Mysticism[/keyword]. Gains {mysticism}% [keyword]Mysticism[/keyword],"
+			+ " at the cost of "
+			+ "{resistance}% [keyword]Resistance[/keyword].")
 	_body_values = {"backlash": roundi(MYSTICISM_BACKLASH * 100),
 			"mysticism": roundi(MYSTICISM_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100),
 			"resistance": roundi(-RESISTANCE_DRAWBACK * 100)}

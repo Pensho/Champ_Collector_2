@@ -13,7 +13,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_skill")
 name = "Aimed Shot"
-description = "Deals heavy damage to a single enemy, scaled by Attack."
+description = "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Aimed_Shot/Aimed_Shot.png"
 cooldown = 2
 effects = Array[ExtResource("1_0sktc")]([SubResource("Resource_gidsa")])

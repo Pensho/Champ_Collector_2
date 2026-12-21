@@ -9,7 +9,8 @@ var _resolver: BattleResolver = null
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [2.0, 2.0, 3.0, 3.0, 4.0]
-	_body = ("Each buff the wearer holds, up to {magnitude} of them, grants +12% points Critical Chance.\n"
+	_body = ("Each buff the wearer holds, up to {magnitude} of them, grants +12% points [keyword]Critical[/keyword]"
+			+ " Chance.\n"
 			+ "Buffs the wearer holds have half their effect.")
 	_body_values = {"magnitude": roundi(Magnitude())}
 	_execution_steps[Types.Combat_Event.Buff_Applied] = Callable(self, "OnBuffGained")

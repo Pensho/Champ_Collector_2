@@ -15,8 +15,8 @@ func Init(p_rarity: Types.Rarity) -> void:
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/No_Wasted_Margin_Trait/" +
 			"no_wasted_margin_trait_1.png")
 	_title = "No Wasted Margin"
-	_body = ("For every point of an ally's own Critical Chance above 100%, that ally "
-			+ "gains {rate} Critical Damage per % point instead.")
+	_body = ("For every point of an ally's own [keyword]Critical[/keyword] Chance above 100%, that ally "
+			+ "gains {rate} [keyword]Critical[/keyword] Damage per % point instead.")
 	_body_values = {"rate": int(OVERFLOW_RATE.get(p_rarity, 0.0))}
 
 func GetCritChanceOverflowRate() -> float:

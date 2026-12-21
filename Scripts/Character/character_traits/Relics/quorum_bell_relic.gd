@@ -9,7 +9,8 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_magnitude_by_rarity = [11.0, 13.0, 15.0, 17.0, 20.0]
 	_body = ("While at least one zone stands on the turn bar, attribute buffs and "
 			+ "debuffs the wearer applies are +{magnitude}% points stronger."
-			+ " Defence, Critical Chance and Critical Damage are excluded.\n"
+			+ " [keyword]Defence[/keyword], [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are"
+			+ " excluded.\n"
 			+ "Damaging skills that cannot go on cooldown deal 30% less damage, for everyone "
 			+ "on the wearer's team.")
 	_body_values = {"magnitude": roundi(Magnitude())}

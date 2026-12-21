@@ -9,4 +9,4 @@ display_name = "Premonition"
 duration_default = 1
 applies_on_self_tick = false
 icon = ExtResource("1_hu8ix")
-description = "The next attack against the character automatically misses, the buff is consumed, and the character immediately retaliates with their basic skill."
+description = "The next [keyword]attack[/keyword] against the character automatically misses, the buff is consumed, and the character immediately retaliates with their basic skill."

@@ -304,6 +304,9 @@ resources, the battle core, identity keys and save files hold English.
   `FortuneFavorTier.TierName`, `WeftAndWarpTrait.ThreadName` and `DropPreview.TypeLabel`.
 - A trait's `_body` holds its English template and `_body_values` the numbers; views read
   `Body()`.
+- Keywords are marked in source text as `[keyword]Attack[/keyword]`; a translation names the
+  keyword and wraps its own form (`[keyword=Attack]Angriffs[/keyword]`). After translation,
+  `KeyWordColors.Resolve` turns the markup into colour, and `Strip` removes it for plain labels.
 
 ## 5. Scene management: the context-container pattern
 

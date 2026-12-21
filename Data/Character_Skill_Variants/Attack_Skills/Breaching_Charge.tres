@@ -19,7 +19,7 @@ target = 13
 [resource]
 script = ExtResource("1_skill")
 name = "Breaching Charge"
-description = "Deals damage to the left-most enemy, scaled by Attack, and grants the user one Momentum stack."
+description = "Deals damage to the left-most enemy, scaled by [keyword]Attack[/keyword], and grants the user one Momentum [keyword]stack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Breaching_Charge/Breaching_Charge.png"
 target = 15
 effects = Array[ExtResource("1_jt31v")]([SubResource("Resource_58pni"), SubResource("Resource_momentum")])

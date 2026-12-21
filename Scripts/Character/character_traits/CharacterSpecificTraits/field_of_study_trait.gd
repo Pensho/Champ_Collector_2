@@ -31,7 +31,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 
 	_title = "Field of Study"
 	_body = ("Every attribute buff or debuff the team applies is {points} percentage points stronger."
-			+ " Critical Chance and Critical Damage are unaffected.")
+			+ " [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are unaffected.")
 	_body_values = {"points": _amplification * 100}
 
 func GetAppliedAttributeAmplification() -> float:

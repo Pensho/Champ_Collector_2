@@ -9,9 +9,9 @@ var _charge_span: int = 0
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.25, 0.30, 0.35, 0.45, 0.55]
-	_body = ("Rending Charge Echoes once if the distance to the target is at least {span} or "
+	_body = ("Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or "
 			+ "more sections of turn-bar, at {magnitude}% strength.\n"
-			+ "Rending Charge can never critically hit.")
+			+ "Rending [keyword]Charge[/keyword] can never critically hit.")
 	_body_values = {"span": _MINIMUM_CHARGE_SPAN, "magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")

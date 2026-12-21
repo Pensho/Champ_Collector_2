@@ -26,7 +26,7 @@ target = 12
 [resource]
 script = ExtResource("1_skill")
 name = "Transfusion"
-description = "The caster sacrifices 15% of max Health; all other allies gain a Barrier absorbing 200% of the Health sacrificed (lasting 2 turns) and Sanguine Pact for 3 turns."
+description = "The caster sacrifices 15% of max [keyword]Health[/keyword]; all other allies gain a [keyword]Barrier[/keyword] absorbing 200% of the [keyword]Health[/keyword] sacrificed (lasting 2 turns) and Sanguine Pact for 3 turns."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Transfusion/Transfusion.png"
 target = 12
 cooldown = 4

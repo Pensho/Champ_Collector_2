@@ -13,7 +13,7 @@ target = 4
 [resource]
 script = ExtResource("1_g1e7h")
 name = "Power Tide"
-description = "Grants all allies increased Attack."
+description = "Grants all allies increased [keyword]Attack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Power_Tide/Power_Surge_1.jpg"
 target = 4
 cooldown = 3

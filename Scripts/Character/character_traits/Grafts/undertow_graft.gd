@@ -23,7 +23,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_pull = PULL_PER_RARITY.get(p_rarity, 0.0)
 	_title = "Undertow"
 	_body = ("When hit by an enemy, pulls that attacker back {pull}% on the turn bar, at the cost of losing "
-			+ "{loss}% of its own. Gains {health}% Health.")
+			+ "{loss}% of its own. Gains {health}% [keyword]Health[/keyword].")
 	_body_values = {"pull": roundi(_pull * 100), "loss": roundi(SELF_TURN_BAR_LOSS * 100),
 			"health": roundi(HEALTH_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100)}
 	_execution_steps[Types.Combat_Event.Damage_Taken] = Callable(self, "OnDamageTaken")

@@ -8,4 +8,4 @@ script = ExtResource("1_script")
 display_name = "Sequence Lock"
 applies_on_self_tick = false
 icon = ExtResource("2_icon")
-description = "Speed cannot be increased or decreased."
+description = "[keyword]Speed[/keyword] cannot be increased or decreased."

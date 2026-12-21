@@ -14,4 +14,4 @@ magnitude = 0.6
 caster_scaled = true
 applies_on_self_tick = false
 icon = ExtResource("1_ernfk")
-description = "Critical hits against the character deal bonus Critical Damage equal to 60% of the applier's Knowledge ({value}%)."
+description = "[keyword]Critical[/keyword] hits against the character deal bonus [keyword]Critical[/keyword] Damage equal to 60% of the applier's [keyword]Knowledge[/keyword] ({value}%)."

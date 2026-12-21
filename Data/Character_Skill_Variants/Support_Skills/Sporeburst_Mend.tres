@@ -22,7 +22,7 @@ metadata/_custom_type_script = "uid://bay8tvxoeo0tu"
 [resource]
 script = ExtResource("1_skill")
 name = "Sporeburst Mend"
-description = "Restores Health to all allies, scaled by Mysticism."
+description = "Restores [keyword]Health[/keyword] to all allies, scaled by [keyword]Mysticism[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Opponent_Active_Skills/Sporeburst_Mend/Sporeburst_Mend.png"
 target = 12
 effects = Array[ExtResource("1_yxsct")]([SubResource("Resource_jdfw5"), SubResource("Resource_ajkda")])

@@ -12,4 +12,4 @@ attribute_modifiers = Dictionary[int, float]({
 applies_on_self_tick = false
 applies_on_target_snapshot = true
 icon = ExtResource("2_icon")
-description = "Gain bonus Defence per stack of momentum consumed."
+description = "Gain bonus [keyword]Defence[/keyword] per [keyword]stack[/keyword] of momentum consumed."

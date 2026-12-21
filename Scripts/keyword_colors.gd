@@ -1,6 +1,8 @@
 class_name KeyWordColors
 extends Node
 
+const MARKUP_PATTERN: String = "\\[keyword(?:=([^\\]]+))?\\](.*?)\\[/keyword\\]"
+
 const KEYWORDS: Dictionary[String, Color] = {
 	"Speed": Color(0.929, 0.8, 0.0, 1.0),
 	"Attack": Color(1.0, 0.0, 0.0, 1.0),
@@ -26,18 +28,28 @@ const KEYWORDS: Dictionary[String, Color] = {
 	"Barrier": Color(0.6, 0.85, 1.0, 1.0),
 }
 
-static func ApplyKeywordColors(p_text: String) -> String:
-	var regex = RegEx.new()
-	var processed_text = p_text
+## Turns [keyword]...[/keyword] markup into colour tags. The keyword is named by "=Name" in the
+## opening tag, or else by the enclosed text; an unknown keyword keeps its text uncoloured.
+static func Resolve(p_text: String) -> String:
+	var resolved: String = p_text
+	for found: RegExMatch in RegEx.create_from_string(MARKUP_PATTERN).search_all(p_text):
+		var shown: String = found.get_string(2)
+		var keyword: String = found.get_string(1) if "" != found.get_string(1) else shown
+		var color_code: String = _ColorCode(keyword)
+		resolved = resolved.replace(found.get_string(0),
+				shown if color_code.is_empty() else "[color=%s]%s[/color]" % [color_code, shown])
+	return resolved
 
-	for keyword in KEYWORDS.keys():
-		var color_code = KEYWORDS[keyword].to_html()
-		var pattern = "(?i)\\b(" + keyword + ")\\b"
-		regex.compile(pattern)
+## Removes the markup, for text shown in a plain label.
+static func Strip(p_text: String) -> String:
+	return RegEx.create_from_string(MARKUP_PATTERN).sub(p_text, "$2", true)
 
-		# $1 inserts the text found in the first set of parentheses
-		var replacement = "[color=" + color_code + "]$1[/color]"
+## Marks a word that is assembled at runtime rather than written in the source text.
+static func Mark(p_keyword: String, p_shown: String) -> String:
+	return "[keyword=%s]%s[/keyword]" % [p_keyword, p_shown]
 
-		processed_text = regex.sub(processed_text, replacement, true)
-
-	return processed_text
+static func _ColorCode(p_keyword: String) -> String:
+	for keyword: String in KEYWORDS:
+		if 0 == keyword.nocasecmp_to(p_keyword):
+			return KEYWORDS[keyword].to_html()
+	return ""
