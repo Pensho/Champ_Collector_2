@@ -287,6 +287,24 @@ viewport. On PC the window is usually near 1280×720 so the bug is hidden; on An
 
 ---
 
+### 4.2. Localization
+
+Player-facing text is English source text, translated through gettext at display. Data
+resources, the battle core, identity keys and save files hold English.
+
+- Labels, buttons and rich text labels translate any whole string assigned to them. Code calls
+  `tr()` (`TranslationServer.translate()` in static functions) only where it transforms text
+  before it reaches a node: keyword colouring in `tooltip.gd` and `ButtonWithOptions`, and
+  `StatusEffectData.FormatDescription`.
+- A sentence with variable parts is one template with `{name}` placeholders, translated and then
+  filled with `String.format`; counts use `tr_n()`. Data text placed in a template is translated
+  first.
+- Enum values reach the screen through display-name helpers: `Types.RarityName`,
+  `AttributeName`, `SlotName`, `BuffName` and `DebuffName` (from `StatusEffectData.display_name`),
+  `FortuneFavorTier.TierName`, `WeftAndWarpTrait.ThreadName` and `DropPreview.TypeLabel`.
+- A trait's `_body` holds its English template and `_body_values` the numbers; views read
+  `Body()`.
+
 ## 5. Scene management: the context-container pattern
 
 There is no scene-stack or router object; scene transitions are a single mechanism on

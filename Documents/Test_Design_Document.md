@@ -70,6 +70,7 @@ per-item test file unnecessary.
 | `test_skill_resources.gd` | the same skill resources | each loads and carries at least one effect |
 | `test_character_preset_skill_invariant.gd` | every `CharacterPreset` resource | slot-0 skill has no cooldown (the enemy-turn fallback depends on it) |
 | `test_android_export_safety.gd` | every script under `Scripts/` | no `DirAccess` or `get_window().size` usage (packed-export guards) |
+| `test_localized_display_text.gd` | every script under `Scripts/UI/` and `Scripts/Gear/` | no enum key indexed for display (`<Enum>.keys()[`); enum values reach the screen through the display-name helpers |
 
 Two rules govern sweeps:
 
