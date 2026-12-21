@@ -2,7 +2,7 @@ extends GutTest
 
 const TestFactory = preload("res://Tests/unit/helpers/test_factory.gd")
 
-# Coverage for Exhert: an AttributePercent buff (all primary attributes
+# Coverage for Exert: an AttributePercent buff (all primary attributes
 # except Health, +20%) layered with self_tick_max_health_cost_percent, the new
 # StatusEffectData field that lets a buff cost Health each self-tick independent of its
 # magnitude_kind.
@@ -16,23 +16,23 @@ func before_each() -> void:
 		_roster[id]._skills.append(TestFactory.make_strike_skill())
 	_resolver = TestFactory.make_resolver(_roster, TestFactory.make_full_sides())
 
-func _exhert_buff() -> StatusEffects.Buff:
+func _exert_buff() -> StatusEffects.Buff:
 	var buff: StatusEffects.Buff = StatusEffects.Buff.new()
-	buff.type = Types.Buff_Type.Exhert
+	buff.type = Types.Buff_Type.Exert
 	buff.duration = 4
 	return buff
 
-func test_exhert_costs_5_percent_max_health_on_the_holders_own_turn() -> void:
+func test_exert_costs_5_percent_max_health_on_the_holders_own_turn() -> void:
 	var max_health: int = _roster[0]._attributes[Types.Attribute.Health] * Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER
 	_roster[0]._current_health = max_health
-	_roster[0]._active_buffs.append(_exhert_buff())
+	_roster[0]._active_buffs.append(_exert_buff())
 
 	var results: Array[CombatResult] = _resolver.BeginTurn(0)
 
 	var expected_cost: int = int(ceil(max_health * 0.05))
 	assert_eq(_roster[0]._current_health, max_health - expected_cost,
-		"Exhert should cost 5% of max Health on the holder's own turn")
+		"Exert should cost 5% of max Health on the holder's own turn")
 	var self_damage: Array = results.filter(
 		func(r): return r.kind == CombatResult.Kind.Damage and r.target_ID == 0 and r.amount == expected_cost)
 	assert_eq(self_damage.size(), 1, "The self-cost should be reported as a Damage result")
-	assert_eq(self_damage[0].triggered_by, [StatusEffectRegistry.BuffData(Types.Buff_Type.Exhert)])
+	assert_eq(self_damage[0].triggered_by, [StatusEffectRegistry.BuffData(Types.Buff_Type.Exert)])

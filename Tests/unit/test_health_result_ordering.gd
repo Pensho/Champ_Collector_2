@@ -60,9 +60,9 @@ func test_debuff_tick_result_reports_health_already_reduced() -> void:
 	assert_eq(_health_at_emit(CombatResult.Kind.Debuff_Tick, 0), _roster[0]._current_health,
 		"The health at emit time should match the final health")
 
-func test_exhert_self_cost_damage_result_reports_health_already_reduced() -> void:
+func test_exert_self_cost_damage_result_reports_health_already_reduced() -> void:
 	var buff: StatusEffects.Buff = StatusEffects.Buff.new()
-	buff.type = Types.Buff_Type.Exhert
+	buff.type = Types.Buff_Type.Exert
 	buff.duration = 4
 	_roster[0]._active_buffs.append(buff)
 	var health_before: int = _roster[0]._current_health
@@ -70,7 +70,7 @@ func test_exhert_self_cost_damage_result_reports_health_already_reduced() -> voi
 	_resolver.BeginTurn(0)
 
 	assert_lt(_health_at_emit(CombatResult.Kind.Damage, 0), health_before,
-		"Health must already be reduced when Exhert's self-cost Damage result fires")
+		"Health must already be reduced when Exert's self-cost Damage result fires")
 	assert_eq(_health_at_emit(CombatResult.Kind.Damage, 0), _roster[0]._current_health,
 		"The health at emit time should match the final health")
 

@@ -134,7 +134,7 @@ enum Buff_Type
 	Frenzy,
 	Opportunist,
 	Regeneration,
-	Exhert,
+	Exert,
 	Premonition,
 	Deathward,
 	Aegis,

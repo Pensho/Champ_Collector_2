@@ -543,7 +543,7 @@ Buffs:
 * Daunting Strength [Channel 2]: Doubles the damage of the next attack. Consumed the moment that attack resolves, so it cannot bank a second bonus across a turn where the holder is stunned or casts a non-damaging skill.
 * Frenzy [Channel 1]: Increases Attack and Speed by 30% but reduces Defense and Accuracy by 30%.
 * Rush [Channel 1]: Increases all primary attributes except Health by 30%; when the buff expires, it applies the Stun debuff to the character for 1 turn. This Stun cannot be resisted and is applied after other expiring buffs (such as Aegis) are removed.
-* Exhert [Channel 1]: Increases all primary attributes except Health by 20%, but the character loses 5% of their max Health every time they take a turn.
+* Exert [Channel 1]: Increases all primary attributes except Health by 20%, but the character loses 5% of their max Health every time they take a turn.
 * Luck [Enabler]: Roll every chance roll in combat twice and take the better result (the damage-variance roll is not favored either way — its spread is too small to matter).
 * Phalanx Guard [Channel 1]: Gain bonus defense.
 * Attune [Channel 1]: Increases Mysticism by 30%.
@@ -751,7 +751,7 @@ the fix belongs in the data or the document.
 * Symbiotic Overdrive
     * Type: Buff
     * Cooldown: 5 turns
-    * Effect: [Channel 1] The Symbiote gains the Exhert buff for 4 turns.
+    * Effect: [Channel 1] The Symbiote gains the Exert buff for 4 turns.
 * Grafted Flesh
     * Type: Buff, Heal
     * Cooldown: 4 turns

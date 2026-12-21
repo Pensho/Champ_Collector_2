@@ -75,7 +75,7 @@ class_name BurstReachability extends RefCounted
 ##   - Caster attributes are each preset's own base values (Character._attributes right after
 ##     InstantiateNew), plus any manifest "granted_attribute_buff" reaching the caster
 ##     (_ContributeGrantedAttributeBuffs) — fixed one-shot grants (Empower, Attune, Rush,
-##     Fortify, Exhert), scored the same "was the skill cast" way as granted_status. Still
+##     Fortify, Exert), scored the same "was the skill cast" way as granted_status. Still
 ##     excluded: self-accumulated stack mechanics (Arcane Instability's stacks, Hemoclarity's
 ##     Health-gated bonus), which need a battle-state assumption this function has no basis
 ##     for — the manifest tags those Channel1 too, but with no granted_attribute_buff entry.

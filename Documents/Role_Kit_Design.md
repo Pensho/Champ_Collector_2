@@ -302,7 +302,7 @@ A Role's basic skill is always self-facing; direction describes the declared-ide
 | Bloodmage | Sustain, Damage | **Channel 1** | Exported | §9.4. Hemoclarity's missing-Health Mysticism curve is already Channel 1 by mechanism; the kit's weight lands in Sanguine Pact (on the carrier) and Hemorrhage (on the boss, readable by every attacker) rather than on the Bloodmage's own cast. |
 | Scholar | Debuffer, Buffer | **Channel 2** | Exported | §9.14, confirming this row. Opportunist stays the modifier-bucket anchor; the passive is replaced with an amplifier on every attribute modification the team applies, giving the roster its first reader of the Channel 1 attribute layer, and the basic gains a zone-gated Suppress rider (Batch 3). |
 | Diviner | Sustain, Debuffer | **Enabler** | Exported | Redeclared from Channel 1 at Batch 4 (§9.16): Enfeeble, Premonition and Hexed are all mitigation and denial, and the kit owes no damage factor. Measured on the collapse test. |
-| Symbiote | Sustain, Buffer | **Channel 1** | Self | Exhert's attribute buff is the baseline anchor, present from the ungrafted state on, and it lands on the Symbiote itself. Direction corrected from Exported at Batch 4 (§9.17); post-graft the kit may read either way depending on which graft the player binds (pool-dependent, `Symbiote_Graft_Pool.md`), and the ungrafted baseline is what fixes the declaration. |
+| Symbiote | Sustain, Buffer | **Channel 1** | Self | Exert's attribute buff is the baseline anchor, present from the ungrafted state on, and it lands on the Symbiote itself. Direction corrected from Exported at Batch 4 (§9.17); post-graft the kit may read either way depending on which graft the player binds (pool-dependent, `Symbiote_Graft_Pool.md`), and the ungrafted baseline is what fixes the declaration. |
 | Bar Brawler | Sustain, Buffer | **Channel 2** | Self | §9.18. Heap On already grows stronger with every use — the basic skill itself is the modifier-bucket anchor. On the House's heal-on-buff stays an Enabler-tagged skill within the kit, not the Role's identity. |
 | Warlord | Sustain | **Enabler** | Exported | Redeclared from Channel 1 at Batch 4 (§9.19): Fortify raises Defence, which is no damage term, and the whole kit is mitigation. The weight is the window it holds open — Shield Wall's redirection, Hold the Line's Fortify, Brace for Impact's Enfeeble. Measured on the collapse test. |
 
@@ -588,7 +588,7 @@ missing Health — every skill below reads someone else's.
 **Composition hook (route E).** Sanguine Pact and Hemorrhage both name no Role, only a missing-
 Health quantity — the caster's own (Hemoclarity), the buff holder's own (Sanguine Pact), or the
 enemy's own (Hemorrhage). Anything that wounds an ally feeds Sanguine Pact (the Bloodmage's own
-Tithe, the Sorcerer's Surge friendly fire per §9.3, Symbiote's Exhert); anything that damages the
+Tithe, the Sorcerer's Surge friendly fire per §9.3, Symbiote's Exert); anything that damages the
 boss feeds Hemorrhage automatically, since it is a standing debuff, not a triggered one.
 
 **Projected numbers.** Using §9.2's methodology (mitigation cancels between the basic-skill
@@ -1262,7 +1262,7 @@ to reach for — and 1 turn makes it upkeep the Scholar spends its basic on rath
 **Composition hooks.** Three, none naming another Role:
 
 * The passive amplifies any attribute modification the team applies — Empower, Fortify, Attune,
-  Exhert, Enfeeble, Expose Weakness, and every attribute status a later batch authors.
+  Exert, Enfeeble, Expose Weakness, and every attribute status a later batch authors.
 * Opportunist stays the exported bucket anchor, and the kit now feeds the density it reads: Suppress
   and Confound are two distinct types the Scholar produces itself.
 * Suppress is inert against a physical boss and bites once that boss's damage is re-pointed through
@@ -1303,7 +1303,7 @@ section's own projected numbers.
 
 The team's own status tooltips needed a follow-up so the amplification is legible, not just
 mechanically real: every `Data/Status_Effects/*.tres` description that hardcoded a flat percentage for
-an amplifiable status (Attune, Blind, Clarity, Confound, Empower, Enfeeble, Exhert, Fortify, Frenzy,
+an amplifiable status (Attune, Blind, Clarity, Confound, Empower, Enfeeble, Exert, Fortify, Frenzy,
 Haste, Insight, Rush, Slow, Suppress, True Aim, Unravel, Vigor) now reads a `{percent}` token instead,
 matching Expose Weakness's and Sea Legs' own existing convention. `Skills.DisplayedAttributeModifierFraction`
 (mirrors `ApplyAttributeModifiers`'s own branching, crit attributes excluded) feeds
@@ -1445,7 +1445,7 @@ off-turn resolution.
 
 **Status:** Settled as kept, unchanged. Batch 4.
 
-**Identity: Channel 1, self-facing.** Exhert is a real attribute-layer anchor — +20% on every
+**Identity: Channel 1, self-facing.** Exert is a real attribute-layer anchor — +20% on every
 primary attribute except Health — and it points inward: Symbiotic Overdrive targets the Symbiote,
 not an ally. Section 5's row is corrected on direction only. Post-graft the kit may read either way,
 which is what the graft pool is for.
@@ -1455,7 +1455,7 @@ its ally forward 12% on the turn bar and Slows the Symbiote for 1 turn. The
 Role's variety is meant to come from the graft pool, not from its three fixed slots, and §1's
 contract is met without touching them.
 
-**Composition hook: the Symbiote wounds itself, reliably and repeatedly.** Exhert's per-turn tick
+**Composition hook: the Symbiote wounds itself, reliably and repeatedly.** Exert's per-turn tick
 and Grafted Flesh's 10% self-cost are the world state §9.4's `Wounded_Allies` counter reads and
 route E is built on. The hook already exists and needed only naming.
 
@@ -1467,7 +1467,7 @@ route E is built on. The hook already exists and needed only naming.
   Role's fiction. Their durations nearly cover their cooldowns, so re-casting is upkeep rather than
   a spend-or-hold gamble; widening that gap is a tuning change, out of this plan's scope.
 
-**Projected numbers.** Exhert's +20% is an aggregate-term contribution on the Symbiote's own sheet,
+**Projected numbers.** Exert's +20% is an aggregate-term contribution on the Symbiote's own sheet,
 comparable only to §9.14's kind. No bucket key, by design.
 
 ### 9.18 Bar Brawler — Bar Fight, Heap On sanctioned
@@ -1743,7 +1743,7 @@ current encounter fields it.
 | Diviner | — | — | Foresight's Enfeeble, Ill Omen's Hexed and Slow: debuff density; Premonition's counter: per-cast accumulators (a full basic cast) | — | Premonition: an attack on a key piece; Foresight's Enfeeble: enemy damage during the window; Ill Omen's Hexed: enemy chance rolls | Ordering: Premonition before the predicted attack |
 | Appraiser | Any ally's critical hit reads the crit terms Full Appraisal, Exposed Facet and Cracked Facet assemble | — | Sizing Cut's Exposed Facet, Flaw Analysis's Confound and Cracked Facet: debuff density | No Wasted Margin: an ally's Critical Chance passing 100 converts the excess to Critical Damage | — | Ordering: Full Appraisal and Flaw Analysis before the carrier's attack, Sizing Cut's 1-turn Exposed Facet just before it. Interruptible: a debuff cleanse removes the Facets; a buff strip removes Keen Edge and Lethal Precision. External input: any kit's Critical Chance feeds the conversion |
 | Tactician | — | — | Battle Orders, Haste: per-turn and per-cast accumulators (tempo) | — | — | Ordering: Fatal Flaw before the allies' burst turn. Interruptible: a buff strip removes Daunting Strength |
-| Symbiote | — (plus one graft, below) | — | Symbiotic Overdrive's Exhert tick, Grafted Flesh's Health cost: ally missing Health; Grafted Flesh's push: per-turn and per-cast accumulators (tempo) | — | Grafted Flesh's Regeneration: sustained enemy damage | — |
+| Symbiote | — (plus one graft, below) | — | Symbiotic Overdrive's Exert tick, Grafted Flesh's Health cost: ally missing Health; Grafted Flesh's push: per-turn and per-cast accumulators (tempo) | — | Grafted Flesh's Regeneration: sustained enemy damage | — |
 | Jester | — | — | Burning Bolas's Burning and Hexed: debuff density; Hexed also lands the team's debuffs against the enemy's resist rolls | — | Center Stage's Spotlight and Luck, Double the fun!: focused fire on the burst carrier; Hexed: enemy chance rolls | Ordering: Hexed before the team's debuffs |
 | Cultist | Devour Blessing consumes and reads the buffs on one ally; Chosen Vessel's Devotion reads dead Vessels | Chosen Vessel: Devotion per dead Vessel, permanent, bounded by the party; the Vessel's missing Health | Chosen Vessel's drain, Rite of Severance's sacrifice: ally missing Health *(own)*; Rite of Severance: debuff density | Desecrated Blade: the Vessel passing half Health; Chosen Vessel: the Vessel's death grants Devotion and Attune | Rite of Severance: enemy buffs | Ordering: drain the Vessel below half before Desecrated Blade; buffs on an ally before Devour Blessing. Cash-out timing: Devour Blessing now, or let buffs pile up; kill the Vessel now, or keep it alive. Interruptible: an enemy buff strip on the ally. External input: any kit's buffs on allies; any damage to the Vessel |
 | Bar Brawler | Heap On reads its own use count | Heap On: uses this battle, uncapped (sanctioned in section 9.18) | Bar Fight: Heap On's use count *(own)*; Bar Fight's Dead Weight: debuff density | — | On the House!: sustained enemy damage; Liquid Courage's cleanse: enemy debuffs on himself; Bar Fight's Dead Weight: enemy tempo | Ordering: Daunting Strength or a debuff window before Bar Fight. External input: any extra basic cast advances the ramp; Bar Fight resolves every ally's basic |

@@ -523,7 +523,7 @@ enum MagnitudeKind {
                                                              # resources don't need a values
                                                              # migration
 @export var self_tick_max_health_cost_percent: float = 0.0    # extra self-tick Health cost,
-                                                             # independent of magnitude_kind (Exhert)
+                                                             # independent of magnitude_kind (Exert)
 @export var targeting_weight_multiplier: float = 1.0          # multiplies the holder's enemy-AI
                                                              # targeting priority, independent of
                                                              # magnitude_kind (Spotlight, 1.5x)
@@ -720,7 +720,7 @@ directly at its own application site rather than through the generic self-tick l
 effect in this group is a pure rule check with no numeric payload —
 `magnitude_kind = AttributePercent` (unused) and `applies_on_self_tick = false`, the convention
 already established by Aegis/Sequence Lock/Rehearsed; Rush is the one exception, reusing
-`AttributePercent` with the same `attribute_modifiers` set as Exhert (every attribute except
+`AttributePercent` with the same `attribute_modifiers` set as Exert (every attribute except
 Health). A new `_EmitTurnBarBump()` is now the sole site that emits `CombatResult.Kind.Turn_Bar_Bump`
 (replacing the two inline emissions in `ResolveSkill` and `_ResolveZoneEffect`'s Flicker Zone case):
 it no-ops for a target holding Anchor, and blocks negative fractions for a target holding Steadfast.
@@ -996,7 +996,7 @@ instead, so damage is never capped.
 after it and outside `ResolveSkill`), `effect_index` (the top-level `Skill.effects` index
 resolving, inherited by nested effects, -1 outside one), and `target_health_after` /
 `target_max_health_after` (`NO_HEALTH_SNAPSHOT` without a target). A status's own damage or heal
-(a tick, Mana Burn, Temporal Leak, Overflow, Exhert's cost, Regeneration) also names the status in
+(a tick, Mana Burn, Temporal Leak, Overflow, Exert's cost, Regeneration) also names the status in
 `triggered_by`, set by the site that builds the result. The battle view's timeline
 reads them (7.9).
 

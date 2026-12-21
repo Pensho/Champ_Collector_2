@@ -13,7 +13,7 @@ target = 13
 [resource]
 script = ExtResource("1_skill")
 name = "Symbiotic Overdrive"
-description = "Grants the caster the Exhert buff for 4 turns."
+description = "Grants the caster the Exert buff for 4 turns."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Symbiotic_Overdrive/Symbiotic_Overdrive.png"
 target = 13
 cooldown = 5

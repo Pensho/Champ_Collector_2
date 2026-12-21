@@ -20,7 +20,7 @@ const BUFFS: Dictionary[Types.Buff_Type, StatusEffectData] = {
 	Types.Buff_Type.Frenzy: preload("res://Data/Status_Effects/Frenzy.tres"),
 	Types.Buff_Type.Opportunist: preload("res://Data/Status_Effects/Opportunist.tres"),
 	Types.Buff_Type.Regeneration: preload("res://Data/Status_Effects/Regeneration.tres"),
-	Types.Buff_Type.Exhert: preload("res://Data/Status_Effects/Exhert.tres"),
+	Types.Buff_Type.Exert: preload("res://Data/Status_Effects/Exert.tres"),
 	Types.Buff_Type.Premonition: preload("res://Data/Status_Effects/Premonition.tres"),
 	Types.Buff_Type.Deathward: preload("res://Data/Status_Effects/Deathward.tres"),
 	Types.Buff_Type.Aegis: preload("res://Data/Status_Effects/Aegis.tres"),

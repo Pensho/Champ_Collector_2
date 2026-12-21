@@ -74,7 +74,7 @@ const STATUS_EFFECT_TABLE: Array = [
 			"color": Color(0.35, 0.80, 0.75, 1.0) },
 	{ "folder": "Status_Effects/Frenzy", "base_name": "Frenzy", "size": 64,
 			"color": Color(0.60, 0.75, 0.20, 1.0) },
-	{ "folder": "Status_Effects/Exhert", "base_name": "Exhert", "size": 64,
+	{ "folder": "Status_Effects/Exert", "base_name": "Exert", "size": 64,
 			"color": Color(0.15, 0.60, 0.55, 1.0) },
 	{ "folder": "Status_Effects/Mana_Burn", "base_name": "Mana_Burn", "size": 64,
 			"color": Color(0.55, 0.05, 0.55, 1.0) },

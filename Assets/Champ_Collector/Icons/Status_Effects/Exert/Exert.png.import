@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbfj260iso0ai"
-path="res://.godot/imported/Exhert.png-dd377ce4165bfc9f89e34e8c93f04e60.ctex"
+path="res://.godot/imported/Exert.png-7856cf6e523174c4641c11f09a856885.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Champ_Collector/Icons/Status_Effects/Exhert/Exhert.png"
-dest_files=["res://.godot/imported/Exhert.png-dd377ce4165bfc9f89e34e8c93f04e60.ctex"]
+source_file="res://Assets/Champ_Collector/Icons/Status_Effects/Exert/Exert.png"
+dest_files=["res://.godot/imported/Exert.png-7856cf6e523174c4641c11f09a856885.ctex"]
 
 [params]
 

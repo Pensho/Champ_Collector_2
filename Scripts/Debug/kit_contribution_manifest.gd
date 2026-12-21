@@ -87,14 +87,14 @@ class_name KitContributionManifest extends RefCounted
 ##                    0-based. See burst_reachability.gd's _ContributeGatedSkillBonus,
 ##                    _ContributeGatedTeamBonuses, and _MultiInstanceContrastRatio.
 ##   granted_attribute_buff - optional. A Channel1 entry's fixed one-shot buff (Empower, Attune,
-##                    Rush, Fortify, Exhert — not a self-accumulated stack), read by
+##                    Rush, Fortify, Exert — not a self-accumulated stack), read by
 ##                    burst_reachability.gd's _ContributeGrantedAttributeBuffs. Shape:
 ##                    {attributes, magnitude, kind, reach, gate}, plus reach: "team" on a passive
 ##                    entry (no skill target to derive reach from — see Tactician's Plan ahead).
 ##                    `kind` distinguishes how `magnitude` combines with the attribute's base
 ##                    value, mirroring the runtime's own StatusEffectData.magnitude_kind shapes:
 ##                      - "percentage" (default, omit the field): a multiplicative fraction of
-##                        the base value — Empower, Rush, Exhert.
+##                        the base value — Empower, Rush, Exert.
 ##                      - "percentage_point": a flat point add, independent of the base value —
 ##                        Exposed Facet uses MagnitudeKind.AttackerCritChanceBonus at runtime,
 ##                        never a fraction of CritChance's own base value.
@@ -153,7 +153,7 @@ enum Contribution_Class
 	Enabler,
 }
 
-## Rush.tres / Exhert.tres both grant every primary attribute but Health.
+## Rush.tres / Exert.tres both grant every primary attribute but Health.
 const ALL_ATTRIBUTES_EXCEPT_HEALTH: Array[Types.Attribute] = [
 	Types.Attribute.Speed, Types.Attribute.Attack, Types.Attribute.Defence,
 	Types.Attribute.Accuracy, Types.Attribute.Resistance, Types.Attribute.Mysticism,
@@ -578,7 +578,7 @@ const MANIFEST: Dictionary = {
 					"citation": "Spore_Lash.tres:6-11"},
 			{"name": "Symbiotic Overdrive", "bucket_key": "", "magnitude": 0.0, "stack_cap": 0,
 					"class": Contribution_Class.Channel1,
-					"precondition": "Grants self Exhert (4 turns): +20% all primary attributes except " +
+					"precondition": "Grants self Exert (4 turns): +20% all primary attributes except " +
 							"Health, 5% max-Health self-tick cost. A flat attribute add, no " +
 							"CombinedDamageModifier bucket.",
 					"citation": "Symbiotic_Overdrive.tres:6-11",

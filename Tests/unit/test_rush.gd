@@ -3,7 +3,7 @@ extends GutTest
 const TestFactory = preload("res://Tests/unit/helpers/test_factory.gd")
 
 # Coverage for Rush: attribute modifiers (all primary attributes except
-# Health, matching Exhert's set) plus an unresistable 1-turn Stun on expiry, ordered
+# Health, matching Exert's set) plus an unresistable 1-turn Stun on expiry, ordered
 # after other expiries (Concept_Document.md 3.2.3.2).
 
 var _roster: Dictionary[int, Character] = {}
