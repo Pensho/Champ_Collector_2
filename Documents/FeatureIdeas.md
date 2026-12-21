@@ -106,6 +106,9 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **On-character trait state markers** *(Priority: Medium | Effort: M)*
   Show trait state on the character representations instead of in passive tooltips: the Cultist's Vessel, marked by a start-of-combat passive effect; each enemy's Infraction tally; and the stack and charge counts passives write into their tooltip today (Instability, Calibration, Tension, Devotion).
 
+- **Tooltips open on clipped-out controls** *(Priority: Low | Effort: S)*
+  Bug: `tooltip.gd` opens whenever the pointer is inside its control's rect while the control is visible in the tree, even when a `clip_contents` ancestor or the screen edge hides it. It should open only over the part of the control the player can see.
+
 - **Shop items use the rarity backdrop** *(Priority: Low | Effort: S)*
   Shop slots mark rarity with an outline shader on the icon (`shop_slot.gd`); match the rarity backdrop the inspect screen's item slots use (`menu_item_slot.gd`).
 

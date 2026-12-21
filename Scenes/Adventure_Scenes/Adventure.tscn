@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_theme"]
 [ext_resource type="Script" uid="uid://vckjy7op21li" path="res://Scripts/UI/Adventure/adventure_ui.gd" id="2_advui"]
 [ext_resource type="PackedScene" uid="uid://c5vokw1b0pp1g" path="res://Scenes/Adventure_Scenes/Adventure_Graph_UI.tscn" id="3_graph"]
+[ext_resource type="Texture2D" uid="uid://cg8ge3kl12gou" path="res://Assets/Adventure/adventure_border_2.png" id="4_0g13c"]
 [ext_resource type="PackedScene" uid="uid://c8b05sjr2m25s" path="res://Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn" id="4_preview"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn" id="5_interaction"]
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="6_resourcebar"]
@@ -10,7 +11,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Haul_Window.tscn" id="8_haul"]
 [ext_resource type="PackedScene" uid="uid://b5kf5u007w8kv" path="res://Scenes/Adventure_Scenes/Attention_Waystone.tscn" id="9_waystone"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Stake_Flight_Layer.tscn" id="10_stakes"]
-[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn" id="11_statuses"]
+[ext_resource type="PackedScene" uid="uid://ur0rwmktmlxc" path="res://Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn" id="11_statuses"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 content_margin_left = 8.0
@@ -18,11 +19,6 @@ content_margin_top = 6.0
 content_margin_right = 8.0
 content_margin_bottom = 6.0
 bg_color = Color(0, 0, 0, 0.3019608)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_map_border"]
-bg_color = Color(0.36, 0.34, 0.37, 1)
-border_width_bottom = 3
-border_color = Color(0.08, 0.07, 0.1, 1)
 
 [node name="Adventure" type="Control" unique_id=93246272 node_paths=PackedStringArray("_graph_ui", "_preview", "_interaction_panel", "_status_panel", "_waystone", "_stake_layer", "_button_finish", "_button_retreat", "_retreat_confirm", "_haul_window", "_payout_window")]
 layout_mode = 3
@@ -61,7 +57,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 0
-theme_override_constants/margin_top = 5
+theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
@@ -108,15 +104,15 @@ mouse_filter = 2
 [node name="AdventureGraphUi" parent="MarginContainer/VBoxContainer/MapArea" unique_id=200000006 instance=ExtResource("3_graph")]
 layout_mode = 1
 
-[node name="MapBorder" type="Panel" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1218917415]
+[node name="MapBorder" type="TextureRect" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1218917415]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = -6.0
-offset_bottom = 6.0
+offset_top = -10.5
+offset_bottom = 14.5
 grow_horizontal = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_map_border")
+texture = ExtResource("4_0g13c")
 
 [node name="AttentionWaystone" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1385127480 instance=ExtResource("9_waystone")]
 layout_mode = 1
@@ -124,9 +120,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -260.0
-offset_top = -3.0
+offset_top = 15.0
 offset_right = 260.0
-offset_bottom = 45.0
+offset_bottom = 63.0
 grow_horizontal = 2
 
 [node name="Button_Haul" type="Button" parent="MarginContainer/VBoxContainer/MapArea" unique_id=832047285]

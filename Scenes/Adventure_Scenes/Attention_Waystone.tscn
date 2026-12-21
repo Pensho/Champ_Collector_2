@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://yg58me5acn3k" path="res://Scripts/UI/Adventure/attention_waystone.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://bsjio1032fpom" path="res://Assets/Adventure/attention_waystone_2.png" id="3_wq1wk"]
+[ext_resource type="Material" path="res://Assets/Champ_Collector/Material/attention_groove_lava.tres" id="4_lava"]
 
 [sub_resource type="Gradient" id="Gradient_pulse"]
 colors = PackedColorArray(1, 0.15, 0.05, 0.9, 1, 0.1, 0.05, 0)
@@ -11,18 +13,6 @@ gradient = SubResource("Gradient_pulse")
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stone"]
-bg_color = Color(0.36, 0.34, 0.37, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.08, 0.07, 0.1, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_groove"]
 bg_color = Color(0.13, 0.11, 0.15, 1)
@@ -74,22 +64,13 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_pulse")
 expand_mode = 1
 
-[node name="Stone" type="Panel" parent="." unique_id=1049194140]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_stone")
-
 [node name="Groove_Left" type="ProgressBar" parent="." unique_id=1527992585]
+material = ExtResource("4_lava")
 layout_mode = 0
-offset_left = 12.0
-offset_top = 21.0
-offset_right = 236.0
-offset_bottom = 27.0
+offset_left = 9.0
+offset_top = 14.0
+offset_right = 233.0
+offset_bottom = 34.0
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_groove")
 theme_override_styles/fill = SubResource("StyleBoxFlat_glow")
@@ -99,11 +80,12 @@ fill_mode = 1
 show_percentage = false
 
 [node name="Groove_Right" type="ProgressBar" parent="." unique_id=541037521]
+material = ExtResource("4_lava")
 layout_mode = 0
-offset_left = 284.0
-offset_top = 21.0
-offset_right = 508.0
-offset_bottom = 27.0
+offset_left = 287.0
+offset_top = 14.0
+offset_right = 511.0
+offset_bottom = 34.0
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_groove")
 theme_override_styles/fill = SubResource("StyleBoxFlat_glow")
@@ -129,11 +111,9 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_edge")
 expand_mode = 1
 
-[node name="Marks" type="ColorRect" parent="." unique_id=483808686]
+[node name="Waystone_Front_TextureRect" type="TextureRect" parent="." unique_id=79611500]
 layout_mode = 0
-offset_left = 248.0
-offset_top = 12.0
-offset_right = 272.0
-offset_bottom = 36.0
-mouse_filter = 2
-color = Color(0.72, 0.68, 0.6, 1)
+offset_top = -16.0
+offset_right = 520.0
+offset_bottom = 48.0
+texture = ExtResource("3_wq1wk")
