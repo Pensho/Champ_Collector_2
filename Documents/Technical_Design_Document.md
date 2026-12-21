@@ -307,6 +307,11 @@ resources, the battle core, identity keys and save files hold English.
 - Keywords are marked in source text as `[keyword]Attack[/keyword]`; a translation names the
   keyword and wraps its own form (`[keyword=Attack]Angriffs[/keyword]`). After translation,
   `KeyWordColors.Resolve` turns the markup into colour, and `Strip` removes it for plain labels.
+- The template `Data/Localization/messages.pot` comes from the editor's template generation.
+  `Tools/refresh_translation_sources.gd` lists its sources, leaving out debug, test, tool and
+  addon folders. The `translation_extraction` plugin adds the player-facing resource fields
+  (`TranslatableText.RESOURCE_FIELDS`) and, through the marker
+  `Data/Localization/trait_text_source.tres`, the trait `_body` templates.
 
 ## 5. Scene management: the context-container pattern
 

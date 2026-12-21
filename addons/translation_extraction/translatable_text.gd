@@ -1,0 +1,52 @@
+@tool
+class_name TranslatableText extends RefCounted
+
+## The player-facing text that template generation cannot find on its own: resource fields,
+## and trait templates assigned to _body rather than passed to tr().
+
+## Every other string field in a resource is a path, an identity key or a mode name.
+const RESOURCE_FIELDS: Array[String] = [
+	"name", "_name", "display_name", "description", "_description", "summary",
+	"_thematic_hint", "_phase_two_text", "_info_box_text", "_hint_text",
+]
+## Parsing this marker resource yields the trait templates.
+const TRAIT_TEXT_SOURCE: String = "res://Data/Localization/trait_text_source.tres"
+const TRAIT_FOLDER: String = "res://Scripts/Character/character_traits/"
+
+const _FIELD_PATTERN: String = "(?m)^(\\w+) = \"((?:[^\"\\\\]|\\\\.)*)\""
+const _LITERAL: String = "\"((?:[^\"\\\\\\n]|\\\\.)*)\""
+
+static func FromResourceText(p_text: String) -> PackedStringArray:
+	var found: PackedStringArray = []
+	for field: RegExMatch in RegEx.create_from_string(_FIELD_PATTERN).search_all(p_text):
+		if field.get_string(1) in RESOURCE_FIELDS and not field.get_string(2).is_empty():
+			found.append(field.get_string(2).c_unescape())
+	return found
+
+## Joins the string literals of each `_body = ...` statement, as GDScript would.
+static func FromScriptSource(p_source: String) -> PackedStringArray:
+	var statement: RegEx = RegEx.create_from_string(
+			"\\b_body\\s*=\\s*\\(?\\s*(" + _LITERAL + "(?:[\\s\\\\+]*" + _LITERAL + ")*)")
+	var literal: RegEx = RegEx.create_from_string(_LITERAL)
+	var found: PackedStringArray = []
+	for body: RegExMatch in statement.search_all(p_source):
+		var text: String = ""
+		for part: RegExMatch in literal.search_all(body.get_string(1)):
+			text += part.get_string(1).c_unescape()
+		found.append(text)
+	return found
+
+static func FromTraitScripts() -> PackedStringArray:
+	var found: PackedStringArray = []
+	for path: String in _ScriptsUnder(TRAIT_FOLDER):
+		found.append_array(FromScriptSource(FileAccess.get_file_as_string(path)))
+	return found
+
+static func _ScriptsUnder(p_folder: String) -> PackedStringArray:
+	var paths: PackedStringArray = []
+	for file_name: String in DirAccess.get_files_at(p_folder):
+		if file_name.ends_with(".gd"):
+			paths.append(p_folder.path_join(file_name))
+	for folder_name: String in DirAccess.get_directories_at(p_folder):
+		paths.append_array(_ScriptsUnder(p_folder.path_join(folder_name)))
+	return paths
