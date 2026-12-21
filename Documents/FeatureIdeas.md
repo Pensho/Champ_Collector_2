@@ -106,6 +106,9 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **On-character trait state markers** *(Priority: Medium | Effort: M)*
   Show trait state on the character representations instead of in passive tooltips: the Cultist's Vessel, marked by a start-of-combat passive effect; each enemy's Infraction tally; and the stack and charge counts passives write into their tooltip today (Instability, Calibration, Tension, Devotion).
 
+- **Backing out of the tutorial lands in the hub** *(Priority: Medium | Effort: S)*
+  Bug: choosing "Back" during the tutorial sends the player to the hub instead of the main menu.
+
 - **Tooltips open on clipped-out controls** *(Priority: Low | Effort: S)*
   Bug: `tooltip.gd` opens whenever the pointer is inside its control's rect while the control is visible in the tree, even when a `clip_contents` ancestor or the screen edge hides it. It should open only over the part of the control the player can see.
 
