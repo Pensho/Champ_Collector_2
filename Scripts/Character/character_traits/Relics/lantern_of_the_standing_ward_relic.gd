@@ -8,9 +8,10 @@ var _echoed_zone_IDs: Dictionary[int, bool] = {}
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.40, 0.45, 0.50, 0.60, 0.75]
-	_body = ("Each zone the wearer places Echoes once for the first charge spent, at " +
-			str(roundi(Magnitude() * 100)) + "% strength.\n" +
-			"Every reagent consumed by anyone on the wearer's team has 50% effect.")
+	_body = ("Each zone the wearer places Echoes once for the first charge spent, at "
+			+ "{magnitude}% strength.\n"
+			+ "Every reagent consumed by anyone on the wearer's team has 50% effect.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Zone_Constructed] = Callable(self, "OnZoneConstructed")
 	_execution_steps[Types.Combat_Event.Zone_Used] = Callable(self, "OnZoneUsed")

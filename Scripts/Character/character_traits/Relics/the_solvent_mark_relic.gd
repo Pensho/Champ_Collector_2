@@ -11,10 +11,10 @@ const INCOMING_DEBUFF_MULTIPLIER: float = 2.0
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.45, 0.50, 0.55, 0.60, 0.70]
-	_body = ("Unravel, Expose Weakness, Blight and Blind applied by the wearer are +" +
-			str(roundi(Magnitude() * 100)) + "% stronger, and none of the four can be " +
-			"applied to the wearer.\n" +
-			"Debuffs affecting the wearer have double effect.")
+	_body = ("Unravel, Expose Weakness, Blight and Blind applied by the wearer are +{magnitude}% stronger,"
+			+ " and none of the four can be applied to the wearer.\n"
+			+ "Debuffs affecting the wearer have double effect.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Debuff_Received] = Callable(self, "OnDebuffReceived")
 
 func GetAppliedStatusValue(

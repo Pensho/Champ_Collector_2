@@ -7,13 +7,12 @@ var _zone_standing: bool = false
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [11.0, 13.0, 15.0, 17.0, 20.0]
-	_body = ("While at least one zone stands on the turn bar, attribute buffs and " +
-			"debuffs the wearer applies are +" + str(roundi(Magnitude())) +
-			"% points stronger." +
-			" Defence, Critical Chance and Critical " +
-			"Damage are excluded.\n" +
-			"Damaging skills that cannot go on cooldown deal 30% less damage, for everyone " +
-			"on the wearer's team.")
+	_body = ("While at least one zone stands on the turn bar, attribute buffs and "
+			+ "debuffs the wearer applies are +{magnitude}% points stronger."
+			+ " Defence, Critical Chance and Critical Damage are excluded.\n"
+			+ "Damaging skills that cannot go on cooldown deal 30% less damage, for everyone "
+			+ "on the wearer's team.")
+	_body_values = {"magnitude": roundi(Magnitude())}
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
 
 func ResetForBattle() -> void:

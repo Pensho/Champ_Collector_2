@@ -23,9 +23,9 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
 
 	_title = "On the House!"
-	_body = "Whenever the Bar Brawler gains a buff, all living player characters" \
-			+ " heal " + str(_heal_fraction * 100) + "% of their own max" \
-			+ " Health. This can happen at most once between his turns."
+	_body = ("Whenever the Bar Brawler gains a buff, all living player characters heal {heal}% of their own max"
+			+ " Health. This can happen at most once between his turns.")
+	_body_values = {"heal": _heal_fraction * 100}
 
 func StartOfTurn(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:
 	_round_poured_this_cycle = false

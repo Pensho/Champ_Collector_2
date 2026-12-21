@@ -15,8 +15,8 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_trait_texture = load(
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/Between_The_Plates_Trait/between_the_plates_trait.png")
 	_title = "Between the Plates"
-	_body = ("Every attack ignores " + str(roundi(_ignore_rate * 100))
-			+ "% of the target's Defence.")
+	_body = "Every attack ignores {ignore}% of the target's Defence."
+	_body_values = {"ignore": roundi(_ignore_rate * 100)}
 
 func GetBaseDefenceIgnoreRate(_p_owner_ID: int) -> float:
 	return _ignore_rate

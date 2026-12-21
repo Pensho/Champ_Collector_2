@@ -29,7 +29,7 @@ static func Build(
 			lines.append(AttributeLine(attribute, p_attributes[attribute]))
 	item_text.body = "\n".join(lines)
 	if(null != p_relic_effect):
-		item_text.body += "\n\n" + p_relic_effect._body
+		item_text.body += "\n\n" + p_relic_effect.Body()
 	return item_text
 
 ## For an item not yet created from its preset, such as a drop or shop stock.

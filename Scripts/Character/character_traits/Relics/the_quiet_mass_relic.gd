@@ -11,9 +11,10 @@ func TargetingWeightMultiplier() -> float:
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.25, 0.30, 0.35, 0.40, 0.50]
-	_body = ("Gain +" + str(roundi(Magnitude() * 100)) + "% max Health.\n" +
-			"Enemies target the wearer " + str(roundi((1.0 - TargetingWeightMultiplier()) * 100)) +
-			"% less likely.")
+	_body = ("Gain +{magnitude}% max Health.\n"
+			+ "Enemies target the wearer {targeting}% less likely.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100),
+			"targeting": roundi((1.0 - TargetingWeightMultiplier()) * 100)}
 
 func GetAttributeDelta(p_attribute: Types.Attribute, p_base_value: int) -> int:
 	if(Types.Attribute.Health != p_attribute):

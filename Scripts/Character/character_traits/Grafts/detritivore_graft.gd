@@ -18,10 +18,11 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_scrap_per_stack = SCRAP_PER_RARITY.get(p_rarity, 0.0)
 	_title = "Detritivore"
 	_body = ("Whenever a reagent is consumed, a buff expires, or a zone dissipates anywhere in"
-			+ " battle, heals " + str(roundi(SCAVENGE_HEAL_FRACTION * 100)) + "% of max Health and"
-			+ " gains a permanent Scrap stack worth +" + str(roundi(_scrap_per_stack * 100))
-			+ "% Resistance, uncapped. Starts each battle at "
-			+ str(roundi(STARTING_RESISTANCE_PENALTY * 100)) + "% Resistance.")
+			+ " battle, heals {heal}% of max Health and"
+			+ " gains a permanent Scrap stack worth +{scrap}% Resistance, uncapped. Starts each battle at "
+			+ "{penalty}% Resistance.")
+	_body_values = {"heal": roundi(SCAVENGE_HEAL_FRACTION * 100), "scrap": roundi(_scrap_per_stack * 100),
+			"penalty": roundi(STARTING_RESISTANCE_PENALTY * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Resource_Depleted] = Callable(self, "OnScavenge")
 
@@ -38,8 +39,8 @@ func OnScavenge(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 	var current_resistance_percent: int = roundi(
 			_attribute_percent_delta.get(Types.Attribute.Resistance, 0.0) * 100)
-	var body_with_modifier: String = (_body + "\nCurrent Resistance modifier: "
-			+ str(current_resistance_percent) + "%")
+	var body_with_modifier: String = (Body() + "\n"
+			+ tr("Current Resistance modifier: {percent}%").format({"percent": current_resistance_percent}))
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_modifier, 0)
 

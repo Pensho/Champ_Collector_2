@@ -31,11 +31,11 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_trait_texture = load(
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/Fresh_Batch_Trait/fresh_batch_trait.png")
 	_title = "Fresh Batch"
-	_body = ("At the start of combat, brews one concoction drawn at random from the" \
-			+ " Fresh Batch-exclusive brew pool.\n" \
-			+ "Whenever any ally consumes a reagent, the whole" \
-			+ " team gains a +%d%% damage buff for %d turns." \
-					% [roundi(_team_damage_bonus * 100), TEAM_DAMAGE_BUFF_DURATION])
+	_body = ("At the start of combat, brews one concoction drawn at random from the"
+			+ " Fresh Batch-exclusive brew pool.\n"
+			+ "Whenever any ally consumes a reagent, the whole"
+			+ " team gains a +{damage}% damage buff for {turns} turns.")
+	_body_values = {"damage": roundi(_team_damage_bonus * 100), "turns": TEAM_DAMAGE_BUFF_DURATION}
 
 	_execution_steps[Types.Combat_Event.Ally_Reagent_Consumed] = Callable(self, "OnAllyReagentConsumed")
 

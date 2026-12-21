@@ -30,8 +30,9 @@ func Init(p_rarity: Types.Rarity) -> void:
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/Field_Of_Study_Trait/field_of_study_trait.png")
 
 	_title = "Field of Study"
-	_body = ("Every attribute buff or debuff the team applies is " + str(_amplification * 100) \
-			+ " percentage points stronger. Critical Chance and Critical Damage are unaffected.")
+	_body = ("Every attribute buff or debuff the team applies is {points} percentage points stronger."
+			+ " Critical Chance and Critical Damage are unaffected.")
+	_body_values = {"points": _amplification * 100}
 
 func GetAppliedAttributeAmplification() -> float:
 	return _amplification

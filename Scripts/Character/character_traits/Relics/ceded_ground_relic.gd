@@ -5,11 +5,10 @@ const MYSTICISM_DRAWBACK: float = 0.50
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.08, 0.10, 0.12, 0.14, 0.17]
-	_body = ("When an ally lands a critical hit while holding a buff the wearer applied, " +
-			"that ally heals for " + str(roundi(Magnitude() * 100)) + "% of the damage " +
-			"dealt.\n" +
-			"The healing is paid out of the wearer's own Health, and the wearer's " +
-			"Mysticism is reduced by 50%.")
+	_body = ("When an ally lands a critical hit while holding a buff the wearer applied, "
+			+ "that ally heals for {magnitude}% of the damage dealt.\n"
+			+ "The healing is paid out of the wearer's own Health, and the wearer's Mysticism is reduced by 50%.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Other_Ally_Critical_Hit] = Callable(self, "OnOtherAllyCriticalHit")
 
 func OnOtherAllyCriticalHit(

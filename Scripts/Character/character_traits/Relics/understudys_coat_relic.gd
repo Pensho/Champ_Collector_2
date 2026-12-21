@@ -5,10 +5,10 @@ const DAMAGE_DRAWBACK: float = 0.35
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.85, 0.80, 0.75, 0.70, 0.60]
-	_body = ("Enemy single-target skills aimed at any other ally with the lowest " +
-			"current Health redirect " + str(roundi(Magnitude() * 100)) +
-			"% of the damage to the wearer.\n" +
-			"The wearer's damaging skills deal 35% less damage.")
+	_body = ("Enemy single-target skills aimed at any other ally with the lowest "
+			+ "current Health redirect {magnitude}% of the damage to the wearer.\n"
+			+ "The wearer's damaging skills deal 35% less damage.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Other_Ally_Damage_Taken] = Callable(self, "OnOtherAllyDamageTaken")
 
 func OnOtherAllyDamageTaken(

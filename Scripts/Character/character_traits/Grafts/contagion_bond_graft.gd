@@ -27,11 +27,11 @@ func Init(p_rarity: Types.Rarity) -> void:
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/Plan_Trait/Plan_Trait_Turnbar_Texture_2.jpg"),
 			TurnBarReach.DEFAULT_OPACITY, true)
 	_title = "Contagion Bond"
-	_body = ("When it gains a buff, the nearest ally within " + str(roundi(_width * 100))
-			+ "% of the turn bar gains a copy for 1 turn. When a debuff lands on it, the"
+	_body = ("When it gains a buff, the nearest ally within {width}% of the turn bar gains a copy for 1 turn."
+			+ " When a debuff lands on it, the"
 			+ " nearest enemy within that width catches a copy, contested against the"
-			+ " enemy's Resistance. Debuffs on it last " + str(DEBUFF_DURATION_BONUS)
-			+ " turns longer.")
+			+ " enemy's Resistance. Debuffs on it last {bonus} turns longer.")
+	_body_values = {"width": roundi(_width * 100), "bonus": DEBUFF_DURATION_BONUS}
 	_execution_steps[Types.Combat_Event.Buff_Applied] = Callable(self, "OnBuffGained")
 	_execution_steps[Types.Combat_Event.Debuff_Received] = Callable(self, "OnDebuffReceived")
 

@@ -375,7 +375,7 @@ func GetItemText(p_item: Equipment, p_compare_item: Equipment = null) -> ItemTex
 			lines.append(ItemText.AttributeLine(type, differing_value))
 	item_text.body = "\n".join(lines)
 	if(null != p_item._relic_effect):
-		item_text.body += "\n\n" + p_item._relic_effect._body
+		item_text.body += "\n\n" + p_item._relic_effect.Body()
 	return item_text
 
 func AvailableItemButton(p_slot_ID: int) -> void:

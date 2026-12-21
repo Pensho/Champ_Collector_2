@@ -16,10 +16,12 @@ var _bloom_zone_ID: int = -1
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_title = "Living Bloom"
-	_body = ("Gains " + str(roundi(KNOWLEDGE_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100)) + "% Knowledge."
-			+ "\nAt the start of combat, plants a Spore Bloom with " + str(MAX_CHARGES)
+	_body = ("Gains {knowledge}% Knowledge."
+			+ "\nAt the start of combat, plants a Spore Bloom with {charges}"
 			+ " charges that regenerates allies standing in it and blights enemies."
-			+ "\nThe Bloom regains " + str(CHARGE_PER_TURN) + " charge at the start of each of its turns.")
+			+ "\nThe Bloom regains {regain} charge at the start of each of its turns.")
+	_body_values = {"knowledge": roundi(KNOWLEDGE_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100),
+			"charges": MAX_CHARGES, "regain": CHARGE_PER_TURN}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
 

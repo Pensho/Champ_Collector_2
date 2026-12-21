@@ -42,22 +42,22 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_execution_steps[Types.Combat_Event.Ally_Death] = Callable(self, "OnAllyDeath")
 
 	_title = "Chosen Vessel"
-	_body = ("Marks another random ally as your Vessel. Skills that drain it deal %d%% more damage, " %
-				roundi(_power_bonus * 100.0) +
-			"and the drain can kill.\n" +
-			"When the Vessel dies, gain Attune for %d turns and +%d%% damage for the rest of the fight, " %
-				[ATTUNE_DURATION, roundi(_devotion_bonus * 100.0)] +
-			"then mark a new Vessel.")
+	_body = ("Marks another random ally as your Vessel. Skills that drain it deal {power}% more damage, "
+			+ "and the drain can kill.\n"
+			+ "When the Vessel dies, gain Attune for {attune} turns and +{devotion}% damage for the rest of the fight, "
+			+ "then mark a new Vessel.")
+	_body_values = {"power": roundi(_power_bonus * 100.0), "attune": ATTUNE_DURATION,
+			"devotion": roundi(_devotion_bonus * 100.0)}
 
 func StartOfBattle(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 	_devotion_count = 0
 	_MarkNewVessel(p_owner_ID, p_resolver)
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
-	var body_with_state: String = _body
+	var body_with_state: String = Body()
 	if(_devotion_count > 0):
-		body_with_state += "\n\nDevotion: %d (+%d%% damage)" % [
-				_devotion_count, roundi(_devotion_bonus * _devotion_count * 100.0)]
+		body_with_state += "\n\n" + tr("Devotion: {count} (+{percent}% damage)").format(
+				{"count": _devotion_count, "percent": roundi(_devotion_bonus * _devotion_count * 100.0)})
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_state, 0)
 

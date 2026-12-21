@@ -5,10 +5,9 @@ const HEALTH_COST_FRACTION: float = 0.10
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.18, 0.20, 0.23, 0.27, 0.32]
-	_body = ("The wearer's damaging skills treat the target's Defence as " +
-			str(roundi(Magnitude() * 100)) + "% lower.\n" +
-			"The wearer loses 10% of their max Health whenever " +
-			"they gain a buff.")
+	_body = ("The wearer's damaging skills treat the target's Defence as {magnitude}% lower.\n"
+			+ "The wearer loses 10% of their max Health whenever they gain a buff.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Buff_Applied] = Callable(self, "OnBuffGained")
 
 func GetOutgoingDefenceIgnoreFactor(

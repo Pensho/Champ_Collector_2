@@ -6,9 +6,9 @@ const ECHOES_PER_BONUS: int = 3
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.60, 0.80, 1.00, 1.30, 1.70]
-	_body = ("Every third Echo a single action produces deals +" +
-			str(roundi(Magnitude() * 100)) + "% damage.\n" +
-			"Damage that is not an Echo is reduced by 30%.")
+	_body = ("Every third Echo a single action produces deals +{magnitude}% damage.\n"
+			+ "Damage that is not an Echo is reduced by 30%.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 
 func GetOutgoingDamageBonus(_p_owner_ID: int, _p_target_ID: int, p_resolver: BattleResolver) -> float:
 	if(not p_resolver.IsResolvingEcho()):

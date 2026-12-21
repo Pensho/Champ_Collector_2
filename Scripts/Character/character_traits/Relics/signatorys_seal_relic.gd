@@ -5,9 +5,9 @@ var _landed_count_by_target: Dictionary[int, int] = {}
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [2.0, 2.0, 3.0, 3.0, 4.0]
-	_body = ("The first " + str(roundi(Magnitude())) +
-			" debuffs applied to each enemy in a battle cannot be resisted.\n" +
-			"The wearer can never resist debuffs.")
+	_body = ("The first {magnitude} debuffs applied to each enemy in a battle cannot be resisted.\n"
+			+ "The wearer can never resist debuffs.")
+	_body_values = {"magnitude": roundi(Magnitude())}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Debuff_Applied] = Callable(self, "OnDebuffApplied")
 

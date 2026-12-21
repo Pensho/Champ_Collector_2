@@ -40,11 +40,12 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_trait_texture = load(
 		"res://Assets/Champ_Collector/Icons/Abilities/Passives/Weft_And_Warp_Trait/weft_and_warp_trait.png")
 	_title = "Weft and Warp"
-	_body = ("Holds one thread; switch freely during your turn.\n" +
-			"Golden: gain 1 Tension, up to %d, the first time another ally acts between your turns.\n" % TENSION_MAX +
-			"Silver: your debuffs can't be resisted and last 1 turn longer.\n" +
-			"Black: Cut the Cloth Echoes once more.\n" +
-			"Your Echoes deal %d%% more damage." % roundi(100.0 * _self_bonus))
+	_body = ("Holds one thread; switch freely during your turn.\n"
+			+ "Golden: gain 1 Tension, up to {max}, the first time another ally acts between your turns.\n"
+			+ "Silver: your debuffs can't be resisted and last 1 turn longer.\n"
+			+ "Black: Cut the Cloth Echoes once more.\n"
+			+ "Your Echoes deal {bonus}% more damage.")
+	_body_values = {"max": TENSION_MAX, "bonus": roundi(100.0 * _self_bonus)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
@@ -83,9 +84,9 @@ func StartOfBattle(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 				return CascadeStrength.new(&"Weft and Warp", 1.0 + _self_bonus))
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
-	var body_with_state: String = (_body + "\n\n" +
-			"Current Thread: " + ThreadName(_current_thread) + "\n" +
-			"Current Tension: " + str(_tension))
+	var body_with_state: String = (Body() + "\n\n"
+			+ tr("Current Thread: {thread}").format({"thread": ThreadName(_current_thread)}) + "\n"
+			+ tr("Current Tension: {tension}").format({"tension": _tension}))
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_state, 0)
 

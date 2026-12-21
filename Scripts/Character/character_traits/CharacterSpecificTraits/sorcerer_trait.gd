@@ -43,14 +43,15 @@ func Init(p_rarity: Types.Rarity) -> void:
 		"res://Assets/Champ_Collector/Icons/Abilities/Passives/Arcane_Instability/arcane_instability_trait.png"
 	)
 	_title = "Arcane Instability"
-	_body = ("After each skill, gain 1 Instability, up to %d. " % MAX_INSTABILITY_STACKS +
-			"Consuming a reagent grants %d and makes the reagent %d%% stronger.\n" %
-				[REAGENT_INSTABILITY, roundi(_reagent_amplification * 100.0)] +
-			"Gaining Instability at %d releases a Surge that damages everyone, " % MAX_INSTABILITY_STACKS +
-			"then resets Instability to 0.\n" +
-			"%s Echoes once per Instability held. " % ECHOING_SKILL_NAME +
-			"The first Echo hits at %d%%, each later one %d%% harder." %
-				[roundi(REPEAT_FRACTION * 100.0), roundi((_echo_compounding - 1.0) * 100.0)])
+	_body = ("After each skill, gain 1 Instability, up to {max}. "
+			+ "Consuming a reagent grants {reagent} and makes the reagent {amplification}% stronger.\n"
+			+ "Gaining Instability at {max} releases a Surge that damages everyone, "
+			+ "then resets Instability to 0.\n"
+			+ "Cataclysm Echoes once per Instability held. "
+			+ "The first Echo hits at {first}%, each later one {compounding}% harder.")
+	_body_values = {"max": MAX_INSTABILITY_STACKS, "reagent": REAGENT_INSTABILITY,
+			"amplification": roundi(_reagent_amplification * 100.0), "first": roundi(REPEAT_FRACTION * 100.0),
+			"compounding": roundi((_echo_compounding - 1.0) * 100.0)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 	_execution_steps[Types.Combat_Event.End_Turn] = Callable(self, "EndOfTurn")
@@ -74,7 +75,8 @@ func StartOfBattle(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 			Types.Cascade_Trigger.Skill_Resolved)
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
-	var body_with_state: String = _body + "\n" + "Current Instability: " + str(_instability_stacks)
+	var body_with_state: String = Body() + "\n" + tr("Current Instability: {count}").format(
+			{"count": _instability_stacks})
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_state, 0)
 

@@ -18,15 +18,16 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_bonus_per_section = CHARGE_BONUS_PER_SECTION.get(p_rarity, 0.0)
 	_trait_texture = load("res://Assets/Champ_Collector/Icons/Abilities/Passives/Lancer_Trait/couched_lance.png")
 	_title = "Couched Lance"
-	_body = ("Rending Charge deals " + str(roundi(_bonus_per_section * 100)) + "% more damage per " +
-			"turn-bar section between the Lancer and its target, then throws the Lancer back " +
-			str(roundi(RECOIL_PER_SECTION * 100)) + "% of the turn bar per section charged.")
+	_body = ("Rending Charge deals {bonus}% more damage per "
+			+ "turn-bar section between the Lancer and its target, then throws the Lancer back "
+			+ "{recoil}% of the turn bar per section charged.")
+	_body_values = {"bonus": roundi(_bonus_per_section * 100), "recoil": roundi(RECOIL_PER_SECTION * 100)}
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 	_execution_steps[Types.Combat_Event.Skill_Effects_Resolved] = Callable(self, "OnSkillEffectsResolved")
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 	p_character_repr.SetTraitElement(_trait_texture, 0)
-	p_character_repr.SetTraitElementToolTip(_title, _body, 0)
+	p_character_repr.SetTraitElementToolTip(_title, Body(), 0)
 
 func OnSkillCast(
 		p_owner_ID: int,

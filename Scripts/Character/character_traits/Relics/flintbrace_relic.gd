@@ -10,9 +10,10 @@ var _pending_bonus: bool = false
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.30, 0.35, 0.40, 0.50, 0.65]
-	_body = ("After the wearer takes a single hit exceeding 15% of their max Health, " +
-			"their next damaging skill deals +" + str(roundi(Magnitude() * 100)) + "% damage.\n" +
-			"Enemies target the wearer 50% more likely.")
+	_body = ("After the wearer takes a single hit exceeding 15% of their max Health, "
+			+ "their next damaging skill deals +{magnitude}% damage.\n"
+			+ "Enemies target the wearer 50% more likely.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 

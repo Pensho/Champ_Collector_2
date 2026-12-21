@@ -22,11 +22,11 @@ func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_heal_fraction = HEAL_FRACTION_PER_RARITY.get(p_rarity, 0.0)
 	_title = "Carrion Bloom"
-	_body = ("Gains " + str(roundi(HEALTH_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100)) + "% max Health."
-			+ "\nAt the start of its turn, heals the lowest-Health living ally for "
-			+ str(roundi(_heal_fraction * 100)) + "% of that ally's max Health."
-			+ "\nHealing it receives itself is reduced by "
-			+ str(roundi((1.0 - SELF_HEAL_MULTIPLIER) * 100)) + "%.")
+	_body = ("Gains {health}% max Health."
+			+ "\nAt the start of its turn, heals the lowest-Health living ally for {heal}% of that ally's max Health."
+			+ "\nHealing it receives itself is reduced by {reduction}%.")
+	_body_values = {"health": roundi(HEALTH_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100),
+			"heal": roundi(_heal_fraction * 100), "reduction": roundi((1.0 - SELF_HEAL_MULTIPLIER) * 100)}
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
 
 func StartOfTurn(p_owner_ID: int, p_resolver: BattleResolver) -> void:

@@ -5,9 +5,9 @@ var _triggered: bool = false
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.25, 0.30, 0.35, 0.45, 0.60]
-	_body = ("When an ally dies, the wearer deals +" + str(roundi(Magnitude() * 100)) +
-			"% damage for the rest of the battle.\n" +
-			"The wearer can never gain a buff, from any source.")
+	_body = ("When an ally dies, the wearer deals +{magnitude}% damage for the rest of the battle.\n"
+			+ "The wearer can never gain a buff, from any source.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Ally_Death] = Callable(self, "OnAllyDeath")
 

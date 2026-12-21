@@ -18,8 +18,9 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_defence_bonus_per_stack = DEFENCE_BONUS_PER_STACK.get(p_rarity, 0.0)
 	_title = "Reactive Plating"
 	_body = ("Gains a Hardened stack each time taking attack damage, raising Defence by "
-			+ str(roundi(_defence_bonus_per_stack * 100)) + "% per stack, up to 9 stacks lasting the rest"
-			+ " of the battle. Losing " + str(roundi(-SPEED_DRAWBACK * 100)) + "% Speed.")
+			+ "{defence}% per stack, up to 9 stacks lasting the rest"
+			+ " of the battle. Losing {speed}% Speed.")
+	_body_values = {"defence": roundi(_defence_bonus_per_stack * 100), "speed": roundi(-SPEED_DRAWBACK * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 	_execution_steps[Types.Combat_Event.Damage_Taken] = Callable(self, "OnDamageTaken")
 
@@ -28,7 +29,8 @@ func StartOfBattle(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:
 	_attribute_percent_delta[Types.Attribute.Defence] = 0.0
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
-	var body_with_stacks: String = _body + "\nCurrent Hardened Stacks: " + str(_stacks)
+	var body_with_stacks: String = (Body() + "\n"
+			+ tr("Current Hardened Stacks: {count}").format({"count": _stacks}))
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_stacks, 0)
 

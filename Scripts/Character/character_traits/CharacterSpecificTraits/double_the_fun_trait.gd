@@ -50,9 +50,9 @@ func GetConditionCount(
 	return 1.0 if _avoided_since_last_turn else 0.0
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
-	var body_with_stacks: String = _body + "\nAvoidance chance:\n" \
-	+ str(100.0 * (BASE_AVOID_CHANCE + (_avoidance_stacks * _avoidance_increment))) + "% / " \
-	+ str(100.0 * (BASE_AVOID_CHANCE + (MAX_AVOIDANCE_STACKS * _avoidance_increment))) + "%"
+	var body_with_stacks: String = Body() + "\n" + tr("Avoidance chance:\n{current}% / {maximum}%").format({
+			"current": 100.0 * (BASE_AVOID_CHANCE + (_avoidance_stacks * _avoidance_increment)),
+			"maximum": 100.0 * (BASE_AVOID_CHANCE + (MAX_AVOIDANCE_STACKS * _avoidance_increment))})
 	p_character_repr.SetTraitElement(_trait_texture, 0)
 	p_character_repr.SetTraitElementToolTip(_title, body_with_stacks, 0)
 	p_character_repr.GetVisualEffects().SetSpriteEchoes(_avoidance_stacks)

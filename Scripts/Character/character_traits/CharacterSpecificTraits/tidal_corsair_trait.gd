@@ -32,6 +32,10 @@ const SEA_LEGS_RATE_PER_STACK: Dictionary[Types.Rarity, float] = {
 class StackDescription:
 	var _title: String = "Title"
 	var _body: String = "Body"
+	var _body_values: Dictionary = {}
+
+	func Body() -> String:
+		return tr(_body).format(_body_values)
 
 var _sea_stack_texture: Texture2D
 var _steel_stack_texture: Texture2D
@@ -54,8 +58,8 @@ func Init(p_rarity: Types.Rarity) -> void:
 
 	_steel_description = StackDescription.new()
 	_steel_description._title = "Steel Stack"
-	_steel_description._body = ("When Corsair's Reckoning spends only Steel, +%d%% damage per Steel stack." %
-			roundi(100.0 * _damage_per_steel_stack))
+	_steel_description._body = "When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel stack."
+	_steel_description._body_values = {"damage": roundi(100.0 * _damage_per_steel_stack)}
 
 	_sea_description = StackDescription.new()
 	_sea_description._title = "Sea Stack"
@@ -74,13 +78,13 @@ func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 		match _held_stacks[i]:
 			Stack_Type.Steel:
 				p_character_repr.SetTraitElement(_steel_stack_texture, i)
-				p_character_repr.SetTraitElementToolTip(_steel_description._title, _steel_description._body, i)
+				p_character_repr.SetTraitElementToolTip(_steel_description._title, _steel_description.Body(), i)
 			Stack_Type.Sea:
 				p_character_repr.SetTraitElement(_sea_stack_texture, i)
-				p_character_repr.SetTraitElementToolTip(_sea_description._title, _sea_description._body, i)
+				p_character_repr.SetTraitElementToolTip(_sea_description._title, _sea_description.Body(), i)
 			Stack_Type.Empty:
 				p_character_repr.SetBlankTraitElement(i)
-				p_character_repr.SetTraitElementToolTip(_blank_description._title, _blank_description._body, i)
+				p_character_repr.SetTraitElementToolTip(_blank_description._title, _blank_description.Body(), i)
 
 func OnSkillCast(
 		p_owner_ID: int,

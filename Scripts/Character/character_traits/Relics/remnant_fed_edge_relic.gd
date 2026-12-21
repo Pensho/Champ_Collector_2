@@ -7,9 +7,9 @@ var _pending_bonus: bool = false
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.25, 0.30, 0.35, 0.45, 0.60]
-	_body = ("The first damaging skill cast after consuming a reagent deals +" +
-			str(roundi(Magnitude() * 100)) + "% damage.\n" +
-			"Reagents the wearer consumes have 40% less effect.")
+	_body = ("The first damaging skill cast after consuming a reagent deals +{magnitude}% damage.\n"
+			+ "Reagents the wearer consumes have 40% less effect.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Reagent_Consumed] = Callable(self, "OnReagentConsumed")
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 

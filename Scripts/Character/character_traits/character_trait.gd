@@ -7,6 +7,8 @@ var _trait_texture: Texture2D
 var _turn_bar_reach: TurnBarReach = null
 var _title: String = "Title"
 var _body: String = "Body"
+## Fills the {placeholders} in _body when Body() is read.
+var _body_values: Dictionary = {}
 var _owner_rarity: Types.Rarity = Types.Rarity.Common
 ## Every effect scene the trait emits through BattleResolver.EmitTraitEffect, reserved at battle setup.
 var _effect_archetypes: Array[PackedScene] = []
@@ -18,12 +20,16 @@ func Init(p_rarity: Types.Rarity) -> void:
 func StartOfBattle(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:
 	pass
 
+## The body as the player reads it: the English template translated, then filled.
+func Body() -> String:
+	return tr(_body).format(_body_values)
+
 func ResetForBattle() -> void:
 	pass
 
 func RefreshVisuals(p_character_repr: CharacterRepresentation) -> void:
 	p_character_repr.SetTraitElement(_trait_texture, 0)
-	p_character_repr.SetTraitElementToolTip(_title, _body, 0)
+	p_character_repr.SetTraitElementToolTip(_title, Body(), 0)
 
 func StartOfTurn(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:
 	pass

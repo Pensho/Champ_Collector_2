@@ -6,9 +6,10 @@ const _CASCADE_MECHANIC_KEY: StringName = &"TheSealedDocketRelic"
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.35, 0.42, 0.50, 0.62, 0.80]
-	_body = ("While the target carries four or more distinct debuff types, damaging " +
-			"skills deal +" + str(roundi(Magnitude() * 100)) + "% damage.\n" +
-			"Echoes produced by anyone on the wearer's team resolve at half strength.")
+	_body = ("While the target carries four or more distinct debuff types, damaging "
+			+ "skills deal +{magnitude}% damage.\n"
+			+ "Echoes produced by anyone on the wearer's team resolve at half strength.")
+	_body_values = {"magnitude": roundi(Magnitude() * 100)}
 	_execution_steps[Types.Combat_Event.Start_Combat] = Callable(self, "StartOfBattle")
 
 func GetOutgoingDamageBonus(_p_owner_ID: int, p_target_ID: int, p_resolver: BattleResolver) -> float:

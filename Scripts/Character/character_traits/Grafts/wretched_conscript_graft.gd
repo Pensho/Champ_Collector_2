@@ -10,8 +10,8 @@ const DEFENCE_BONUS_PER_RARITY: Dictionary[Types.Rarity, float] = {
 func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_title = "Wretched Conscript"
-	_body = ("A soldier fused on and worn like a second hide. Gaining "
-			+ str(roundi(DEFENCE_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100)) + "% Defence.")
+	_body = "A soldier fused on and worn like a second hide. Gaining {defence}% Defence."
+	_body_values = {"defence": roundi(DEFENCE_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100)}
 
 func _BonusForRarity(p_rarity: Types.Rarity) -> Dictionary[Types.Attribute, float]:
 	return {Types.Attribute.Defence: DEFENCE_BONUS_PER_RARITY.get(p_rarity, 0.0)}

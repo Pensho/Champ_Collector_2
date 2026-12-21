@@ -19,10 +19,10 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_turn_bar_reach = TurnBarReach.new(REAR_PROXIMITY, load(
 			"res://Assets/Champ_Collector/Icons/Abilities/Passives/Plan_Trait/Plan_Trait_Turnbar_Texture_2.jpg"))
 	_title = "Gravitic Rot"
-	_body = ("At the start of its turn, every enemy within "
-			+ str(roundi(REAR_PROXIMITY * 100)) + "% behind on the turn bar loses "
-			+ str(roundi(_drain * 100)) + "% turn bar. Losing "
-			+ str(roundi(-SPEED_DRAWBACK * 100)) + "% Speed.")
+	_body = ("At the start of its turn, every enemy within {proximity}% behind on the turn bar loses "
+			+ "{drain}% turn bar. Losing {speed}% Speed.")
+	_body_values = {"proximity": roundi(REAR_PROXIMITY * 100), "drain": roundi(_drain * 100),
+			"speed": roundi(-SPEED_DRAWBACK * 100)}
 	_execution_steps[Types.Combat_Event.Start_Turn] = Callable(self, "StartOfTurn")
 
 func StartOfTurn(p_owner_ID: int, p_resolver: BattleResolver) -> void:

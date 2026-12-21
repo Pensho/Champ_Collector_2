@@ -1053,7 +1053,7 @@ func _OnGraftTargetSelected(p_target_ID: int) -> void:
 	_LeaveGraftTargeting()
 	var preview: GraftEffect = _characters[p_target_ID]._graft_effect.duplicate(true)
 	preview.Init(_characters[_turn_character_ID]._rarity)
-	_battle_ui.ShowGraftDescription(p_target_ID, preview._title, preview._body)
+	_battle_ui.ShowGraftDescription(p_target_ID, preview._title, preview.Body())
 
 func _LeaveGraftTargeting() -> void:
 	_state = BattleState.Awaiting_Player_Input

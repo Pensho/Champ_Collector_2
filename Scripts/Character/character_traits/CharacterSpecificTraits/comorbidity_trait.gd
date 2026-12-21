@@ -16,9 +16,10 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_execution_steps[Types.Combat_Event.Skill_Cast] = Callable(self, "OnSkillCast")
 
 	_title = "Comorbidity"
-	_body = ("This character's debuffs activate again for every distinct debuff type on the target. " +
-			"Each activation makes later ones stronger: %d%% at first, less each time." %
-				roundi(100.0 * _tick_growth_scale / (1.0 + StatusEffectResolver.TICK_GROWTH_HALF_COUNT)))
+	_body = ("This character's debuffs activate again for every distinct debuff type on the target. "
+			+ "Each activation makes later ones stronger: {growth}% at first, less each time.")
+	_body_values = {"growth": roundi(
+			100.0 * _tick_growth_scale / (1.0 + StatusEffectResolver.TICK_GROWTH_HALF_COUNT))}
 
 func OnSkillCast(
 		_p_owner_ID: int,

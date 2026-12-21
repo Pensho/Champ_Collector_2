@@ -32,7 +32,7 @@ func test_relic_description_shows_its_effect_text_at_the_stock_rarity() -> void:
 	relic_effect.Init(Types.Rarity.Epic)
 
 	var body: String = ShopSlot.GearItemText(entry).body
-	assert_string_contains(body, relic_effect._body)
+	assert_string_contains(body, relic_effect.Body())
 	assert_false(body.contains("Body"), "The Relic text must be initialised, not the placeholder")
 
 func test_every_rolled_relic_key_resolves_to_a_preset() -> void:

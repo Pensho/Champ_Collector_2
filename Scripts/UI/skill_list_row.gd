@@ -23,7 +23,7 @@ func SetPassive(p_trait: CharacterTrait, p_label: String) -> void:
 	_name_label.text = p_label
 	_cooldown_label.text = ""
 	title_text = p_trait._title
-	description_text = p_trait._body
+	description_text = p_trait.Body()
 
 static func CooldownText(p_cooldown: int) -> String:
 	return "" if 0 == p_cooldown else TranslationServer.translate("CD {cooldown}").format({"cooldown": p_cooldown})
