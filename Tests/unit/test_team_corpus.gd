@@ -45,7 +45,7 @@ func test_the_two_hand_computed_regression_teams_are_present_and_pinned() -> voi
 		var pinned: Dictionary = row.get("pinned", {})
 		if("Cataclysm" == pinned.get("skill_name", "")):
 			found_cataclysm = true
-		if("Corsairs Reckoning" == pinned.get("skill_name", "") and TeamCorpus.Tier.Intent == row.get("tier", -1)):
+		if("Corsair's Reckoning" == pinned.get("skill_name", "") and TeamCorpus.Tier.Intent == row.get("tier", -1)):
 			found_corsairs_reckoning = true
 	assert_true(found_cataclysm,
 		"The Sorcerer/Scholar/Tactician regression fixture must be present in the corpus")

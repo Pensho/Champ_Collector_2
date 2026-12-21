@@ -323,7 +323,7 @@ Current roles, their identity and purpose exist as follows:
     - Passive: Hemoclarity [Channel 1] - For every 1% of max Health missing (capped at 80%), gain increased Mysticism, and the same percentage increases all healing and Barrier absorption the Bloodmage creates.
         - Per 1% missing: 0.7% Uncommon, 0.8% Rare, 0.9% Epic, 1.0% Legendary
     - Fielded by: `Bloodmage.tres`
-- Herald of the loom
+- Herald of the Loom
     - A stance character whose three threads shape how its Echoes and debuffs behave. Primary attributes: Mysticism, Accuracy.
     - Purpose: Debuffer, Buffer
     - Passive: Weft and Warp [Channel 3 — Cascade] - The Herald always holds exactly one thread, starting on Silver at battle start; switching is a free action available any number of times during the Herald's own turn, and the active thread persists as ordinary trait state (not a status effect) until changed again. Golden Thread: gain 1 Tension (capped at 7) the first time another ally acts between the Herald's turns. Silver Thread: the Herald's own applied debuffs cannot be resisted and last 1 turn longer. Black Thread: extends the cascade the Herald's own action produces by one Echo (an extender — it adds nothing on a cast that has no Echo of its own). Echoes the Herald produces deal bonus damage.
@@ -809,7 +809,7 @@ the fix belongs in the data or the document.
     * Cooldown: 4 turns
     * Effect: [Channel 2] Drains 10% of max Health from each living ally (the Bloodmage excluded). Deals damage to a single enemy, scaling with Mysticism, increased 35% per living ally currently below half Health, and applies the Hemorrhage debuff for 3 turns.
 
-###### Herald of the loom
+###### Herald of the Loom
 * Thread Snap
     * Type: Damage, Debuff (basic skill, no cooldown)
     * Effect: [Channel 1] Deals damage to a single target enemy, scaling with Mysticism, and applies the Suppress debuff for 1 turn.
@@ -1543,7 +1543,7 @@ Associated characters:
 - Chronophage
 - Scholar
 - Symbiote
-- Herald of the loom
+- Herald of the Loom
 
 #### 5.7. Act 3 Pirate Coves
 

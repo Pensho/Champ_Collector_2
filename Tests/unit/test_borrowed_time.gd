@@ -109,7 +109,7 @@ func test_replay_repeats_a_three_steel_reckoning() -> void:
 	for i in 3:
 		corsair.OnSkillCast(0, [], "Boarding Strike", {}, _resolver)
 	_grant_borrowed_time(0, 1.0)
-	_roster[0]._skills.append(_plain_skill("Corsairs Reckoning"))
+	_roster[0]._skills.append(_plain_skill("Corsair's Reckoning"))
 
 	var results: Array[CombatResult] = _resolver.ResolveSkill(0, [3], 0)
 

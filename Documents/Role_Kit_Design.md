@@ -1048,7 +1048,7 @@ Post-Lancer sweep: median 1.95x, 90th percentile 4.68x, ceiling 16.24x — uncha
 since the gate's contribution does not land in the shared bucket product. The
 top decile (114 teams) **gains a ninth distinct pairing**: Lancer/Rending Charge (2 teams,
 10.45x-12.15x, both `charge_distance`-gated) joins Herald of the Loom/Cut the Cloth,
-Sorcerer/Cataclysm, Tidal Corsair/Corsairs Reckoning, Architect/Final Calculation,
+Sorcerer/Cataclysm, Tidal Corsair/Corsair's Reckoning, Architect/Final Calculation,
 Emissary/Citation, Diviner/Ill Omen, Cultist/Devour Blessing, Bar Brawler/Headbutt.
 
 **Judgment calls made while settling, listed so they can be overruled:** the recoil is a fixed half
@@ -1604,8 +1604,8 @@ Steadfast, Resonance unclaimed.
 |---|---|
 | Plague | Plague Doctor (Outbreak) — moved from Miasma; now stackable, no longer expiry-spread |
 | Blight | Plague Doctor (Miasma) — moved from Quarantine Breach (renamed Outbreak) |
-| Suppress | Herald of the loom (Thread Snap) — moved off the retired Thread Lash, now 1 turn (was 2); Scholar (Sharp Rebuttal's zone-gated rider) — **implemented** (section 9.14). At the commodity-debuff limit of two, so no later Role may take it |
-| Temporal Leak | Herald of the loom (Pull the Thread) — newly claimed, retiring part of `FeatureIdeas.md`'s "Rework Orphaned Turn Bar Effects" item |
+| Suppress | Herald of the Loom (Thread Snap) — moved off the retired Thread Lash, now 1 turn (was 2); Scholar (Sharp Rebuttal's zone-gated rider) — **implemented** (section 9.14). At the commodity-debuff limit of two, so no later Role may take it |
+| Temporal Leak | Herald of the Loom (Pull the Thread) — newly claimed, retiring part of `FeatureIdeas.md`'s "Rework Orphaned Turn Bar Effects" item |
 | Warped | Sorcerer (Unstable Rift reliably, Arc Lash's 25% rider) — **implemented** (section 9.3); both sources are the same Role, so the identity-effect rule still holds |
 | Sanction | Emissary (Levied Sanction) — unchanged claimant; widened from an attribute reduction to a per-Infraction damage multiplier every attacker reads, **implemented** (section 9.7) |
 | Hemorrhage | Bloodmage (Tithe of Vitality) — **implemented** (section 9.4); new debuff, no prior claimant |
@@ -1625,7 +1625,7 @@ mixed hand), at the commodity-buff limit of two. Sea Legs is a new buff, claimed
 (section 9.13); no prior claimant, and the roster's only permanent stacking attribute grant, sized
 per holder rather than by a fixed attribute. Borrowed Time is a new buff, claimed by Chronophage
 (Time Tithe) — **implemented** (section 9.9); no prior claimant, and the only buff in the roster
-granting an Echo. Attune's second claim (Herald of the loom's Woven Blessing, alongside Cultist's Chosen
+granting an Echo. Attune's second claim (Herald of the Loom's Woven Blessing, alongside Cultist's Chosen
 Vessel passive) has dropped: Woven Blessing is no longer part of the Herald's kit (section 9.2,
 implemented) and nothing in the new kit applies Attune, so Attune is now solely Cultist's (Chosen
 Vessel passive). Sanguine Pact is a new buff, claimed by Bloodmage (Transfusion) — **implemented**
@@ -1670,7 +1670,7 @@ key, not a doc paraphrase) — the authority the burst-reachability scorer actua
 | `Rending Charge` | Lancer (Rending Charge) — **implemented** (section 9.11) | Skill-name bucket, `bonus_per` keyed to the turn-bar section span the charge touches |
 | `Heap On (ramp)` | Bar Brawler (Heap On) | Skill-name bucket, per-instance ramp (not a stacking cap) |
 | `Final Calculation` | Architect (Final Calculation) | Skill-name bucket |
-| `Corsairs Reckoning` | Tidal Corsair (Corsairs Reckoning) | Skill-name bucket |
+| `Corsair's Reckoning` | Tidal Corsair (Corsair's Reckoning) | Skill-name bucket |
 | `Outbreak` | Plague Doctor (Outbreak) | Skill-name bucket, `bonus_per` keyed to `Target_Debuff_Count` (Batch 1's new generic trait-count source) |
 | `Tithe of Vitality` | Bloodmage (Tithe of Vitality) — **implemented** (section 9.4) | Skill-name bucket, `bonus_per` keyed to `Wounded_Allies` (new Batch 1 trait-count source) |
 | `Sanguine Pact` (granted status) | Bloodmage (Transfusion) — **implemented** (section 9.4) | Granted holder-missing-Health damage multiplier; lands in whoever holds it, not the caster's own bucket |

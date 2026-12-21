@@ -620,8 +620,7 @@ const MANIFEST: Dictionary = {
 					"class": Contribution_Class.Channel1,
 					"precondition": "damage_scaling Attack 0.8 (no bonus_per) plus Burning (2 turns, " +
 							"stackable DoT, rolled 2-10%-max-Health tick) and Hexed (2 turns, " +
-							"reroll-worse on every remaining chance roll except damage variance). " +
-							"Skill's own name field is 'Burning bolas' (lowercase b).",
+							"reroll-worse on every remaining chance roll except damage variance).",
 					"citation": "Burning_Bolas.tres:6-24"},
 		],
 	},
@@ -637,7 +636,7 @@ const MANIFEST: Dictionary = {
 							"Severance: 25%) and sets " +
 							"_damage_multiplier=1.30 (Legendary) — lands in the SHARED trait_resource " +
 							"key, the same bucket used by Calibration's Final Calculation and Tidal " +
-							"Corsair's Corsairs Reckoning; only actually collides if two such traits' " +
+							"Corsair's own Corsair's Reckoning; only actually collides if two such traits' " +
 							"casts ever fed one CombinedDamageModifier instance, which the current " +
 							"per-caster/per-cast architecture does not allow. If the Vessel dies, " +
 							"Cultist gains Attune (3 turns, +30% Mysticism, Channel 1), a new Vessel " +
@@ -910,7 +909,7 @@ const MANIFEST: Dictionary = {
 					"class": Contribution_Class.Channel2,
 					"bucket_applies": {"kind": "skill_index", "skill_index": 2},
 					"precondition": "3 stack slots, filled left-to-right on the matching cast. " +
-							"Corsairs Reckoning consumes all 3 and dispatches by composition: a Steel-only " +
+							"Corsair's Reckoning consumes all 3 and dispatches by composition: a Steel-only " +
 							"hand (Broadside) adds 0.60 (Legendary) per Steel to the shared trait_resource " +
 							"bucket (up to +180% at 3 Steel, the figure scored here); a Sea-only hand " +
 							"(Bring Her Alongside) raises or resupplies The Gilded Deck at 3 charges per " +
@@ -933,7 +932,7 @@ const MANIFEST: Dictionary = {
 					"precondition": "damage_scaling Attack 1.0, no bonus_per (bonus_per_debuff_on_target " +
 							"explicitly null). Fills a Sea stack slot.",
 					"citation": "Saltwater_Shot.tres:6-12"},
-			{"name": "Corsairs Reckoning", "bucket_key": "Corsairs Reckoning", "magnitude": 0.0,
+			{"name": "Corsair's Reckoning", "bucket_key": "Corsair's Reckoning", "magnitude": 0.0,
 					"stack_cap": 0,
 					"class": Contribution_Class.Channel2,
 					"precondition": "damage_scaling Attack 1.3 (own bucket contributes 0.0), plus the " +

@@ -1082,9 +1082,9 @@ description_text = "A main scaling attribute of skill damage."
 [node name="Label_Defense" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1906699439]
 layout_mode = 2
 theme = ExtResource("1_riq8p")
-text = "Defense: "
+text = "Defence: "
 script = ExtResource("9_lgjj3")
-title_text = "Defense"
+title_text = "Defence"
 description_text = "Mitigates received skill damage."
 
 [node name="Label_Speed" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1179068545]

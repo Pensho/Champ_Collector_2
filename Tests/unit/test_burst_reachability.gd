@@ -122,7 +122,7 @@ func test_best_ignores_a_large_sustained_payload() -> void:
 
 	var result: BurstReachability.TeamResult = BurstReachability.ScoreTeam(presets, 0, modified_manifest)
 	var strong_single_action: BurstReachability.CandidateResult = result.Pinned(2, "Shield Slam")
-	var sustained_driven: BurstReachability.CandidateResult = result.Pinned(1, "Pierce weakness")
+	var sustained_driven: BurstReachability.CandidateResult = result.Pinned(1, "Pierce Weakness")
 	assert_not_null(strong_single_action, "The modified Warlord entry must still be a scored candidate")
 	assert_not_null(sustained_driven, "The modified Thief entry must still be a scored candidate")
 	assert_gt(strong_single_action.total_contrast_ratio, sustained_driven.total_contrast_ratio,
@@ -138,14 +138,14 @@ func test_base_and_modifier_terms_are_reported_separately_and_do_not_simply_mult
 	# Mitigation itself is linear in the scaled aggregate for a FIXED effective Defence
 	# (Skills.MitigatedDamageUnrounded's mitigation_factor depends only on Defence), so the
 	# terms' naive product only diverges from the full ratio when burst and baseline resolve
-	# against different effective Defence. Pierce weakness's defence_ignore multiple (2.5x
+	# against different effective Defence. Pierce Weakness's defence_ignore multiple (2.5x
 	# the Thief's Between the Plates rate) does that against the basic skill's own 1.0x —
 	# Emissary's team-reach Sanction bucket also gives this candidate a >1.0x product, so
 	# both terms are exercised at once.
 	var presets: Array[CharacterPreset] = [THIEF, EMISSARY, WARLORD]
 	var result: BurstReachability.TeamResult = BurstReachability.ScoreTeam(presets)
-	var pinned: BurstReachability.CandidateResult = result.Pinned(0, "Pierce weakness")
-	assert_not_null(pinned, "Thief's Pierce weakness must be a scored candidate")
+	var pinned: BurstReachability.CandidateResult = result.Pinned(0, "Pierce Weakness")
+	assert_not_null(pinned, "Thief's Pierce Weakness must be a scored candidate")
 	assert_gt(pinned.base_term, 0.0, "Base term must be a positive aggregate ratio")
 	assert_gt(pinned.modifier_term, 1.0, "A >1.0x product must contribute more than nothing through mitigation")
 	# Separating the terms is what makes 1.1.6's rejection test mechanically checkable, and a
@@ -222,13 +222,13 @@ func test_a_modified_manifest_changes_scoring_without_touching_the_real_one() ->
 
 func test_tidal_corsair_cultist_warlord_bursting_corsairs_reckoning_is_pinned() -> void:
 	var result: BurstReachability.TeamResult = BurstReachability.ScoreTeam(_corsair_cultist_warlord())
-	var pinned: BurstReachability.CandidateResult = result.Pinned(0, "Corsairs Reckoning")
-	assert_not_null(pinned, "Tidal Corsair's Corsairs Reckoning must be a scored candidate")
+	var pinned: BurstReachability.CandidateResult = result.Pinned(0, "Corsair's Reckoning")
+	assert_not_null(pinned, "Tidal Corsair's Corsair's Reckoning must be a scored candidate")
 	# Wrangle the Sea's trait_resource ceiling (1.8) is the only reachable bucket: Chosen
 	# Vessel is Cultist's OWN passive, gated to Cultist's own casts, and Cultist is not the
 	# caster in this candidate, so it contributes nothing here. Product: 1 + 1.8 = 2.8.
 	assert_almost_eq(pinned.product, 2.8, 0.01,
-		"Regression pin: composed product for this team bursting Corsairs Reckoning")
+		"Regression pin: composed product for this team bursting Corsair's Reckoning")
 
 func _team_with_corsair_and_without(p_caster_path: String, p_skill_name: String) -> Array:
 	var presets: Array[CharacterPreset] = [load(p_caster_path), TIDAL_CORSAIR,
@@ -479,12 +479,12 @@ func test_thief_pierce_weakness_gains_contrast_from_the_architects_exported_shre
 	var without_architect: Array[CharacterPreset] = [THIEF, WARLORD, CHRONOPHAGE]
 	var with_architect: Array[CharacterPreset] = [THIEF, WARLORD, ARCHITECT]
 	var baseline: BurstReachability.CandidateResult = (
-			BurstReachability.ScoreTeam(without_architect).Pinned(0, "Pierce weakness"))
+			BurstReachability.ScoreTeam(without_architect).Pinned(0, "Pierce Weakness"))
 	var shredded: BurstReachability.CandidateResult = (
-			BurstReachability.ScoreTeam(with_architect).Pinned(0, "Pierce weakness"))
+			BurstReachability.ScoreTeam(with_architect).Pinned(0, "Pierce Weakness"))
 
-	assert_not_null(baseline, "Pierce weakness must be a scored candidate without the Architect")
-	assert_not_null(shredded, "Pierce weakness must be a scored candidate with the Architect")
+	assert_not_null(baseline, "Pierce Weakness must be a scored candidate without the Architect")
+	assert_not_null(shredded, "Pierce Weakness must be a scored candidate with the Architect")
 	assert_gt(shredded.contrast_ratio, baseline.contrast_ratio,
 		"The Architect's exported Defence shred must raise the Thief's own contrast ratio")
 

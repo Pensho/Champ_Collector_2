@@ -185,7 +185,7 @@ answers. Enemies without a listed skill fall back on the universal Stab and Zap
 - **Mechanic:** the Matron's Sporeburst Mend (section 1) heals the whole pack
   every turn while the Hounds attack. Onset: enemy turn 1.
 - **Answers:** Blight (e.g. the Plague Doctor's Miasma) halves the
-  healing; Suppress (e.g. the Herald of the loom's Thread Lash) guts its
+  healing; Suppress (e.g. the Herald of the Loom's Thread Lash) guts its
   Mysticism scaling.
 
 #### Ridge Marksmen
@@ -404,7 +404,7 @@ answers. Enemies without a listed skill fall back on the universal Stab and Zap
   onset: immediate once a Husk drops. The Oracle's passive is not readable in
   battle (Concept Document 3.2) — the player learns it by watching a Husk
   death detonate.
-- **Intended solutions:** Suppress (e.g. the Herald of the loom's Thread Lash)
+- **Intended solutions:** Suppress (e.g. the Herald of the Loom's Thread Lash)
   guts the Mysticism scaling for 2 of every 3 turns; Mana Burn (e.g. the
   Bloodmage's Tithe of Vitality) bleeds the Oracle for every Sermon cast;
   Hexed (e.g. the Diviner's Ill Omen) forces the Sermon to roll twice and take

@@ -100,7 +100,7 @@ func OnSkillCast(
 				if(_held_stacks[i] == Stack_Type.Empty):
 					_held_stacks[i] = Stack_Type.Sea
 					break;
-		"Corsairs Reckoning":
+		"Corsair's Reckoning":
 			_ResolveReckoning(p_owner_ID, p_resolver, skill_result)
 
 	return skill_result

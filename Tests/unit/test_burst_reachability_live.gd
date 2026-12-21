@@ -43,7 +43,7 @@ const TestFactory = preload("res://Tests/unit/helpers/test_factory.gd")
 const LIVE_CASES: Array[Dictionary] = [
 	{"name": "Sorcerer Cataclysm (bonus_per_debuff bucket + anchored granted status + distinct-key grant)",
 			"setup": "_case_cataclysm"},
-	{"name": "Tidal Corsair Corsairs Reckoning (shared trait_resource key)", "setup": "_case_corsairs_reckoning"},
+	{"name": "Tidal Corsair Corsair's Reckoning (shared trait_resource key)", "setup": "_case_corsairs_reckoning"},
 	{"name": "Bar Brawler Heap On (ramp key, real battle use count)", "setup": "_case_heap_on"},
 	{"name": "Thief Cut Purse (Self-scoped grant must not reach a different caster)",
 			"setup": "_case_thief_self_scope"},
@@ -211,17 +211,17 @@ func _case_corsairs_reckoning(p_name: String) -> void:
 
 	var resolver: BattleResolver = _resolver_for(roster, [0])
 	var boarding_strike_index: int = _skill_index(tidal_corsair, "Boarding Strike")
-	var corsairs_reckoning_index: int = _skill_index(tidal_corsair, "Corsairs Reckoning")
+	var corsairs_reckoning_index: int = _skill_index(tidal_corsair, "Corsair's Reckoning")
 	for i in 3:
 		resolver.ResolveSkill(0, [3], boarding_strike_index)
 	var modifier: CombinedDamageModifier = _first_damage_modifier(
 			resolver.ResolveSkill(0, [3], corsairs_reckoning_index))
-	assert_not_null(modifier, "%s: Corsairs Reckoning against a living target must produce a Damage result" % p_name)
+	assert_not_null(modifier, "%s: Corsair's Reckoning against a living target must produce a Damage result" % p_name)
 
 	var predicted: BurstReachability.CandidateResult = BurstReachability.ScoreTeam(
-			_corsair_cultist_warlord()).Pinned(0, "Corsairs Reckoning")
+			_corsair_cultist_warlord()).Pinned(0, "Corsair's Reckoning")
 	assert_not_null(predicted,
-			"%s: The scorer must produce a pinned Corsairs Reckoning candidate to compare against" % p_name)
+			"%s: The scorer must produce a pinned Corsair's Reckoning candidate to compare against" % p_name)
 	assert_almost_eq(modifier.Product(), predicted.product, 0.0001,
 			"%s: The real resolver's composed product must match the manifest-derived prediction " %
 			p_name + "for three filled Steel stacks")

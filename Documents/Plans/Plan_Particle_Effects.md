@@ -74,7 +74,7 @@ Burning, Enfeeble, Expose Weakness). Catalog-only skills are mapped in the backl
   weighted toward Attack, Speed, Accuracy, or similar melee-adjacent attributes.
   Variation: scale with hit weight, fleck texture.
   Serves: Stab, Bash, Crush, Heap On, Boarding Strike, Saltwater Shot,
-  Corsairs Reckoning, Pierce Weakness, Break Guard, Disarm, Burning Bolas
+  Corsair's Reckoning, Pierce Weakness, Break Guard, Disarm, Burning Bolas
   (impact part), and the opponents' equivalent hits. Status: needed.
 - [ ] **Arcane impact** — concentrated flash/mote burst at the target, for skills
   weighted toward Mysticism, Knowledge, or similar arcane attributes. Variation:

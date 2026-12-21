@@ -13,7 +13,7 @@ defence_ignore_multiple = 2.5
 
 [resource]
 script = ExtResource("1_paq84")
-name = "Pierce weakness"
+name = "Pierce Weakness"
 description = "Through precise means, finding the weak spot to circumvent defences.
 Ignores 2.5x the Thief's usual Defence bypass.
 Based on attack."

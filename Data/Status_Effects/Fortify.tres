@@ -11,4 +11,4 @@ attribute_modifiers = Dictionary[int, float]({
 magnitude = 0.3
 applies_on_target_snapshot = true
 icon = ExtResource("1_tlk0o")
-description = "Increases Defense by {percent}%."
+description = "Increases Defence by {percent}%."

@@ -12,7 +12,7 @@ damage_scaling = Dictionary[int, float]({
 
 [resource]
 script = ExtResource("1_c405q")
-name = "Corsairs Reckoning"
+name = "Corsair's Reckoning"
 description = "Deals damage to a single enemy, scaled by Attack, and spends all stacks.
 Steel only: bonus damage per Steel stack.
 Sea only: 3 Gilded Deck charges per Sea stack.
