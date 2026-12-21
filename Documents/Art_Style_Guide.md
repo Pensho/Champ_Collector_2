@@ -18,7 +18,7 @@ and what is still undecided.
 ## Contents
 
 **Part I — Foundations**
-1. The non-negotiables
+1. Lit Woodcut — the style and its non-negotiables
 2. Values
 3. Materials and color
 4. Perspective
@@ -51,7 +51,18 @@ exemption for its class.*
 
 ---
 
-## 1. The non-negotiables
+## 1. Lit Woodcut — the style and its non-negotiables
+
+**Lit Woodcut is derived from the chiaroscuro woodcut** — the sixteenth-century
+print technique (Burgkmair, Ugo da Carpi) of one carved black key block printed
+over a few flat tone blocks. It keeps the two things that make that print read: a
+carved key line that carries the drawing, and a small number of flat value bands
+with no modelling between them. It adds what a game sprite needs and a print does
+not: color assigned by material (section 3), and a thick ink contour so a figure
+reads at 300 px. The unmodified technique survives in active skill art (12.4).
+
+**The carving is the identity.** Flat fields under an outline, without the carved
+line, read as a vector cartoon in every class that has tried it (17).
 
 Every asset obeys these. If an output breaks one, reject it regardless of how
 good it otherwise looks.
@@ -71,8 +82,10 @@ good it otherwise looks.
 6. **The perspective spec** (section 4) is identical across every character,
    background, effect and icon, light direction included. This is what makes
    assets composite without looking assembled from different games.
+7. **Engraved structural linework with visible gouge marks and a hand-carved
+   edge.** Every prompt asks for it; 5.9 covers the subjects that swallow it.
 
-A seventh rule is a tool constraint rather than a style rule and is stated in
+One further rule is a tool constraint rather than a style rule and is stated in
 full in 5.1: **Leonardo has no negative prompt field**, so every exclusion must
 be phrased as a positive opposite.
 
@@ -88,11 +101,11 @@ Part I whole, and no section grants an exemption this table does not carry.
 | Selection panels | Section 4; non-negotiable 2; the section 6 quantize step | 10.8 |
 | Hub screens | Section 4; non-negotiable 2; 5.6's dark recession; the section 6 quantize step | 10.5 |
 | Place screens and their figures | As hub screens, plus non-negotiable 3 and all of section 8 | 10.5.6, 10.5.7 |
-| Node and currency icons | Non-negotiable 2 (three values); the material slots of section 3 | 12.1 |
-| Status effect icons | Non-negotiables 1, 2, 3 and 6; sections 12.1–12.2; the material slots of section 3 | 12.5 |
+| Node and currency icons | The material slots of section 3 | 12.1 |
+| Status effect icons | Non-negotiables 1, 2, 3, 6 and 7; sections 12.1–12.2; the material slots of section 3 | 12.5 |
 | Active skill art | Non-negotiables 1, 2, 3 and 6; sections 12.1–12.2; the section 6 quantize step | 12.4 |
 | Passive icons | The material slots of section 3 | 12.6 |
-| Turn bar zone art | Non-negotiables 1, 2 and 3; section 4's light direction; 14.1's outline and key background | 13.3.1 |
+| Turn bar zone art | Non-negotiables 1, 2 and 3; non-negotiable 7 down to a few carved lines; section 4's light direction; 14.1's outline and key background | 13.3.1 |
 | Gear and reagent icons | Non-negotiable 3; section 4's camera, ground line and composition tail; the material slots of section 3 | 11.1, 11.3 |
 | Standard gear's soft-color part | Non-negotiable 2's no-gradient rule, on that one part only | 11.7 |
 | Effects and VFX | Non-negotiable 3's coverage cap only | 14.1 |
@@ -509,6 +522,18 @@ without a second object (12.4.3).
 This is the mirror of the under-naming failure in 5.4. Count the objects, name
 each one once.
 
+### 5.9 Carving that reads
+
+Some subjects swallow the carving, and come back as a plain 2D illustration
+whatever the general block says.
+
+- **Dark subjects.** On a dark material the contour and the band 1 shadow vanish
+  into the fill, and nothing shows the cut. Ask for the dark areas to be *cut
+  through with rows of fine parallel pale gouge lines*, as a block prints where it
+  was carved away. Opening with *woodcut print, printed in ink from hand-carved
+  woodblocks* held this on the map frame where *bold woodcut illustration*
+  did not.
+
 ---
 
 ## 6. Post-processing
@@ -655,8 +680,9 @@ See 11.
 
 ### 7.6 Icons
 
-> **Not yet written.** Judged at exact target px, three values, one idea, survives
-> being filled black, accent policy correct for the icon class.
+> **Not yet written.** Judged at exact target px, four values and carved (12.1),
+> one idea, survives being filled black, color policy correct for the icon class
+> (12.3).
 
 #### 7.6.1 Passive icons
 
@@ -2602,10 +2628,10 @@ and there
 
 #### 10.7.2 Map furniture
 
-> **Not yet written.** Node icons (12.3), path connectors, and node states are the
-> layer that sits on top of the composed field. Needs the same states as 10.4.2 and
-> should share their answer. State whether furniture is generated art or drawn in
-> engine.
+Node icons are 12.3.
+
+> **Not yet written.** Path connectors and node states. Needs the same states as
+> 10.4.2 and should share their answer.
 
 #### 10.7.3 Composition acceptance
 
@@ -3041,31 +3067,63 @@ classes and do not follow these.
 - **Target size first.** Decide the pixel size (map nodes ~48–64 px, skill icons
   ~64–96 px) and judge every candidate at exactly that size, never at full
   resolution.
-- **Drop to three values.**
-- **Drop the material slot system.** At icon scale there is no room for eight
-  fills. Icons use ink black, bone white, one mid neutral and the accent. The
-  tinted band 1 of 2.2 does not apply.
+- **Four values, carved.** Engraved structural linework, tiered and counted as
+  12.6.2 at the icon's size. The old three-value, minimal-detail pattern returned
+  flat glyphs outside the style (17).
+- **Drop the material slot system.** Ink black, bone white and the icon's own
+  color in two values. The tinted band 1 of 2.2 does not apply.
 - **One idea per icon.** A single object, centered, filling the frame.
 - **Silhouette must survive being filled black.**
 - **Outline gets proportionally thicker**, not thinner, as size drops.
-- **Node type icons carry no accent** — they are map furniture.
+- **Each node type owns one color** (12.3), never a Role accent (8.9).
+  Silhouette and motif separate nodes first; the color confirms it. Red means
+  danger on the map (13.6), so only Escalate carries it.
 
 ### 12.2 Prompt pattern
 
 ```
-bold woodcut icon, very thick uniform black contour outline, flat color
-fields, three values, hard-edged shadows, a single {SUBJECT} centered and
-filling the frame, large simple shapes, minimal interior detail, readable at
-very small size, rendered in ink black, bone white and one mid
-grey[, with {ACCENT} as the single flat accent on {PLACEMENT}], isolated on a
-plain flat background of one uniform color.
+bold woodcut icon with engraved structural linework, very thick black contour
+outline on the outer silhouette, flat color fields, hard-edged shadows, four
+values, hand-carved edge quality with visible gouge marks, all marks bold and
+structural, readable at very small size, lit from the upper left with the lower
+right side falling into ink black shadow carrying parallel hatching lines, one
+broad bone white edge along the upper left rim, a single {SUBJECT}, {FOCAL}
+carrying the heaviest engraved detail, {MASSES} carrying moderate detail, in
+{COLOR} with a darker {COLOR} shadow side, isolated on a plain flat solid white
+background
 ```
+
+**A set generates as one sheet:** *three separate icons standing far apart in a
+row with wide empty background between them*, each described in its own clause
+with its color named inside that clause. The colors held apart on the first
+sheet.
 
 ### 12.3 Node icon subjects (Adventure map)
 
-Keep these to one unmistakable object each: Fight — crossed blades; Boss — a
-skull; Rest Stop — a tent; Gamble — a bag of coins and some
-dice; Escalate — a bloodied parchment contract.
+One unmistakable object each, in its own color. Judged at 64 px.
+
+| Node | Subject | Color |
+|---|---|---|
+| Fight | crossed blades | steel teal |
+| Gauntlet | armoured gauntlet fist, upright | burnished bronze orange |
+| Mini-boss | horned helm, front view | deep poison green |
+| Boss | skull | deep royal violet |
+| Rest Stop | tent | dusty rose |
+| Gamble | bag of coins and dice | bright gold yellow |
+| Escalate | bloodied parchment contract | crimson |
+| Quiet | doused lantern, smoke rising | cool slate blue |
+| Unique | not chosen | bone white / ivory |
+
+Colors are approved on Gauntlet, Mini-boss and Quiet only; the rest are proposals
+until those five icons are regenerated on 12.2 (19.4). Steel teal and slate blue
+are the pair to watch; if they blur, separate them by value.
+
+**Approved sheet — Quiet, Gauntlet, Mini-boss.** **Cut order:** hatching, then
+dents and notches, then rivets. The smoke, knuckle ridges and horn rings stay.
+
+```
+bold woodcut icon sheet with engraved structural linework, very thick black contour outline on the outer silhouette, flat color fields, hard-edged shadows, four values, hand-carved edge quality with visible gouge marks, all marks bold and structural, readable at very small size, lit from the upper left with the lower right side of each icon falling into ink black shadow carrying parallel hatching lines, one broad bone white edge along the upper left rim of each icon, three separate icons standing far apart in a row with wide empty background between them, each icon a single object centered in its own space and each in its own color: on the left, a doused iron lantern standing upright, a squat square body of four glass panes held in a heavy frame, a peaked cap with one ring handle on top, the wick snuffed and the panes solid ink black inside, one thin solid ribbon of bone white smoke rising from the vent in the cap and curling away toward the right, the cap and the smoke carrying the heaviest engraved detail through the vent slots and the carved curl lines of the smoke, the frame carrying moderate detail through two rivets at each corner and one dent in its side, the frame and cap in cool slate blue with a darker slate blue shadow side; in the middle, an armoured gauntlet clenched into a fist, raised upright with the back of the hand facing the viewer, four heavy knuckle plates across the top of the fist, the thumb plate folded across the front of the fingers, three overlapping plates stepping down the back of the hand to a flared cuff cut off straight at the bottom, the knuckle plates carrying the heaviest engraved detail through a ridge along each plate and two scratched grooves, the lower plates carrying moderate detail through one rivet on each plate, the plates in burnished bronze orange with a darker bronze shadow side and the gaps between them in ink black; on the right, a closed war helm seen straight on from the front, a tall rounded crown with one raised ridge running down its center, a single narrow eye slit cut straight across as one solid ink black bar, a brow band with five rivets, cut off flat and straight at the neck, two thick curved horns sweeping out from the sides and curling upward, together wider than the helm itself, the horns carrying the heaviest engraved detail through ridged growth rings across each horn, the crown carrying moderate detail through the rivets and one chipped notch in the brow band, the helm in deep poison green with a darker green shadow side, the horns in bone white with their undersides in ink black, isolated on a plain flat solid white background
+```
 
 ### 12.4 Active skill art — the chiaroscuro print class
 
@@ -3479,6 +3537,11 @@ class, specified in 11.3.
 > no gradients) that a default engine UI will contradict on the first screen.
 
 ### 13.1 Frames, panels and buttons
+
+**Button states are motion and tint, made in the engine.** No state art. Touch has
+no hover, so press and release carry the feedback and hover is a desktop extra.
+Feedback is tint and movement, never glow or outline (14.1, 14.2). Worked example:
+the hung Haul button, spec in `Haul_Button_States.md`.
 
 > **Not yet written.** Outline weight at UI scale, corner treatment, panel fill
 > values, button states (idle, pressed, disabled), and whether UI chrome sits
@@ -4152,3 +4215,9 @@ together, at six characters rather than at fifteen.
 - **Zone lore family language.** Which Gilded Deck choices belong to its family and
   which to the zone alone (13.3.1).
 - **Model and settings lock.** Not yet recorded (18).
+- **Node icon colors.** Proposals in 12.3. The five older icons need regenerating
+  on 12.2 before the set is locked, and `Concept_Document.md` 7 asks for an
+  explicit decision on any new color-coded system — record it there.
+- **Non-negotiable 7 retrofit.** Selection panels (10.8) and the Jungle grass tufts
+  (10.6.1.2) were approved without the carved line; decide whether they get it or
+  an exemption.
