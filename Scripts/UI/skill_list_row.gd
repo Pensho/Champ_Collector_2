@@ -30,5 +30,5 @@ static func CooldownText(p_cooldown: int) -> String:
 
 static func PassiveLabel(p_character: Character) -> String:
 	if(Types.Role.Symbiote == p_character._role):
-		return "Ungrafted" if null == p_character._graft else p_character._trait._title
+		return Types.tr("Ungrafted") if null == p_character._graft else p_character._trait._title
 	return p_character._trait._title

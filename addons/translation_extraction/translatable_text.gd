@@ -2,7 +2,7 @@
 class_name TranslatableText extends RefCounted
 
 ## The player-facing text that template generation cannot find on its own: resource fields,
-## and trait templates assigned to _body rather than passed to tr().
+## and trait titles and templates assigned to _title and _body rather than passed to tr().
 
 ## Every other string field in a resource is a path, an identity key or a mode name.
 const RESOURCE_FIELDS: Array[String] = [
@@ -23,15 +23,15 @@ static func FromResourceText(p_text: String) -> PackedStringArray:
 			found.append(field.get_string(2).c_unescape())
 	return found
 
-## Joins the string literals of each `_body = ...` statement, as GDScript would.
+## Joins the string literals of each `_title = ...` or `_body = ...` statement, as GDScript would.
 static func FromScriptSource(p_source: String) -> PackedStringArray:
 	var statement: RegEx = RegEx.create_from_string(
-			"\\b_body\\s*=\\s*\\(?\\s*(" + _LITERAL + "(?:[\\s\\\\+]*" + _LITERAL + ")*)")
+			"\\b(?:_title|_body)\\s*=\\s*\\(?\\s*(" + _LITERAL + "(?:[\\s\\\\+]*" + _LITERAL + ")*)")
 	var literal: RegEx = RegEx.create_from_string(_LITERAL)
 	var found: PackedStringArray = []
-	for body: RegExMatch in statement.search_all(p_source):
+	for assignment: RegExMatch in statement.search_all(p_source):
 		var text: String = ""
-		for part: RegExMatch in literal.search_all(body.get_string(1)):
+		for part: RegExMatch in literal.search_all(assignment.get_string(1)):
 			text += part.get_string(1).c_unescape()
 		found.append(text)
 	return found

@@ -2327,7 +2327,15 @@ msgid "Shard Pike"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Between the Plates"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Every [keyword]attack[/keyword] ignores {ignore}% of the target's [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Calibration"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2337,9 +2345,17 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Chosen Vessel"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid ""
 "Marks another random ally as your Vessel. Skills that drain it deal {power}% more damage, and the drain can kill.\n"
 "When the Vessel dies, gain Attune for {attune} turns and +{devotion}% damage for the rest of the fight, then mark a new Vessel."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Comorbidity"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2347,7 +2363,15 @@ msgid "This character's debuffs activate again for every distinct debuff type on
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Double the fun!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Chance to completely avoid incoming damage. The chance ramps up with each hit taken and resets on a successful avoidance."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Field of Study"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2355,7 +2379,15 @@ msgid "Every attribute buff or debuff the team applies is {points} percentage po
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Foresight"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Applies Enfeeble to enemies who are close enough behind on the turn bar."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Fresh Batch"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2365,7 +2397,15 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Hemoclarity"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Couched Lance"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2373,7 +2413,15 @@ msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "No Wasted Margin"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "For every point of an ally's own [keyword]Critical[/keyword] Chance above 100%, that ally gains {rate} [keyword]Critical[/keyword] Damage per % point instead."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "On the House!"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2381,11 +2429,23 @@ msgid "Whenever the Bar Brawler gains a buff, all living player characters heal 
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Plan ahead"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Casts Empower on allies who are close enough behind on the turn bar."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Shield Wall"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Allies within 15% on the turn bar pass {redirect}% of [keyword]attack[/keyword] damage and 1 turn of enemy debuffs to the Warlord, keeping at least 1 turn."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Arcane Instability"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2396,9 +2456,18 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Standing Record"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid ""
 "Every enemy keeps an Infraction tally, up to {cap}. It grows when they gain a buff, place a zone, debuff one of your allies, or lose a buff to Signed Writ.\n"
 "Each Infraction is worth {rate}% to Citation and Sanction."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+#: Scenes/ui/Battle_UI/Graft_Button.tscn
+msgid "Graft"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2406,7 +2475,15 @@ msgid "Target a living enemy and graft onto it. This grants an effect, scaling w
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Steel Stack"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel [keyword]stack[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Sea Stack"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2414,13 +2491,25 @@ msgid "Corsair's Reckoning spends it for Gilded Deck [keyword]charges[/keyword].
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Empty Stack"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Boarding Strike and Saltwater Shot fill this slot."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Time Tithe"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Stealing turn bar from an enemy absorbs {tithe}% of it as own progress.\n"
 "Moving an ally forward, with no other ally in their turn-bar section, grants Borrowed Time: their next damaging non-Echo skill Echoes once at {strength}% strength, repeating the bonuses it spent."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Weft and Warp"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2433,11 +2522,23 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Bloodscent"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Caravan Cadence"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "At the start of its turn, pushes the ally furthest behind themself on the turn bar forward {push}%. Gains {knowledge}% [keyword]Knowledge[/keyword]. Can never be pushed forward on the turn bar itself."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Carrion Bloom"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2448,7 +2549,15 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Contagion Bond"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "When it gains a buff, the nearest ally within {width}% of the turn bar gains a copy for 1 turn. When a debuff lands on it, the nearest enemy within that width catches a copy, contested against the enemy's [keyword]Resistance[/keyword]. Debuffs on it last {bonus} turns longer."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Detritivore"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2456,7 +2565,15 @@ msgid "Whenever a reagent is consumed, a buff expires, or a zone dissipates anyw
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Glamour"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Single-target attacks have a {redirect}% chance to be redirected onto a random other character. Deals {dealt}% more damage, but takes {taken}% more damage and is targeted {targeted}% more often."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Glass Refraction"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2464,11 +2581,23 @@ msgid "When hit by an [keyword]attack[/keyword], a chaotic backlash strikes the 
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Gravitic Rot"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "At the start of its turn, every enemy within {proximity}% behind on the turn bar loses {drain}% turn bar. Losing {speed}% [keyword]Speed[/keyword]."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Hollow Hunger"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Heals for {lifesteal}% of the damage it deals. Losing 15% max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Living Bloom"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2479,11 +2608,23 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Overgrowth"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally gains Regeneration for {duration} turn(s) and the [keyword]stacks[/keyword] reset."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Reactive Plating"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Gains a Hardened [keyword]stack[/keyword] each time taking [keyword]attack[/keyword] damage, raising [keyword]Defence[/keyword] by {defence}% per [keyword]stack[/keyword], up to 9 [keyword]stacks[/keyword] lasting the rest of the battle. Losing {speed}% [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Rootfeeder"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2493,7 +2634,15 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Spreading Rot"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Attacks apply Blight to their targets for {duration} turn(s). Gaining {health}% [keyword]Health[/keyword]. At the start of each of its turns, the Symbiote takes rot damage equal to 3% of its max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Strength in Numbers"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2501,11 +2650,23 @@ msgid "Gains {bonus}% [keyword]Resistance[/keyword] and [keyword]Defence[/keywor
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Symbiotic Anchor"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and [keyword]Attack[/keyword]. Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but loses {defence}% [keyword]Defence[/keyword] and {critical}% Crit Damage."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Undertow"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "When hit by an enemy, pulls that attacker back {pull}% on the turn bar, at the cost of losing {loss}% of its own. Gains {health}% [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Wretched Conscript"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -3711,7 +3872,6 @@ msgstr ""
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
-#: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:734
 msgid "0"
 msgstr ""
@@ -3769,6 +3929,10 @@ msgstr ""
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
+#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Adventure"
 msgstr ""
 
@@ -3832,13 +3996,6 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Caravan"
-msgstr ""
-
-#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
-#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
-#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
-#: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
-msgid "Adventure\n"
 msgstr ""
 
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
@@ -3912,10 +4069,6 @@ msgstr ""
 
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Band"
-msgstr ""
-
-#: Scenes/ui/Battle_UI/Graft_Button.tscn
-msgid "Graft"
 msgstr ""
 
 #: Scenes/ui/Battle_UI/Opponent_Preview.tscn
@@ -4784,6 +4937,10 @@ msgstr ""
 
 #: Scripts/UI/skill_list_row.gd:29
 msgid "CD {cooldown}"
+msgstr ""
+
+#: Scripts/UI/skill_list_row.gd:33
+msgid "Ungrafted"
 msgstr ""
 
 #: Scripts/UI/tally_board_menu.gd:94

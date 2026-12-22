@@ -12,16 +12,17 @@ func test_resource_fields_include_sub_resources_and_skip_paths() -> void:
 	assert_eq(TranslatableText.FromResourceText(text),
 			PackedStringArray(["Inner Skill", "Quoted \"Brew\"", "Two\nlines"]))
 
-func test_script_bodies_join_their_literals() -> void:
+func test_script_titles_and_bodies_join_their_literals() -> void:
 	var source: String = (
-			'\t_body = "Single {value}."\n'
+			'\t_title = "Sea Legs"\n'
+			+ '\t_body = "Single {value}."\n'
 			+ '\t_body_values = {"value": 1}\n'
 			+ '\t_steel._body = ("First line,\\n"\n'
 			+ '\t\t\t+ " then more.")\n'
 			+ '\t_body = "Joined" \\\n'
 			+ '\t\t\t+ " across lines."\n')
 	assert_eq(TranslatableText.FromScriptSource(source),
-			PackedStringArray(["Single {value}.", "First line,\n then more.", "Joined across lines."]))
+			PackedStringArray(["Sea Legs", "Single {value}.", "First line,\n then more.", "Joined across lines."]))
 
 func test_trait_extraction_matches_a_trait_initialised_in_game() -> void:
 	var relic: TheClosedWoundRelic = TheClosedWoundRelic.new()
