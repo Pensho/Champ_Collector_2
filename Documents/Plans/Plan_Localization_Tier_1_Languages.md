@@ -5,8 +5,8 @@ languages, translated against `Documents/Localization_Glossary.md`.
 
 ## Status
 
-Phases A and B done. Phase C: Swedish has the interface, names, statuses and skills; passives,
-items and adventures remain. Jonas reviews Swedish by playing once all batches are in.
+Phases A and B done. Phase C: Swedish is fully translated and awaits Jonas's review by playing;
+German, Spanish and French remain.
 
 ## Phases
 
