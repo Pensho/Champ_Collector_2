@@ -9,8 +9,9 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Steps 1 to 4 are done; step 5 is next. Each step below gets its own detailed plan, written
-when the step before it completes, so it builds on what that step shipped.
+Steps 1 to 4 are done; step 5 is in progress. Each step below gets its own detailed plan, written
+when the step before it completes, so it builds on what that step shipped. Step 5's plan is
+`Plan_Localization_Glossary.md`.
 
 ## Conventions (confirmed decisions)
 
@@ -24,8 +25,6 @@ when the step before it completes, so it builds on what that step shipped.
   string with named placeholders, filled after translation. Counts use the plural forms.
   A placeholder for a name stands where no article, case ending or agreement attaches to
   it (`{name}: Burn ×3`).
-- **Status names translate as nouns**, so no translation agrees with its bearer's gender
-  or case (*Hardened* → French *Endurcissement*). English source names are unchanged.
 - **Language changes apply when a screen next opens.** Text composed by scripts is not
   refreshed live.
 
