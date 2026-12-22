@@ -6,7 +6,7 @@ languages, translated against `Documents/Localization_Glossary.md`.
 ## Status
 
 Phases A and B done. Phase C: all four languages are fully translated; Swedish awaits Jonas's
-review by playing.
+review by playing. Phase E: `Localization_Workflow.md` awaits Jonas's approval.
 
 ## Phases
 

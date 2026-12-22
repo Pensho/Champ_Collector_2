@@ -291,7 +291,8 @@ viewport. On PC the window is usually near 1280×720 so the bug is hidden; on An
 
 Player-facing text is English source text, translated through gettext at display. Data
 resources, the battle core, identity keys and save files hold English. Translations
-follow `Documents/Localization_Glossary.md`.
+follow `Documents/Localization_Glossary.md`; `Documents/Localization_Workflow.md` lists the steps
+for new text and new languages.
 
 - Labels, buttons and rich text labels translate any whole string assigned to them. Code calls
   `tr()` (`Types.tr()` in static functions, which template generation finds) only where it transforms text
