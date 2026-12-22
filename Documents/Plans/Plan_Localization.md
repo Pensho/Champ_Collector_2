@@ -9,9 +9,9 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Steps 1 and 2 are done; step 3 is in progress. Each step below gets its own detailed plan, written
-when the step before it completes, so it builds on what that step shipped. Step 3's plan is
-`Plan_Localization_Extraction.md`.
+Steps 1 to 3 are done; step 4 is in progress. Each step below gets its own detailed plan, written
+when the step before it completes, so it builds on what that step shipped. Step 4's plan is
+`Plan_Localization_Layout.md`.
 
 ## Conventions (confirmed decisions)
 
@@ -45,7 +45,7 @@ in the source text, resolved to colour at display, and migrate the `.tres` descr
 the markup. Translations wrap the inflected form (German *Angriffs*).
 *Exit:* keyword colouring no longer depends on the display language.
 
-### 3. Extraction pipeline
+### 3. Extraction pipeline — done
 Godot's POT generation over scenes and scripts, plus an `EditorTranslationParserPlugin`
 that extracts the player-facing fields of the `.tres` resources. Trait `_body` templates are
 assigned in scripts rather than passed to `tr()`, so the pipeline extracts them too. Defines how the `.po`
