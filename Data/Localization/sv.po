@@ -3422,7 +3422,7 @@ msgid "Pity"
 msgstr "Garanti"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
-msgid "Each tier of Fortunes Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
+msgid "Each tier of Fortune's Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
 msgstr "Varje nivå av Fortunas gunst räknar sin egen svit av dubblettkämpar. Efter 5 dubbletter i rad får varje följande gunst på den nivån +10 % högre chans, som läggs ihop, att kämpbelöningen blir en du inte redan äger."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn

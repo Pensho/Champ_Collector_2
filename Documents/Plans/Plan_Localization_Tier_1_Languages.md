@@ -5,8 +5,7 @@ languages, translated against `Documents/Localization_Glossary.md`.
 
 ## Status
 
-Phases A and B done. Phase C: all four languages are fully translated; Swedish awaits Jonas's
-review by playing. Phase E: `Localization_Workflow.md` awaits Jonas's approval.
+Phases A to E done; Jonas approved Swedish and the working instructions.
 
 ## Phases
 
@@ -64,8 +63,3 @@ term, and adding a language, linking the Technical Design Document for how the p
 - More scene placeholders stay untranslated until cleared: `This is my Description`, `Left`,
   `Middle`, `Description text.`, `What this status does.`, `2`, `2 turns`, `Name`, `Type`, `Band`,
   `FPS: 0`, `Save slot X`, `Experience: 0`, `Supplies: 0`.
-- The ledger's first tab shows its node name, `Champion_Odds`, as its title; the Pity text reads
-  *Fortunes Favor* without its apostrophe.
-- The Centaur Archivist's female replacement gets a glossary Champions row when it exists.
-- A native-speaker review of German, Spanish and French, required by step 6's exit, happens
-  outside these phases.

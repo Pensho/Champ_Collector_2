@@ -9,9 +9,9 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Steps 1 to 5 are done; step 6 is in progress. Each step below gets its own detailed plan, written
-when the step before it completes, so it builds on what that step shipped. Step 6's plan is
-`Plan_Localization_Tier_1_Languages.md`.
+Steps 1 to 6 are done; step 7 is next. Each step below gets its own detailed plan, written
+when the step before it completes, so it builds on what that step shipped. Step 7's plan is
+`Plan_Localization_Tier_2_Languages.md`.
 
 ## Conventions (confirmed decisions)
 
@@ -66,17 +66,16 @@ Terms needing a new coinage rather than a translation: the idioms and puns *Cut 
 attribute pair *Mysticism* / *Knowledge*, which must stay clearly distinct.
 *Exit:* Jonas approves the glossary for the Tier 1 languages.
 
-### 6. Tier 1 languages
+### 6. Tier 1 languages — done
 Swedish, German, Spanish and French `.po` files, translated against the
 glossary, their `LOCALE_BY_LANGUAGE_ID` entries, and each language listed under its own
 name in the dropdown.
-*Exit:* each Tier 1 language is selectable, complete against the template, and reviewed
-by a native speaker.
+*Exit:* each Tier 1 language is selectable and complete against the template. Jonas arranges
+native-speaker reviews of German, Spanish and French outside this plan.
 
-### 7. Tier 2 languages (optional)
-Glossary columns for the four languages. Fallback fonts in the theme for Chinese,
-Japanese, Korean and Cyrillic glyphs, and line breaking for scripts written without
-spaces. Then the four `.po` files.
+### 7. Tier 2 languages
+Simplified Chinese, Korean and Russian, with fallback fonts for their glyphs and line breaking
+for Chinese. Japanese waits for a Japanese font.
 *Exit:* each Tier 2 language is selectable and renders without missing glyphs.
 
 ## Watch for
@@ -86,6 +85,8 @@ spaces. Then the four `.po` files.
   `Character._name`. These stay English; only the view translates.
 - Debug menu text (`Scenes/debug/`, `Scripts/Debug/`), logging and `print()` output stay out of
   the template; step 3 excludes those folders from extraction.
+- When the Centaur Archivist's female replacement is implemented, it gets a glossary Champions
+  row and its name and text are translated in every language.
 - Project conventions: full type hints, the naming allowlist, UI nodes authored in
   `.tscn` files.
 

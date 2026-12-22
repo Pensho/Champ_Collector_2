@@ -3422,7 +3422,7 @@ msgid "Pity"
 msgstr "Garantie"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
-msgid "Each tier of Fortunes Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
+msgid "Each tier of Fortune's Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
 msgstr "Chaque rang de Faveur de la Fortune suit sa propre série de champions en double. Au-delà de 5 doublons d'affilée, chaque Faveur suivante de ce rang gagne +10 % cumulatifs de chances que son champion soit un champion que vous ne possédez pas encore."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn

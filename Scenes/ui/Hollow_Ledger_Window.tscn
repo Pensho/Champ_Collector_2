@@ -211,7 +211,7 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme = ExtResource("1_theme")
 theme_override_font_sizes/font_size = 24
-text = "Each tier of Fortunes Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
+text = "Each tier of Fortune's Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
 autowrap_mode = 3
 
 [node name="Pity_Divider" type="HSeparator" parent="ColorRect/MarginContainer/VBoxContainer/TabContainer/Pity/Pity_Content" unique_id=100000033]
