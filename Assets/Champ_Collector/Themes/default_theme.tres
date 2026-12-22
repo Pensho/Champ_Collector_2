@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://c8irweh6md2jy"]
 
-[ext_resource type="FontFile" uid="uid://ff8omyesm1hs" path="res://Assets/Champ_Collector/Fonts/IMFeDPrm28P.ttf" id="1_sbo1l"]
+[ext_resource type="FontVariation" uid="uid://c3opol6m72kbm" path="res://Assets/Champ_Collector/Fonts/Default_Font.tres" id="1_sbo1l"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnldn"]
 

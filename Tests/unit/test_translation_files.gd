@@ -1,10 +1,14 @@
 extends GutTest
 
 # Every language file holds exactly the template's text, and each translation keeps the
-# placeholders and keywords of its English source.
+# placeholders and keywords of its English source and can be drawn by the game's fonts.
 
 const FOLDER: String = "res://Data/Localization/"
 const TEMPLATE: String = "res://Data/Localization/messages.pot"
+const FONTS: Array[String] = [
+	"res://Assets/Champ_Collector/Fonts/Default_Font.tres",
+	"res://Assets/Champ_Collector/Fonts/Alagard_Font.tres",
+]
 
 func test_every_language_file_matches_the_template() -> void:
 	var template_keys: Array[String] = _Keys(_Catalog(TEMPLATE))
@@ -22,6 +26,21 @@ func test_translations_keep_their_placeholders_and_keywords() -> void:
 				if not translation.is_empty() and not _Faithful(entry, translation):
 					problems.append("%s: %s" % [path.get_file(), entry.id.left(60)])
 	assert_eq(problems, [] as Array[String])
+
+func test_translations_are_drawn_by_every_game_font() -> void:
+	var missing: Dictionary[String, Array] = {}
+	for font_path: String in FONTS:
+		var font: Font = load(font_path)
+		for path: String in _LanguageFiles():
+			for entry: Dictionary in _Catalog(path).slice(1):
+				for translation: String in entry.strings:
+					for index: int in translation.length():
+						var character: int = translation.unicode_at(index)
+						if character >= 32 and not font.has_char(character):
+							var key: String = "%s in %s" % [font_path.get_file(), path.get_file()]
+							if not String.chr(character) in missing.get(key, []):
+								missing.get_or_add(key, []).append(String.chr(character))
+	assert_eq(missing, {} as Dictionary[String, Array], "Add a fallback font that draws these")
 
 ## A plural form may drop the count, so it only has to match one of the two English forms.
 func _Faithful(p_entry: Dictionary, p_translation: String) -> bool:

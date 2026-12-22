@@ -6,7 +6,7 @@ languages, translated against `Documents/Localization_Glossary.md`, following
 
 ## Status
 
-Not started.
+Phase A done.
 
 ## Phases
 
@@ -15,8 +15,8 @@ Not started.
   Alagard for `Button_With_Options`), each falling back to Old Standard TT for Cyrillic, then
   Noto Serif SC, then Noto Serif KR. The theme and `Button_With_Options` use these resources.
 - Project Settings → Internationalization → Locale → Include Text Server Data is on, so exports
-  break Chinese lines without spaces.
-- `Font_Credit.txt` credits the three new fonts and their licence.
+  break Chinese lines without spaces; `Tools/refresh_translation_sources.gd` sets it.
+- `Font_Credit.txt` credits the three new fonts, and IM Fell, and their licence.
 - A sweep test over every `.po`: each character of each translation is drawn by the font chain.
 
 *Exit:* the sweep passes for the four Tier 1 languages, and a Chinese, Korean and Russian

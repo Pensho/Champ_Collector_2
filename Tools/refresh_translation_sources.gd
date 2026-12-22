@@ -1,13 +1,15 @@
 @tool
 extends EditorScript
 
-## Enables the translation extraction plugin, registers the language files and lists every
-## source of player-facing text for template generation. Run from the script editor
+## Enables the translation extraction plugin, registers the language files, bundles the line
+## breaking data that Chinese needs in exports, and lists every source of player-facing text for
+## template generation. Run from the script editor
 ## (File > Run) whenever files are added, then generate the template from
 ## Project Settings > Localization > Template Generation.
 
 const SOURCES_SETTING: String = "internationalization/locale/translations_pot_files"
 const TRANSLATIONS_SETTING: String = "internationalization/locale/translations"
+const TEXT_SERVER_DATA_SETTING: String = "internationalization/locale/include_text_server_data"
 const LANGUAGE_FOLDER: String = "res://Data/Localization"
 const EXTENSIONS: Array[String] = ["gd", "tscn", "tres"]
 const EXCLUDED_FOLDERS: Array[String] = [
@@ -24,6 +26,7 @@ func _run() -> void:
 		if file_name.ends_with(".po"):
 			languages.append(LANGUAGE_FOLDER.path_join(file_name))
 	ProjectSettings.set_setting(TRANSLATIONS_SETTING, languages)
+	ProjectSettings.set_setting(TEXT_SERVER_DATA_SETTING, true)
 	ProjectSettings.save()
 	print("Template generation lists %d files; %d language files registered." % [sources.size(), languages.size()])
 

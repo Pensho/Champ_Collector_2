@@ -1,0 +1,10 @@
+[gd_resource type="FontVariation" format=3 uid="uid://c3opol6m72kbm"]
+
+[ext_resource type="FontFile" uid="uid://ff8omyesm1hs" path="res://Assets/Champ_Collector/Fonts/IMFeDPrm28P.ttf" id="1_gh52l"]
+[ext_resource type="FontFile" uid="uid://tt12qtfbxjwd" path="res://Assets/Champ_Collector/Fonts/OldStandardTT-Regular.ttf" id="2_rlpth"]
+[ext_resource type="FontFile" uid="uid://drpyv3y06vc8o" path="res://Assets/Champ_Collector/Fonts/NotoSerifSC-Regular.otf" id="3_tmxv8"]
+[ext_resource type="FontFile" uid="uid://bye07bcmyyedg" path="res://Assets/Champ_Collector/Fonts/NotoSerifKR-Regular.otf" id="4_dn8ek"]
+
+[resource]
+fallbacks = Array[Font]([ExtResource("2_rlpth"), ExtResource("3_tmxv8"), ExtResource("4_dn8ek")])
+base_font = ExtResource("1_gh52l")
