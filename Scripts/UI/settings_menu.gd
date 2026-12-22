@@ -2,6 +2,10 @@ class_name SettingsMenu extends Control
 
 const LOCALE_BY_LANGUAGE_ID: Dictionary[int, String] = {
 	0: "en",
+	1: "sv",
+	2: "de",
+	3: "es",
+	4: "fr",
 }
 
 @export var _background: ColorRect

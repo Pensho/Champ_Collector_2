@@ -1,11 +1,14 @@
 @tool
 extends EditorScript
 
-## Enables the translation extraction plugin and lists every source of player-facing text for
-## template generation. Run from the script editor (File > Run) whenever files are added, then
-## generate the template from Project Settings > Localization > Template Generation.
+## Enables the translation extraction plugin, registers the language files and lists every
+## source of player-facing text for template generation. Run from the script editor
+## (File > Run) whenever files are added, then generate the template from
+## Project Settings > Localization > Template Generation.
 
 const SOURCES_SETTING: String = "internationalization/locale/translations_pot_files"
+const TRANSLATIONS_SETTING: String = "internationalization/locale/translations"
+const LANGUAGE_FOLDER: String = "res://Data/Localization"
 const EXTENSIONS: Array[String] = ["gd", "tscn", "tres"]
 const EXCLUDED_FOLDERS: Array[String] = [
 	"res://.godot", "res://addons", "res://Scenes/debug", "res://Scripts/Debug", "res://Tests", "res://Tools",
@@ -16,8 +19,13 @@ func _run() -> void:
 	var sources: PackedStringArray = _SourcesUnder("res://")
 	sources.sort()
 	ProjectSettings.set_setting(SOURCES_SETTING, sources)
+	var languages: PackedStringArray = []
+	for file_name: String in DirAccess.get_files_at(LANGUAGE_FOLDER):
+		if file_name.ends_with(".po"):
+			languages.append(LANGUAGE_FOLDER.path_join(file_name))
+	ProjectSettings.set_setting(TRANSLATIONS_SETTING, languages)
 	ProjectSettings.save()
-	print("Template generation lists %d files." % sources.size())
+	print("Template generation lists %d files; %d language files registered." % [sources.size(), languages.size()])
 
 func _SourcesUnder(p_folder: String) -> PackedStringArray:
 	var sources: PackedStringArray = []

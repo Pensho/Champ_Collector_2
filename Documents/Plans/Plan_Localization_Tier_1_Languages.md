@@ -5,7 +5,7 @@ languages, translated against `Documents/Localization_Glossary.md`.
 
 ## Status
 
-Phase A in progress: only the template regeneration remains.
+Phase A done. Phase B built; the language files register once Jonas runs the refresh script.
 
 ## Phases
 

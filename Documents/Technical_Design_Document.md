@@ -314,6 +314,11 @@ follow `Documents/Localization_Glossary.md`.
   addon folders. The `translation_extraction` plugin adds the player-facing resource fields
   (`TranslatableText.RESOURCE_FIELDS`) and, through the marker
   `Data/Localization/trait_text_source.tres`, the trait `_title` names and `_body` templates.
+- Each language is one `.po` file beside the template, registered by the same refresh script.
+  `Tools/update_translations.gd`, run headless after the template is regenerated, merges the
+  template into every `.po` file through `TranslationCatalog`, creating missing ones from its
+  `PLURAL_RULES`. Untranslated text shows in English. The language dropdown names each
+  language in itself and is not translated.
 - Labels that only show numbers set `auto_translate_mode` to disabled. A label short of room
   shortens its text with an ellipsis, its tooltip holding the full text, rather than widening its
   panel.
