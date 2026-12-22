@@ -9,9 +9,8 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Steps 1 to 3 are done; step 4 is in progress. Each step below gets its own detailed plan, written
-when the step before it completes, so it builds on what that step shipped. Step 4's plan is
-`Plan_Localization_Layout.md`.
+Steps 1 to 4 are done; step 5 is next. Each step below gets its own detailed plan, written
+when the step before it completes, so it builds on what that step shipped.
 
 ## Conventions (confirmed decisions)
 
@@ -52,7 +51,7 @@ assigned in scripts rather than passed to `tr()`, so the pipeline extracts them 
 files are updated when source text changes.
 *Exit:* one command or editor action produces a complete template.
 
-### 4. Layout for text expansion
+### 4. Layout for text expansion — done
 Pseudolocalization's expansion setting approximates longer languages. Fix the controls
 that overflow or clip at the 1280×720 base viewport.
 *Exit:* every screen stays readable with expansion on.

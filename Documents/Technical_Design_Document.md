@@ -312,6 +312,9 @@ resources, the battle core, identity keys and save files hold English.
   addon folders. The `translation_extraction` plugin adds the player-facing resource fields
   (`TranslatableText.RESOURCE_FIELDS`) and, through the marker
   `Data/Localization/trait_text_source.tres`, the trait `_body` templates.
+- Labels that only show numbers set `auto_translate_mode` to disabled. A label short of room
+  shortens its text with an ellipsis, its tooltip holding the full text, rather than widening its
+  panel.
 
 ## 5. Scene management: the context-container pattern
 
