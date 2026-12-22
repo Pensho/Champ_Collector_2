@@ -5,7 +5,7 @@ German, Spanish, French and Swedish.
 
 ## Status
 
-Phase A drafted, waiting on review.
+Phase A approved. Phase B drafted, waiting on Jonas's review pass.
 
 ## Phases
 
@@ -29,4 +29,8 @@ name in each language that keeps its effect, not a literal translation.
   the glossary and are cleared before step 6.
 - Decimal values (`{percent_decimal}`) are formatted with a decimal point by code; step 6
   decides locale number formatting.
-- The Swedish column stays only if Swedish is pursued at step 6.
+- The Centaur Lancer and Centaur Archivist are left out: the centaurs are being removed, and a
+  female champion replaces the Archivist. The replacement gets a Champions row when it exists.
+- Regenerate the template before step 6: trait, relic and graft titles were added to extraction.
+- `Types.Slot` still lists the cut slots (Helmet, Chest, Pants, Gloves, Ring, Amulet, Trinket),
+  so their names reach the template; the glossary lists only Weapon, Off-Hand and Boots.
