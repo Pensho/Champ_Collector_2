@@ -81,7 +81,7 @@ func FormatDescription(p_amount: int, p_fraction: float, p_status_value: float) 
 			.replace("{attacker_damage_percent}",
 					str(roundi(p_status_value * attacker_damage_value_multiple * 100.0)))
 			.replace("{percent}", str(roundi(p_fraction * 100.0)))
-			.replace("{percent_decimal}", "%.1f" % (p_fraction * 100.0)))
+			.replace("{percent_decimal}", Types.DecimalText(p_fraction * 100.0)))
 
 ## The magnitude of attribute_modifiers' weight, 1.0 for the usual +/-1.0 sign entries.
 func AttributeModifierWeight() -> float:

@@ -66,6 +66,14 @@ func test_item_text_fills_translated_templates_with_translated_names() -> void:
 	assert_eq(item_text.subtitle, "Armilo (Relikvo)")
 	assert_eq(item_text.body, "+4 [keyword=Speed]Rapido[/keyword]")
 
+func test_decimals_use_the_translated_separator() -> void:
+	_translation.add_message(".", ",", "decimal separator")
+	assert_eq(Types.DecimalText(12.345), "12,3")
+	var relic: TheClosedWoundRelic = TheClosedWoundRelic.new()
+	relic._body = "{rate}% and {count}"
+	relic._body_values = {"rate": 1.5, "count": 3}
+	assert_eq(relic.Body(), "1,5% and 3")
+
 func _gd_files(p_folder: String) -> Array[String]:
 	var found: Array[String] = []
 	for file_name in DirAccess.get_files_at(p_folder):

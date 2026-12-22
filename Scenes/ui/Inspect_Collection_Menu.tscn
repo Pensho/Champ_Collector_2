@@ -1063,6 +1063,7 @@ theme_override_constants/separation = 10
 
 [node name="Label_Health" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2045482843]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Health: "
 text_overrun_behavior = 3
@@ -1072,6 +1073,7 @@ description_text = "How much damage a character can take before dying."
 
 [node name="Label_Attack" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=145787414]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Attack: "
 text_overrun_behavior = 3
@@ -1081,6 +1083,7 @@ description_text = "A main scaling attribute of skill damage."
 
 [node name="Label_Defense" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1906699439]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Defence: "
 text_overrun_behavior = 3
@@ -1090,6 +1093,7 @@ description_text = "Mitigates received skill damage."
 
 [node name="Label_Speed" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1179068545]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Speed: "
 text_overrun_behavior = 3
@@ -1099,6 +1103,7 @@ description_text = "How fast a character moves along the turn bar."
 
 [node name="Label_Accuracy" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1587322169]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Accuracy: "
 text_overrun_behavior = 3
@@ -1112,6 +1117,7 @@ theme_override_constants/separation = 10
 
 [node name="Label_Health_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1701275825]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1119,6 +1125,7 @@ text = "0"
 
 [node name="Label_Attack_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1156883985]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1126,6 +1133,7 @@ text = "0"
 
 [node name="Label_Defense_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=384852516]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1133,6 +1141,7 @@ text = "0"
 
 [node name="Label_Speed_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=443972591]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1140,6 +1149,7 @@ text = "0"
 
 [node name="Label_Accuracy_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=909755940]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1151,30 +1161,35 @@ theme_override_constants/separation = 10
 
 [node name="Label_Health_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000021]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Attack_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000022]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Defense_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000023]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Speed_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000024]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Accuracy_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000025]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
@@ -1187,6 +1202,7 @@ theme_override_constants/separation = 10
 
 [node name="Label_Mysticism" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1030475691]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Mysticism: "
 text_overrun_behavior = 3
@@ -1196,6 +1212,7 @@ description_text = "A main scaling attribute of skill damage."
 
 [node name="Label_Resistance" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=66608017]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Resistance: "
 text_overrun_behavior = 3
@@ -1205,6 +1222,7 @@ description_text = "The higher the more likely to avoid debuffs."
 
 [node name="Label_Knowledge" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=173666789]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
 text = "Knowledge: "
 text_overrun_behavior = 3
@@ -1214,20 +1232,22 @@ description_text = "Increases effect of Zones & reduces damage received from [ke
 
 [node name="Label_Crit_Chance" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1416594088]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
-text = "Crit Chance: "
+text = "Critical Chance: "
 text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
-title_text = "Critical Strike Chance"
+title_text = "Critical Chance"
 description_text = "Increases the chance to deal a [keyword]critical[/keyword] strike."
 
 [node name="Label_Crit_Damage" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=739655977]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 theme = ExtResource("1_riq8p")
-text = "Crit Damage: "
+text = "Critical Damage: "
 text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
-title_text = "Critical Strike Damage"
+title_text = "Critical Damage"
 description_text = "Increases the damage dealt with [keyword]critical[/keyword] strikes."
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1642701620]
@@ -1236,6 +1256,7 @@ theme_override_constants/separation = 10
 
 [node name="Label_Mysticism_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1929977622]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1243,6 +1264,7 @@ text = "0"
 
 [node name="Label_Resistance_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=192731491]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1250,6 +1272,7 @@ text = "0"
 
 [node name="Label_Knowledge_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1983064750]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1257,6 +1280,7 @@ text = "0"
 
 [node name="Label_CritCh_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=128795629]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1264,6 +1288,7 @@ text = "0"
 
 [node name="Label_CritDmg_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1380092998]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
@@ -1275,30 +1300,35 @@ theme_override_constants/separation = 10
 
 [node name="Label_Mysticism_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000027]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Resistance_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000028]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Knowledge_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000029]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_CritCh_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000030]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_CritDmg_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000031]
 layout_mode = 2
+theme_override_font_sizes/font_size = 26
 auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)

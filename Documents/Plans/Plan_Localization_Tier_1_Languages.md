@@ -5,7 +5,7 @@ languages, translated against `Documents/Localization_Glossary.md`.
 
 ## Status
 
-Not started.
+Phase A in progress: only the template regeneration remains.
 
 ## Phases
 

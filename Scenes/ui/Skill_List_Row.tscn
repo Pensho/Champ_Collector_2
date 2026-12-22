@@ -61,7 +61,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_theme")
 theme_override_font_sizes/font_size = 28
-text = "Skill Name"
 vertical_alignment = 1
 
 [node name="Label_Cooldown" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1819485222]

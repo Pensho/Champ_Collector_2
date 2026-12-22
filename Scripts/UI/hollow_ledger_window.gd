@@ -53,7 +53,7 @@ func BuildTierSection(p_tier: FortuneFavorTier) -> VBoxContainer:
 
 	var header: Label = Label.new()
 	header.text = tr("{tier} Fortune's Favor - {chance}%").format(
-			{"tier": FortuneFavorTier.TierName(p_tier.tier_type), "chance": "%.1f" % champion_chance})
+			{"tier": FortuneFavorTier.TierName(p_tier.tier_type), "chance": Types.DecimalText(champion_chance)})
 	header.add_theme_font_size_override("font_size", 18)
 	section.add_child(header)
 
@@ -205,13 +205,13 @@ static func GlossaryDescription(p_data: StatusEffectData) -> String:
 		var no_riders: Dictionary[StringName, Variant] = {}
 		var fraction: float = Skills.DisplayedAttributeModifierFraction(p_data, 0.0, no_riders)
 		description = description.replace("{percent}", str(roundi(fraction * 100.0))) \
-				.replace("{percent_decimal}", "%.1f" % (fraction * 100.0))
+				.replace("{percent_decimal}", Types.DecimalText(fraction * 100.0))
 	var parenthetical_token: RegEx = RegEx.create_from_string(
 			"\\s*\\([^()]*\\{(value|percent|percent_decimal|attribute_percent|attacker_damage_percent)\\}[^()]*\\)")
 	description = parenthetical_token.sub(description, "", true)
 	var bare_token: RegEx = RegEx.create_from_string(
 			"\\+?\\{(value|percent|percent_decimal|attribute_percent|attacker_damage_percent)\\}%?")
-	return bare_token.sub(description, "a variable amount", true)
+	return bare_token.sub(description, Types.tr("a variable amount"), true)
 
 func _on_nature_selected(p_index: int) -> void:
 	BuildNatureList(NATURE_PRESETS[p_index])

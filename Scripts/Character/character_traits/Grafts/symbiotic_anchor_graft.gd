@@ -21,7 +21,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 			+ " [keyword]Attack[/keyword]."
 			+ " Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but"
 			+ " loses "
-			+ "{defence}% [keyword]Defence[/keyword] and {critical}% Crit Damage.")
+			+ "{defence}% [keyword]Defence[/keyword] and {critical}% Critical Damage.")
 	_body_values = {"share": roundi(SHARE_FRACTION * 100),
 			"resistance": roundi(RESISTANCE_BONUS_PER_RARITY.get(p_rarity, 0.0) * 100),
 			"defence": roundi(-DEFENCE_PENALTY * 100), "critical": roundi(-CRIT_DAMAGE_PENALTY * 100)}

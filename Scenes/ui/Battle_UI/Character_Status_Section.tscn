@@ -19,7 +19,6 @@ _rows = [NodePath("Status_Row_1"), NodePath("Status_Row_2"), NodePath("Status_Ro
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.843, 0.4, 1)
 theme_override_font_sizes/font_size = 28
-text = "Character Name"
 
 [node name="Separator" type="HSeparator" parent="."]
 layout_mode = 2

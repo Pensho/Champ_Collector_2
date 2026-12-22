@@ -304,7 +304,8 @@ follow `Documents/Localization_Glossary.md`.
   `AttributeName`, `SlotName`, `BuffName` and `DebuffName` (from `StatusEffectData.display_name`),
   `FortuneFavorTier.TierName`, `WeftAndWarpTrait.ThreadName` and `DropPreview.TypeLabel`.
 - A trait's `_body` holds its English template and `_body_values` the numbers; views read
-  `Body()`.
+  `Body()`, which writes float values through `Types.DecimalText`. That helper takes the decimal
+  separator from the translation of `"."` in the context `decimal separator`.
 - Keywords are marked in source text as `[keyword]Attack[/keyword]`; a translation names the
   keyword and wraps its own form (`[keyword=Attack]Angriffs[/keyword]`). After translation,
   `KeyWordColors.Resolve` turns the markup into colour, and `Strip` removes it for plain labels.

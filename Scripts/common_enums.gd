@@ -273,6 +273,10 @@ enum Notification_Kind
 	Failure,
 }
 
+## Each language's .po file sets its decimal separator as the translation of ".".
+func DecimalText(p_value: float, p_digits: int = 1) -> String:
+	return ("%.*f" % [p_digits, p_value]).replace(".", tr(".", "decimal separator"))
+
 func RarityName(p_rarity: Types.Rarity) -> String:
 	var display_name: String = tr("Legendary")
 	match p_rarity:

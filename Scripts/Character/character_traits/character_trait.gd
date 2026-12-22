@@ -21,8 +21,13 @@ func StartOfBattle(_p_owner_ID: int, _p_resolver: BattleResolver) -> void:
 	pass
 
 ## The body as the player reads it: the English template translated, then filled.
+## Float values are written with one decimal in the display language.
 func Body() -> String:
-	return tr(_body).format(_body_values)
+	var values: Dictionary = _body_values.duplicate()
+	for key: Variant in values:
+		if values[key] is float:
+			values[key] = Types.DecimalText(values[key])
+	return tr(_body).format(values)
 
 func ResetForBattle() -> void:
 	pass

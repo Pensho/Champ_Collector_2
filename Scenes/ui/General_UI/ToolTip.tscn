@@ -40,7 +40,6 @@ layout_mode = 2
 theme = ExtResource("1_i0vmh")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
-text = "Title"
 
 [node name="Label_Subtitle" type="Label" parent="Frame/MainVisuals/MarginContainer/VBoxContainer" unique_id=1278598831]
 visible = false
