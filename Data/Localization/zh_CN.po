@@ -1,0 +1,4465 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8-bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Data/Adventure_Data/Acts/act_clockwork_spire.tres
+#: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
+#: Scenes/Hubs/Overworld/Overworld.tscn
+msgid "Clockwork Spire"
+msgstr ""
+
+#: Data/Adventure_Data/Acts/act_iron_ledger.tres
+#: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
+#: Scenes/Hubs/Overworld/Overworld.tscn
+msgid "Iron Ledger"
+msgstr ""
+
+#: Data/Adventure_Data/Acts/act_pirate_coves.tres
+#: Scenes/Hubs/Overworld/Overworld.tscn
+msgid "Pirate Coves"
+msgstr ""
+
+#: Data/Adventure_Data/Acts/act_reclaimed_city.tres
+#: Scenes/Hubs/Overworld/Overworld.tscn
+msgid "Reclaimed City"
+msgstr ""
+
+#: Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres
+msgid "Jungle"
+msgstr ""
+
+#: Data/Adventure_Data/Adventures/adventure_reclaimed_city_magic_ruins.tres
+msgid "Magic Ruins"
+msgstr ""
+
+#: Data/Adventure_Data/Biome_Visuals/Regions/region_generic.tres
+msgid "Generic"
+msgstr ""
+
+#: Data/Adventure_Data/Biome_Visuals/Regions/region_magic_ruins_rubble_region.tres
+#: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_rubble.tres
+msgid "Rubble"
+msgstr ""
+
+#: Data/Adventure_Data/Biome_Visuals/Regions/region_magic_ruins_structures_region.tres
+msgid "Structures"
+msgstr ""
+
+#: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_clearing.tres
+msgid "Clearing"
+msgstr ""
+
+#: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_forest.tres
+msgid "Forest"
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Ambush.tres
+msgid "Ambush"
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Ambush.tres
+msgid "Opponents start ahead on the turn bar."
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Hardened.tres
+msgid "Hardened"
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Hardened.tres
+msgid "Opponents are one level of difficulty stronger."
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Harried.tres
+msgid "Harried"
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Harried.tres
+msgid "Your team starts weakened."
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Watched.tres
+msgid "Watched"
+msgstr ""
+
+#: Data/Adventure_Data/Danger_Effects/Watched.tres
+msgid "No Prepare or Bait, and your adventure buffs do not help here."
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
+msgid "Placeholder Challenge Quest"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
+msgid "Challenge quest"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
+#: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
+msgid "A placeholder quest. It has no effect on a run yet."
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
+msgid "Placeholder Main Quest"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
+msgid "Main quest"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
+msgid "Placeholder Side Quest 1"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
+#: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
+msgid "Side quest"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
+msgid "Placeholder Side Quest 2"
+msgstr ""
+
+#: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
+msgid "Placeholder Side Quest 3"
+msgstr ""
+
+#: Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres
+msgid "Placeholder Unique Node"
+msgstr ""
+
+#: Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres
+msgid "Something here is worth remembering. It will not be found again."
+msgstr ""
+
+#: Data/Attribute_Weights/Arcane.tres
+msgid "Arcane"
+msgstr ""
+
+#: Data/Attribute_Weights/Arcane.tres
+msgid "Favors [keyword]Mysticism[/keyword] and [keyword]Knowledge[/keyword]. With a weak body as cost."
+msgstr ""
+
+#: Data/Attribute_Weights/Calculating.tres
+msgid "Calculating"
+msgstr ""
+
+#: Data/Attribute_Weights/Calculating.tres
+msgid "Trained for [keyword]Defence[/keyword] and [keyword]Knowledge[/keyword] but is found lacking in offensive measures."
+msgstr ""
+
+#: Data/Attribute_Weights/Conjurer.tres
+msgid "Conjurer"
+msgstr ""
+
+#: Data/Attribute_Weights/Conjurer.tres
+msgid "While very attuned to [keyword]Mysticism[/keyword] and good [keyword]Accuracy[/keyword] but [keyword]Attack[/keyword] falls short."
+msgstr ""
+
+#: Data/Attribute_Weights/Dexterous.tres
+msgid "Dexterous"
+msgstr ""
+
+#: Data/Attribute_Weights/Dexterous.tres
+msgid "Momentum is key so [keyword]Speed[/keyword] is high, but otherwise neutral in all regards."
+msgstr ""
+
+#: Data/Attribute_Weights/Fierce.tres
+msgid "Fierce"
+msgstr ""
+
+#: Data/Attribute_Weights/Fierce.tres
+msgid "Hit hard, hit once. Very high [keyword]Attack[/keyword] and decent [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Attribute_Weights/Gluttonous.tres
+msgid "Gluttonous"
+msgstr ""
+
+#: Data/Attribute_Weights/Gluttonous.tres
+msgid "Outlive them all! Very high [keyword]Health[/keyword] and decent [keyword]Resistance[/keyword], otherwise not much."
+msgstr ""
+
+#: Data/Attribute_Weights/Learned.tres
+msgid "Learned"
+msgstr ""
+
+#: Data/Attribute_Weights/Learned.tres
+msgid "Mind over matter with very high [keyword]Knowledge[/keyword] and decent [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Attribute_Weights/Marksman.tres
+msgid "Marksman"
+msgstr ""
+
+#: Data/Attribute_Weights/Marksman.tres
+msgid "There is nothing that cannot be hit. Very high [keyword]Accuracy[/keyword] and decent survivability."
+msgstr ""
+
+#: Data/Attribute_Weights/Reckless.tres
+msgid "Reckless"
+msgstr ""
+
+#: Data/Attribute_Weights/Reckless.tres
+msgid "All out offence with [keyword]Attack[/keyword] and [keyword]Mysticism[/keyword], while disregarding everything else."
+msgstr ""
+
+#: Data/Attribute_Weights/Resilient.tres
+msgid "Resilient"
+msgstr ""
+
+#: Data/Attribute_Weights/Resilient.tres
+msgid "Body made to endure, [keyword]Resistance[/keyword] & [keyword]Health[/keyword] high and decent [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Attribute_Weights/Sturdy.tres
+msgid "Sturdy"
+msgstr ""
+
+#: Data/Attribute_Weights/Sturdy.tres
+msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Battle_Variants/Battle_Hue_Eater.tres
+msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Almsbearer.tres
+msgid "Almsbearer"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Almsbearer.tres
+msgid "Gathers light into a shape that strikes once whole. Weakness breaks it apart."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Hue_Eater.tres
+msgid "Hue-Eater"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Hue_Eater.tres
+msgid "Light slips through her; only ill fortune makes her whole. The light she gathers is only as strong as she is."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Hue_Eater.tres
+msgid "The light bends to me!"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Lotling.tres
+msgid "Lotling"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Lotling.tres
+msgid "Every toss of its slab is a gamble with luck."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Militia.tres
+msgid "Militia"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Militia.tres
+msgid "Just another conscript with a blade — nothing more."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
+msgid "Molten Glass Hound"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
+msgid "Light through its red pane sets the ground ablaze."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
+msgid "Ossuary Keeper"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
+msgid "It tends the windows and strikes whoever disturbs them."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Ridge_Marksman.tres
+msgid "Ridge Marksman"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Ridge_Marksman.tres
+msgid "Watching for whoever looks weakest."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Rubble_Breaker.tres
+msgid "Rubble Breaker"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Rubble_Breaker.tres
+msgid "Clearing a path through whoever stands at the near end."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Salvage_Baron.tres
+msgid "Salvage Baron"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Salvage_Baron.tres
+msgid "Sizing up the party for whoever is worth the least."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Salvage_Baron.tres
+msgid "Time to collect!"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
+msgid "Scavenger Skirmisher"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
+msgid "Picks fights it thinks it can win."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Spore_Hound.tres
+#: Data/Tutorial/Tutorial_Spore_Hound.tres
+msgid "Spore Hound"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Spore_Hound.tres
+#: Data/Tutorial/Tutorial_Spore_Hound.tres
+msgid "Sniffs out wounds and closes in fast."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Sporeback_Matron.tres
+#: Data/Tutorial/Tutorial_Sporeback_Matron.tres
+msgid "Sporeback Matron"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Sporeback_Matron.tres
+#: Data/Tutorial/Tutorial_Sporeback_Matron.tres
+msgid "The pack does not stay hurt for long around her."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Boots.tres
+msgid "Vael"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Boots.tres
+msgid "Winds itself tight, then spends the spring all at once."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Shield.tres
+#: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
+msgid "Hold the Line"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Shield.tres
+msgid "Grants all allies the Fortify buff for 2 turns."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Shield.tres
+msgid "Bor Bulwark"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Shield.tres
+msgid "Armored thick enough that ordinary blows barely mark it."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Weapon.tres
+msgid "Ulfrac"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Statue_Weapon.tres
+msgid "Telegraphing a blow that will land eventually."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Vesper.tres
+msgid "Vesper"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Vesper.tres
+msgid "Its chant saps the strength of all who hear it, its own kin included."
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Vinecutter.tres
+msgid "Vinecutter"
+msgstr ""
+
+#: Data/Character_Enemy_Variants/Vinecutter.tres
+msgid "Fast, and working the far edge of the line."
+msgstr ""
+
+#: Data/Character_Player_Variants/Alchemist.tres
+msgid "Alchemist"
+msgstr ""
+
+#: Data/Character_Player_Variants/Appraiser.tres
+msgid "Appraiser"
+msgstr ""
+
+#: Data/Character_Player_Variants/Architect.tres
+msgid "Architect"
+msgstr ""
+
+#: Data/Character_Player_Variants/Bar_Brawler.tres
+#: Data/Tutorial/Tutorial_Bar_Brawler.tres
+msgid "Bar Brawler"
+msgstr ""
+
+#: Data/Character_Player_Variants/Bloodmage.tres
+msgid "Bloodmage"
+msgstr ""
+
+#: Data/Character_Player_Variants/Centaur_Archivist.tres
+msgid "Centaur Archivist"
+msgstr ""
+
+#: Data/Character_Player_Variants/Centaur_Lancer.tres
+msgid "Centaur Lancer"
+msgstr ""
+
+#: Data/Character_Player_Variants/Chronophage.tres
+msgid "Chronophage"
+msgstr ""
+
+#: Data/Character_Player_Variants/Cultist.tres
+msgid "Cultist"
+msgstr ""
+
+#: Data/Character_Player_Variants/Diviner.tres
+msgid "Diviner"
+msgstr ""
+
+#: Data/Character_Player_Variants/Emissary.tres
+msgid "Emissary"
+msgstr ""
+
+#: Data/Character_Player_Variants/Herald_of_the_loom.tres
+msgid "Herald of the Loom"
+msgstr ""
+
+#: Data/Character_Player_Variants/Hunter.tres
+msgid "Hunter"
+msgstr ""
+
+#: Data/Character_Player_Variants/Jester.tres
+msgid "Jester"
+msgstr ""
+
+#: Data/Character_Player_Variants/Knight.tres
+msgid "Knight"
+msgstr ""
+
+#: Data/Character_Player_Variants/Plague_Doctor.tres
+msgid "Plague Doctor"
+msgstr ""
+
+#: Data/Character_Player_Variants/Sorcerer.tres
+msgid "Sorcerer"
+msgstr ""
+
+#: Data/Character_Player_Variants/Symbiote.tres
+msgid "Symbiote"
+msgstr ""
+
+#: Data/Character_Player_Variants/Tactician.tres
+msgid "Tactician"
+msgstr ""
+
+#: Data/Character_Player_Variants/Thief.tres
+msgid "Thief"
+msgstr ""
+
+#: Data/Character_Player_Variants/Tidal_Corsair.tres
+msgid "Tidal Corsair"
+msgstr ""
+
+#: Data/Character_Player_Variants/Warlord.tres
+msgid "Warlord"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
+msgid "Acrid Splash"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Aimed_Shot.tres
+msgid "Aimed Shot"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Aimed_Shot.tres
+#: Data/Character_Skill_Variants/Attack_Skills/Cash_In.tres
+msgid "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Arc_Lash.tres
+msgid "Arc Lash"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Arc_Lash.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
+"25% chance to apply Warped for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Bar_Fight.tres
+msgid "Bar Fight"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Bar_Fight.tres
+msgid "Applies Dead Weight to one enemy for 2 turns, then all allies use their basic skill on it."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
+msgid "Blood Bolt"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
+"Costs 3% of the casters max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Boarding_Strike.tres
+msgid "Boarding Strike"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Boarding_Strike.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Steel [keyword]stack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Breaching_Charge.tres
+msgid "Breaching Charge"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Breaching_Charge.tres
+msgid "Deals damage to the left-most enemy, scaled by [keyword]Attack[/keyword], and grants the user one Momentum [keyword]stack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Break_Guard.tres
+msgid "Break Guard"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Break_Guard.tres
+msgid ""
+"A blunt tackle to break and throw the enemy off their balance, lowers [keyword]Defence[/keyword].\n"
+"Based on [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
+msgid "Burning Bolas"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
+msgid ""
+"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.\n"
+"Based on [keyword]attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cash_In.tres
+msgid "Cash In"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cataclysm.tres
+msgid "Cataclysm"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cataclysm.tres
+msgid ""
+"Deals damage to all enemies, scaled by [keyword]Mysticism[/keyword], and Echoes with Instability.\n"
+"Warped targets take 30% more damage."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cinder_Sermon.tres
+msgid "Cinder Sermon"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cinder_Sermon.tres
+msgid ""
+"Deals damage to all enemies, scaled by [keyword]Mysticism[/keyword].\n"
+"Each cast becomes 20% stronger."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cinder_Spit.tres
+msgid "Cinder Spit"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cinder_Spit.tres
+#: Data/Character_Skill_Variants/Attack_Skills/Leech_Light.tres
+#: Data/Character_Skill_Variants/Attack_Skills/Septic_Lance.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Citation.tres
+msgid "Citation"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Citation.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], increased per Infraction on the target."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cornerstone.tres
+msgid "Cornerstone"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cornerstone.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and generates one Calibration [keyword]charge[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Corsairs_Reckoning.tres
+msgid "Corsair's Reckoning"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Corsairs_Reckoning.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and spends all [keyword]stacks[/keyword].\n"
+"Steel only: bonus damage per Steel [keyword]stack[/keyword].\n"
+"Sea only: 3 Gilded Deck [keyword]charges[/keyword] per Sea [keyword]stack[/keyword].\n"
+"Mixed: 1 Gilded Deck [keyword]charge[/keyword] per Sea [keyword]stack[/keyword], and other allies gain Slipstream for 2 turns and Haste for 1."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Crush.tres
+msgid "Crush"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Crush.tres
+msgid ""
+"A very strong single target hit.\n"
+"Based on [keyword]attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cut_Purse.tres
+msgid "Cut Purse"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cut_Purse.tres
+msgid ""
+"Deals damage to a single enemy, scaling with [keyword]Attack[/keyword].\n"
+"Steals one of its buffs, which lasts one extra turn on the Thief (a permanent buff lasts 3 turns), and grants the Thief Opportunist for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cut_the_Cloth.tres
+msgid "Cut the Cloth"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Cut_the_Cloth.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
+"Echoes once per Tension held, then spends all Tension."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Desecrated_Blade.tres
+msgid "Desecrated Blade"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Desecrated_Blade.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Attack[/keyword].\n"
+"+25% damage while the Vessel is below half max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Devour_Blessing.tres
+msgid "Devour Blessing"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Devour_Blessing.tres
+msgid ""
+"Consumes all buffs on the ally holding the most, then deals damage to a single enemy, scaled by [keyword]Attack[/keyword], +25% per buff consumed. \n"
+"Drains 10% of the Vessel's max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Disarm.tres
+msgid "Disarm"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Disarm.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], applies Enfeeble for 2 turns, and pushes them backward 10% on the turn bar."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Escapement_Kick.tres
+msgid "Escapement Kick"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Escapement_Kick.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Fateful_Glimpse.tres
+msgid "Fateful Glimpse"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Fateful_Glimpse.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and restores [keyword]Health[/keyword] to the most injured ally."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Final_Calculation.tres
+msgid "Final Calculation"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Final_Calculation.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword] and Calibration [keyword]charges[/keyword].\n"
+"At 5+ [keyword]charges[/keyword]: also applies Expose Weakness, 2% stronger per [keyword]charge[/keyword] above 5.\n"
+"At 9+ [keyword]charges[/keyword]: also rebuilds your zone, or refills it to 8 [keyword]charges[/keyword] if it still stands."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Flank_Cut.tres
+msgid "Flank Cut"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Flank_Cut.tres
+msgid "Deals damage to the right-most enemy, scaled by [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
+msgid "Foreclosure"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
+msgid "Deals damage to a single enemy, scaling with [keyword]Attack[/keyword], increased by 20% per buff the user holds."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Heap_On.tres
+msgid "Heap On"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Heap_On.tres
+msgid ""
+"Slams the opponent with your full weight, increasing damage per use.\n"
+"Based on [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Ill_Omen.tres
+msgid "Ill Omen"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Ill_Omen.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Hexed for 2 turns and Slow for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Inscribe.tres
+msgid "Inscribe"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Inscribe.tres
+msgid ""
+"Deals damage to a single enemy, scaling with [keyword]Mysticism[/keyword], and writes a Wild Glyph zone into the left-most empty turn bar section, if any.\n"
+"Affected enemies take damage scaling with [keyword]Mysticism[/keyword] and gain the Warped debuff."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Inscription_Surge.tres
+msgid "Inscription Surge"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Inscription_Surge.tres
+msgid "Deals damage to all enemies, scaling with [keyword]Mysticism[/keyword], increased by 30% per zone standing on the turn bar -- regardless of who placed it."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Lance_Thrust.tres
+msgid "Lance Thrust"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Lance_Thrust.tres
+#: Data/Character_Skill_Variants/Attack_Skills/Signal_Strike.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Leech_Light.tres
+msgid "Leech Light"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Outbreak.tres
+msgid "Outbreak"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Outbreak.tres
+msgid "Applies Plague for 3 turns & deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], +8% per distinct debuff on the target."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Pierce_Weakness.tres
+msgid "Pierce Weakness"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Pierce_Weakness.tres
+msgid ""
+"Through precise means, finding the weak spot to circumvent defences.\n"
+"Ignores 2.5x the Thief's usual [keyword]Defence[/keyword] bypass.\n"
+"Based on [keyword]attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Pratfall_Sting.tres
+msgid "Pratfall Sting"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Pratfall_Sting.tres
+msgid ""
+"Deals damage to a single enemy, scaling with [keyword]Accuracy[/keyword].\n"
+"Deals +30% damage if the caster avoided an [keyword]attack[/keyword] since their last turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Prismatic_Rain.tres
+msgid "Prismatic Rain"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Prismatic_Rain.tres
+msgid "Five beams strike a spinning crystal die; each hits a random enemy or bends back at the caster."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Pull_the_Thread.tres
+msgid "Pull the Thread"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Pull_the_Thread.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], pushes it back 12% on the turn bar, applies Temporal Leak for 3 turns, and grants 2 Tension."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Rending_Charge.tres
+msgid "Rending Charge"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Rending_Charge.tres
+msgid ""
+"Heavy damage to one enemy, scaled by [keyword]Attack[/keyword] and by the turn-bar distance charged.\n"
+"Applies [keyword]Bleed[/keyword] for 2 turns, then throws the Lancer back half that distance."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Rite_of_Severance.tres
+msgid "Rite of Severance"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Rite_of_Severance.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Severance for 2 turns.\n"
+"Drains 25% of the Vessel's max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Saltwater_Shot.tres
+msgid "Saltwater Shot"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Saltwater_Shot.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Sea [keyword]stack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Septic_Lance.tres
+msgid "Septic Lance"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Sharp_Rebuttal.tres
+msgid "Sharp Rebuttal"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Sharp_Rebuttal.tres
+msgid ""
+"Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword].\n"
+"If any zone stands on the turn bar, also applies Suppress for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Shield_Slam.tres
+msgid "Shield Slam"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Shield_Slam.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Signal_Strike.tres
+msgid "Signal Strike"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Size_Up.tres
+msgid "Size Up"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Size_Up.tres
+#: Data/Character_Skill_Variants/Attack_Skills/Spotting_Shot.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Spotted for 2 turns to the lowest-priority enemy."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Sizing_Cut.tres
+msgid "Sizing Cut"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Sizing_Cut.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies Exposed Facet for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres
+msgid "Slab Toss"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres
+msgid "Tosses its slab and strikes an enemy. A lucky toss strikes again; an unlucky one strikes weakly and leaves it Hexed."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Spore_Lash.tres
+msgid "Spore Lash"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Spore_Lash.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Spotting_Shot.tres
+msgid "Spotting Shot"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
+msgid "Stab"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
+msgid ""
+"Plunge you weapon against an enemy.\n"
+"Based on [keyword]attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
+msgid "Thread Snap"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Suppress for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Tithe_of_Vitality.tres
+msgid "Tithe of Vitality"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Tithe_of_Vitality.tres
+msgid ""
+"Drains 10% of max [keyword]Health[/keyword] from each living ally (caster excluded).\n"
+"Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword] (+35% per wounded ally), and applies Hemorrhage for 3 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Vault_Slam.tres
+msgid "Vault Slam"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Vault_Slam.tres
+msgid "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Dead Weight for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Wind_the_Mainspring.tres
+msgid "Wind the Mainspring"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Wind_the_Mainspring.tres
+msgid "Grants the caster the Haste buff and applies the Slow debuff to all enemies for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Writ_of_Seizure.tres
+msgid "Writ of Seizure"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Attack_Skills/Writ_of_Seizure.tres
+msgid ""
+"Steals one buff from a random enemy and applies it to the user's ward with a fresh 2-turn duration.\n"
+"Deals damage to the same enemy, scaling with [keyword]Knowledge[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Bash.tres
+msgid "Bash"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Bash.tres
+msgid ""
+"Attacks one enemy.\n"
+"Based on [keyword]defence[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Battle_Orders.tres
+#: Data/Status_Effects/Battle_Orders.tres
+msgid "Battle Orders"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Battle_Orders.tres
+msgid "Grants a single ally the Battle Orders buff for 2 turns and Haste for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
+msgid "Brace for Impact"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
+msgid "Gain Rush for 1 turn. Until it ends, this character takes every [keyword]attack[/keyword] on allies at 50% damage, and attackers gain Enfeeble for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
+msgid "Center Stage"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
+msgid "The Jester gains the Spotlight buff for 2 turns and the Luck buff for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Chant.tres
+msgid "Chant"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Chant.tres
+msgid "Chants a dirge that Enfeebles everyone, friend and foe."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Dissolving_Agent.tres
+msgid "Dissolving Agent"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Dissolving_Agent.tres
+msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies the Unravel and Expose Weakness debuffs for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Expose_Fallacy.tres
+msgid "Expose Fallacy"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Expose_Fallacy.tres
+msgid "Applies the Confound debuff to a single enemy for 2 turns, and grants all allies the Opportunist buff for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Fatal_Flaw.tres
+msgid "Fatal Flaw"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Fatal_Flaw.tres
+msgid "Through a trained eye, allowing their allies to deal a monstrous blow!"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Flaw_Analysis.tres
+msgid "Flaw Analysis"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Flaw_Analysis.tres
+msgid "Applies Confound and Cracked Facet to a single enemy for 3 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Full_Appraisal.tres
+msgid "Full Appraisal"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Full_Appraisal.tres
+msgid "Consigns the caster's own [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage to an ally for 3 turns as Keen Edge and Lethal Precision, zeroing both in the caster's own hands meanwhile."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Grafted_Flesh.tres
+msgid "Grafted Flesh"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Grafted_Flesh.tres
+msgid ""
+"The caster loses 10% of its max [keyword]Health[/keyword]; one ally gains the Regeneration buff for 4 turns and moves forward 12% on the turn bar.\n"
+"The caster gains Slow for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
+msgid "All allies gain Fortify for 2 turns and Aegis for 1 turn. The caster's Fortify is doubled and they also gain Slow for 1 turn."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Levied_Sanction.tres
+msgid "Levied Sanction"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Levied_Sanction.tres
+msgid "Applies Sanction to a single enemy for 2 turns, scaled by its Infractions when applied."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Liquid_Courage.tres
+msgid "Liquid Courage"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Liquid_Courage.tres
+msgid "Gain Vigor for 2 turns, heal 15% of max [keyword]Health[/keyword], and remove one random debuff."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/March_Cadence.tres
+msgid "March Cadence"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/March_Cadence.tres
+msgid "All other allies gain 10% turn bar progress."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Power_Tide.tres
+msgid "Power Tide"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Power_Tide.tres
+msgid "Grants all allies increased [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Premonition.tres
+#: Data/Status_Effects/Premonition.tres
+msgid "Premonition"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Premonition.tres
+msgid "Grants a single ally the Premonition buff for 1 turn: the next [keyword]attack[/keyword] against them automatically misses and they retaliate with their basic skill."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Rally_the_Crew.tres
+msgid "Rally the Crew"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Rally_the_Crew.tres
+msgid "Grants one other ally the Empower buff for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Refutation.tres
+msgid "Refutation"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Refutation.tres
+msgid ""
+"Removes one zone of your choice from the turn bar.\n"
+"If enemy-placed, deal damage to the caster scaling with [keyword]Knowledge[/keyword].\n"
+"10% damage increase per [keyword]charge[/keyword] remaining.\n"
+"If ally-placed, the placing ally's zone skill has its cooldown reduced by 2."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Reliquary_Ward.tres
+msgid "Reliquary Ward"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Reliquary_Ward.tres
+msgid "Grants one ally a protection, alternating with each use: odd uses grant a [keyword]Barrier[/keyword] absorbing 60% of that ally's max [keyword]Health[/keyword] for 2 turns; even uses grant the Deathward buff for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Signed_Writ.tres
+#: Data/Status_Effects/Signed_Writ.tres
+msgid "Signed Writ"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Signed_Writ.tres
+msgid ""
+"Shortens the target's buffs by 1 turn and applies Signed Writ for 1 turn.\n"
+"At 6+ Infractions: shortens by 2 turns, and Signed Writ lasts 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Sporeburst_Mend.tres
+#: Data/Tutorial/Tutorial_Sporeburst_Mend.tres
+msgid "Sporeburst Mend"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Sporeburst_Mend.tres
+#: Data/Tutorial/Tutorial_Sporeburst_Mend.tres
+msgid "Restores [keyword]Health[/keyword] to all allies, scaled by [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Symbiotic_Overdrive.tres
+msgid "Symbiotic Overdrive"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Symbiotic_Overdrive.tres
+msgid "Grants the caster the Exert buff for 4 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Transfusion.tres
+msgid "Transfusion"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Transfusion.tres
+msgid "The caster sacrifices 15% of max [keyword]Health[/keyword]; all other allies gain a [keyword]Barrier[/keyword] absorbing 200% of the [keyword]Health[/keyword] sacrificed (lasting 2 turns) and Sanguine Pact for 3 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Woven_Blessing.tres
+msgid "Woven Blessing"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Support_Skills/Woven_Blessing.tres
+msgid "Grants a single ally the Attune buff for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zap.tres
+msgid "Zap"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zap.tres
+msgid ""
+"Attacks one enemy.\n"
+"Based on [keyword]speed[/keyword]"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Catalyst_Cloud.tres
+msgid "Catalyst Cloud"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Catalyst_Cloud.tres
+msgid "Creates a zone on the turn bar, granting allies the Catalyst buff."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Flicker_Zone.tres
+msgid "Flicker Zone"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Flicker_Zone.tres
+msgid "Creates a zone on the turn bar, giving allies a quick boost in [keyword]speed[/keyword] when triggered."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
+msgid "Lava Zone"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
+msgid "Burns enemies that stands in it."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
+msgid "Miasma"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
+msgid ""
+"Creates a zone on the turn bar.\n"
+"Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Raise_the_Frame.tres
+msgid "Raise the Frame"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Raise_the_Frame.tres
+msgid "Constructs a zone that grants [keyword]Barrier[/keyword] to allies, scaled by [keyword]Knowledge[/keyword] and Calibration [keyword]charges[/keyword]."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Temporal_Sinkhole.tres
+msgid "Temporal Sinkhole"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Temporal_Sinkhole.tres
+msgid "Creates a zone on the turn bar, draining the turn bar progress of enemies."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Unstable_Rift.tres
+msgid "Unstable Rift"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Unstable_Rift.tres
+msgid ""
+"Creates a zone.\n"
+"Every character it affects, ally or enemy, gains Warped for 2 turns and takes damage scaled by [keyword]Mysticism[/keyword]; allies take half as much."
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Weight_of_Law.tres
+msgid "Weight of Law"
+msgstr ""
+
+#: Data/Character_Skill_Variants/Zone_Skills/Weight_of_Law.tres
+msgid "Creates a zone on the turn bar, Stunning enemies for their next turn."
+msgstr ""
+
+#: Data/Item_Presets/Briar_Staff.tres
+#: Data/Item_Sub_Types/Briar_Staff.tres
+msgid "Briar Staff"
+msgstr ""
+
+#: Data/Item_Presets/Hueless_Slippers.tres
+#: Data/Item_Sub_Types/Hueless_Slippers.tres
+msgid "Hueless Slippers"
+msgstr ""
+
+#: Data/Item_Presets/Pew_Shield.tres
+#: Data/Item_Sub_Types/Pew_Shield.tres
+msgid "Pew Shield"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Ceded_Ground.tres
+msgid "Ceded Ground"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Flintbrace.tres
+msgid "Flintbrace"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Kiln_Brand.tres
+msgid "Kiln Brand"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Laden_Coffer.tres
+msgid "Laden Coffer"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Lantern_of_the_Standing_Ward.tres
+msgid "Lantern of the Standing Ward"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Mercy_Stitch.tres
+msgid "Mercy Stitch"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Prism_of_Small_Favors.tres
+msgid "Prism of Small Favors"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Quorum_Bell.tres
+msgid "Quorum Bell"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Remnant_Fed_Edge.tres
+msgid "Remnant-Fed Edge"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Signatorys_Seal.tres
+msgid "Signatory's Seal"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Sunderplate_Nail.tres
+msgid "Sunderplate Nail"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Answering_Boss.tres
+msgid "The Answering Boss"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Closed_Wound.tres
+msgid "The Closed Wound"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Even_Tread.tres
+msgid "The Even Tread"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Frayed_Hour.tres
+msgid "The Frayed Hour"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Long_Furrow.tres
+msgid "The Long Furrow"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Long_Second.tres
+msgid "The Long Second"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Ossuary_Ledger.tres
+msgid "The Ossuary Ledger"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Quiet_Mass.tres
+msgid "The Quiet Mass"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Sealed_Docket.tres
+msgid "The Sealed Docket"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Solvent_Mark.tres
+msgid "The Solvent Mark"
+msgstr ""
+
+#: Data/Item_Presets/Relics/The_Unguarded_Glass.tres
+msgid "The Unguarded Glass"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Threefold_Bite.tres
+msgid "Threefold Bite"
+msgstr ""
+
+#: Data/Item_Presets/Relics/Understudys_Coat.tres
+msgid "Understudy's Coat"
+msgstr ""
+
+#: Data/Item_Presets/Scaled_Greaves.tres
+#: Data/Item_Sub_Types/Scaled_Greaves.tres
+msgid "Scaled Greaves"
+msgstr ""
+
+#: Data/Item_Presets/Seed_Lantern.tres
+#: Data/Item_Sub_Types/Seed_Lantern.tres
+msgid "Seed Lantern"
+msgstr ""
+
+#: Data/Item_Presets/Shard_Pike.tres
+#: Data/Item_Sub_Types/Shard_Pike.tres
+msgid "Shard Pike"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Between the Plates"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Every [keyword]attack[/keyword] ignores {ignore}% of the target's [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Calibration"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Cornerstone and each use of your zone grant 1 Calibration [keyword]charge[/keyword], up to {max_charges}.\n"
+"Each [keyword]charge[/keyword] spent adds {potency}% to the skill spending it. Raise the Frame spends up to {frame_cap}; Final Calculation spends all."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Chosen Vessel"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Marks another random ally as your Vessel. Skills that drain it deal {power}% more damage, and the drain can kill.\n"
+"When the Vessel dies, gain Attune for {attune} turns and +{devotion}% damage for the rest of the fight, then mark a new Vessel."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Sacrificed"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Devotion"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Comorbidity"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "This character's debuffs activate again for every distinct debuff type on the target. Each activation makes later ones stronger: {growth}% at first, less each time."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Double the fun!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Chance to completely avoid incoming damage. The chance ramps up with each hit taken and resets on a successful avoidance."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Avoided!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Field of Study"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Every attribute buff or debuff the team applies is {points} percentage points stronger. [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are unaffected."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Foresight"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Applies Enfeeble to enemies who are close enough behind on the turn bar."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Fresh Batch"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"At the start of combat, brews one concoction drawn at random from the Fresh Batch-exclusive brew pool.\n"
+"Whenever any ally consumes a reagent, the whole team gains a +{damage}% damage buff for {turns} turns."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Gathered Light"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Hemoclarity"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "All colour and chance falls to me."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Couched Lance"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "No Wasted Margin"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "For every point of an ally's own [keyword]Critical[/keyword] Chance above 100%, that ally gains {rate} [keyword]Critical[/keyword] Damage per % point instead."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "On the House!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Whenever the Bar Brawler gains a buff, all living player characters heal {heal}% of their own max [keyword]Health[/keyword]. This can happen at most once between his turns."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Plan ahead"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Casts Empower on allies who are close enough behind on the turn bar."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Shield Wall"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Allies within 15% on the turn bar pass {redirect}% of [keyword]attack[/keyword] damage and 1 turn of enemy debuffs to the Warlord, keeping at least 1 turn."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Arcane Instability"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"After each skill, gain 1 Instability, up to {max}. Consuming a reagent grants {reagent} and makes the reagent {amplification}% stronger.\n"
+"Gaining Instability at {max} releases a Surge that damages everyone, then resets Instability to 0.\n"
+"Cataclysm Echoes once per Instability held. The first Echo hits at {first}%, each later one {compounding}% harder."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Standing Record"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Every enemy keeps an Infraction tally, up to {cap}. It grows when they gain a buff, place a zone, debuff one of your allies, or lose a buff to Signed Writ.\n"
+"Each Infraction is worth {rate}% to Citation and Sanction."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+#: Scenes/ui/Battle_UI/Graft_Button.tscn
+#: Scripts/UI/Battle_UI/battle_ui.gd:73
+#: Scripts/UI/Battle_UI/battle_ui.gd:187
+msgid "Graft"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Target a living enemy and graft onto it. This grants an effect, scaling with this Symbiote's own rarity. Grafting is permanent and can never be undone or replaced."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Steel Stack"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel [keyword]stack[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Sea Stack"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Corsair's Reckoning spends it for Gilded Deck [keyword]charges[/keyword]. If no Deck stands, it is raised on the section holding the most allies."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Empty Stack"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Boarding Strike and Saltwater Shot fill this slot."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Time Tithe"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Stealing turn bar from an enemy absorbs {tithe}% of it as own progress.\n"
+"Moving an ally forward, with no other ally in their turn-bar section, grants Borrowed Time: their next damaging non-Echo skill Echoes once at {strength}% strength, repeating the bonuses it spent."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Turn claimed"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Time given"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Weft and Warp"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Holds one thread; switch freely during your turn.\n"
+"Golden: gain 1 Tension, up to {max}, the first time another ally acts between your turns.\n"
+"Silver: your debuffs can't be resisted and last 1 turn longer.\n"
+"Black: Cut the Cloth Echoes once more.\n"
+"Your Echoes deal {bonus}% more damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Bloodscent"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Caravan Cadence"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "At the start of its turn, pushes the ally furthest behind themself on the turn bar forward {push}%. Gains {knowledge}% [keyword]Knowledge[/keyword]. Can never be pushed forward on the turn bar itself."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Carrion Bloom"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Gains {health}% max [keyword]Health[/keyword].\n"
+"At the start of its turn, heals the lowest-[keyword]Health[/keyword] living ally for {heal}% of that ally's max [keyword]Health[/keyword].\n"
+"Healing it receives itself is reduced by {reduction}%."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Contagion Bond"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "When it gains a buff, the nearest ally within {width}% of the turn bar gains a copy for 1 turn. When a debuff lands on it, the nearest enemy within that width catches a copy, contested against the enemy's [keyword]Resistance[/keyword]. Debuffs on it last {bonus} turns longer."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Detritivore"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Whenever a reagent is consumed, a buff expires, or a zone dissipates anywhere in battle, heals {heal}% of max [keyword]Health[/keyword] and gains a permanent Scrap [keyword]stack[/keyword] worth +{scrap}% [keyword]Resistance[/keyword], uncapped. Starts each battle at {penalty}% [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Glamour"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Single-target attacks have a {redirect}% chance to be redirected onto a random other character. Deals {dealt}% more damage, but takes {taken}% more damage and is targeted {targeted}% more often."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Glass Refraction"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "When hit by an [keyword]attack[/keyword], a chaotic backlash strikes the attacker for damage equal to {backlash}% of its own [keyword]Mysticism[/keyword]. Gains {mysticism}% [keyword]Mysticism[/keyword], at the cost of {resistance}% [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Gravitic Rot"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "At the start of its turn, every enemy within {proximity}% behind on the turn bar loses {drain}% turn bar. Losing {speed}% [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Hollow Hunger"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Heals for {lifesteal}% of the damage it deals. Losing 15% max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Living Bloom"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Gains {knowledge}% [keyword]Knowledge[/keyword].\n"
+"At the start of combat, plants a Spore Bloom with {charges} [keyword]charges[/keyword] that regenerates allies standing in it and blights enemies.\n"
+"The Bloom regains {regain} [keyword]charge[/keyword] at the start of each of its turns."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Overgrowth"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally gains Regeneration for {duration} turn(s) and the [keyword]stacks[/keyword] reset."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Reactive Plating"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Gains a Hardened [keyword]stack[/keyword] each time taking [keyword]attack[/keyword] damage, raising [keyword]Defence[/keyword] by {defence}% per [keyword]stack[/keyword], up to 9 [keyword]stacks[/keyword] lasting the rest of the battle. Losing {speed}% [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Rootfeeder"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Whenever affected by any zone, heals for {heal}% of max [keyword]Health[/keyword] on top of the zone's own effect.\n"
+"Zone effects from enemy-owned zones are {strength}% as strong."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Spreading Rot"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Attacks apply Blight to their targets for {duration} turn(s). Gaining {health}% [keyword]Health[/keyword]. At the start of each of its turns, the Symbiote takes rot damage equal to 3% of its max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Strength in Numbers"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Gains {bonus}% [keyword]Resistance[/keyword] and [keyword]Defence[/keyword] for each other living ally, up to two. While alone, loses {penalty}% [keyword]Resistance[/keyword] instead."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Symbiotic Anchor"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and [keyword]Attack[/keyword]. Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but loses {defence}% [keyword]Defence[/keyword] and {critical}% Critical Damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Undertow"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "When hit by an enemy, pulls that attacker back {pull}% on the turn bar, at the cost of losing {loss}% of its own. Gains {health}% [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Wretched Conscript"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "A soldier fused on and worn like a second hide. Gaining {defence}% [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"When an ally lands a [keyword]critical[/keyword] hit while holding a buff the wearer applied, that ally heals for {magnitude}% of the damage dealt.\n"
+"The healing is paid out of the wearer's own [keyword]Health[/keyword], and the wearer's [keyword]Mysticism[/keyword] is reduced by 50%."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"After the wearer takes a single hit exceeding 15% of their max [keyword]Health[/keyword], their next damaging skill deals +{magnitude}% damage.\n"
+"Enemies target the wearer 50% more likely."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Skills that can go on cooldown deal +{magnitude}% damage.\n"
+"The wearer's damaging skills that can apply a debuff deal 40% less damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Rewards from a battle the wearer fought in are increased by +{magnitude}%. Only the largest bonus among the fielded team applies.\n"
+"The wearer's [keyword]Speed[/keyword] is reduced by 30%."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Each zone the wearer places Echoes once for the first [keyword]charge[/keyword] spent, at {magnitude}% strength.\n"
+"Every reagent consumed by anyone on the wearer's team has 50% effect."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Once per battle, damage that would take the wearer below 25% [keyword]Health[/keyword] instead leaves them there, and heals them for {magnitude}% of max [keyword]Health[/keyword].\n"
+"While at or below 40% [keyword]Health[/keyword], the wearer's damaging skills deal 40% less damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Each buff the wearer holds, up to {magnitude} of them, grants +12% points [keyword]Critical[/keyword] Chance.\n"
+"Buffs the wearer holds have half their effect."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"While at least one zone stands on the turn bar, attribute buffs and debuffs the wearer applies are +{magnitude}% points stronger. [keyword]Defence[/keyword], [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are excluded.\n"
+"Damaging skills that cannot go on cooldown deal 30% less damage, for everyone on the wearer's team."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"The first damaging skill cast after consuming a reagent deals +{magnitude}% damage.\n"
+"Reagents the wearer consumes have 40% less effect."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"The first {magnitude} debuffs applied to each enemy in a battle cannot be resisted.\n"
+"The wearer can never resist debuffs."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"The wearer's damaging skills treat the target's [keyword]Defence[/keyword] as {magnitude}% lower.\n"
+"The wearer loses 10% of their max [keyword]Health[/keyword] whenever they gain a buff."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"While the wearer holds a [keyword]Barrier[/keyword], damaging skills deal +{magnitude}% damage.\n"
+"The wearer's max [keyword]Health[/keyword] is reduced by 30%."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Damaging skills deal +{magnitude}% damage.\n"
+"No one on the wearer's team can be healed, by any source."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Buffs the wearer applies are +{magnitude}% stronger.\n"
+"The wearer's allies cannot critically hit."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Temporal Leak applied by the wearer has +{magnitude}% its effect.\n"
+"Barriers on the wearer's team have 75% less effect."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
+"Rending [keyword]Charge[/keyword] can never critically hit."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Forward turn-bar bumps the wearer grants an ally gain +{magnitude}% increased effect.\n"
+"Buffs placed by the wearer's team have 30% reduced effect."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"When an ally dies, the wearer deals +{magnitude}% damage for the rest of the battle.\n"
+"The wearer can never gain a buff, from any source."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Gain +{magnitude}% max [keyword]Health[/keyword].\n"
+"Enemies target the wearer {targeting}% less likely."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"While the target carries four or more distinct debuff types, damaging skills deal +{magnitude}% damage.\n"
+"Echoes produced by anyone on the wearer's team resolve at half strength."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Unravel, Expose Weakness, Blight and Blind applied by the wearer are +{magnitude}% stronger, and none of the four can be applied to the wearer.\n"
+"Debuffs affecting the wearer have double effect."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"While the wearer holds a buff granted by an ally, [keyword]critical[/keyword] hits deal +{magnitude}% [keyword]Critical[/keyword] Damage.\n"
+"The wearer can hold at most one buff at a time; a new buff replaces the one they hold."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Every third Echo a single action produces deals +{magnitude}% damage.\n"
+"Damage that is not an Echo is reduced by 30%."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid ""
+"Enemy single-target skills aimed at any other ally with the lowest current [keyword]Health[/keyword] redirect {magnitude}% of the damage to the wearer.\n"
+"The wearer's damaging skills deal 35% less damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Refracted!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Bent back"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Passes through"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Fortune Favor Odds"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Fortune Mercy"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Characters"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+#: Scripts/UI/shop_slot.gd:88
+msgid "Gear"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Reagents"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Skills"
+msgstr ""
+
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Uncommon.tres
+msgid "Absolving Tablet"
+msgstr ""
+
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
+msgid "Removes up to 2 debuffs."
+msgstr ""
+
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
+#: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Uncommon.tres
+msgid "Removes up to 1 debuff."
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Barrier_Brew.tres
+msgid "Lesser Barrier Brew"
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Barrier_Brew.tres
+msgid "Grants a [keyword]Barrier[/keyword] absorbing 40% of the consumer's max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Purging_Brew.tres
+msgid "Lesser Purging Brew"
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Purging_Brew.tres
+msgid "Removes 1 debuff."
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Restorative_Brew.tres
+msgid "Lesser Restorative Brew"
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Restorative_Brew.tres
+msgid "Heals for 10% of their max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Tincture.tres
+msgid "Lesser Tincture"
+msgstr ""
+
+#: Data/Reagents/Alchemist_Brews/Lesser_Tincture.tres
+msgid "+5% increase to a random attribute."
+msgstr ""
+
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Epic.tres
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Legendary.tres
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Rare.tres
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Uncommon.tres
+msgid "Chaotic Blessing"
+msgstr ""
+
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Epic.tres
+msgid "Applies a random buff (+25% to one attribute) for 3 turns."
+msgstr ""
+
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Legendary.tres
+msgid "Applies a random buff (+30% to one attribute) for 3 turns."
+msgstr ""
+
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Rare.tres
+msgid "Applies a random buff (+20% to one attribute) for 3 turns."
+msgstr ""
+
+#: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Uncommon.tres
+msgid "Applies a random buff (+15% to one attribute) for 3 turns."
+msgstr ""
+
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
+msgid "Fractured Idol"
+msgstr ""
+
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
+msgid "Takes 18% max [keyword]Health[/keyword] as damage (cannot kill) and grants +16% bonus to damage dealt."
+msgstr ""
+
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
+msgid "Takes 22% max [keyword]Health[/keyword] as damage (cannot kill) and grants +20% bonus to damage dealt."
+msgstr ""
+
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
+msgid "Takes 14% max [keyword]Health[/keyword] as damage (cannot kill) and grants +13% bonus to damage dealt."
+msgstr ""
+
+#: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
+msgid "Takes 10% max [keyword]Health[/keyword] as damage (cannot kill) and grants +10% bonus to damage dealt."
+msgstr ""
+
+#: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
+#: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
+#: Data/Reagents/Mending_Icon/Mending_Icon_Rare.tres
+#: Data/Reagents/Mending_Icon/Mending_Icon_Uncommon.tres
+msgid "Mending Icon"
+msgstr ""
+
+#: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
+msgid "Heals for 25% of max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
+msgid "Heals for 30% of max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Mending_Icon/Mending_Icon_Rare.tres
+msgid "Heals for 20% of max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Mending_Icon/Mending_Icon_Uncommon.tres
+msgid "Heals for 15% of max [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Epic.tres
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Legendary.tres
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Rare.tres
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Uncommon.tres
+msgid "Pilgrim's Waystone"
+msgstr ""
+
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Epic.tres
+msgid "Moves an ally forward 21% on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Legendary.tres
+msgid "Moves an ally forward 24% on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Rare.tres
+msgid "Moves an ally forward 18% on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Uncommon.tres
+msgid "Moves an ally forward 15% on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
+msgid "Rewinding Cog"
+msgstr ""
+
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
+msgid "Reduces an allies cooldown of all skills by 1 turn."
+msgstr ""
+
+#: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
+msgid "Reduces an allies cooldown of all skills by 2 turn."
+msgstr ""
+
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Legendary.tres
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Rare.tres
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Uncommon.tres
+msgid "Second Wind Chime"
+msgstr ""
+
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
+msgid "Next turn starts at 25% progress on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Legendary.tres
+msgid "Next turn starts at 30% progress on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Rare.tres
+msgid "Next turn starts at 20% progress on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Uncommon.tres
+msgid "Next turn starts at 15% progress on the turn bar."
+msgstr ""
+
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Epic.tres
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Legendary.tres
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Rare.tres
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Uncommon.tres
+msgid "Sigil of Accuracy"
+msgstr ""
+
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Epic.tres
+msgid "+12% increase to [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Legendary.tres
+msgid "+15% increase to [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Rare.tres
+msgid "+9% increase to [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Uncommon.tres
+msgid "+6% increase to [keyword]Accuracy[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Epic.tres
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Legendary.tres
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Rare.tres
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Uncommon.tres
+msgid "Sigil of Attack"
+msgstr ""
+
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Epic.tres
+msgid "+12% increase to [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Legendary.tres
+msgid "+15% increase to [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Rare.tres
+msgid "+9% increase to [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Attack/Sigil_Attack_Uncommon.tres
+msgid "+6% increase to [keyword]Attack[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Epic.tres
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Legendary.tres
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Rare.tres
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Uncommon.tres
+msgid "Sigil of Critical Chance"
+msgstr ""
+
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Epic.tres
+msgid "+12% increase to [keyword]Critical[/keyword] Chance."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Legendary.tres
+msgid "+15% increase to [keyword]Critical[/keyword] Chance."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Rare.tres
+msgid "+9% increase to [keyword]Critical[/keyword] Chance."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Uncommon.tres
+msgid "+6% increase to [keyword]Critical[/keyword] Chance."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Epic.tres
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Legendary.tres
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Rare.tres
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Uncommon.tres
+msgid "Sigil of Critical Damage"
+msgstr ""
+
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Epic.tres
+msgid "+12% increase to [keyword]Critical[/keyword] Damage."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Legendary.tres
+msgid "+15% increase to [keyword]Critical[/keyword] Damage."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Rare.tres
+msgid "+9% increase to [keyword]Critical[/keyword] Damage."
+msgstr ""
+
+#: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Uncommon.tres
+msgid "+6% increase to [keyword]Critical[/keyword] Damage."
+msgstr ""
+
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Epic.tres
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Legendary.tres
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Rare.tres
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Uncommon.tres
+msgid "Sigil of Defence"
+msgstr ""
+
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Epic.tres
+msgid "+12% increase to [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Legendary.tres
+msgid "+15% increase to [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Rare.tres
+msgid "+9% increase to [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Defence/Sigil_Defence_Uncommon.tres
+msgid "+6% increase to [keyword]Defence[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Epic.tres
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Legendary.tres
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Rare.tres
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Uncommon.tres
+msgid "Sigil of Knowledge"
+msgstr ""
+
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Epic.tres
+msgid "+12% increase to [keyword]Knowledge[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Legendary.tres
+msgid "+15% increase to [keyword]Knowledge[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Rare.tres
+msgid "+9% increase to [keyword]Knowledge[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Uncommon.tres
+msgid "+6% increase to [keyword]Knowledge[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Epic.tres
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Legendary.tres
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Rare.tres
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Uncommon.tres
+msgid "Sigil of Mysticism"
+msgstr ""
+
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Epic.tres
+msgid "+12% increase to [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Legendary.tres
+msgid "+15% increase to [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Rare.tres
+msgid "+9% increase to [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Uncommon.tres
+msgid "+6% increase to [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Epic.tres
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Legendary.tres
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Rare.tres
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Uncommon.tres
+msgid "Sigil of Resistance"
+msgstr ""
+
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Epic.tres
+msgid "+12% increase to [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Legendary.tres
+msgid "+15% increase to [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Rare.tres
+msgid "+9% increase to [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Uncommon.tres
+msgid "+6% increase to [keyword]Resistance[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Epic.tres
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Legendary.tres
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Rare.tres
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Uncommon.tres
+msgid "Sigil of Speed"
+msgstr ""
+
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Epic.tres
+msgid "+12% increase to [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Legendary.tres
+msgid "+15% increase to [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Rare.tres
+msgid "+9% increase to [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Sigil_Speed/Sigil_Speed_Uncommon.tres
+msgid "+6% increase to [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Epic.tres
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Legendary.tres
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
+msgid "Thief's Regret"
+msgstr ""
+
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Epic.tres
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Legendary.tres
+msgid "Removes up to 2 random buffs on one enemy."
+msgstr ""
+
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
+#: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
+msgid "Removes up to 1 random buffs on one enemy."
+msgstr ""
+
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Legendary.tres
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Rare.tres
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Uncommon.tres
+msgid "Unbinding Shard"
+msgstr ""
+
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Legendary.tres
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Rare.tres
+#: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Uncommon.tres
+msgid "Clears one targeted zone section."
+msgstr ""
+
+#: Data/Status_Effects/Aegis.tres
+msgid "Aegis"
+msgstr ""
+
+#: Data/Status_Effects/Aegis.tres
+msgid "Blocks the next debuff that would land on the character, then the buff is consumed."
+msgstr ""
+
+#: Data/Status_Effects/Anchor.tres
+msgid "Anchor"
+msgstr ""
+
+#: Data/Status_Effects/Anchor.tres
+msgid "The character cannot be pushed forward or backward on the turn bar by skills."
+msgstr ""
+
+#: Data/Status_Effects/Attune.tres
+msgid "Attune"
+msgstr ""
+
+#: Data/Status_Effects/Attune.tres
+msgid "Increases [keyword]Mysticism[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Barrier.tres
+msgid "Barrier"
+msgstr ""
+
+#: Data/Status_Effects/Barrier.tres
+msgid "A shield that absorbs damage up to a set amount before [keyword]Health[/keyword] is touched. Barriers do not [keyword]stack[/keyword]; a new [keyword]Barrier[/keyword] replaces an existing one only if it is larger."
+msgstr ""
+
+#: Data/Status_Effects/Battle_Orders.tres
+msgid "When the character takes damage from an attacker, all allies gain 5% turn bar."
+msgstr ""
+
+#: Data/Status_Effects/Bleed.tres
+msgid "Bleed"
+msgstr ""
+
+#: Data/Status_Effects/Bleed.tres
+msgid "At the start of the character's turn, they take damage equal to 40% of the caster's [keyword]Attack[/keyword], snapshotted at the moment of application."
+msgstr ""
+
+#: Data/Status_Effects/Blight.tres
+msgid "Blight"
+msgstr ""
+
+#: Data/Status_Effects/Blight.tres
+msgid "Healing received is reduced by 50%."
+msgstr ""
+
+#: Data/Status_Effects/Blind.tres
+msgid "Blind"
+msgstr ""
+
+#: Data/Status_Effects/Blind.tres
+msgid "Reduces [keyword]Accuracy[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Borrowed_Time.tres
+msgid "Borrowed Time"
+msgstr ""
+
+#: Data/Status_Effects/Borrowed_Time.tres
+msgid "The holder's next Non-Echo damaging skill Echoes once, at reduced strength, repeating the bonuses it spent."
+msgstr ""
+
+#: Data/Status_Effects/Burning.tres
+msgid "Burning"
+msgstr ""
+
+#: Data/Status_Effects/Burning.tres
+msgid "Deals 2-10% of max [keyword]Health[/keyword] as damage per [keyword]stack[/keyword] each turn."
+msgstr ""
+
+#: Data/Status_Effects/Catalyst.tres
+msgid "Catalyst"
+msgstr ""
+
+#: Data/Status_Effects/Catalyst.tres
+msgid "The next reagent the character consumes has +50% effect."
+msgstr ""
+
+#: Data/Status_Effects/Clarity.tres
+msgid "Clarity"
+msgstr ""
+
+#: Data/Status_Effects/Clarity.tres
+msgid "Increases [keyword]Resistance[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Confound.tres
+msgid "Confound"
+msgstr ""
+
+#: Data/Status_Effects/Confound.tres
+msgid "Reduces [keyword]Knowledge[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Consigned.tres
+msgid "Consigned"
+msgstr ""
+
+#: Data/Status_Effects/Consigned.tres
+msgid "[keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are zero."
+msgstr ""
+
+#: Data/Status_Effects/Cracked_Facet.tres
+msgid "Cracked Facet"
+msgstr ""
+
+#: Data/Status_Effects/Cracked_Facet.tres
+msgid "[keyword]Critical[/keyword] hits against the character deal bonus [keyword]Critical[/keyword] Damage equal to 60% of the applier's [keyword]Knowledge[/keyword] ({value}%)."
+msgstr ""
+
+#: Data/Status_Effects/Daunting_Strength.tres
+msgid "Daunting Strength"
+msgstr ""
+
+#: Data/Status_Effects/Daunting_Strength.tres
+msgid "Doubles the damage of the next [keyword]attack[/keyword]."
+msgstr ""
+
+#: Data/Status_Effects/Dead_Weight.tres
+msgid "Dead Weight"
+msgstr ""
+
+#: Data/Status_Effects/Dead_Weight.tres
+msgid "When the character takes damage from an attacker, they lose 3% turn bar."
+msgstr ""
+
+#: Data/Status_Effects/Deathward.tres
+msgid "Deathward"
+msgstr ""
+
+#: Data/Status_Effects/Deathward.tres
+msgid "The next hit that would be fatal instead leaves the character at 1 [keyword]Health[/keyword], then the buff is consumed."
+msgstr ""
+
+#: Data/Status_Effects/Empower.tres
+msgid "Empower"
+msgstr ""
+
+#: Data/Status_Effects/Empower.tres
+msgid "Increases [keyword]Attack[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Enfeeble.tres
+msgid "Enfeeble"
+msgstr ""
+
+#: Data/Status_Effects/Enfeeble.tres
+msgid "Reduces [keyword]Attack[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Exert.tres
+msgid "Exert"
+msgstr ""
+
+#: Data/Status_Effects/Exert.tres
+msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%, but the character loses 5% of their max [keyword]Health[/keyword] every time they take a turn."
+msgstr ""
+
+#: Data/Status_Effects/Expose_Weakness.tres
+msgid "Expose Weakness"
+msgstr ""
+
+#: Data/Status_Effects/Expose_Weakness.tres
+msgid "Reduces [keyword]Defence[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Exposed_Facet.tres
+msgid "Exposed Facet"
+msgstr ""
+
+#: Data/Status_Effects/Exposed_Facet.tres
+msgid "Attacks against the character gain +15 percentage points [keyword]Critical[/keyword] Chance."
+msgstr ""
+
+#: Data/Status_Effects/Fatigue.tres
+msgid "Fatigue"
+msgstr ""
+
+#: Data/Status_Effects/Fatigue.tres
+msgid "The character's skill cooldowns do not tick down."
+msgstr ""
+
+#: Data/Status_Effects/Fortify.tres
+msgid "Fortify"
+msgstr ""
+
+#: Data/Status_Effects/Fortify.tres
+msgid "Increases [keyword]Defence[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Frenzy.tres
+msgid "Frenzy"
+msgstr ""
+
+#: Data/Status_Effects/Frenzy.tres
+msgid "Increases [keyword]Attack[/keyword] and [keyword]Speed[/keyword] by {percent}% but reduces [keyword]Defence[/keyword] and [keyword]Accuracy[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Haste.tres
+msgid "Haste"
+msgstr ""
+
+#: Data/Status_Effects/Haste.tres
+msgid "Increases [keyword]Speed[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Hemorrhage.tres
+msgid "Hemorrhage"
+msgstr ""
+
+#: Data/Status_Effects/Hemorrhage.tres
+msgid "Attacks against the holder deal +6% damage per 10% of the holder's own missing [keyword]Health[/keyword]."
+msgstr ""
+
+#: Data/Status_Effects/Hexed.tres
+msgid "Hexed"
+msgstr ""
+
+#: Data/Status_Effects/Hexed.tres
+msgid "Roll calculations twice and take the worse result."
+msgstr ""
+
+#: Data/Status_Effects/Insight.tres
+msgid "Insight"
+msgstr ""
+
+#: Data/Status_Effects/Insight.tres
+msgid "Increases [keyword]Knowledge[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Keen_Edge.tres
+msgid "Keen Edge"
+msgstr ""
+
+#: Data/Status_Effects/Keen_Edge.tres
+msgid "Increases [keyword]Critical[/keyword] Chance by the applier's own [keyword]Critical[/keyword] Chance ({value} percentage points)."
+msgstr ""
+
+#: Data/Status_Effects/Lethal_Precision.tres
+msgid "Lethal Precision"
+msgstr ""
+
+#: Data/Status_Effects/Lethal_Precision.tres
+msgid "Increases [keyword]Critical[/keyword] Damage by the applier's own [keyword]Critical[/keyword] Damage ({value} percentage points)."
+msgstr ""
+
+#: Data/Status_Effects/Luck.tres
+msgid "Luck"
+msgstr ""
+
+#: Data/Status_Effects/Luck.tres
+msgid "Roll calculations twice and take the better result."
+msgstr ""
+
+#: Data/Status_Effects/Mana_Burn.tres
+msgid "Mana Burn"
+msgstr ""
+
+#: Data/Status_Effects/Mana_Burn.tres
+msgid "Deals damage whenever the target uses a non-basic skill, scaling with the target's [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Status_Effects/Mirror_Coat.tres
+msgid "Mirror Coat"
+msgstr ""
+
+#: Data/Status_Effects/Mirror_Coat.tres
+msgid "When a debuff lands on the character, a copy is applied to the attacker."
+msgstr ""
+
+#: Data/Status_Effects/Momentum.tres
+msgid "Momentum"
+msgstr ""
+
+#: Data/Status_Effects/Momentum.tres
+msgid "Increases damage dealt by 15% per [keyword]stack[/keyword]. [keyword]Stacks[/keyword] up to 10 times."
+msgstr ""
+
+#: Data/Status_Effects/Opportunist.tres
+msgid "Opportunist"
+msgstr ""
+
+#: Data/Status_Effects/Opportunist.tres
+msgid "The character's attacks deal +10% damage per debuff on the target."
+msgstr ""
+
+#: Data/Status_Effects/Overflow.tres
+msgid "Overflow"
+msgstr ""
+
+#: Data/Status_Effects/Overflow.tres
+msgid "When this buff expires, it deals damage to all enemies, scaling with the holder's [keyword]Mysticism[/keyword]."
+msgstr ""
+
+#: Data/Status_Effects/Phalanx_Guard.tres
+msgid "Phalanx Guard"
+msgstr ""
+
+#: Data/Status_Effects/Phalanx_Guard.tres
+msgid "Gain bonus [keyword]Defence[/keyword] per [keyword]stack[/keyword] of momentum consumed."
+msgstr ""
+
+#: Data/Status_Effects/Plague.tres
+msgid "Plague"
+msgstr ""
+
+#: Data/Status_Effects/Plague.tres
+msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] tick independently."
+msgstr ""
+
+#: Data/Status_Effects/Premonition.tres
+msgid "The next [keyword]attack[/keyword] against the character automatically misses, the buff is consumed, and the character immediately retaliates with their basic skill."
+msgstr ""
+
+#: Data/Status_Effects/Refracted.tres
+msgid "Refracted"
+msgstr ""
+
+#: Data/Status_Effects/Refracted.tres
+msgid "The character's single-target skills hit a random character instead, allies included."
+msgstr ""
+
+#: Data/Status_Effects/Regeneration.tres
+msgid "Regeneration"
+msgstr ""
+
+#: Data/Status_Effects/Regeneration.tres
+msgid "Heals 4% of max [keyword]Health[/keyword] at the start of each turn."
+msgstr ""
+
+#: Data/Status_Effects/Rehearsed.tres
+msgid "Rehearsed"
+msgstr ""
+
+#: Data/Status_Effects/Rehearsed.tres
+msgid "The character's next non-basic skill does not go on cooldown, then the buff is consumed."
+msgstr ""
+
+#: Data/Status_Effects/Resonance.tres
+msgid "Resonance"
+msgstr ""
+
+#: Data/Status_Effects/Resonance.tres
+msgid "Ally-placed zones affect the character at double effect."
+msgstr ""
+
+#: Data/Status_Effects/Rush.tres
+msgid "Rush"
+msgstr ""
+
+#: Data/Status_Effects/Rush.tres
+msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%. When the buff expires, it applies Stun to the character for 1 turn; this Stun cannot be resisted."
+msgstr ""
+
+#: Data/Status_Effects/Sanction.tres
+msgid "Sanction"
+msgstr ""
+
+#: Data/Status_Effects/Sanction.tres
+msgid "Attacks against the holder deal {attacker_damage_percent}% more damage, and its primary attributes except [keyword]Health[/keyword] are reduced by {attribute_percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Sanguine_Pact.tres
+msgid "Sanguine Pact"
+msgstr ""
+
+#: Data/Status_Effects/Sanguine_Pact.tres
+msgid "Damage rises 12% per 10% of missing [keyword]Health[/keyword], Echoes excepted. 30% of damage taken goes to whoever applied this Pact."
+msgstr ""
+
+#: Data/Status_Effects/Sea_Legs.tres
+msgid "Sea Legs"
+msgstr ""
+
+#: Data/Status_Effects/Sea_Legs.tres
+msgid "+{percent_decimal}% to the holder's highest attribute other than [keyword]Health[/keyword]. Gained by stopping on The Gilded Deck Zone, up to 5 times."
+msgstr ""
+
+#: Data/Status_Effects/Sequence_Lock.tres
+msgid "Sequence Lock"
+msgstr ""
+
+#: Data/Status_Effects/Sequence_Lock.tres
+msgid "[keyword]Speed[/keyword] cannot be increased or decreased."
+msgstr ""
+
+#: Data/Status_Effects/Severance.tres
+msgid "Severance"
+msgstr ""
+
+#: Data/Status_Effects/Severance.tres
+msgid "The character cannot gain new buffs."
+msgstr ""
+
+#: Data/Status_Effects/Signed_Writ.tres
+msgid "The character cannot resist debuffs."
+msgstr ""
+
+#: Data/Status_Effects/Slipstream.tres
+msgid "Slipstream"
+msgstr ""
+
+#: Data/Status_Effects/Slipstream.tres
+msgid "The character passes through enemy-placed zones without triggering them."
+msgstr ""
+
+#: Data/Status_Effects/Slow.tres
+msgid "Slow"
+msgstr ""
+
+#: Data/Status_Effects/Slow.tres
+msgid "Reduces [keyword]Speed[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Spotlight.tres
+msgid "Spotlight"
+msgstr ""
+
+#: Data/Status_Effects/Spotlight.tres
+msgid "The character is much more likely to be targeted by enemies and takes 20% less damage."
+msgstr ""
+
+#: Data/Status_Effects/Spotted.tres
+msgid "Spotted"
+msgstr ""
+
+#: Data/Status_Effects/Spotted.tres
+msgid "Opposing single-target skills must target this character."
+msgstr ""
+
+#: Data/Status_Effects/Steadfast.tres
+msgid "Steadfast"
+msgstr ""
+
+#: Data/Status_Effects/Steadfast.tres
+msgid "The character cannot be moved backward on the turn bar."
+msgstr ""
+
+#: Data/Status_Effects/Stun.tres
+msgid "Stun"
+msgstr ""
+
+#: Data/Status_Effects/Stun.tres
+msgid "The character skips their next turn."
+msgstr ""
+
+#: Data/Status_Effects/Suppress.tres
+msgid "Suppress"
+msgstr ""
+
+#: Data/Status_Effects/Suppress.tres
+msgid "Reduces [keyword]Mysticism[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Temporal_Leak.tres
+msgid "Temporal Leak"
+msgstr ""
+
+#: Data/Status_Effects/Temporal_Leak.tres
+msgid "Every time this character moves 10% of the turn bar, they take damage equal to 5% of their own [keyword]Speed[/keyword]."
+msgstr ""
+
+#: Data/Status_Effects/True_Aim.tres
+msgid "True Aim"
+msgstr ""
+
+#: Data/Status_Effects/True_Aim.tres
+msgid "Increases [keyword]Accuracy[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Unravel.tres
+msgid "Unravel"
+msgstr ""
+
+#: Data/Status_Effects/Unravel.tres
+msgid "Reduces [keyword]Resistance[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Vigor.tres
+msgid "Vigor"
+msgstr ""
+
+#: Data/Status_Effects/Vigor.tres
+msgid "Increases max [keyword]Health[/keyword] by {percent}%."
+msgstr ""
+
+#: Data/Status_Effects/Volatile_Mixture.tres
+msgid "Volatile Mixture"
+msgstr ""
+
+#: Data/Status_Effects/Volatile_Mixture.tres
+msgid "The team's next [keyword]attack[/keyword] deals +{percent}% damage, granted whenever any ally consumes a reagent."
+msgstr ""
+
+#: Data/Status_Effects/Wanderlust.tres
+msgid "Wanderlust"
+msgstr ""
+
+#: Data/Status_Effects/Wanderlust.tres
+msgid "At the start of each of the character's turns, gain +20% to one random primary stat until their next turn."
+msgstr ""
+
+#: Data/Status_Effects/Warped.tres
+msgid "Warped"
+msgstr ""
+
+#: Data/Status_Effects/Warped.tres
+msgid "The character's damage dealt scales with [keyword]Mysticism[/keyword] instead of the skill's normal attribute."
+msgstr ""
+
+#: Data/Tutorial/Battle_Tutorial_Spore_Hounds.tres
+msgid "Opponents attack the most durable champion."
+msgstr ""
+
+#: Data/Tutorial/adventure_tutorial_jungle.tres
+msgid "Tutorial"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure.tscn
+#: Scripts/UI/Adventure/adventure_ui.gd:42
+#: Scripts/UI/Adventure/adventure_ui.gd:43
+msgid "Retreat"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure.tscn
+#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
+#: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
+#: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
+#: Scenes/Hubs/Quest_Board/Quest_Board.tscn
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Pre_Battle_Menu.tscn
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+#: Scenes/ui/Settings_Menu.tscn
+#: Scenes/ui/Shop.tscn
+msgid "Back"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure.tscn
+msgid "Finish Adventure"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
+#: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
+msgid "Node Type"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
+#: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
+msgid "Description"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
+msgid "Primary"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
+msgid "Secondary"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
+msgid "Tertiary"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
+msgid "Engage"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
+#: Scenes/Adventure_Scenes/Haul_Window.tscn
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Close"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
+#: Scripts/UI/Adventure/adventure_status_panel.gd:68
+msgid "Statuses <"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
+msgid "Battles left"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Adventure_Status_Row.tscn
+msgid "3"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Attention_Waystone.tscn
+msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Haul_Button.tscn
+#: Scenes/Adventure_Scenes/Haul_Window.tscn
+msgid "Haul"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Haul_Window.tscn
+#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
+#: Scripts/UI/Adventure/haul_window.gd:71
+msgid "Silver: 0"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Haul_Window.tscn
+msgid "Nothing collected yet."
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
+msgid "Select an expedition"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
+msgid "Start"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Preparation_Card.tscn
+msgid "Effect"
+msgstr ""
+
+#: Scenes/Adventure_Scenes/Preparation_Card.tscn
+msgid "0 Supplies"
+msgstr ""
+
+#: Scenes/Characters/Character_Battle_Representation.tscn
+#: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
+#: Scripts/UI/inspect_collection_menu.gd:734
+msgid "0"
+msgstr ""
+
+#: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
+msgid "Recruitment"
+msgstr ""
+
+#: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Hollow Ledger"
+msgstr ""
+
+#: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
+#: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
+msgid "Tally Board"
+msgstr ""
+
+#: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
+#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
+msgid "Town"
+msgstr ""
+
+#: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
+#: Scenes/ui/Shop.tscn
+msgid "Restocks in 00:00:00"
+msgstr ""
+
+#: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
+#: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
+#: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
+#: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
+msgid "Adventurers Guild"
+msgstr ""
+
+#: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
+#: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
+#: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
+#: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
+#: Scenes/ui/Shop.tscn
+msgid "Shop"
+msgstr ""
+
+#: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
+#: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
+#: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
+#: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
+msgid "Armory"
+msgstr ""
+
+#: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
+#: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
+#: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
+#: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
+#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
+msgid "Adventure"
+msgstr ""
+
+#: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
+#: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
+#: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
+#: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
+msgid "Quit"
+msgstr ""
+
+#: Scenes/Hubs/Overworld/Overworld.tscn
+msgid "Overworld"
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Board.tscn
+msgid "Quest Board"
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Board.tscn
+msgid "Next quest in 10 minutes"
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
+msgid "Quest name"
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
+msgid "Quest description."
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
+msgid "Accepted: your next Adventure in this Act takes it along."
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:134
+#: Scripts/UI/quest_detail_panel.gd:26
+msgid "Accept"
+msgstr ""
+
+#: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
+#: Scenes/ui/General_UI/Button_With_Options.tscn
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
+msgid "Cancel"
+msgstr ""
+
+#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
+msgid "Clockwork Spire Region Map"
+msgstr ""
+
+#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
+msgid "Quests"
+msgstr ""
+
+#: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
+#: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
+msgid "Caravan"
+msgstr ""
+
+#: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
+msgid "Iron Ledger Region Map"
+msgstr ""
+
+#: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
+msgid "Pirate Coves Region Map"
+msgstr ""
+
+#: Scenes/ui/Battle_Over.tscn
+msgid "Victory"
+msgstr ""
+
+#: Scenes/ui/Battle_Over.tscn
+msgid "Replay"
+msgstr ""
+
+#: Scenes/ui/Battle_Over.tscn
+msgid "Edit team"
+msgstr ""
+
+#: Scenes/ui/Battle_Over.tscn
+msgid "End"
+msgstr ""
+
+#: Scenes/ui/Battle_Over.tscn
+msgid "Keep fighting"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+msgid "Battle Menu"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+msgid "Return to Battle"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+msgid "Status Effects"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+msgid "Leave Battle"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+msgid "No active status effects."
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+msgid "Leaving counts as a loss."
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Battle_Menu.tscn
+#: Scripts/UI/Battle_UI/post_battle_menu.gd:110
+msgid "Leave"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
+msgid "Type"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
+msgid "Band"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Opponent_Preview.tscn
+msgid "Name"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Skill_Button.tscn
+msgid "2"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Status_Row.tscn
+msgid "2 turns"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Status_Row.tscn
+msgid "What this status does."
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
+#: Scripts/UI/Battle_UI/battle_ui.gd:85
+msgid "Switch Stance"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+#: Scripts/UI/Battle_UI/drop_preview.gd:50
+#: Scripts/UI/Battle_UI/drop_preview.gd:74
+msgid "Silver"
+msgstr ""
+
+#: Scenes/ui/Battle_UI/battle_ui.tscn
+msgid "Menu"
+msgstr ""
+
+#: Scenes/ui/General_UI/Button_With_Options.tscn
+msgid "This is my Description"
+msgstr ""
+
+#: Scenes/ui/General_UI/Button_With_Options.tscn
+msgid "Left"
+msgstr ""
+
+#: Scenes/ui/General_UI/Button_With_Options.tscn
+msgid "Middle"
+msgstr ""
+
+#: Scenes/ui/General_UI/Button_With_Options.tscn
+#: Scripts/UI/inspect_collection_menu.gd:393
+#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:557
+#: Scripts/UI/inspect_collection_menu.gd:719
+msgid "Upgrade"
+msgstr ""
+
+#: Scenes/ui/General_UI/Frames_Per_Second_Overlay.tscn
+msgid "FPS: 0"
+msgstr ""
+
+#: Scenes/ui/General_UI/Info_Box.tscn
+msgid "Info"
+msgstr ""
+
+#: Scenes/ui/General_UI/Info_Box.tscn
+msgid "OK"
+msgstr ""
+
+#: Scenes/ui/General_UI/Loading_Screen.tscn
+msgid "Loading"
+msgstr ""
+
+#: Scenes/ui/General_UI/Notification_Box.tscn
+msgid "Notification"
+msgstr ""
+
+#: Scenes/ui/General_UI/ToolTip.tscn
+msgid "Description text."
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Champion_Odds"
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Fortune's Favor has the following odds for the reward to be a Champion."
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Natures"
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "A nature describes how likely an attribute is to be improved upon a level up of a character."
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Effects"
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "A glossary of every buff and debuff that can appear in combat."
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Pity"
+msgstr ""
+
+#: Scenes/ui/Hollow_Ledger_Window.tscn
+msgid "Each tier of Fortune's Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Available items"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:310
+msgid "Level ↓"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Health: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:305
+msgid "Health"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "How much damage a character can take before dying."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Attack: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:309
+msgid "Attack"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "A main scaling attribute of skill damage."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Defence: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:311
+msgid "Defence"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Mitigates received skill damage."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Speed: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:307
+msgid "Speed"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "How fast a character moves along the turn bar."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Accuracy: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:313
+msgid "Accuracy"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The higher the more likely to place debuffs on targets."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Mysticism: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:317
+msgid "Mysticism"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Resistance: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:315
+msgid "Resistance"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The higher the more likely to avoid debuffs."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Knowledge: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Renown_Window.tscn
+#: Scripts/common_enums.gd:319
+msgid "Knowledge"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Increases effect of Zones & reduces damage received from [keyword]Critical[/keyword] Strikes."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Critical Chance: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/common_enums.gd:321
+msgid "Critical Chance"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Increases the chance to deal a [keyword]critical[/keyword] strike."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Critical Damage: "
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/common_enums.gd:302
+msgid "Critical Damage"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Increases the damage dealt with [keyword]critical[/keyword] strikes."
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Nature:"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Passive"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:427
+msgid "Release"
+msgstr ""
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:493
+msgid "Ascend"
+msgstr ""
+
+#: Scenes/ui/MainMenu.tscn
+msgid "Start Game"
+msgstr ""
+
+#: Scenes/ui/MainMenu.tscn
+msgid "Save & Load"
+msgstr ""
+
+#: Scenes/ui/MainMenu.tscn
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Settings"
+msgstr ""
+
+#: Scenes/ui/MainMenu.tscn
+msgid "Exit"
+msgstr ""
+
+#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
+msgid "Rewards"
+msgstr ""
+
+#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
+msgid "Experience: 0"
+msgstr ""
+
+#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
+msgid "Supplies: 0"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Opposing force"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Guaranteed rewards"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Possible rewards"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Tap anywhere to continue"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Select champions for battle"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Select reagents for battle"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Next"
+msgstr ""
+
+#: Scenes/ui/Pre_Battle_Menu.tscn
+msgid "Start Battle"
+msgstr ""
+
+#: Scenes/ui/Renown_Window.tscn
+msgid "Choose a Bonus"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
+msgid "Delete this profile? This cannot be undone."
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Delete"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
+msgid "Save slot X"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
+#: Scripts/UI/profile_data_slot.gd:17
+msgid "Empty"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "No save data"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Highest difficulty"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "—"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Highest champion"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Champions"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Unique champions"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+#: Scripts/UI/Battle_UI/drop_preview.gd:52
+#: Scripts/UI/Battle_UI/drop_preview.gd:80
+msgid "Supplies"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Profiles"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Save"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "Load"
+msgstr ""
+
+#: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+msgid "New Game"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Master Volume"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Music Volume"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Sound Effects Volume"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Screen Shake"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Targeting Help"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Skip Skill Effects"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Fullscreen"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Show FPS"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "V-Sync"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Frame Rate Limit"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "30"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "60"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "90"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "120"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "150"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "180"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Language"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "English"
+msgstr ""
+
+#: Scenes/ui/Settings_Menu.tscn
+msgid "Reset to Defaults"
+msgstr ""
+
+#: Scenes/ui/Shop_Slot.tscn
+#: Scenes/ui/Tally_Board_Slot.tscn
+#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/shop_menu.gd:21
+#: Scripts/UI/shop_slot.gd:39
+#: Scripts/UI/tally_board_menu.gd:23
+#: Scripts/UI/tally_board_slot.gd:33
+msgid "Buy"
+msgstr ""
+
+#: Scripts/Adventure_Scripts/danger_markers.gd:50
+msgid "{name} x{count}"
+msgstr ""
+
+#: Scripts/Adventure_Scripts/danger_markers.gd:51
+msgid "{name}: {description}"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:376
+msgid "Current bonus: +{percent}% damage."
+msgstr ""
+
+#: Scripts/Battle/battle.gd:782
+msgid "Critical Strike!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:801
+msgid "Resisted debuff!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:805
+msgid "Status Effects Full!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:869
+msgid "Stunned!"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/calibration_trait.gd:54
+msgid "Current [keyword]Charges[/keyword]: {count}"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/chosen_vessel_trait.gd:59
+msgid "Devotion: {count} (+{percent}% damage)"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/double_the_fun_trait.gd:53
+msgid ""
+"Avoidance chance:\n"
+"{current}% / {maximum}%"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/sorcerer_trait.gd:78
+msgid "Current Instability: {count}"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:88
+msgid "Current Thread: {thread}"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
+msgid "Current Tension: {tension}"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
+msgid "Golden"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:102
+msgid "Black"
+msgstr ""
+
+#: Scripts/Character/character_traits/Grafts/detritivore_graft.gd:44
+msgid "Current [keyword]Resistance[/keyword] modifier: {percent}%"
+msgstr ""
+
+#: Scripts/Character/character_traits/Grafts/overgrowth_graft.gd:35
+msgid "Current [keyword]Stacks[/keyword]: {count}"
+msgstr ""
+
+#: Scripts/Character/character_traits/Grafts/reactive_plating_graft.gd:34
+msgid "Current Hardened [keyword]Stacks[/keyword]: {count}"
+msgstr ""
+
+#: Scripts/Character/fortune_favor_tier.gd:39
+msgid "Bone"
+msgstr ""
+
+#: Scripts/Character/fortune_favor_tier.gd:41
+msgid "Brass"
+msgstr ""
+
+#: Scripts/Character/fortune_favor_tier.gd:42
+msgid "Parchment"
+msgstr ""
+
+#: Scripts/Gear/item_text.gd:22
+msgid "Relic {slot}"
+msgstr ""
+
+#: Scripts/Gear/item_text.gd:47
+msgid "{attribute} {value}"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:42
+#: Scripts/UI/Adventure/adventure_node_preview.gd:25
+msgid "Rest Stop"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:44
+msgid "Choose how long to receive {status}."
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:46
+msgid "{status} for next combat ({cost} Supplies)"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:56
+msgid "{status} for next 3 combats ({cost} Supplies)"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:66
+msgid "{status} for rest of adventure ({cost} Supplies)"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:86
+#: Scripts/UI/Adventure/adventure_node_preview.gd:29
+msgid "Gamble"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:89
+msgid "50/50: win {buff} for {buff_combats} combats, or lose with {debuff} for {debuff_combats} combats."
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:94
+msgid "Take the gamble"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:99
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:139
+msgid "Decline"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:107
+msgid "You won! Gained {status} for {count} combat."
+msgid_plural "You won! Gained {status} for {count} combats."
+msgstr[0] ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:112
+msgid "You lost! Afflicted with {status} for {count} combat."
+msgid_plural "You lost! Afflicted with {status} for {count} combats."
+msgstr[0] ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
+#: Scripts/UI/inspect_collection_menu.gd:496
+msgid "Continue"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:126
+#: Scripts/UI/Adventure/adventure_node_preview.gd:31
+msgid "Escalate Challenge"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
+msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
+#: Scripts/UI/Adventure/adventure_node_preview.gd:35
+msgid "Quiet"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:168
+msgid "A sheltered hollow, well off the trail. Nothing to gain here, but lying low for a while lets the attention on you fade."
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:171
+msgid "Lie low"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_interaction_panel.gd:176
+msgid "Move on"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:23
+msgid "Battle"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:27
+msgid "Boss"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:33
+msgid "Mini-boss"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:37
+msgid "Gauntlet"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:42
+msgid "Consecutive fights"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:51
+msgid "Prepare"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:51
+msgid "Team starts with +{percent}% turn bar"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:54
+msgid "Bait"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:54
+msgid "Fight at +{difficulty} difficulty for better loot"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:68
+msgid "Engage (-{cost} Supplies)"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_status_panel.gd:68
+msgid "Statuses >"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:38
+#: Scripts/UI/Adventure/adventure_ui.gd:39
+msgid "Skip Tutorial"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:39
+msgid "Skip the rest of the tutorial?"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:40
+msgid "Skip"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:42
+msgid "End this run and take your haul home?"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:46
+#: Scripts/UI/Adventure/adventure_ui.gd:170
+#: Scripts/UI/Adventure/adventure_ui.gd:177
+msgid "Victorious"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:92
+msgid "Danger gathers ahead."
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:177
+msgid "Retreated"
+msgstr ""
+
+#: Scripts/UI/Adventure/haul_window.gd:41
+#: Scripts/UI/Adventure/haul_window.gd:110
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
+msgid "Silver: {amount}"
+msgstr ""
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd:59
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
+msgid "Difficulty {level}"
+msgstr ""
+
+#: Scripts/UI/Adventure/preparation_card.gd:12
+msgid "{amount} Supplies"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:66
+msgid "Use"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:80
+msgid "Confirm"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:86
+msgid ""
+"A toggle to change stance in order of;\n"
+"Silver -> Gold -> Black -> Silver"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:187
+msgid "Are you sure? This is permanent."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:54
+#: Scripts/UI/Battle_UI/drop_preview.gd:78
+msgid "Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:61
+msgid "Earned from battles and used to purchase items and upgrades."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:63
+msgid "Spent at Rest Stops to temporarily empower your champions."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:65
+#: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:44
+#: Scripts/UI/shop_slot.gd:128
+msgid "Used to recruit new champions."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:72
+msgid "Experience"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:76
+msgid "Equipment"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:81
+msgid "Reagent"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/post_battle_menu.gd:31
+msgid "Lost"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/post_battle_menu.gd:109
+msgid "Won so far"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:224
+msgid "Choose at least one champion"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
+msgid "{champion} joins this battle as a guest"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
+msgid "Only one character of each type per battle"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/status_row.gd:15
+msgid "{count} stack"
+msgid_plural "{count} stacks"
+msgstr[0] ""
+
+#: Scripts/UI/Battle_UI/status_row.gd:17
+msgid "{count} turn"
+msgid_plural "{count} turns"
+msgstr[0] ""
+
+#: Scripts/UI/Battle_UI/status_row.gd:20
+msgid "{stacks}, {turns}"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:31
+msgid "{item} ({rarity})"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
+msgid "Experience: {amount}"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
+msgid "Supplies: {amount}"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:56
+msgid "Losses"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
+msgid "Haul Silver: {amount}"
+msgstr ""
+
+#: Scripts/UI/confirm_delete_dialog.gd:9
+msgid "Delete \"{profile}\"? This cannot be undone."
+msgstr ""
+
+#: Scripts/UI/frames_per_second_overlay.gd:17
+msgid "FPS: {count}"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:55
+msgid "{tier} Fortune's Favor - {chance}%"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:64
+msgid "{rarity}: {chance}%"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:89
+msgid "{tier} - {count} duplicates in a row (all Champions owned)"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:91
+msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:138
+msgctxt "attribute weight"
+msgid "None"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:141
+#: Scripts/UI/hollow_ledger_window.gd:146
+msgctxt "attribute weight"
+msgid "Medium"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:143
+msgctxt "attribute weight"
+msgid "Low"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:145
+msgctxt "attribute weight"
+msgid "High"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:153
+msgid "Buffs"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:161
+msgid "Debuffs"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:215
+msgid "a variable amount"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:99
+#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:633
+msgid "Expand Roster"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:99
+msgid "Increase your roster capacity by {count} for Silver."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:107
+#: Scripts/UI/inspect_collection_menu.gd:740
+msgid "Character Nature"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:117
+#: Scripts/UI/inspect_collection_menu.gd:124
+#: Scripts/UI/inspect_collection_menu.gd:389
+msgid "Equip"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:130
+#: Scripts/UI/inspect_collection_menu.gd:137
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:403
+#: Scripts/UI/inspect_collection_menu.gd:607
+msgid "Sell"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:177
+msgid "Level: {level}"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:184
+msgid "Nature: {nature}"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:185
+msgid "{nature} Nature"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:191
+msgid "experience: {current} / {required}"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:310
+msgid "Level ↑"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:401
+msgid "Are you sure you want to sell this item? You will gain {silver} silver."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:425
+msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:454
+msgid "You need a duplicate of this champion to Ascend."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:493
+msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:549
+msgid "This item is already at maximum level."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:555
+msgid "Upgrade to level {level} for {silver} silver."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:607
+msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:626
+msgid "Your roster is already at its maximum capacity."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:633
+msgid "Increase your roster capacity by {count} for {silver} silver?"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:717
+msgid "Unequip"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:739
+msgid "Nature: "
+msgstr ""
+
+#: Scripts/UI/main_menu.gd:55
+#: Scripts/UI/profile_menu.gd:66
+#: Scripts/UI/profile_menu.gd:87
+#: Scripts/Worldview/save_manager.gd:137
+msgid "Could not save the game"
+msgstr ""
+
+#: Scripts/UI/main_menu.gd:59
+#: Scripts/UI/profile_menu.gd:77
+msgid "Could not load the game"
+msgstr ""
+
+#: Scripts/UI/profile_data_slot.gd:12
+msgid "Save slot {number}"
+msgstr ""
+
+#: Scripts/UI/profile_data_slot.gd:15
+msgid "Last saved: {time}"
+msgstr ""
+
+#: Scripts/UI/profile_details_panel.gd:22
+msgid "Lv %s"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:64
+msgid "Game saved"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:75
+msgid "Game loaded"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:98
+msgid "Profile deleted"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:102
+msgid "Could not delete the profile"
+msgstr ""
+
+#: Scripts/UI/quest_board_menu.gd:80
+msgid "Next quest when a spot frees up"
+msgstr ""
+
+#: Scripts/UI/quest_board_menu.gd:82
+msgid "Next quest in {time}"
+msgstr ""
+
+#: Scripts/UI/quest_detail_panel.gd:26
+msgid "Withdraw"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:26
+#: Scripts/UI/recruitment_menu.gd:70
+msgid "Recruit"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:60
+#: Scripts/UI/tally_board_menu.gd:36
+msgid "Roster Full"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:60
+msgid "Your roster is full. Make room before recruiting."
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:65
+msgid "No Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:65
+msgid "You don't have any Fortune's Favors of this tier."
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:70
+msgid "Spend 1 Fortune's Favor to recruit?"
+msgstr ""
+
+#: Scripts/UI/region_map_menu.gd:11
+msgid "No adventures lead out from here yet."
+msgstr ""
+
+#: Scripts/UI/region_map_menu.gd:17
+msgid "Not available in demo."
+msgstr ""
+
+#: Scripts/UI/renown_window.gd:18
+msgid "{attribute} (Rank {rank})   +{current}% -> +{next}%"
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:27
+msgid "Tallies"
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:27
+msgid "Earned by releasing champions. Spent at the Tally Board."
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:55
+msgid "{tier} Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:27
+msgid "Not Enough Silver"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:27
+msgid "You don't have enough Silver for this purchase."
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:85
+#: Scripts/UI/tally_board_menu.gd:78
+msgid "Restocks in {time}"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:94
+msgid "{count} minute"
+msgid_plural "{count} minutes"
+msgstr[0] ""
+
+#: Scripts/UI/shop_menu.gd:100
+#: Scripts/UI/shop_slot.gd:71
+msgid "{hours}h {minutes}m"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:113
+msgid "Confirm Purchase"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:113
+msgid "Buy this for {price} Silver?"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:123
+msgid "Purchase Complete"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:123
+msgid "The item has been added to your inventory."
+msgstr ""
+
+#: Scripts/UI/shop_slot.gd:53
+#: Scripts/UI/tally_board_slot.gd:42
+msgid "Sold Out"
+msgstr ""
+
+#: Scripts/UI/shop_slot.gd:59
+msgid "{time} left"
+msgstr ""
+
+#: Scripts/UI/shop_slot.gd:66
+msgid "{count} day"
+msgid_plural "{count} days"
+msgstr[0] ""
+
+#: Scripts/UI/shop_slot.gd:104
+msgid "Supplies Bundle"
+msgstr ""
+
+#: Scripts/UI/shop_slot.gd:126
+msgid "Grants {amount} Supplies."
+msgstr ""
+
+#: Scripts/UI/skill_list_row.gd:29
+msgid "CD {cooldown}"
+msgstr ""
+
+#: Scripts/UI/skill_list_row.gd:33
+msgid "Ungrafted"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:29
+msgid "Not Enough Tallies"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:29
+msgid "You don't have enough Tallies for this champion."
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:36
+msgid "Free up a roster slot before recruiting another champion."
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:93
+msgid "Confirm Recruitment"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:94
+msgid "Recruit this champion for {price} Tallies?"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:104
+msgid "Recruitment Complete"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:104
+msgid "The champion has joined your roster."
+msgstr ""
+
+#: Scripts/UI/tally_board_slot.gd:27
+msgid "Recruits with a randomly rolled Nature."
+msgstr ""
+
+#: Scripts/Worldview/act_pack_loader.gd:114
+msgid "Could not download {act}, trying again"
+msgstr ""
+
+#: Scripts/Worldview/save_manager.gd:160
+msgid "Your save was damaged, so its previous version was restored"
+msgstr ""
+
+#: Scripts/common_enums.gd:278
+msgctxt "decimal separator"
+msgid "."
+msgstr ""
+
+#: Scripts/common_enums.gd:281
+msgid "Legendary"
+msgstr ""
+
+#: Scripts/common_enums.gd:284
+msgid "Common"
+msgstr ""
+
+#: Scripts/common_enums.gd:286
+msgid "Uncommon"
+msgstr ""
+
+#: Scripts/common_enums.gd:288
+msgid "Rare"
+msgstr ""
+
+#: Scripts/common_enums.gd:290
+msgid "Epic"
+msgstr ""
+
+#: Scripts/common_enums.gd:331
+msgid "Trinket"
+msgstr ""
+
+#: Scripts/common_enums.gd:334
+msgid "Helmet"
+msgstr ""
+
+#: Scripts/common_enums.gd:336
+msgid "Weapon"
+msgstr ""
+
+#: Scripts/common_enums.gd:338
+msgid "Off-Hand"
+msgstr ""
+
+#: Scripts/common_enums.gd:340
+msgid "Chest"
+msgstr ""
+
+#: Scripts/common_enums.gd:342
+msgid "Pants"
+msgstr ""
+
+#: Scripts/common_enums.gd:344
+msgid "Boots"
+msgstr ""
+
+#: Scripts/common_enums.gd:346
+msgid "Gloves"
+msgstr ""
+
+#: Scripts/common_enums.gd:348
+msgid "Ring"
+msgstr ""
+
+#: Scripts/common_enums.gd:350
+msgid "Amulet"
+msgstr ""
+
+msgid "Writborn Uprising"
+msgstr ""

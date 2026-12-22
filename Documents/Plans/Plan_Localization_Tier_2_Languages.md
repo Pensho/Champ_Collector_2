@@ -6,7 +6,7 @@ languages, translated against `Documents/Localization_Glossary.md`, following
 
 ## Status
 
-Phase A done.
+Phases A and B done.
 
 ## Phases
 
@@ -55,9 +55,5 @@ chain.
 ## Watch for
 
 - Russian plurals use three forms (`n%10==1 && n%100!=11 ? 0 : …`); Chinese and Korean use one.
-- Russian nouns decline: a template that places a translated name inside a sentence
-  (`{tier} Fortune's Favor`, `{champion} joins …`) is worded so the name stays in the nominative.
-- Chinese uses full-width punctuation and no spaces between words; keyword markup wraps the
-  characters directly.
 - Japanese waits for a Japanese font; the Chinese font draws shared characters in Chinese forms.
 - Jonas arranges native-speaker reviews outside this plan.

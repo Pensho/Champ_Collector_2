@@ -10,6 +10,9 @@ const PLURAL_RULES: Dictionary[String, String] = {
 	"de": "nplurals=2; plural=(n != 1);",
 	"es": "nplurals=2; plural=(n != 1);",
 	"fr": "nplurals=2; plural=(n > 1);",
+	"zh_CN": "nplurals=1; plural=0;",
+	"ko": "nplurals=1; plural=0;",
+	"ru": "nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);",
 }
 
 func _initialize() -> void:

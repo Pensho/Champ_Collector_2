@@ -6,6 +6,9 @@ const LOCALE_BY_LANGUAGE_ID: Dictionary[int, String] = {
 	2: "de",
 	3: "es",
 	4: "fr",
+	5: "zh_CN",
+	6: "ko",
+	7: "ru",
 }
 
 @export var _background: ColorRect
