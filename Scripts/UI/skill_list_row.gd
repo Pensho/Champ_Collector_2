@@ -26,7 +26,7 @@ func SetPassive(p_trait: CharacterTrait, p_label: String) -> void:
 	description_text = p_trait.Body()
 
 static func CooldownText(p_cooldown: int) -> String:
-	return "" if 0 == p_cooldown else TranslationServer.translate("CD {cooldown}").format({"cooldown": p_cooldown})
+	return "" if 0 == p_cooldown else Types.tr("CD {cooldown}").format({"cooldown": p_cooldown})
 
 static func PassiveLabel(p_character: Character) -> String:
 	if(Types.Role.Symbiote == p_character._role):

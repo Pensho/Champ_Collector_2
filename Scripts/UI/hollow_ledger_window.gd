@@ -85,9 +85,9 @@ func RefreshPity() -> void:
 
 static func PityRowText(p_tier_name: String, p_counter: int, p_bonus: float, p_unowned_count: int) -> String:
 	if p_unowned_count == 0:
-		return TranslationServer.translate("{tier} - {count} duplicates in a row (all Champions owned)").format(
+		return Types.tr("{tier} - {count} duplicates in a row (all Champions owned)").format(
 				{"tier": p_tier_name, "count": p_counter})
-	return TranslationServer.translate(
+	return Types.tr(
 			"{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned").format(
 					{"tier": p_tier_name, "count": p_counter, "bonus": "%.0f" % (p_bonus * 100.0),
 					"unowned": p_unowned_count})
@@ -200,7 +200,7 @@ func BuildGlossaryRow(p_data: StatusEffectData, p_display_name: String) -> HBoxC
 	return row
 
 static func GlossaryDescription(p_data: StatusEffectData) -> String:
-	var description: String = TranslationServer.translate(p_data.description)
+	var description: String = Types.tr(p_data.description)
 	if 0.0 != p_data.magnitude:
 		var no_riders: Dictionary[StringName, Variant] = {}
 		var fraction: float = Skills.DisplayedAttributeModifierFraction(p_data, 0.0, no_riders)

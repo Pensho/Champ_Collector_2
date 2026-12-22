@@ -293,7 +293,7 @@ Player-facing text is English source text, translated through gettext at display
 resources, the battle core, identity keys and save files hold English.
 
 - Labels, buttons and rich text labels translate any whole string assigned to them. Code calls
-  `tr()` (`TranslationServer.translate()` in static functions) only where it transforms text
+  `tr()` (`Types.tr()` in static functions, which template generation finds) only where it transforms text
   before it reaches a node: keyword colouring in `tooltip.gd` and `ButtonWithOptions`, and
   `StatusEffectData.FormatDescription`.
 - A sentence with variable parts is one template with `{name}` placeholders, translated and then

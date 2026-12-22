@@ -12,12 +12,12 @@ func SetEntry(p_entry: BattleStatusList.Entry) -> void:
 	_description_label.text = KeyWordColors.Strip(p_entry.description)
 
 static func RemainingText(p_duration: int, p_stacks: int) -> String:
-	var stacks: String = TranslationServer.translate_plural("{count} stack", "{count} stacks", p_stacks).format(
+	var stacks: String = Types.tr_n("{count} stack", "{count} stacks", p_stacks).format(
 			{"count": p_stacks})
-	var turns: String = TranslationServer.translate_plural("{count} turn", "{count} turns", p_duration).format(
+	var turns: String = Types.tr_n("{count} turn", "{count} turns", p_duration).format(
 			{"count": p_duration})
 	if(p_stacks > 0 and p_duration > 0):
-		return TranslationServer.translate("{stacks}, {turns}").format({"stacks": stacks, "turns": turns})
+		return Types.tr("{stacks}, {turns}").format({"stacks": stacks, "turns": turns})
 	if(p_stacks > 0):
 		return stacks
 	return turns if p_duration > 0 else ""

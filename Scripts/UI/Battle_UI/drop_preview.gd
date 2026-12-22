@@ -69,16 +69,16 @@ static func ResourceDescription(p_type: LootManager.LootType) -> String:
 static func TypeLabel(p_type: LootManager.LootType) -> String:
 	match p_type:
 		LootManager.LootType.Experience:
-			return TranslationServer.translate("Experience")
+			return Types.tr("Experience")
 		LootManager.LootType.Silver:
-			return TranslationServer.translate("Silver")
+			return Types.tr("Silver")
 		LootManager.LootType.Equipment:
-			return TranslationServer.translate("Equipment")
+			return Types.tr("Equipment")
 		LootManager.LootType.Fortunes_Favor:
-			return TranslationServer.translate("Fortune's Favor")
+			return Types.tr("Fortune's Favor")
 		LootManager.LootType.Supplies:
-			return TranslationServer.translate("Supplies")
-	return TranslationServer.translate("Reagent")
+			return Types.tr("Supplies")
+	return Types.tr("Reagent")
 
 static func BandLabel(p_entry: Dictionary) -> String:
 	match p_entry["type"]:

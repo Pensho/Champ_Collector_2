@@ -19,8 +19,8 @@ when the step before it completes, so it builds on what that step shipped. Step 
   scripts stay the single home of the English text; each language is one `.po` file.
 - **Translate at display time only.** Data resources, the battle core, identity keys and
   save files hold English source text. A view translates when it sets text on a node.
-- **`tr()` / `tr_n()`** in object code; **`TranslationServer.translate()` /
-  `translate_plural()`** in static functions.
+- **`tr()` / `tr_n()`**, called on the `Types` autoload in static functions, so template
+  generation finds them.
 - **Sentences are whole templates.** A sentence with variable parts is one translated
   string with named placeholders, filled after translation. Counts use the plural forms.
   A placeholder for a name stands where no article, case ending or agreement attaches to

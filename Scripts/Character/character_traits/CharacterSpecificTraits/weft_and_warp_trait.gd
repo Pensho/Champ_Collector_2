@@ -96,10 +96,10 @@ func GetCurrentThread() -> Thread_Type:
 static func ThreadName(p_thread: Thread_Type) -> String:
 	match p_thread:
 		Thread_Type.Silver:
-			return TranslationServer.translate("Silver")
+			return Types.tr("Silver")
 		Thread_Type.Golden:
-			return TranslationServer.translate("Golden")
-	return TranslationServer.translate("Black")
+			return Types.tr("Golden")
+	return Types.tr("Black")
 
 func AdvanceThread() -> void:
 	match _current_thread:

@@ -19,7 +19,7 @@ static func Build(
 	var item_text: ItemText = ItemText.new()
 	item_text.subtitle = Types.SlotName(p_slot)
 	if(Types.Item_Type.Relic == p_item_type):
-		item_text.subtitle = TranslationServer.translate("Relic {slot}").format({"slot": item_text.subtitle})
+		item_text.subtitle = Types.tr("Relic {slot}").format({"slot": item_text.subtitle})
 	var implicit: ItemImplicit = ItemSubType.ActiveImplicit(p_sub_type, p_item_type)
 	if(null != implicit):
 		item_text.implicit = implicit.Text(p_rarity)
@@ -44,6 +44,6 @@ static func ForPreset(
 	return Build(p_preset._slot, p_item_type, p_rarity, p_attributes, relic_effect, p_preset._sub_type)
 
 static func AttributeLine(p_attribute: Types.Attribute, p_value: int) -> String:
-	return TranslationServer.translate("{attribute} {value}").format(
+	return Types.tr("{attribute} {value}").format(
 			{"attribute": KeyWordColors.Mark(Types.AttributeKeyword(p_attribute), Types.AttributeName(p_attribute)),
 				"value": "%+d" % p_value})

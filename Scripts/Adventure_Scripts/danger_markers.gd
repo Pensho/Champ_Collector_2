@@ -45,11 +45,11 @@ static func Describe(p_markers: Array[DangerEffect]) -> String:
 	var lines: Array[String] = []
 	for effect: DangerEffect in _Distinct(p_markers):
 		var stacks: int = StackCount(p_markers, effect)
-		var title: String = TranslationServer.translate(effect.display_name)
+		var title: String = Types.tr(effect.display_name)
 		if 1 != stacks:
-			title = TranslationServer.translate("{name} x{count}").format({"name": title, "count": stacks})
-		lines.append(TranslationServer.translate("{name}: {description}").format(
-				{"name": title, "description": TranslationServer.translate(effect.description)}))
+			title = Types.tr("{name} x{count}").format({"name": title, "count": stacks})
+		lines.append(Types.tr("{name}: {description}").format(
+				{"name": title, "description": Types.tr(effect.description)}))
 	return "\n".join(lines)
 
 static func _Distinct(p_markers: Array[DangerEffect]) -> Array[DangerEffect]:

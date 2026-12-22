@@ -91,13 +91,13 @@ static func FormatRestockCountdown(p_seconds_left: int) -> String:
 	if(p_seconds_left <= 3600):
 		@warning_ignore("integer_division")
 		var minutes_only: int = (p_seconds_left + 59) / 60
-		return TranslationServer.translate_plural("{count} minute", "{count} minutes", minutes_only).format(
+		return Types.tr_n("{count} minute", "{count} minutes", minutes_only).format(
 				{"count": minutes_only})
 	@warning_ignore("integer_division")
 	var hours: int = p_seconds_left / 3600
 	@warning_ignore("integer_division")
 	var remaining_minutes: int = (p_seconds_left % 3600) / 60
-	return TranslationServer.translate("{hours}h {minutes}m").format({"hours": hours, "minutes": remaining_minutes})
+	return Types.tr("{hours}h {minutes}m").format({"hours": hours, "minutes": remaining_minutes})
 
 func _on_slot_pressed(p_slot_index: int) -> void:
 	var shop: ShopHandler = main.GetInstance()._shop
