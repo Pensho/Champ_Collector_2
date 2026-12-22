@@ -2,7 +2,8 @@
 class_name TranslatableText extends RefCounted
 
 ## The player-facing text that template generation cannot find on its own: resource fields,
-## and trait titles and templates assigned to _title and _body rather than passed to tr().
+## trait titles and templates assigned to _title and _body, and combat texts passed to
+## EmitTraitText, none of them passed to tr().
 
 ## Every other string field in a resource is a path, an identity key or a mode name.
 const RESOURCE_FIELDS: Array[String] = [
@@ -11,7 +12,7 @@ const RESOURCE_FIELDS: Array[String] = [
 ]
 ## Parsing this marker resource yields the trait templates.
 const TRAIT_TEXT_SOURCE: String = "res://Data/Localization/trait_text_source.tres"
-const TRAIT_FOLDER: String = "res://Scripts/Character/character_traits/"
+const SCRIPT_FOLDERS: Array[String] = ["res://Scripts/Character/character_traits/", "res://Scripts/Battle/"]
 
 const _FIELD_PATTERN: String = "(?m)^(\\w+) = \"((?:[^\"\\\\]|\\\\.)*)\""
 const _LITERAL: String = "\"((?:[^\"\\\\\\n]|\\\\.)*)\""
@@ -23,7 +24,8 @@ static func FromResourceText(p_text: String) -> PackedStringArray:
 			found.append(field.get_string(2).c_unescape())
 	return found
 
-## Joins the string literals of each `_title = ...` or `_body = ...` statement, as GDScript would.
+## Joins the string literals of each `_title = ...` or `_body = ...` statement, as GDScript would,
+## and takes the literal text argument of each EmitTraitText call.
 static func FromScriptSource(p_source: String) -> PackedStringArray:
 	var statement: RegEx = RegEx.create_from_string(
 			"\\b(?:_title|_body)\\s*=\\s*\\(?\\s*(" + _LITERAL + "(?:[\\s\\\\+]*" + _LITERAL + ")*)")
@@ -34,12 +36,16 @@ static func FromScriptSource(p_source: String) -> PackedStringArray:
 		for part: RegExMatch in literal.search_all(assignment.get_string(1)):
 			text += part.get_string(1).c_unescape()
 		found.append(text)
+	var emitted: RegEx = RegEx.create_from_string("\\bEmitTraitText\\([^,()]+,\\s*" + _LITERAL)
+	for call: RegExMatch in emitted.search_all(p_source):
+		found.append(call.get_string(1).c_unescape())
 	return found
 
-static func FromTraitScripts() -> PackedStringArray:
+static func FromScripts() -> PackedStringArray:
 	var found: PackedStringArray = []
-	for path: String in _ScriptsUnder(TRAIT_FOLDER):
-		found.append_array(FromScriptSource(FileAccess.get_file_as_string(path)))
+	for folder: String in SCRIPT_FOLDERS:
+		for path: String in _ScriptsUnder(folder):
+			found.append_array(FromScriptSource(FileAccess.get_file_as_string(path)))
 	return found
 
 static func _ScriptsUnder(p_folder: String) -> PackedStringArray:

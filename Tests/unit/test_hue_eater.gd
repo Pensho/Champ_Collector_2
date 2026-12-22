@@ -76,7 +76,7 @@ func _party_damaged(p_before: Array[int]) -> int:
 
 func _is_pass_through_text(p_result: CombatResult) -> bool:
 	return (CombatResult.Kind.Trait_Text == p_result.kind
-			and PrismaticBeamEffect.PASSES_THROUGH_TEXT == p_result.text)
+			and "Passes through" == p_result.text)
 
 func _start_turns(p_count: int) -> void:
 	for turn in p_count:
@@ -211,7 +211,7 @@ func test_the_shape_carries_through_the_phase_two_transition() -> void:
 
 func _luck_lines(p_results: Array[CombatResult]) -> int:
 	return p_results.filter(func(result: CombatResult) -> bool:
-		return CombatResult.Kind.Trait_Text == result.kind and HueEaterTrait.LUCK_LINE == result.text).size()
+		return CombatResult.Kind.Trait_Text == result.kind and "All colour and chance falls to me." == result.text).size()
 
 func _rains(p_count: int) -> int:
 	var lines: int = 0

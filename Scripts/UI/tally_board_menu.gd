@@ -20,20 +20,20 @@ func Init(p_context_container: ContextContainer) -> void:
 
 	_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_confirm_option)
-	_confirm_option.SetLeftButton("Buy", _on_confirm_buy)
+	_confirm_option.SetLeftButton(tr("Buy"), _on_confirm_buy)
 	_confirm_option.position = Vector2i((get_viewport_rect().size * 0.5) - (_confirm_option.GetSize() * 0.5))
 	_confirm_option.hide()
 
 	_insufficient_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_insufficient_option)
-	_insufficient_option.SetText("Not Enough Tallies", "You don't have enough Tallies for this champion.")
+	_insufficient_option.SetText(tr("Not Enough Tallies"), tr("You don't have enough Tallies for this champion."))
 	_insufficient_option.position = (
 			Vector2i((get_viewport_rect().size * 0.5) - (_insufficient_option.GetSize() * 0.5)))
 	_insufficient_option.hide()
 
 	_roster_full_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_roster_full_option)
-	_roster_full_option.SetText("Roster Full", "Free up a roster slot before recruiting another champion.")
+	_roster_full_option.SetText(tr("Roster Full"), tr("Free up a roster slot before recruiting another champion."))
 	_roster_full_option.position = (
 			Vector2i((get_viewport_rect().size * 0.5) - (_roster_full_option.GetSize() * 0.5)))
 	_roster_full_option.hide()
@@ -90,7 +90,7 @@ func _on_slot_pressed(p_slot_index: int) -> void:
 		return
 
 	_pending_slot_index = p_slot_index
-	_confirm_option.SetText("Confirm Recruitment",
+	_confirm_option.SetText(tr("Confirm Recruitment"),
 			tr("Recruit this champion for {price} Tallies?").format({"price": entry["price"]}))
 	_confirm_option.show()
 
@@ -101,7 +101,7 @@ func _on_confirm_buy() -> void:
 		return
 
 	main.GetInstance()._save_manager.RequestAutosave()
-	_result_option.SetText("Recruitment Complete", "The champion has joined your roster.")
+	_result_option.SetText(tr("Recruitment Complete"), tr("The champion has joined your roster."))
 	_result_option.show()
 	RefreshGrid()
 

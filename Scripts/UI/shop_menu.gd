@@ -18,13 +18,13 @@ func Init(p_context_container: ContextContainer) -> void:
 
 	_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_confirm_option)
-	_confirm_option.SetLeftButton("Buy", _on_confirm_buy)
+	_confirm_option.SetLeftButton(tr("Buy"), _on_confirm_buy)
 	_confirm_option.position = Vector2i((get_viewport_rect().size * 0.5) - (_confirm_option.GetSize() * 0.5))
 	_confirm_option.hide()
 
 	_insufficient_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_insufficient_option)
-	_insufficient_option.SetText("Not Enough Silver", "You don't have enough Silver for this purchase.")
+	_insufficient_option.SetText(tr("Not Enough Silver"), tr("You don't have enough Silver for this purchase."))
 	_insufficient_option.position = (
 			Vector2i((get_viewport_rect().size * 0.5) - (_insufficient_option.GetSize() * 0.5)))
 	_insufficient_option.hide()
@@ -110,7 +110,7 @@ func _on_slot_pressed(p_slot_index: int) -> void:
 
 	_pending_slot_index = p_slot_index
 	_confirm_option.SetText(
-			"Confirm Purchase", tr("Buy this for {price} Silver?").format({"price": entry["price"]}))
+			tr("Confirm Purchase"), tr("Buy this for {price} Silver?").format({"price": entry["price"]}))
 	_confirm_option.show()
 
 func _on_confirm_buy() -> void:
@@ -120,7 +120,7 @@ func _on_confirm_buy() -> void:
 		return
 
 	main.GetInstance()._save_manager.RequestAutosave()
-	_result_option.SetText("Purchase Complete", "The item has been added to your inventory.")
+	_result_option.SetText(tr("Purchase Complete"), tr("The item has been added to your inventory."))
 	_result_option.show()
 	RefreshGrid()
 

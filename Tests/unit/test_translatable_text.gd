@@ -20,11 +20,12 @@ func test_script_titles_and_bodies_join_their_literals() -> void:
 			+ '\t_steel._body = ("First line,\\n"\n'
 			+ '\t\t\t+ " then more.")\n'
 			+ '\t_body = "Joined" \\\n'
-			+ '\t\t\t+ " across lines."\n')
+			+ '\t\t\t+ " across lines."\n'
+			+ '\tp_resolver.EmitTraitText(p_owner_ID, "Avoided!", Color.WHITE)\n')
 	assert_eq(TranslatableText.FromScriptSource(source),
-			PackedStringArray(["Sea Legs", "Single {value}.", "First line,\n then more.", "Joined across lines."]))
+			PackedStringArray(["Sea Legs", "Single {value}.", "First line,\n then more.", "Joined across lines.", "Avoided!"]))
 
 func test_trait_extraction_matches_a_trait_initialised_in_game() -> void:
 	var relic: TheClosedWoundRelic = TheClosedWoundRelic.new()
 	relic.Init(Types.Rarity.Rare)
-	assert_has(TranslatableText.FromTraitScripts(), relic._body)
+	assert_has(TranslatableText.FromScripts(), relic._body)

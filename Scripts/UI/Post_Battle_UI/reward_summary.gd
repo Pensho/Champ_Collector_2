@@ -24,9 +24,9 @@ func SetRewards(p_drop_result: LootTable.DropResult, p_heading: String = "Reward
 	if _count_up_tween:
 		_count_up_tween.kill()
 		_count_up_tween = null
-	_SetOptionalLabel(_label_experience, "Experience: ", p_drop_result._experience)
-	_SetOptionalLabel(_label_silver, "Silver: ", p_drop_result._silver)
-	_SetOptionalLabel(_label_supplies, "Supplies: ", p_drop_result._supplies)
+	_SetOptionalLabel(_label_experience, tr("Experience: {amount}"), p_drop_result._experience)
+	_SetOptionalLabel(_label_silver, tr("Silver: {amount}"), p_drop_result._silver)
+	_SetOptionalLabel(_label_supplies, tr("Supplies: {amount}"), p_drop_result._supplies)
 
 	for child in _h_box_container_items.get_children():
 		child.queue_free()
@@ -58,7 +58,7 @@ func ShowLosses(p_taken: LootTable.DropResult, p_haul_silver_left: int) -> void:
 		_count_up_tween.kill()
 	_label_supplies.text = tr("Supplies: {amount}").format({"amount": p_taken._supplies})
 	var silver_before: int = p_haul_silver_left + p_taken._silver
-	_SetCountedLabelText(silver_before, _label_silver, "Haul Silver: ")
+	_SetCountedLabelText(silver_before, _label_silver, tr("Haul Silver: {amount}"))
 	var slots: Array[Node] = _h_box_container_items.get_children().filter(
 			func(p_slot: Node) -> bool: return not p_slot.is_queued_for_deletion())
 	for index: int in slots.size():
@@ -74,7 +74,7 @@ func ShowLosses(p_taken: LootTable.DropResult, p_haul_silver_left: int) -> void:
 	_count_up_tween = create_tween()
 	_count_up_tween.tween_interval(_loss_start_delay + slots.size() * _loss_stagger_seconds
 			+ (_loss_tint_seconds + _loss_drop_seconds if not slots.is_empty() else 0.0))
-	_count_up_tween.tween_method(_SetCountedLabelText.bind(_label_silver, "Haul Silver: "),
+	_count_up_tween.tween_method(_SetCountedLabelText.bind(_label_silver, tr("Haul Silver: {amount}")),
 			float(silver_before), float(p_haul_silver_left), _silver_count_down_seconds)
 
 func _HasAnyFortunesFavor(p_drop_result: LootTable.DropResult) -> bool:
@@ -83,18 +83,19 @@ func _HasAnyFortunesFavor(p_drop_result: LootTable.DropResult) -> bool:
 			return true
 	return false
 
-func _SetOptionalLabel(p_label: Label, p_prefix: String, p_value: int) -> void:
+func _SetOptionalLabel(p_label: Label, p_template: String, p_value: int) -> void:
 	p_label.visible = 0 < p_value
-	_SetCountedLabelText(0.0, p_label, p_prefix)
+	_SetCountedLabelText(0.0, p_label, p_template)
 	if(not p_label.visible):
 		return
 	if(null == _count_up_tween):
 		_count_up_tween = create_tween().set_parallel()
 	_count_up_tween.tween_method(
-			_SetCountedLabelText.bind(p_label, p_prefix), 0.0, float(p_value), COUNT_UP_SECONDS)
+			_SetCountedLabelText.bind(p_label, p_template), 0.0, float(p_value), COUNT_UP_SECONDS)
 
-func _SetCountedLabelText(p_value: float, p_label: Label, p_prefix: String) -> void:
-	p_label.text = p_prefix + str(roundi(p_value))
+## p_template is translated already, with an {amount} placeholder.
+func _SetCountedLabelText(p_value: float, p_label: Label, p_template: String) -> void:
+	p_label.text = p_template.format({"amount": roundi(p_value)})
 
 func _AddEquipmentSlot(p_equipment: EquipmentPreset) -> void:
 	var slot: RewardItemSlotUI = REWARD_ITEM_SLOT_SCENE.instantiate()

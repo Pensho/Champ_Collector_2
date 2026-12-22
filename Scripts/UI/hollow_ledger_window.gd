@@ -61,7 +61,8 @@ func BuildTierSection(p_tier: FortuneFavorTier) -> VBoxContainer:
 	var rarity_rates: Dictionary[Types.Rarity, float] = LootManager.GetRarityRates(grouped)
 	for rarity in rarity_rates.keys():
 		var row: Label = Label.new()
-		row.text = "    %s: %.1f%%" % [Types.RarityName(rarity), rarity_rates[rarity]]
+		row.text = "    " + tr("{rarity}: {chance}%").format(
+				{"rarity": Types.RarityName(rarity), "chance": Types.DecimalText(rarity_rates[rarity])})
 		row.add_theme_color_override("font_color", RarityColors.TEXT[rarity])
 		section.add_child(row)
 

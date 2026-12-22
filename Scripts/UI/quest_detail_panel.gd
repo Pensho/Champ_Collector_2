@@ -23,7 +23,7 @@ func Open(p_posted: QuestBoardHandler.PostedQuest) -> void:
 	_label_title.text = p_posted.quest.display_name
 	_label_description.text = p_posted.quest.description
 	_label_status.visible = p_posted.is_active
-	_button_confirm.text = "Withdraw" if p_posted.is_active else "Accept"
+	_button_confirm.text = tr("Withdraw") if p_posted.is_active else tr("Accept")
 	show()
 
 func _on_confirm_pressed() -> void:

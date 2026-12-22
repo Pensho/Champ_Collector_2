@@ -24,7 +24,7 @@ func Setup(p_entry: Dictionary) -> void:
 	_texture_rect_icon.material.set("shader_parameter/color", RarityColors.GetFill(p_entry["rarity"]))
 	_label_ribbon.text = Types.RarityName(p_entry["rarity"])
 	_tooltip.title_text = preset._name
-	_tooltip.description_text = "Recruits with a randomly rolled Nature."
+	_tooltip.description_text = tr("Recruits with a randomly rolled Nature.")
 	ClearSoldOut()
 
 func ClearSoldOut() -> void:

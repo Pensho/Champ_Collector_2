@@ -39,7 +39,7 @@ func Show(p_node: NodeData, p_markers: Array[DangerEffect] = []) -> void:
 			_label_type.text = (p_node.scene_context as ContextUnique).display_name
 	_label_desc.text = DangerMarkers.Describe(p_markers)
 	if p_node.node_type == NodeData.Node_Type.GAUNTLET:
-		_label_desc.text = "\n".join(["Consecutive fights", _label_desc.text]).strip_edges()
+		_label_desc.text = "\n".join([tr("Consecutive fights"), _label_desc.text]).strip_edges()
 	_preparation = CombatPreparation.Choice.NONE
 	_SetupPreparationCards()
 	visible = true

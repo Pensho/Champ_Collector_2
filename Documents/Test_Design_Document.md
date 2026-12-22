@@ -15,6 +15,8 @@ by any test script that failed to load, which fails the run.
 Arguments are passed through to GUT, so `./Tests/run_tests.sh -gtest=res://Tests/unit/test_foo.gd`
 runs a single file. `--mode <name>` (e.g. `--mode playtest`) additionally runs the
 suite under that build mode's content pool, on top of the always-run full game.
+Its pre-run hook `Tests/english_locale_hook.gd` sets the locale to English and turns
+pseudolocalization off, so tests assert English text whatever language the settings hold.
 
 ## Build modes
 

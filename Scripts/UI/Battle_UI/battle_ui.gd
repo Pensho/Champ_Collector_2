@@ -63,27 +63,27 @@ func Init() -> void:
 
 	_reagent_confirm = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_reagent_confirm)
-	_reagent_confirm.SetLeftButton("Use", _on_reagent_confirm_use_pressed)
+	_reagent_confirm.SetLeftButton(tr("Use"), _on_reagent_confirm_use_pressed)
 	_reagent_confirm.position = Vector2i(
 			(get_viewport_rect().size * 0.5) - (_reagent_confirm.GetSize() * 0.5))
 	_reagent_confirm.hide()
 
 	_graft_description_window = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_graft_description_window)
-	_graft_description_window.SetLeftButton("Graft", _on_graft_description_confirmed)
+	_graft_description_window.SetLeftButton(tr("Graft"), _on_graft_description_confirmed)
 	_graft_description_window.position = Vector2i(
 			(get_viewport_rect().size * 0.5) - (_graft_description_window.GetSize() * 0.5))
 	_graft_description_window.hide()
 
 	_graft_permanence_confirm = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_graft_permanence_confirm)
-	_graft_permanence_confirm.SetLeftButton("Confirm", _on_graft_permanence_confirmed)
+	_graft_permanence_confirm.SetLeftButton(tr("Confirm"), _on_graft_permanence_confirmed)
 	_graft_permanence_confirm.position = Vector2i(
 			(get_viewport_rect().size * 0.5) - (_graft_permanence_confirm.GetSize() * 0.5))
 	_graft_permanence_confirm.hide()
 
-	_thread_switch_button.SetToolTip("Switch Stance", "A toggle to change stance in order of;\n" +
-	"Silver -> Gold -> Black -> Silver")
+	_thread_switch_button.SetToolTip(tr("Switch Stance"),
+			tr("A toggle to change stance in order of;\nSilver -> Gold -> Black -> Silver"))
 
 	# The confirm windows above are added after the scene's nodes; keep the menu last so it
 	# takes input before them.
@@ -184,7 +184,7 @@ func ShowGraftDescription(p_target_ID: int, p_title: String, p_body: String) -> 
 
 func _on_graft_description_confirmed() -> void:
 	_graft_description_window.hide()
-	_graft_permanence_confirm.SetText("Graft", "Are you sure? This is permanent.")
+	_graft_permanence_confirm.SetText(tr("Graft"), tr("Are you sure? This is permanent."))
 	_graft_permanence_confirm.show()
 
 func _on_graft_permanence_confirmed() -> void:

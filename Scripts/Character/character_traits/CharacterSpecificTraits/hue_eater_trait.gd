@@ -4,7 +4,6 @@ class_name HueEaterTrait extends GatheredLightTrait
 ## (Encounter_Design_Document.md 2.2). Kept through the phase 2 transition, so the shape carries
 ## over.
 
-const LUCK_LINE: String = "All colour and chance falls to me."
 const LUCK_LINE_COLOR: Color = Color(0.85, 0.85, 0.85)
 const VISUALS_SCENE: PackedScene = preload(
 		"res://Scenes/Battle_Visual_Effects/Hue_Eater_Visual_Effects/hue_eater_visuals.tscn")
@@ -57,7 +56,7 @@ func EndOfTurn(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 	_casting_beams = false
 	if(not _luck_line_spoken and _rains_without_hexed >= _rains_before_luck_line):
 		_luck_line_spoken = true
-		p_resolver.EmitTraitText(p_owner_ID, LUCK_LINE, LUCK_LINE_COLOR)
+		p_resolver.EmitTraitText(p_owner_ID, "All colour and chance falls to me.", LUCK_LINE_COLOR)
 
 func OnAllyAttackLanded(
 		p_owner_ID: int, p_attacker_ID: int, p_target_ID: int, p_resolver: BattleResolver) -> void:

@@ -134,7 +134,7 @@ func _FlushAutosave() -> void:
 	if (not HasActiveGame()):
 		return
 	if (not Save(_active_slot)):
-		Notification_Handler.Notify("Could not save the game", Types.Notification_Kind.Failure)
+		Notification_Handler.Notify(tr("Could not save the game"), Types.Notification_Kind.Failure)
 
 func Load(p_slot: int) -> bool:
 	var data: Dictionary = _ReadSaveFile(_GetSlotPath(p_slot))
@@ -157,7 +157,7 @@ func Load(p_slot: int) -> bool:
 	_active_profile_name = str(data["meta"].get("profile_name", ""))
 	_SetActiveSlot(p_slot)
 	if (is_from_backup):
-		Notification_Handler.Notify("Your save was damaged, so its previous version was restored")
+		Notification_Handler.Notify(tr("Your save was damaged, so its previous version was restored"))
 	return true
 
 ## The act a slot was saved in, read without loading the slot. Empty when there is none.

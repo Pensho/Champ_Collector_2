@@ -1405,6 +1405,14 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Sacrificed"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Devotion"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Comorbidity"
 msgstr ""
 
@@ -1418,6 +1426,10 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid "Chance to completely avoid incoming damage. The chance ramps up with each hit taken and resets on a successful avoidance."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Avoided!"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -1447,11 +1459,19 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Gathered Light"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Hemoclarity"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "All colour and chance falls to me."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -1517,6 +1537,8 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 #: Scenes/ui/Battle_UI/Graft_Button.tscn
+#: Scripts/UI/Battle_UI/battle_ui.gd:73
+#: Scripts/UI/Battle_UI/battle_ui.gd:187
 msgid "Graft"
 msgstr ""
 
@@ -1556,6 +1578,14 @@ msgstr ""
 msgid ""
 "Stealing turn bar from an enemy absorbs {tithe}% of it as own progress.\n"
 "Moving an ally forward, with no other ally in their turn-bar section, grants Borrowed Time: their next damaging non-Echo skill Echoes once at {strength}% strength, repeating the bonuses it spent."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Turn claimed"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Time given"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -1865,6 +1895,18 @@ msgstr ""
 msgid ""
 "Enemy single-target skills aimed at any other ally with the lowest current [keyword]Health[/keyword] redirect {magnitude}% of the damage to the wearer.\n"
 "The wearer's damaging skills deal 35% less damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Refracted!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Bent back"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Passes through"
 msgstr ""
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
@@ -2811,6 +2853,8 @@ msgid "Tutorial"
 msgstr ""
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
+#: Scripts/UI/Adventure/adventure_ui.gd:42
+#: Scripts/UI/Adventure/adventure_ui.gd:43
 msgid "Retreat"
 msgstr ""
 
@@ -2862,6 +2906,7 @@ msgid "Close"
 msgstr ""
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
+#: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses <"
 msgstr ""
 
@@ -3014,6 +3059,7 @@ msgstr ""
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:134
+#: Scripts/UI/quest_detail_panel.gd:26
 msgid "Accept"
 msgstr ""
 
@@ -3125,12 +3171,14 @@ msgid "What this status does."
 msgstr ""
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
+#: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
 msgstr ""
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+#: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
 msgstr ""
@@ -3152,6 +3200,11 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
+#: Scripts/UI/inspect_collection_menu.gd:393
+#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:557
+#: Scripts/UI/inspect_collection_menu.gd:719
 msgid "Upgrade"
 msgstr ""
 
@@ -3216,6 +3269,7 @@ msgid "Available items"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:310
 msgid "Level ↓"
 msgstr ""
 
@@ -3362,10 +3416,14 @@ msgid "Passive"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:427
 msgid "Release"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend"
 msgstr ""
 
@@ -3473,6 +3531,7 @@ msgid "Unique champions"
 msgstr ""
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+#: Scripts/UI/Battle_UI/drop_preview.gd:52
 #: Scripts/UI/Battle_UI/drop_preview.gd:80
 msgid "Supplies"
 msgstr ""
@@ -3571,7 +3630,10 @@ msgstr ""
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
+#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
+#: Scripts/UI/tally_board_menu.gd:23
 #: Scripts/UI/tally_board_slot.gd:33
 msgid "Buy"
 msgstr ""
@@ -3586,6 +3648,18 @@ msgstr ""
 
 #: Scripts/Battle/battle.gd:376
 msgid "Current bonus: +{percent}% damage."
+msgstr ""
+
+#: Scripts/Battle/battle.gd:782
+msgid "Critical Strike!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:801
+msgid "Resisted debuff!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:805
+msgid "Status Effects Full!"
 msgstr ""
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/calibration_trait.gd:54
@@ -3707,6 +3781,7 @@ msgstr[1] ""
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
+#: Scripts/UI/inspect_collection_menu.gd:496
 msgid "Continue"
 msgstr ""
 
@@ -3752,6 +3827,10 @@ msgstr ""
 msgid "Gauntlet"
 msgstr ""
 
+#: Scripts/UI/Adventure/adventure_node_preview.gd:42
+msgid "Consecutive fights"
+msgstr ""
+
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Team starts with +{percent}% turn bar"
 msgstr ""
@@ -3764,12 +3843,34 @@ msgstr ""
 msgid "Engage (-{cost} Supplies)"
 msgstr ""
 
+#: Scripts/UI/Adventure/adventure_status_panel.gd:68
+msgid "Statuses >"
+msgstr ""
+
 #: Scripts/UI/Adventure/adventure_ui.gd:38
+#: Scripts/UI/Adventure/adventure_ui.gd:39
 msgid "Skip Tutorial"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:39
+msgid "Skip the rest of the tutorial?"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:40
+msgid "Skip"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:42
+msgid "End this run and take your haul home?"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:92
+msgid "Danger gathers ahead."
 msgstr ""
 
 #: Scripts/UI/Adventure/haul_window.gd:41
 #: Scripts/UI/Adventure/haul_window.gd:110
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
 msgstr ""
 
@@ -3783,16 +3884,49 @@ msgstr ""
 msgid "{amount} Supplies"
 msgstr ""
 
+#: Scripts/UI/Battle_UI/battle_ui.gd:66
+msgid "Use"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:80
+msgid "Confirm"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:86
+msgid ""
+"A toggle to change stance in order of;\n"
+"Silver -> Gold -> Black -> Silver"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:187
+msgid "Are you sure? This is permanent."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:54
+#: Scripts/UI/Battle_UI/drop_preview.gd:78
+msgid "Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:61
+msgid "Earned from battles and used to purchase items and upgrades."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:63
+msgid "Spent at Rest Stops to temporarily empower your champions."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:65
+#: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:44
+#: Scripts/UI/shop_slot.gd:128
+msgid "Used to recruit new champions."
+msgstr ""
+
 #: Scripts/UI/Battle_UI/drop_preview.gd:72
 msgid "Experience"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:76
 msgid "Equipment"
-msgstr ""
-
-#: Scripts/UI/Battle_UI/drop_preview.gd:78
-msgid "Fortune's Favor"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:81
@@ -3803,8 +3937,20 @@ msgstr ""
 msgid "Lost"
 msgstr ""
 
+#: Scripts/UI/Battle_UI/post_battle_menu.gd:109
+msgid "Won so far"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:224
+msgid "Choose at least one champion"
+msgstr ""
+
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
+msgid "Only one character of each type per battle"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/status_row.gd:15
@@ -3827,8 +3973,18 @@ msgstr ""
 msgid "{item} ({rarity})"
 msgstr ""
 
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
+msgid "Experience: {amount}"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
 msgid "Supplies: {amount}"
+msgstr ""
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
+msgid "Haul Silver: {amount}"
 msgstr ""
 
 #: Scripts/UI/confirm_delete_dialog.gd:9
@@ -3843,20 +3999,50 @@ msgstr ""
 msgid "{tier} Fortune's Favor - {chance}%"
 msgstr ""
 
-#: Scripts/UI/hollow_ledger_window.gd:88
+#: Scripts/UI/hollow_ledger_window.gd:64
+msgid "{rarity}: {chance}%"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:89
 msgid "{tier} - {count} duplicates in a row (all Champions owned)"
 msgstr ""
 
-#: Scripts/UI/hollow_ledger_window.gd:90
+#: Scripts/UI/hollow_ledger_window.gd:91
 msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
 msgstr ""
 
-#: Scripts/UI/hollow_ledger_window.gd:214
+#: Scripts/UI/hollow_ledger_window.gd:215
 msgid "a variable amount"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:99
+#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:633
+msgid "Expand Roster"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:99
 msgid "Increase your roster capacity by {count} for Silver."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:107
+#: Scripts/UI/inspect_collection_menu.gd:740
+msgid "Character Nature"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:117
+#: Scripts/UI/inspect_collection_menu.gd:124
+#: Scripts/UI/inspect_collection_menu.gd:389
+msgid "Equip"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:130
+#: Scripts/UI/inspect_collection_menu.gd:137
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:403
+#: Scripts/UI/inspect_collection_menu.gd:607
+msgid "Sell"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:177
@@ -3875,6 +4061,10 @@ msgstr ""
 msgid "experience: {current} / {required}"
 msgstr ""
 
+#: Scripts/UI/inspect_collection_menu.gd:310
+msgid "Level ↑"
+msgstr ""
+
 #: Scripts/UI/inspect_collection_menu.gd:401
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
 msgstr ""
@@ -3883,8 +4073,16 @@ msgstr ""
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
 msgstr ""
 
+#: Scripts/UI/inspect_collection_menu.gd:454
+msgid "You need a duplicate of this champion to Ascend."
+msgstr ""
+
 #: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:549
+msgid "This item is already at maximum level."
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:555
@@ -3895,12 +4093,32 @@ msgstr ""
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
 msgstr ""
 
+#: Scripts/UI/inspect_collection_menu.gd:626
+msgid "Your roster is already at its maximum capacity."
+msgstr ""
+
 #: Scripts/UI/inspect_collection_menu.gd:633
 msgid "Increase your roster capacity by {count} for {silver} silver?"
 msgstr ""
 
+#: Scripts/UI/inspect_collection_menu.gd:717
+msgid "Unequip"
+msgstr ""
+
 #: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Nature: "
+msgstr ""
+
+#: Scripts/UI/main_menu.gd:55
+#: Scripts/UI/profile_menu.gd:66
+#: Scripts/UI/profile_menu.gd:87
+#: Scripts/Worldview/save_manager.gd:137
+msgid "Could not save the game"
+msgstr ""
+
+#: Scripts/UI/main_menu.gd:59
+#: Scripts/UI/profile_menu.gd:77
+msgid "Could not load the game"
 msgstr ""
 
 #: Scripts/UI/profile_data_slot.gd:12
@@ -3915,6 +4133,22 @@ msgstr ""
 msgid "Lv %s"
 msgstr ""
 
+#: Scripts/UI/profile_menu.gd:64
+msgid "Game saved"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:75
+msgid "Game loaded"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:98
+msgid "Profile deleted"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:102
+msgid "Could not delete the profile"
+msgstr ""
+
 #: Scripts/UI/quest_board_menu.gd:80
 msgid "Next quest when a spot frees up"
 msgstr ""
@@ -3923,8 +4157,66 @@ msgstr ""
 msgid "Next quest in {time}"
 msgstr ""
 
+#: Scripts/UI/quest_detail_panel.gd:26
+msgid "Withdraw"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:26
+#: Scripts/UI/recruitment_menu.gd:70
+msgid "Recruit"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:60
+#: Scripts/UI/tally_board_menu.gd:36
+msgid "Roster Full"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:60
+msgid "Your roster is full. Make room before recruiting."
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:65
+msgid "No Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:65
+msgid "You don't have any Fortune's Favors of this tier."
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:70
+msgid "Spend 1 Fortune's Favor to recruit?"
+msgstr ""
+
+#: Scripts/UI/region_map_menu.gd:11
+msgid "No adventures lead out from here yet."
+msgstr ""
+
+#: Scripts/UI/region_map_menu.gd:17
+msgid "Not available in demo."
+msgstr ""
+
 #: Scripts/UI/renown_window.gd:18
 msgid "{attribute} (Rank {rank})   +{current}% -> +{next}%"
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:27
+msgid "Tallies"
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:27
+msgid "Earned by releasing champions. Spent at the Tally Board."
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:55
+msgid "{tier} Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:27
+msgid "Not Enough Silver"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:27
+msgid "You don't have enough Silver for this purchase."
 msgstr ""
 
 #: Scripts/UI/shop_menu.gd:85
@@ -3944,7 +4236,19 @@ msgid "{hours}h {minutes}m"
 msgstr ""
 
 #: Scripts/UI/shop_menu.gd:113
+msgid "Confirm Purchase"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:113
 msgid "Buy this for {price} Silver?"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:123
+msgid "Purchase Complete"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:123
+msgid "The item has been added to your inventory."
 msgstr ""
 
 #: Scripts/UI/shop_slot.gd:53
@@ -3962,6 +4266,10 @@ msgid_plural "{count} days"
 msgstr[0] ""
 msgstr[1] ""
 
+#: Scripts/UI/shop_slot.gd:104
+msgid "Supplies Bundle"
+msgstr ""
+
 #: Scripts/UI/shop_slot.gd:126
 msgid "Grants {amount} Supplies."
 msgstr ""
@@ -3974,12 +4282,44 @@ msgstr ""
 msgid "Ungrafted"
 msgstr ""
 
+#: Scripts/UI/tally_board_menu.gd:29
+msgid "Not Enough Tallies"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:29
+msgid "You don't have enough Tallies for this champion."
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:36
+msgid "Free up a roster slot before recruiting another champion."
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:93
+msgid "Confirm Recruitment"
+msgstr ""
+
 #: Scripts/UI/tally_board_menu.gd:94
 msgid "Recruit this champion for {price} Tallies?"
 msgstr ""
 
+#: Scripts/UI/tally_board_menu.gd:104
+msgid "Recruitment Complete"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:104
+msgid "The champion has joined your roster."
+msgstr ""
+
+#: Scripts/UI/tally_board_slot.gd:27
+msgid "Recruits with a randomly rolled Nature."
+msgstr ""
+
 #: Scripts/Worldview/act_pack_loader.gd:114
 msgid "Could not download {act}, trying again"
+msgstr ""
+
+#: Scripts/Worldview/save_manager.gd:160
+msgid "Your save was damaged, so its previous version was restored"
 msgstr ""
 
 #: Scripts/common_enums.gd:278

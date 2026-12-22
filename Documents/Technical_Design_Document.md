@@ -313,7 +313,9 @@ follow `Documents/Localization_Glossary.md`.
   `Tools/refresh_translation_sources.gd` lists its sources, leaving out debug, test, tool and
   addon folders. The `translation_extraction` plugin adds the player-facing resource fields
   (`TranslatableText.RESOURCE_FIELDS`) and, through the marker
-  `Data/Localization/trait_text_source.tres`, the trait `_title` names and `_body` templates.
+  `Data/Localization/trait_text_source.tres`, the trait `_title` names and `_body` templates, and the combat texts
+  passed to `EmitTraitText` in trait and battle scripts. Other script text is passed to `tr()` as a
+  literal, never through a constant, so template generation finds it.
 - Each language is one `.po` file beside the template, registered by the same refresh script.
   `Tools/update_translations.gd`, run headless after the template is regenerated, merges the
   template into every `.po` file through `TranslationCatalog`, creating missing ones from its

@@ -5,7 +5,6 @@ class_name GatheredLightTrait extends CharacterTrait
 ## flies onto the owner's enemies at the start of the next and resets. Each Enfeeble landing on
 ## the owner is consumed and breaks parts off. Subclasses supply the shape's scenes.
 
-const LAUNCH_TEXT: String = "Gathered Light"
 
 @export var _starting_parts: int = 0
 @export var _parts_to_complete: int = 0
@@ -37,7 +36,7 @@ func StartOfTurn(p_owner_ID: int, p_resolver: BattleResolver) -> void:
 		_parts += 1
 		return
 	_parts = 0
-	p_resolver.EmitTraitText(p_owner_ID, LAUNCH_TEXT)
+	p_resolver.EmitTraitText(p_owner_ID, "Gathered Light")
 	var enemy_IDs: Array[int] = p_resolver.GetSides().EnemiesOf(p_owner_ID).AliveMembers(p_resolver.GetCharacters())
 	if(not enemy_IDs.is_empty()):
 		p_resolver.EmitTraitEffect(p_owner_ID, enemy_IDs[0], _LaunchScene())

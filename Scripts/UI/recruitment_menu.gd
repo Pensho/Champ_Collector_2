@@ -23,7 +23,7 @@ func Init(_p_context_container: ContextContainer) -> void:
 
 	_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_confirm_option)
-	_confirm_option.SetLeftButton("Recruit", _on_confirm_recruit)
+	_confirm_option.SetLeftButton(tr("Recruit"), _on_confirm_recruit)
 	_confirm_option.position = Vector2i((get_viewport_rect().size * 0.5) - (_confirm_option.GetSize() * 0.5))
 	_confirm_option.hide()
 	_guide.FollowRecruitment(_confirm_option, _reveal)
@@ -57,17 +57,17 @@ func _on_favor_pressed(p_tier: FortuneFavorTier) -> void:
 	var resources: ResourceHandler = main.GetInstance()._resources
 
 	if(main.GetInstance()._character_collection.IsTheCollectionFull()):
-		_info_option.SetText("Roster Full", "Your roster is full. Make room before recruiting.")
+		_info_option.SetText(tr("Roster Full"), tr("Your roster is full. Make room before recruiting."))
 		_info_option.show()
 		return
 
 	if(resources.GetFortunesFavor(p_tier.tier_type) < 1):
-		_info_option.SetText("No Fortune's Favor", "You don't have any Fortune's Favors of this tier.")
+		_info_option.SetText(tr("No Fortune's Favor"), tr("You don't have any Fortune's Favors of this tier."))
 		_info_option.show()
 		return
 
 	_pending_tier = p_tier
-	_confirm_option.SetText("Recruit", "Spend 1 Fortune's Favor to recruit?")
+	_confirm_option.SetText(tr("Recruit"), tr("Spend 1 Fortune's Favor to recruit?"))
 	_confirm_option.show()
 
 func _on_confirm_recruit() -> void:

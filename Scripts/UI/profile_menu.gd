@@ -61,9 +61,9 @@ func _on_save_pressed() -> void:
 
 	var succeeded: bool = main.GetInstance()._save_manager.Save(_selected_slot)
 	if (succeeded):
-		Notification_Handler.Notify("Game saved")
+		Notification_Handler.Notify(tr("Game saved"))
 	else:
-		Notification_Handler.Notify("Could not save the game", Types.Notification_Kind.Failure)
+		Notification_Handler.Notify(tr("Could not save the game"), Types.Notification_Kind.Failure)
 
 	UpdateProfileDataSlot(_selected_slot)
 	_details_panel.SetProfile(main.GetInstance()._save_manager.GetSlotMetadata(_selected_slot))
@@ -72,9 +72,9 @@ func _on_save_pressed() -> void:
 func _on_load_pressed() -> void:
 	var succeeded: bool = main.GetInstance()._save_manager.Load(_selected_slot)
 	if (succeeded):
-		Notification_Handler.Notify("Game loaded")
+		Notification_Handler.Notify(tr("Game loaded"))
 	else:
-		Notification_Handler.Notify("Could not load the game", Types.Notification_Kind.Failure)
+		Notification_Handler.Notify(tr("Could not load the game"), Types.Notification_Kind.Failure)
 	_UpdateActionButtons()
 
 func _on_new_game_pressed() -> void:
@@ -84,7 +84,7 @@ func _on_new_game_pressed() -> void:
 	if (main.GetInstance()._save_manager.Save(_selected_slot)):
 		main.GetInstance().EnterGame()
 	else:
-		Notification_Handler.Notify("Could not save the game", Types.Notification_Kind.Failure)
+		Notification_Handler.Notify(tr("Could not save the game"), Types.Notification_Kind.Failure)
 
 func _on_delete_pressed() -> void:
 	_confirm_delete_dialog.Init(_profiles[_selected_slot].GetEnteredName())
@@ -95,11 +95,11 @@ func _on_delete_confirmed(p_slot: int) -> void:
 	var was_active: bool = main.GetInstance()._save_manager.GetActiveSlot() == p_slot
 	var succeeded: bool = main.GetInstance()._save_manager.DeleteSave(p_slot)
 	if (succeeded):
-		Notification_Handler.Notify("Profile deleted")
+		Notification_Handler.Notify(tr("Profile deleted"))
 		if (was_active):
 			main.GetInstance().StartNewGame()
 	else:
-		Notification_Handler.Notify("Could not delete the profile", Types.Notification_Kind.Failure)
+		Notification_Handler.Notify(tr("Could not delete the profile"), Types.Notification_Kind.Failure)
 
 	UpdateProfileDataSlot(p_slot)
 	if (p_slot == _selected_slot):

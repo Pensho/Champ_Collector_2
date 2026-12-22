@@ -65,7 +65,7 @@ func _OpenX() -> float:
 
 func _SetOpen(p_open: bool, p_animate: bool) -> void:
 	_is_open = p_open
-	_button_statuses.text = "Statuses >" if p_open else "Statuses <"
+	_button_statuses.text = tr("Statuses >") if p_open else tr("Statuses <")
 	if _tween:
 		_tween.kill()
 	var target_x: float = _OpenX() if p_open else _open_holder.size.x

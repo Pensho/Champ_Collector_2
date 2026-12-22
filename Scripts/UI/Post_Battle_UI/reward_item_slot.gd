@@ -41,4 +41,4 @@ func ShowReagent(p_reagent_key: String, p_count: int) -> void:
 func ShowFortunesFavor(p_tier: FortuneFavorTier.TierType, p_count: int) -> void:
 	SetTexture(FORTUNES_FAVOR_ICONS[p_tier])
 	SetCount(str(p_count))
-	SetToolTip(FortuneFavorTier.TierName(p_tier), "Used to recruit new champions.")
+	SetToolTip(FortuneFavorTier.TierName(p_tier), tr("Used to recruit new champions."))

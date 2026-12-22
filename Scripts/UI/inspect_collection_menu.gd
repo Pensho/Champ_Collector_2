@@ -96,7 +96,7 @@ func Init(_p_context_container: ContextContainer) -> void:
 
 	_buy_roster_slot.SetHeldObjectTexture(ROSTER_SLOT_PLUS_TEXTURE)
 	_buy_roster_slot.ConnectButton(BuyRosterSlotButton)
-	_buy_roster_slot.SetToolTip("Expand Roster", tr("Increase your roster capacity by {count} for Silver.").format(
+	_buy_roster_slot.SetToolTip(tr("Expand Roster"), tr("Increase your roster capacity by {count} for Silver.").format(
 			{"count": Game_Balance.COLLECTION_SIZE_INCREMENT}))
 
 	_item_slots_equipped.append_array(GetMenuItemSlotChildren(v_box_container_equipped_items))
@@ -104,7 +104,7 @@ func Init(_p_context_container: ContextContainer) -> void:
 		_item_slots_equipped[i]._ID = i
 		_item_slots_equipped[i].ConnectButton(EquipedItemSlotButton)
 	
-	_selected_char_nature_tooltip.title_text = "Character Nature"
+	_selected_char_nature_tooltip.title_text = tr("Character Nature")
 	_selected_char_nature_tooltip.description_text = ""
 
 	_skills_tab_title = _tab_bar_gear_skills.get_tab_title(1)
@@ -114,27 +114,27 @@ func Init(_p_context_container: ContextContainer) -> void:
 	_select_item_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_select_item_option)
 	_select_item_option.SetText("Title", "Body")
-	_select_item_option.SetLeftButton("Equip", Callable())
+	_select_item_option.SetLeftButton(tr("Equip"), Callable())
 	_select_item_option.position = Vector2i((get_viewport_rect().size * 0.5) - (_select_item_option.GetSize() * 0.5))
 	_select_item_option.hide()
 	
 	_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_confirm_option)
 	_confirm_option.SetText("Title", "Body")
-	_confirm_option.SetLeftButton("Equip", Callable())
+	_confirm_option.SetLeftButton(tr("Equip"), Callable())
 	_confirm_option.position = Vector2i((get_viewport_rect().size * 0.5) - (_confirm_option.GetSize() * 0.5))
 	_confirm_option.hide()
 
 	_reagent_select_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_reagent_select_option)
-	_reagent_select_option.SetMiddleButton("Sell", TryReagentSell)
+	_reagent_select_option.SetMiddleButton(tr("Sell"), TryReagentSell)
 	_reagent_select_option.position = (
 			Vector2i((get_viewport_rect().size * 0.5) - (_reagent_select_option.GetSize() * 0.5)))
 	_reagent_select_option.hide()
 
 	_reagent_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_reagent_confirm_option)
-	_reagent_confirm_option.SetLeftButton("Sell", SellReagent, Color(0.863, 0.0, 0.0, 1.0))
+	_reagent_confirm_option.SetLeftButton(tr("Sell"), SellReagent, Color(0.863, 0.0, 0.0, 1.0))
 	_reagent_confirm_option.position = (
 			Vector2i((get_viewport_rect().size * 0.5) - (_reagent_confirm_option.GetSize() * 0.5)))
 	_reagent_confirm_option.hide()
@@ -307,7 +307,7 @@ static func CanReleaseCharacter(p_collection: Dictionary[int, Character], p_char
 func ApplyCharacterSort() -> void:
 	_displayed_character_ids = SortCharacterIDsByLevel(
 			_character_collection, _character_collection.keys(), _sort_level_descending)
-	_button_sort_level.text = "Level ↓" if _sort_level_descending else "Level ↑"
+	_button_sort_level.text = tr("Level ↓") if _sort_level_descending else tr("Level ↑")
 	RefreshCharacterGrid()
 
 static func GetSlotModulate(p_slot_character_id: int, p_selected_character_id: int) -> Color:
@@ -386,11 +386,11 @@ func AvailableItemButton(p_slot_ID: int) -> void:
 
 	_select_item_option.SetItemText(item._name, GetItemText(item, compare_item))
 	if(-1 != _selected_character_ID):
-		_select_item_option.SetLeftButton("Equip", TriggerEquipItem)
+		_select_item_option.SetLeftButton(tr("Equip"), TriggerEquipItem)
 	else:
 		_select_item_option.HideLeftButton()
-	_select_item_option.SetMiddleButton("Sell", TrySell)
-	_select_item_option.SetUpgradeButton("Upgrade", TryUpgrade)
+	_select_item_option.SetMiddleButton(tr("Sell"), TrySell)
+	_select_item_option.SetUpgradeButton(tr("Upgrade"), TryUpgrade)
 	_select_item_option.show()
 	_selected_item_slot_ID = p_slot_ID
 	_selected_equipped_item_ID = -1
@@ -398,9 +398,9 @@ func AvailableItemButton(p_slot_ID: int) -> void:
 func TrySell() -> void:
 	var sell_value: int = LootManager.GetSellValue(_item_collection[_displayed_item_ids[_selected_item_slot_ID]]._rarity)
 	_confirm_option.SetText(
-			"Sell", tr("Are you sure you want to sell this item? You will gain {silver} silver.").format(
+			tr("Sell"), tr("Are you sure you want to sell this item? You will gain {silver} silver.").format(
 					{"silver": sell_value}))
-	_confirm_option.SetLeftButton("Sell", SellItem, Color(0.863, 0.0, 0.0, 1.0))
+	_confirm_option.SetLeftButton(tr("Sell"), SellItem, Color(0.863, 0.0, 0.0, 1.0))
 	_confirm_option.show()
 
 func SellItem() -> void:
@@ -422,9 +422,9 @@ func TryRelease() -> void:
 	var character: Character = _character_collection[_selected_character_ID]
 	var payout: Dictionary = LootManager.GetReleaseValue(character._rarity, character._level)
 	_confirm_option.SetText(
-			"Release", tr("Are you sure you want to release this champion? You will gain {silver} silver,"
+			tr("Release"), tr("Are you sure you want to release this champion? You will gain {silver} silver,"
 					+ " {supplies} supplies, and {tallies} tallies.").format(payout))
-	_confirm_option.SetLeftButton("Release", ReleaseCharacter, Color(0.863, 0.0, 0.0, 1.0))
+	_confirm_option.SetLeftButton(tr("Release"), ReleaseCharacter, Color(0.863, 0.0, 0.0, 1.0))
 	_confirm_option.show()
 
 func ReleaseCharacter() -> void:
@@ -451,7 +451,7 @@ func TryAscend() -> void:
 	if(-1 == _selected_character_ID):
 		return
 	if(GetDuplicateCandidateIDs(_character_collection, _selected_character_ID).is_empty()):
-		_confirm_option.SetText("Ascend", "You need a duplicate of this champion to Ascend.")
+		_confirm_option.SetText(tr("Ascend"), tr("You need a duplicate of this champion to Ascend."))
 		_confirm_option.HideLeftButton()
 		_confirm_option.show()
 		return
@@ -490,10 +490,10 @@ func SacrificeCharacterButton(p_slot_ID: int) -> void:
 	_picker_selected_candidate_id = _picker_candidate_ids[p_slot_ID]
 	var candidate: Character = _character_collection[_picker_selected_candidate_id]
 	_confirm_option.SetText(
-			"Ascend", tr("Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose"
+			tr("Ascend"), tr("Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose"
 					+ " the bonus.").format({"champion": tr(candidate._name), "level": candidate._level,
 					"nature": tr(candidate._attributes_weights._name)}))
-	_confirm_option.SetLeftButton("Continue", OpenRenownWindow)
+	_confirm_option.SetLeftButton(tr("Continue"), OpenRenownWindow)
 	_confirm_option.show()
 
 func OpenRenownWindow() -> void:
@@ -546,15 +546,15 @@ func GetSelectedItemID() -> int:
 func TryUpgrade() -> void:
 	var item: Equipment = _item_collection[GetSelectedItemID()]
 	if(not item.CanUpgrade()):
-		_confirm_option.SetText("Upgrade", "This item is already at maximum level.")
+		_confirm_option.SetText(tr("Upgrade"), tr("This item is already at maximum level."))
 		_confirm_option.HideLeftButton()
 		_confirm_option.show()
 		return
 
 	var cost: int = LootManager.GetUpgradeCost(item._rarity, item._level)
-	_confirm_option.SetText("Upgrade", tr("Upgrade to level {level} for {silver} silver.").format(
+	_confirm_option.SetText(tr("Upgrade"), tr("Upgrade to level {level} for {silver} silver.").format(
 			{"level": item._level + 1, "silver": cost}))
-	_confirm_option.SetLeftButton("Upgrade", UpgradeItem)
+	_confirm_option.SetLeftButton(tr("Upgrade"), UpgradeItem)
 	_confirm_option.show()
 
 func UpgradeItem() -> void:
@@ -604,7 +604,7 @@ func TryReagentSell() -> void:
 	var reagent_data: ReagentData = ReagentRegistry.Get(_selected_reagent_key)
 	var sell_value: int = LootManager.GetReagentSellValue(reagent_data.rarity)
 	_reagent_confirm_option.SetText(
-			"Sell", tr("Are you sure you want to sell this reagent? You will gain {silver} silver.").format(
+			tr("Sell"), tr("Are you sure you want to sell this reagent? You will gain {silver} silver.").format(
 					{"silver": sell_value}))
 	_reagent_confirm_option.show()
 
@@ -623,16 +623,16 @@ func BuyRosterSlotButton(_p_slot_ID: int) -> void:
 func TryBuyRosterSlot() -> void:
 	var collection: CharacterCollection = main.GetInstance()._character_collection
 	if(collection.IsRosterAtMaxSize()):
-		_confirm_option.SetText("Expand Roster", "Your roster is already at its maximum capacity.")
+		_confirm_option.SetText(tr("Expand Roster"), tr("Your roster is already at its maximum capacity."))
 		_confirm_option.HideLeftButton()
 		_confirm_option.show()
 		return
 
 	var price: int = CharacterCollection.GetRosterSlotPrice(collection._current_max_amount)
 	_confirm_option.SetText(
-			"Expand Roster", tr("Increase your roster capacity by {count} for {silver} silver?").format(
+			tr("Expand Roster"), tr("Increase your roster capacity by {count} for {silver} silver?").format(
 					{"count": Game_Balance.COLLECTION_SIZE_INCREMENT, "silver": price}))
-	_confirm_option.SetLeftButton("Buy", BuyRosterSlot)
+	_confirm_option.SetLeftButton(tr("Buy"), BuyRosterSlot)
 	_confirm_option.show()
 
 func BuyRosterSlot() -> void:
@@ -714,9 +714,9 @@ func EquipedItemSlotButton(p_slot_ID: int) -> void:
 	_selected_item_slot_ID = -1
 
 	_select_item_option.SetItemText(item._name, GetItemText(item))
-	_select_item_option.SetLeftButton("Unequip", TriggerUnequipSelectedItem)
+	_select_item_option.SetLeftButton(tr("Unequip"), TriggerUnequipSelectedItem)
 	_select_item_option.HideMiddleButton()
-	_select_item_option.SetUpgradeButton("Upgrade", TryUpgrade)
+	_select_item_option.SetUpgradeButton(tr("Upgrade"), TryUpgrade)
 	_select_item_option.show()
 
 func TriggerUnequipSelectedItem() -> void:
@@ -737,7 +737,7 @@ func _on_button_deselect_char_pressed() -> void:
 	_selected_char_level.text = ""
 	UpdateSelectedCharacterRenownPips(0)
 	_selected_char_nature.text = "Nature: "
-	_selected_char_nature_tooltip.title_text = "Character Nature"
+	_selected_char_nature_tooltip.title_text = tr("Character Nature")
 	_selected_char_nature_tooltip.description_text = ""
 	_experience_bar.max_value = 100.0
 	_experience_bar.value = 0.0

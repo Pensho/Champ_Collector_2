@@ -52,11 +52,11 @@ func _on_start_game_button_pressed() -> void:
 		main.GetInstance().StartNewGame()
 		is_ready = save_manager.Save(save_manager.GetLowestEmptySlot())
 		if (not is_ready):
-			Notification_Handler.Notify("Could not save the game", Types.Notification_Kind.Failure)
+			Notification_Handler.Notify(tr("Could not save the game"), Types.Notification_Kind.Failure)
 	else:
 		is_ready = save_manager.Load(continue_slot)
 		if (not is_ready):
-			Notification_Handler.Notify("Could not load the game", Types.Notification_Kind.Failure)
+			Notification_Handler.Notify(tr("Could not load the game"), Types.Notification_Kind.Failure)
 	if (is_ready):
 		main.GetInstance().EnterGame()
 

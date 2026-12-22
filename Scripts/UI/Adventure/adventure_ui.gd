@@ -35,12 +35,12 @@ func Init(p_context: ContextContainer) -> void:
 		_button_finish.show()
 		_button_retreat.hide()
 	if TutorialFlow.IsTutorial(_state):
-		_button_retreat.text = "Skip Tutorial"
-		_retreat_confirm.SetText("Skip Tutorial", "Skip the rest of the tutorial?")
-		_retreat_confirm.SetLeftButton("Skip", _on_retreat_confirmed)
+		_button_retreat.text = tr("Skip Tutorial")
+		_retreat_confirm.SetText(tr("Skip Tutorial"), tr("Skip the rest of the tutorial?"))
+		_retreat_confirm.SetLeftButton(tr("Skip"), _on_retreat_confirmed)
 	else:
-		_retreat_confirm.SetText("Retreat", "End this run and take your haul home?")
-		_retreat_confirm.SetLeftButton("Retreat", _on_retreat_confirmed)
+		_retreat_confirm.SetText(tr("Retreat"), tr("End this run and take your haul home?"))
+		_retreat_confirm.SetLeftButton(tr("Retreat"), _on_retreat_confirmed)
 	_retreat_confirm.position = (get_viewport_rect().size - _retreat_confirm.GetSize()) * 0.5
 	if TutorialFlow.IsFinished(_state):
 		_EndRun("Victorious")
@@ -89,7 +89,7 @@ func _RefreshGraph() -> void:
 func _LaunchStakes(p_arrivals: Array[int]) -> void:
 	if p_arrivals.is_empty():
 		return
-	Notification_Handler.Notify("Danger gathers ahead.")
+	Notification_Handler.Notify(tr("Danger gathers ahead."))
 	var targets: Array[Control] = []
 	for node_index: int in p_arrivals:
 		targets.append(_graph_ui.NodeUi(node_index))

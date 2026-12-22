@@ -106,7 +106,7 @@ func _PayVictory(p_drop_result: LootTable.DropResult) -> void:
 
 func _ShowGauntletProgress(p_gauntlet_run: GauntletRun) -> void:
 	if(null != _reward_summary):
-		_reward_summary.SetRewards(p_gauntlet_run.HeldRewards(), "Won so far")
+		_reward_summary.SetRewards(p_gauntlet_run.HeldRewards(), tr("Won so far"))
 	_button_end.text = "Leave"
 	_button_keep_fighting.show()
 	focus_button()

@@ -221,7 +221,7 @@ func _on_exit_pressed() -> void:
 
 func _on_start_pressed() -> void:
 	if (_chosen_characters.size() <= _guest_slots.size()):
-		Notification_Handler.Notify("Choose at least one champion", Types.Notification_Kind.Info)
+		Notification_Handler.Notify(tr("Choose at least one champion"), Types.Notification_Kind.Info)
 		return
 
 	if _self_context._adventure_state == null:
@@ -273,7 +273,7 @@ func _on_add_char_pressed(p_char_slot: int) -> void:
 			return
 	if (RoleAlreadyChosen(_chosen_characters, _character_collection[p_char_slot])):
 		Notification_Handler.Notify(
-				"Only one character of each type per battle", Types.Notification_Kind.Info)
+				tr("Only one character of each type per battle"), Types.Notification_Kind.Info)
 		return
 	for i in NR_OF_CHARACTERS_IN_BATTLE:
 		if (!_chosen_characters.has(i)):

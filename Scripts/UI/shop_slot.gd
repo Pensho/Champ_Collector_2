@@ -101,7 +101,7 @@ func _NameFor(p_entry: Dictionary) -> String:
 		Types.Category.Reagent:
 			return ReagentRegistry.Get(p_entry["payload"]).display_name
 		Types.Category.Supplies:
-			return "Supplies Bundle"
+			return tr("Supplies Bundle")
 		Types.Category.FortunesFavor:
 			return "Fortune's Favor"
 	return ""
@@ -125,7 +125,7 @@ func _DescriptionFor(p_entry: Dictionary) -> String:
 		Types.Category.Supplies:
 			return tr("Grants {amount} Supplies.").format({"amount": p_entry["amount"]})
 		Types.Category.FortunesFavor:
-			return "Used to recruit new champions."
+			return tr("Used to recruit new champions.")
 	return ""
 
 static func GearPresetFor(p_entry: Dictionary) -> EquipmentPreset:

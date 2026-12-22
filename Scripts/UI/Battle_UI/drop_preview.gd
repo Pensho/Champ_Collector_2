@@ -47,22 +47,22 @@ static func GearItemText(p_preset: EquipmentPreset, p_rarity: Types.Rarity) -> I
 static func ResourceTitle(p_type: LootManager.LootType) -> String:
 	match p_type:
 		LootManager.LootType.Silver:
-			return ResourceBar.SILVER_TITLE
+			return Types.tr("Silver")
 		LootManager.LootType.Supplies:
-			return ResourceBar.SUPPLIES_TITLE
+			return Types.tr("Supplies")
 		LootManager.LootType.Fortunes_Favor:
-			return ResourceBar.FORTUNES_FAVOR_TITLE
+			return Types.tr("Fortune's Favor")
 		_:
 			return ""
 
 static func ResourceDescription(p_type: LootManager.LootType) -> String:
 	match p_type:
 		LootManager.LootType.Silver:
-			return ResourceBar.SILVER_DESCRIPTION
+			return Types.tr("Earned from battles and used to purchase items and upgrades.")
 		LootManager.LootType.Supplies:
-			return ResourceBar.SUPPLIES_DESCRIPTION
+			return Types.tr("Spent at Rest Stops to temporarily empower your champions.")
 		LootManager.LootType.Fortunes_Favor:
-			return ResourceBar.FORTUNES_FAVOR_DESCRIPTION
+			return Types.tr("Used to recruit new champions.")
 		_:
 			return ""
 

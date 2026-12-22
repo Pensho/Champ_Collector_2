@@ -1,6 +1,5 @@
 extends Control
 
-const NO_ADVENTURES_TOOLTIP: String = "No adventures lead out from here yet."
 const QUEST_BOARD_SCENE: String = "res://Scenes/Hubs/Quest_Board/Quest_Board.tscn"
 
 @export var _adventure_button: TextureButton
@@ -9,13 +8,13 @@ const QUEST_BOARD_SCENE: String = "res://Scenes/Hubs/Quest_Board/Quest_Board.tsc
 func Init(_p_context_container: ContextContainer) -> void:
 	var has_adventures: bool = main.GetInstance()._progress.GetCurrentAct().HasAdventures()
 	_adventure_button.disabled = not has_adventures
-	_adventure_button.tooltip_text = "" if has_adventures else NO_ADVENTURES_TOOLTIP
+	_adventure_button.tooltip_text = "" if has_adventures else tr("No adventures lead out from here yet.")
 
 func _on_town_pressed() -> void:
 	main.GetInstance().EnterHub()
 
 func _on_caravan_pressed() -> void:
-	Notification_Handler.Notify("Not available in demo.")
+	Notification_Handler.Notify(tr("Not available in demo."))
 
 func _on_adventure_pressed() -> void:
 	var context_container: ContextContainer = ContextContainer.new()

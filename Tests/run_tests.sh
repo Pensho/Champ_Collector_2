@@ -55,7 +55,7 @@ fi
 run_suite() {
 	local output
 	output="$(CHAMP_COLLECTOR_BUILD_MODE="$1" "$GODOT" --headless -s addons/gut/gut_cmdln.gd \
-		"${SELECTION[@]}" -gexit 2>&1)"
+		"${SELECTION[@]}" -gpre_run_script=res://Tests/english_locale_hook.gd -gexit 2>&1)"
 	local status=$?
 	printf '%s\n' "$output" |
 		sed -n '/= Run Summary/,$p' |

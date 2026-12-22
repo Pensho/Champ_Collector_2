@@ -779,7 +779,7 @@ func PresentResult(p_result: CombatResult) -> void:
 		CombatResult.Kind.Damage:
 			if(p_result.critical):
 				_battle_ui.SpawnCombatText(
-						"Critical Strike!", CombatTextPosition(p_result.target_ID), Color(1.0, 0.729, 0.0, 1.0),
+						tr("Critical Strike!"), CombatTextPosition(p_result.target_ID), Color(1.0, 0.729, 0.0, 1.0),
 						text_step)
 			if(p_result.amount > 0):
 				_battle_ui.SpawnCombatText(
@@ -798,11 +798,11 @@ func PresentResult(p_result: CombatResult) -> void:
 			UpdateLifeBar(p_result.target_ID, p_result)
 		CombatResult.Kind.Debuff_Resisted:
 			_battle_ui.SpawnCombatText(
-					"Resisted debuff!", CombatTextPosition(p_result.target_ID), Color(0.801, 0.0, 0.0, 1.0),
+					tr("Resisted debuff!"), CombatTextPosition(p_result.target_ID), Color(0.801, 0.0, 0.0, 1.0),
 					text_step)
 		CombatResult.Kind.Status_Effect_Denied:
 			_battle_ui.SpawnCombatText(
-					"Status Effects Full!", CombatTextPosition(p_result.target_ID), Color(0.6, 0.6, 0.6, 1.0),
+					tr("Status Effects Full!"), CombatTextPosition(p_result.target_ID), Color(0.6, 0.6, 0.6, 1.0),
 					text_step)
 		CombatResult.Kind.Status_Applied:
 			ShowStatusApplied(p_result)
