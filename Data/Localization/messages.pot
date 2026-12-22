@@ -2654,7 +2654,7 @@ msgid "Symbiotic Anchor"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
-msgid "Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and [keyword]Attack[/keyword]. Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but loses {defence}% [keyword]Defence[/keyword] and {critical}% Crit Damage."
+msgid "Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and [keyword]Attack[/keyword]. Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but loses {defence}% [keyword]Defence[/keyword] and {critical}% Critical Damage."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -3858,11 +3858,6 @@ msgid "Exit"
 msgstr ""
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
-#: Scenes/ui/General_UI/ToolTip.tscn
-msgid "Title"
-msgstr ""
-
-#: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "Effect"
 msgstr ""
 
@@ -4055,14 +4050,6 @@ msgstr ""
 msgid "Leave"
 msgstr ""
 
-#: Scenes/ui/Battle_UI/Character_Status_Section.tscn
-msgid "Character Name"
-msgstr ""
-
-#: Scenes/ui/Battle_UI/Damage_Number.tscn
-msgid "TEST"
-msgstr ""
-
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Type"
 msgstr ""
@@ -4077,10 +4064,6 @@ msgstr ""
 
 #: Scenes/ui/Battle_UI/Skill_Button.tscn
 msgid "2"
-msgstr ""
-
-#: Scenes/ui/Battle_UI/Status_Row.tscn
-msgid "Status Name"
 msgstr ""
 
 #: Scenes/ui/Battle_UI/Status_Row.tscn
@@ -4104,10 +4087,6 @@ msgstr ""
 
 #: Scenes/ui/Battle_UI/battle_ui.tscn
 msgid "Menu"
-msgstr ""
-
-#: Scenes/ui/General_UI/Button_With_Options.tscn
-msgid "Test Heading"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
@@ -4196,7 +4175,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:301
+#: Scripts/common_enums.gd:305
 msgid "Health"
 msgstr ""
 
@@ -4210,7 +4189,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:305
+#: Scripts/common_enums.gd:309
 msgid "Attack"
 msgstr ""
 
@@ -4224,7 +4203,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:307
+#: Scripts/common_enums.gd:311
 msgid "Defence"
 msgstr ""
 
@@ -4238,7 +4217,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:303
+#: Scripts/common_enums.gd:307
 msgid "Speed"
 msgstr ""
 
@@ -4252,7 +4231,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:309
+#: Scripts/common_enums.gd:313
 msgid "Accuracy"
 msgstr ""
 
@@ -4266,7 +4245,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:313
+#: Scripts/common_enums.gd:317
 msgid "Mysticism"
 msgstr ""
 
@@ -4276,7 +4255,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:311
+#: Scripts/common_enums.gd:315
 msgid "Resistance"
 msgstr ""
 
@@ -4290,7 +4269,7 @@ msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
-#: Scripts/common_enums.gd:315
+#: Scripts/common_enums.gd:319
 msgid "Knowledge"
 msgstr ""
 
@@ -4299,11 +4278,12 @@ msgid "Increases effect of Zones & reduces damage received from [keyword]Critica
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-msgid "Crit Chance: "
+msgid "Critical Chance: "
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-msgid "Critical Strike Chance"
+#: Scripts/common_enums.gd:321
+msgid "Critical Chance"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
@@ -4311,11 +4291,12 @@ msgid "Increases the chance to deal a [keyword]critical[/keyword] strike."
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-msgid "Crit Damage: "
+msgid "Critical Damage: "
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-msgid "Critical Strike Damage"
+#: Scripts/common_enums.gd:302
+msgid "Critical Damage"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
@@ -4543,10 +4524,6 @@ msgstr ""
 #: Scripts/UI/shop_slot.gd:39
 #: Scripts/UI/tally_board_slot.gd:33
 msgid "Buy"
-msgstr ""
-
-#: Scenes/ui/Skill_List_Row.tscn
-msgid "Skill Name"
 msgstr ""
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:50
@@ -4824,6 +4801,10 @@ msgstr ""
 msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
 msgstr ""
 
+#: Scripts/UI/hollow_ledger_window.gd:214
+msgid "a variable amount"
+msgstr ""
+
 #: Scripts/UI/inspect_collection_menu.gd:99
 msgid "Increase your roster capacity by {count} for Silver."
 msgstr ""
@@ -4951,71 +4932,68 @@ msgstr ""
 msgid "Could not download {act}, trying again"
 msgstr ""
 
-#: Scripts/common_enums.gd:277
+#: Scripts/common_enums.gd:278
+msgctxt "decimal separator"
+msgid "."
+msgstr ""
+
+#: Scripts/common_enums.gd:281
 msgid "Legendary"
 msgstr ""
 
-#: Scripts/common_enums.gd:280
+#: Scripts/common_enums.gd:284
 msgid "Common"
 msgstr ""
 
-#: Scripts/common_enums.gd:282
+#: Scripts/common_enums.gd:286
 msgid "Uncommon"
 msgstr ""
 
-#: Scripts/common_enums.gd:284
+#: Scripts/common_enums.gd:288
 msgid "Rare"
 msgstr ""
 
-#: Scripts/common_enums.gd:286
+#: Scripts/common_enums.gd:290
 msgid "Epic"
 msgstr ""
 
-#: Scripts/common_enums.gd:298
-msgid "Critical Damage"
-msgstr ""
-
-#: Scripts/common_enums.gd:317
-msgid "Critical Chance"
-msgstr ""
-
-#: Scripts/common_enums.gd:327
+#: Scripts/common_enums.gd:331
 msgid "Trinket"
 msgstr ""
 
-#: Scripts/common_enums.gd:330
+#: Scripts/common_enums.gd:334
 msgid "Helmet"
 msgstr ""
 
-#: Scripts/common_enums.gd:332
+#: Scripts/common_enums.gd:336
 msgid "Weapon"
 msgstr ""
 
-#: Scripts/common_enums.gd:334
+#: Scripts/common_enums.gd:338
 msgid "Off-Hand"
 msgstr ""
 
-#: Scripts/common_enums.gd:336
+#: Scripts/common_enums.gd:340
 msgid "Chest"
 msgstr ""
 
-#: Scripts/common_enums.gd:338
+#: Scripts/common_enums.gd:342
 msgid "Pants"
 msgstr ""
 
-#: Scripts/common_enums.gd:340
+#: Scripts/common_enums.gd:344
 msgid "Boots"
 msgstr ""
 
-#: Scripts/common_enums.gd:342
+#: Scripts/common_enums.gd:346
 msgid "Gloves"
 msgstr ""
 
-#: Scripts/common_enums.gd:344
+#: Scripts/common_enums.gd:348
 msgid "Ring"
 msgstr ""
 
-#: Scripts/common_enums.gd:346
+#: Scripts/common_enums.gd:350
 msgid "Amulet"
 msgstr ""
 
