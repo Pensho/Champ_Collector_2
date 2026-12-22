@@ -1909,6 +1909,31 @@ msgstr ""
 msgid "Passes through"
 msgstr ""
 
+#: Data/Localization/trait_text_source.tres
+msgid "Fortune Favor Odds"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Fortune Mercy"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Characters"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+#: Scripts/UI/shop_slot.gd:88
+msgid "Gear"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Reagents"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Skills"
+msgstr ""
+
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
@@ -4320,10 +4345,6 @@ msgid "{count} day"
 msgid_plural "{count} days"
 msgstr[0] ""
 msgstr[1] ""
-
-#: Scripts/UI/shop_slot.gd:88
-msgid "Gear"
-msgstr ""
 
 #: Scripts/UI/shop_slot.gd:104
 msgid "Supplies Bundle"

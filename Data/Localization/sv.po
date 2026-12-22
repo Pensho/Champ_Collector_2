@@ -2049,6 +2049,31 @@ msgstr "Böjs tillbaka"
 msgid "Passes through"
 msgstr "Passerar igenom"
 
+#: Data/Localization/trait_text_source.tres
+msgid "Fortune Favor Odds"
+msgstr "Odds för Fortunas gunst"
+
+#: Data/Localization/trait_text_source.tres
+msgid "Fortune Mercy"
+msgstr "Fortunas nåd"
+
+#: Data/Localization/trait_text_source.tres
+msgid "Characters"
+msgstr "Kämpar"
+
+#: Data/Localization/trait_text_source.tres
+#: Scripts/UI/shop_slot.gd:88
+msgid "Gear"
+msgstr "Utrustning"
+
+#: Data/Localization/trait_text_source.tres
+msgid "Reagents"
+msgstr "Reagenser"
+
+#: Data/Localization/trait_text_source.tres
+msgid "Skills"
+msgstr "Förmågor"
+
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
@@ -4464,10 +4489,6 @@ msgid "{count} day"
 msgid_plural "{count} days"
 msgstr[0] "{count} dag"
 msgstr[1] "{count} dagar"
-
-#: Scripts/UI/shop_slot.gd:88
-msgid "Gear"
-msgstr "Utrustning"
 
 #: Scripts/UI/shop_slot.gd:104
 msgid "Supplies Bundle"

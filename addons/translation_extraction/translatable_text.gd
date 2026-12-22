@@ -2,17 +2,19 @@
 class_name TranslatableText extends RefCounted
 
 ## The player-facing text that template generation cannot find on its own: resource fields,
-## trait titles and templates assigned to _title and _body, and combat texts passed to
-## EmitTraitText, none of them passed to tr().
+## trait titles and templates assigned to _title and _body, combat texts passed to
+## EmitTraitText, and tab titles set in scenes.
 
 ## Every other string field in a resource is a path, an identity key or a mode name.
 const RESOURCE_FIELDS: Array[String] = [
 	"name", "_name", "display_name", "description", "_description", "summary",
 	"_thematic_hint", "_phase_two_text", "_info_box_text", "_hint_text",
 ]
-## Parsing this marker resource yields the trait templates.
+## Parsing this marker resource yields the script texts and scene tab titles.
 const TRAIT_TEXT_SOURCE: String = "res://Data/Localization/trait_text_source.tres"
 const SCRIPT_FOLDERS: Array[String] = ["res://Scripts/Character/character_traits/", "res://Scripts/Battle/"]
+const SCENE_FOLDER: String = "res://Scenes/"
+const DEBUG_SCENE_FOLDER: String = "res://Scenes/debug/"
 
 const _FIELD_PATTERN: String = "(?m)^(\\w+) = \"((?:[^\"\\\\]|\\\\.)*)\""
 const _LITERAL: String = "\"((?:[^\"\\\\\\n]|\\\\.)*)\""
@@ -41,18 +43,30 @@ static func FromScriptSource(p_source: String) -> PackedStringArray:
 		found.append(call.get_string(1).c_unescape())
 	return found
 
+## TabBar and TabContainer titles, which the built-in scene parser skips.
+static func FromSceneText(p_text: String) -> PackedStringArray:
+	var found: PackedStringArray = []
+	var title: RegEx = RegEx.create_from_string("(?m)^tab_\\d+/title = " + _LITERAL)
+	for match: RegExMatch in title.search_all(p_text):
+		if not match.get_string(1).is_empty():
+			found.append(match.get_string(1).c_unescape())
+	return found
+
 static func FromScripts() -> PackedStringArray:
 	var found: PackedStringArray = []
 	for folder: String in SCRIPT_FOLDERS:
-		for path: String in _ScriptsUnder(folder):
+		for path: String in _FilesUnder(folder, ".gd"):
 			found.append_array(FromScriptSource(FileAccess.get_file_as_string(path)))
+	for path: String in _FilesUnder(SCENE_FOLDER, ".tscn"):
+		if not path.begins_with(DEBUG_SCENE_FOLDER):
+			found.append_array(FromSceneText(FileAccess.get_file_as_string(path)))
 	return found
 
-static func _ScriptsUnder(p_folder: String) -> PackedStringArray:
+static func _FilesUnder(p_folder: String, p_extension: String) -> PackedStringArray:
 	var paths: PackedStringArray = []
 	for file_name: String in DirAccess.get_files_at(p_folder):
-		if file_name.ends_with(".gd"):
+		if file_name.ends_with(p_extension):
 			paths.append(p_folder.path_join(file_name))
 	for folder_name: String in DirAccess.get_directories_at(p_folder):
-		paths.append_array(_ScriptsUnder(p_folder.path_join(folder_name)))
+		paths.append_array(_FilesUnder(p_folder.path_join(folder_name), p_extension))
 	return paths

@@ -29,3 +29,12 @@ func test_trait_extraction_matches_a_trait_initialised_in_game() -> void:
 	var relic: TheClosedWoundRelic = TheClosedWoundRelic.new()
 	relic.Init(Types.Rarity.Rare)
 	assert_has(TranslatableText.FromScripts(), relic._body)
+
+func test_scene_tab_titles_are_extracted() -> void:
+	var text: String = (
+			'[node name="TabBar" type="TabBar" parent="."]\n'
+			+ 'tab_count = 2\n'
+			+ 'tab_0/title = "Gear"\n'
+			+ 'tab_1/title = "Skills"\n'
+			+ 'text = "Not a tab"\n')
+	assert_eq(TranslatableText.FromSceneText(text), PackedStringArray(["Gear", "Skills"]))
