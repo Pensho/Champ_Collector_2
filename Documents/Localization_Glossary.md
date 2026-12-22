@@ -40,8 +40,8 @@ translated as listed, everywhere it appears. English is the source text.
 | Resistance | Widerstand | Resistencia | Résistance | Motståndskraft | The body's power to shrug off debuffs, not an act of resisting |
 | Mysticism | Mystik | Mística | Mysticisme | Mystik | Must stay distinct from Knowledge |
 | Knowledge | Wissen | Saber | Savoir | Kunskap | Must stay distinct from Mysticism |
-| Critical Chance | Kritische Trefferchance | Probabilidad de crítico | Chance de critique | Kritisk chans | Also for *Crit Chance* and *Critical Strike Chance* |
-| Critical Damage | Kritischer Schaden | Daño crítico | Dégâts critiques | Kritisk skada | Also for *Crit Damage* and *Critical Strike Damage* |
+| Critical Chance | Kritische Trefferchance | Probabilidad de crítico | Chance de critique | Kritisk chans | Short form on the inspect grid: Krit. Trefferchance |
+| Critical Damage | Kritischer Schaden | Daño crítico | Dégâts critiques | Kritisk skada | |
 | critical (hit) | kritischer Treffer | golpe crítico | coup critique | kritisk träff | |
 | primary attributes | Primärattribute | atributos principales | attributs principaux | primära attribut | |
 

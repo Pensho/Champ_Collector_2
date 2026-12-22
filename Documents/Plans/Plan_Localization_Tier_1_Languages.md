@@ -5,8 +5,8 @@ languages, translated against `Documents/Localization_Glossary.md`.
 
 ## Status
 
-Phases A and B done. Phase C: Swedish is fully translated and awaits Jonas's review by playing;
-German, Spanish and French remain.
+Phases A and B done. Phase C: Swedish and German are fully translated; Swedish awaits Jonas's
+review by playing. Spanish and French remain.
 
 ## Phases
 
