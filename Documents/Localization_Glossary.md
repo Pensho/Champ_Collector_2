@@ -74,6 +74,9 @@ translated as listed, everywhere it appears. English is the source text.
 | stance | Haltung | postura | posture | hållning | The Herald of the Loom's held thread |
 | Release | Freilassen | Liberar | Libérer | Släpp | Giving up a champion for currency |
 | Ascend | Aufsteigen | Ascender | Élever | Upphöj | Spending a champion on another's bonus |
+| Engage | Angehen | Afrontar | Engager | Engagera | Entering a map node; not every node is a fight, so avoid *attack* |
+| Prepare | Vorbereitung | Preparación | Préparation | Förberedelse | A pre-fight choice bought with supplies; a noun, paired with Bait |
+| Bait | Köder | Cebo | Appât | Bete | A pre-fight choice bought with supplies; a noun, paired with Prepare |
 
 ### Rarities
 

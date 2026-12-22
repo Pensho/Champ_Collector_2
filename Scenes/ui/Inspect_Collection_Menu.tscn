@@ -1407,7 +1407,7 @@ layout_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
-text = "Exit"
+text = "Back"
 
 [node name="Bottom_Actions_Area" type="MarginContainer" parent="MarginContainer"]
 layout_mode = 2

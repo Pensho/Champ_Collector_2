@@ -53,7 +53,7 @@ func SetRewards(p_drop_result: LootTable.DropResult, p_heading: String = "Reward
 ## What a lost battle took: the Supplies paid show first, then each lost item tints, drops and
 ## fades, then the haul's Silver counts down to p_haul_silver_left.
 func ShowLosses(p_taken: LootTable.DropResult, p_haul_silver_left: int) -> void:
-	SetRewards(p_taken, "Losses")
+	SetRewards(p_taken, tr("Losses"))
 	if _count_up_tween:
 		_count_up_tween.kill()
 	_label_supplies.text = tr("Supplies: {amount}").format({"amount": p_taken._supplies})

@@ -866,7 +866,7 @@ func PresentResult(p_result: CombatResult) -> void:
 					p_result.text, CombatTextPosition(p_result.target_ID), p_result.color, text_step)
 		CombatResult.Kind.Turn_Skipped:
 			_battle_ui.SpawnCombatText(
-					"Stunned!", CombatTextPosition(p_result.target_ID), Color(0.801, 0.68, 0.0, 1.0),
+					tr("Stunned!"), CombatTextPosition(p_result.target_ID), Color(0.801, 0.68, 0.0, 1.0),
 					text_step)
 		CombatResult.Kind.Death:
 			_battle_ui._turn_bar.ShowCharacterAsDead(p_result.target_ID)

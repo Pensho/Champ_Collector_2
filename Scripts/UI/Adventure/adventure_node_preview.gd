@@ -48,10 +48,10 @@ func _SetupPreparationCards() -> void:
 	var supplies: int = main.GetInstance()._resources.GetSupplies()
 	var prepare_cost: int = CombatPreparation.Cost(CombatPreparation.Choice.PREPARE)
 	var bait_cost: int = CombatPreparation.Cost(CombatPreparation.Choice.BAIT)
-	_card_prepare.Setup("Prepare", tr("Team starts with +{percent}% turn bar").format(
+	_card_prepare.Setup(tr("Prepare"), tr("Team starts with +{percent}% turn bar").format(
 			{"percent": roundi(GameBalance.ADVENTURE_PREPARE_TURN_BAR_FRACTION * 100.0)}),
 			prepare_cost, supplies >= prepare_cost)
-	_card_bait.Setup("Bait", tr("Fight at +{difficulty} difficulty for better loot").format(
+	_card_bait.Setup(tr("Bait"), tr("Fight at +{difficulty} difficulty for better loot").format(
 			{"difficulty": GameBalance.ADVENTURE_BAIT_DIFFICULTY_INCREASE}), bait_cost, supplies >= bait_cost)
 	var is_blocked: bool = DangerMarkers.BlocksPreparation(_markers)
 	_card_prepare.visible = (not is_blocked

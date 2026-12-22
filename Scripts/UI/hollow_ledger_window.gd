@@ -135,22 +135,22 @@ func BuildNatureList(p_preset: AttributeWeightPreset) -> void:
 
 static func DescribeWeight(p_weight: int, p_min: int, p_max: int) -> String:
 	if p_weight == 0:
-		return "None"
+		return Types.tr("None", "attribute weight")
 	var weight_range: int = p_max - p_min
 	if weight_range == 0:
-		return "Medium"
+		return Types.tr("Medium", "attribute weight")
 	if p_weight <= p_min + int(0.25 * weight_range):
-		return "Low"
+		return Types.tr("Low", "attribute weight")
 	if p_weight >= p_max - int(0.25 * weight_range):
-		return "High"
-	return "Medium"
+		return Types.tr("High", "attribute weight")
+	return Types.tr("Medium", "attribute weight")
 
 func BuildGlossary() -> void:
 	for child in _glossary_list.get_children():
 		child.queue_free()
 
 	var content_pool: ContentPool = GameModeRegistry.Active()
-	_glossary_list.add_child(BuildGlossaryHeader("Buffs"))
+	_glossary_list.add_child(BuildGlossaryHeader(tr("Buffs")))
 	for buff_name in Types.Buff_Type.keys():
 		var buff_type: Types.Buff_Type = Types.Buff_Type[buff_name]
 		if(not content_pool.AllowsBuff(buff_type)):
@@ -158,7 +158,7 @@ func BuildGlossary() -> void:
 		_glossary_list.add_child(BuildGlossaryRow(
 				StatusEffectRegistry.BuffData(buff_type), Types.BuffName(buff_type)))
 
-	_glossary_list.add_child(BuildGlossaryHeader("Debuffs"))
+	_glossary_list.add_child(BuildGlossaryHeader(tr("Debuffs")))
 	for debuff_name in Types.Debuff_Type.keys():
 		var debuff_type: Types.Debuff_Type = Types.Debuff_Type[debuff_name]
 		if(not content_pool.AllowsDebuff(debuff_type)):

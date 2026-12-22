@@ -85,7 +85,7 @@ func _SetRarityLabel(p_entry: Dictionary) -> void:
 func _CategoryName(p_category: Types.Category) -> String:
 	match p_category:
 		Types.Category.Gear:
-			return "Gear"
+			return tr("Gear")
 		Types.Category.Reagent:
 			return "Reagent"
 		Types.Category.Supplies:

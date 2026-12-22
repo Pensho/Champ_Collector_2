@@ -43,7 +43,7 @@ func Init(p_context: ContextContainer) -> void:
 		_retreat_confirm.SetLeftButton(tr("Retreat"), _on_retreat_confirmed)
 	_retreat_confirm.position = (get_viewport_rect().size - _retreat_confirm.GetSize()) * 0.5
 	if TutorialFlow.IsFinished(_state):
-		_EndRun("Victorious")
+		_EndRun(tr("Victorious"))
 
 ## Shows state changed from outside the screen's own flow, such as a debug tool's.
 func Redraw() -> void:
@@ -167,14 +167,14 @@ func _IsBossComplete() -> bool:
 func _on_finish_adventure_pressed() -> void:
 	if _act != null:
 		main.GetInstance()._quest_board.PostChallenge(_act)
-	_EndRun("Victorious")
+	_EndRun(tr("Victorious"))
 
 func _on_retreat_pressed() -> void:
 	_retreat_confirm.show()
 
 func _on_retreat_confirmed() -> void:
 	_retreat_confirm.hide()
-	_EndRun("Victorious" if TutorialFlow.IsTutorial(_state) else "Retreated")
+	_EndRun(tr("Victorious") if TutorialFlow.IsTutorial(_state) else tr("Retreated"))
 
 func _on_haul_pressed() -> void:
 	_haul_window.Show(_state.haul.contents, "Haul", "Close")

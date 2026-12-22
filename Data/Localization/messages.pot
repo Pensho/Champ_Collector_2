@@ -3809,10 +3809,13 @@ msgid "Retreat"
 msgstr ""
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
+#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/ui/Pre_Battle_Menu.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scenes/ui/Settings_Menu.tscn
 #: Scenes/ui/Shop.tscn
@@ -3893,13 +3896,6 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
-msgstr ""
-
-#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
-#: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scenes/ui/MainMenu.tscn
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Exit"
 msgstr ""
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
@@ -4390,6 +4386,10 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
+#: Scenes/ui/MainMenu.tscn
+msgid "Exit"
+msgstr ""
+
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Rewards"
 msgstr ""
@@ -4612,6 +4612,10 @@ msgstr ""
 msgid "Status Effects Full!"
 msgstr ""
 
+#: Scripts/Battle/battle.gd:869
+msgid "Stunned!"
+msgstr ""
+
 #: Scripts/Character/character_traits/CharacterSpecificTraits/calibration_trait.gd:54
 msgid "Current [keyword]Charges[/keyword]: {count}"
 msgstr ""
@@ -4782,7 +4786,15 @@ msgid "Consecutive fights"
 msgstr ""
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
+msgid "Prepare"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Team starts with +{percent}% turn bar"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:54
+msgid "Bait"
 msgstr ""
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
@@ -4814,8 +4826,18 @@ msgstr ""
 msgid "End this run and take your haul home?"
 msgstr ""
 
+#: Scripts/UI/Adventure/adventure_ui.gd:46
+#: Scripts/UI/Adventure/adventure_ui.gd:170
+#: Scripts/UI/Adventure/adventure_ui.gd:177
+msgid "Victorious"
+msgstr ""
+
 #: Scripts/UI/Adventure/adventure_ui.gd:92
 msgid "Danger gathers ahead."
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:177
+msgid "Retreated"
 msgstr ""
 
 #: Scripts/UI/Adventure/haul_window.gd:41
@@ -4932,6 +4954,10 @@ msgstr ""
 msgid "Supplies: {amount}"
 msgstr ""
 
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:56
+msgid "Losses"
+msgstr ""
+
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
 msgid "Haul Silver: {amount}"
@@ -4959,6 +4985,35 @@ msgstr ""
 
 #: Scripts/UI/hollow_ledger_window.gd:91
 msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:138
+msgctxt "attribute weight"
+msgid "None"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:141
+#: Scripts/UI/hollow_ledger_window.gd:146
+msgctxt "attribute weight"
+msgid "Medium"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:143
+msgctxt "attribute weight"
+msgid "Low"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:145
+msgctxt "attribute weight"
+msgid "High"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:153
+msgid "Buffs"
+msgstr ""
+
+#: Scripts/UI/hollow_ledger_window.gd:161
+msgid "Debuffs"
 msgstr ""
 
 #: Scripts/UI/hollow_ledger_window.gd:215
@@ -5215,6 +5270,10 @@ msgid "{count} day"
 msgid_plural "{count} days"
 msgstr[0] ""
 msgstr[1] ""
+
+#: Scripts/UI/shop_slot.gd:88
+msgid "Gear"
+msgstr ""
 
 #: Scripts/UI/shop_slot.gd:104
 msgid "Supplies Bundle"

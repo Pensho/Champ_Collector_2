@@ -285,7 +285,7 @@ alignment = 2
 layout_mode = 2
 theme = ExtResource("1_fbx8u")
 theme_override_constants/outline_size = 5
-text = "Exit"
+text = "Back"
 
 [node name="Next" type="Button" parent="Footer" unique_id=1183982505]
 visible = false

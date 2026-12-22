@@ -109,7 +109,7 @@ size_flags_vertical = 0
 theme = ExtResource("1_w410e")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
-text = "Exit"
+text = "Back"
 
 [node name="UISounds" type="Node" parent="." unique_id=1129828351]
 script = ExtResource("4_0duul")
