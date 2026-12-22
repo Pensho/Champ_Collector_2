@@ -9,9 +9,9 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Steps 1 to 4 are done; step 5 is in progress. Each step below gets its own detailed plan, written
-when the step before it completes, so it builds on what that step shipped. Step 5's plan is
-`Plan_Localization_Glossary.md`.
+Steps 1 to 5 are done; step 6 is in progress. Each step below gets its own detailed plan, written
+when the step before it completes, so it builds on what that step shipped. Step 6's plan is
+`Plan_Localization_Tier_1_Languages.md`.
 
 ## Conventions (confirmed decisions)
 
@@ -55,7 +55,7 @@ Pseudolocalization's expansion setting approximates longer languages. Fix the co
 that overflow or clip at the 1280×720 base viewport.
 *Exit:* every screen stays readable with expansion on.
 
-### 5. Glossary
+### 5. Glossary — done
 Creates `Documents/Localization_Glossary.md`, the owner of translation decisions: one
 term per language for every status, attribute, keyword, Role and proper name in the
 template, and each language's register (English loanwords such as *Crit* and *Stacks*,
@@ -67,7 +67,7 @@ attribute pair *Mysticism* / *Knowledge*, which must stay clearly distinct.
 *Exit:* Jonas approves the glossary for the Tier 1 languages.
 
 ### 6. Tier 1 languages
-German, Spanish and French `.po` files (Swedish if pursued), translated against the
+Swedish, German, Spanish and French `.po` files, translated against the
 glossary, their `LOCALE_BY_LANGUAGE_ID` entries, and each language listed under its own
 name in the dropdown.
 *Exit:* each Tier 1 language is selectable, complete against the template, and reviewed
