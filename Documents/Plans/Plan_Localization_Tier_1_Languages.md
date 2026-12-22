@@ -5,7 +5,7 @@ languages, translated against `Documents/Localization_Glossary.md`.
 
 ## Status
 
-Phase A done. Phase B built; the language files register once Jonas runs the refresh script.
+Phases A and B done. Phase C: Swedish batch 1 (interface and names) waiting on Jonas's review.
 
 ## Phases
 
@@ -60,6 +60,11 @@ term, and adding a language, linking the Technical Design Document for how the p
   their names reach the template and are translated freely.
 - The `Placeholder … Quest` and `Placeholder Unique Node` names are data, not scene text; they
   stay until their content replaces them.
+- More scene placeholders stay untranslated until cleared: `This is my Description`, `Left`,
+  `Middle`, `Description text.`, `What this status does.`, `2`, `2 turns`, `Name`, `Type`, `Band`,
+  `FPS: 0`, `Save slot X`, `Experience: 0`, `Supplies: 0`.
+- The ledger's first tab shows its node name, `Champion_Odds`, as its title; the Pity text reads
+  *Fortunes Favor* without its apostrophe.
 - The Centaur Archivist's female replacement gets a glossary Champions row when it exists.
 - A native-speaker review of German, Spanish and French, required by step 6's exit, happens
   outside these phases.

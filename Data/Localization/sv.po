@@ -142,211 +142,211 @@ msgstr ""
 
 #: Data/Attribute_Weights/Arcane.tres
 msgid "Arcane"
-msgstr ""
+msgstr "Arkan"
 
 #: Data/Attribute_Weights/Arcane.tres
 msgid "Favors [keyword]Mysticism[/keyword] and [keyword]Knowledge[/keyword]. With a weak body as cost."
-msgstr ""
+msgstr "Gynnar [keyword=Mysticism]Mystik[/keyword] och [keyword=Knowledge]Kunskap[/keyword], till priset av en svag kropp."
 
 #: Data/Attribute_Weights/Calculating.tres
 msgid "Calculating"
-msgstr ""
+msgstr "Beräknande"
 
 #: Data/Attribute_Weights/Calculating.tres
 msgid "Trained for [keyword]Defence[/keyword] and [keyword]Knowledge[/keyword] but is found lacking in offensive measures."
-msgstr ""
+msgstr "Tränad i [keyword=Defence]Försvar[/keyword] och [keyword=Knowledge]Kunskap[/keyword], men brister i anfallsförmåga."
 
 #: Data/Attribute_Weights/Conjurer.tres
 msgid "Conjurer"
-msgstr ""
+msgstr "Besvärjare"
 
 #: Data/Attribute_Weights/Conjurer.tres
 msgid "While very attuned to [keyword]Mysticism[/keyword] and good [keyword]Accuracy[/keyword] but [keyword]Attack[/keyword] falls short."
-msgstr ""
+msgstr "Väl stämd med [keyword=Mysticism]Mystik[/keyword] och god [keyword=Accuracy]Träffsäkerhet[/keyword], men [keyword]Attack[/keyword] räcker inte till."
 
 #: Data/Attribute_Weights/Dexterous.tres
 msgid "Dexterous"
-msgstr ""
+msgstr "Smidig"
 
 #: Data/Attribute_Weights/Dexterous.tres
 msgid "Momentum is key so [keyword]Speed[/keyword] is high, but otherwise neutral in all regards."
-msgstr ""
+msgstr "Fart är allt, så [keyword=Speed]Snabbhet[/keyword] är hög, men i övrigt neutral i alla avseenden."
 
 #: Data/Attribute_Weights/Fierce.tres
 msgid "Fierce"
-msgstr ""
+msgstr "Vild"
 
 #: Data/Attribute_Weights/Fierce.tres
 msgid "Hit hard, hit once. Very high [keyword]Attack[/keyword] and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "Slå hårt, slå en gång. Mycket hög [keyword]Attack[/keyword] och hygglig [keyword=Accuracy]Träffsäkerhet[/keyword]."
 
 #: Data/Attribute_Weights/Gluttonous.tres
 msgid "Gluttonous"
-msgstr ""
+msgstr "Glupsk"
 
 #: Data/Attribute_Weights/Gluttonous.tres
 msgid "Outlive them all! Very high [keyword]Health[/keyword] and decent [keyword]Resistance[/keyword], otherwise not much."
-msgstr ""
+msgstr "Överlev dem alla! Mycket hög [keyword=Health]Hälsa[/keyword] och hygglig [keyword=Resistance]Motståndskraft[/keyword], annars inte mycket."
 
 #: Data/Attribute_Weights/Learned.tres
 msgid "Learned"
-msgstr ""
+msgstr "Lärd"
 
 #: Data/Attribute_Weights/Learned.tres
 msgid "Mind over matter with very high [keyword]Knowledge[/keyword] and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "Sinne över materia, med mycket hög [keyword=Knowledge]Kunskap[/keyword] och hygglig [keyword=Accuracy]Träffsäkerhet[/keyword]."
 
 #: Data/Attribute_Weights/Marksman.tres
 msgid "Marksman"
-msgstr ""
+msgstr "Skarpskytt"
 
 #: Data/Attribute_Weights/Marksman.tres
 msgid "There is nothing that cannot be hit. Very high [keyword]Accuracy[/keyword] and decent survivability."
-msgstr ""
+msgstr "Det finns inget som inte går att träffa. Mycket hög [keyword=Accuracy]Träffsäkerhet[/keyword] och hygglig överlevnadsförmåga."
 
 #: Data/Attribute_Weights/Reckless.tres
 msgid "Reckless"
-msgstr ""
+msgstr "Dumdristig"
 
 #: Data/Attribute_Weights/Reckless.tres
 msgid "All out offence with [keyword]Attack[/keyword] and [keyword]Mysticism[/keyword], while disregarding everything else."
-msgstr ""
+msgstr "Allt på anfall med [keyword]Attack[/keyword] och [keyword=Mysticism]Mystik[/keyword], utan hänsyn till något annat."
 
 #: Data/Attribute_Weights/Resilient.tres
 msgid "Resilient"
-msgstr ""
+msgstr "Motståndskraftig"
 
 #: Data/Attribute_Weights/Resilient.tres
 msgid "Body made to endure, [keyword]Resistance[/keyword] & [keyword]Health[/keyword] high and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "En kropp gjord för att uthärda: hög [keyword=Resistance]Motståndskraft[/keyword] och [keyword=Health]Hälsa[/keyword], och hygglig [keyword=Accuracy]Träffsäkerhet[/keyword]."
 
 #: Data/Attribute_Weights/Sturdy.tres
 msgid "Sturdy"
-msgstr ""
+msgstr "Robust"
 
 #: Data/Attribute_Weights/Sturdy.tres
 msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "En kropp av stål: hög [keyword=Health]Hälsa[/keyword] och mycket högt [keyword=Defence]Försvar[/keyword]."
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
 msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
-msgstr ""
+msgstr "Ingenting rubbade den förrän förbannelsen tog fäste. Varje gång vi försvagade den sprack dess hamstrade ljus och föll som salt."
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Almsbearer"
-msgstr ""
+msgstr "Allmosebärare"
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Gathers light into a shape that strikes once whole. Weakness breaks it apart."
-msgstr ""
+msgstr "Samlar ljus till en form som slår till när den är hel. Svaghet bryter sönder den."
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Hue-Eater"
-msgstr ""
+msgstr "Färgätaren"
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Light slips through her; only ill fortune makes her whole. The light she gathers is only as strong as she is."
-msgstr ""
+msgstr "Ljuset glider genom henne; bara otur gör henne hel. Ljuset hon samlar är bara så starkt som hon själv."
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "The light bends to me!"
-msgstr ""
+msgstr "Ljuset böjer sig för mig!"
 
 #: Data/Character_Enemy_Variants/Lotling.tres
 msgid "Lotling"
-msgstr ""
+msgstr "Lotling"
 
 #: Data/Character_Enemy_Variants/Lotling.tres
 msgid "Every toss of its slab is a gamble with luck."
-msgstr ""
+msgstr "Varje kast med dess stenplatta är ett spel med lyckan."
 
 #: Data/Character_Enemy_Variants/Militia.tres
 msgid "Militia"
-msgstr ""
+msgstr "Milis"
 
 #: Data/Character_Enemy_Variants/Militia.tres
 msgid "Just another conscript with a blade — nothing more."
-msgstr ""
+msgstr "Bara ännu en värnpliktig med en klinga — inget mer."
 
 #: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
 msgid "Molten Glass Hound"
-msgstr ""
+msgstr "Smältglashund"
 
 #: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
 msgid "Light through its red pane sets the ground ablaze."
-msgstr ""
+msgstr "Ljus genom dess röda ruta sätter marken i brand."
 
 #: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
 msgid "Ossuary Keeper"
-msgstr ""
+msgstr "Benhusväktare"
 
 #: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
 msgid "It tends the windows and strikes whoever disturbs them."
-msgstr ""
+msgstr "Den vårdar fönstren och slår den som stör dem."
 
 #: Data/Character_Enemy_Variants/Ridge_Marksman.tres
 msgid "Ridge Marksman"
-msgstr ""
+msgstr "Åsskytt"
 
 #: Data/Character_Enemy_Variants/Ridge_Marksman.tres
 msgid "Watching for whoever looks weakest."
-msgstr ""
+msgstr "Spanar efter den som ser svagast ut."
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
 msgid "Rubble Breaker"
-msgstr ""
+msgstr "Rasbrytare"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
 msgid "Clearing a path through whoever stands at the near end."
-msgstr ""
+msgstr "Röjer väg genom den som står i den närmaste änden."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
-msgstr ""
+msgstr "Bärgningsbaron"
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Sizing up the party for whoever is worth the least."
-msgstr ""
+msgstr "Synar sällskapet efter den som är minst värd."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Time to collect!"
-msgstr ""
+msgstr "Dags att driva in!"
 
 #: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
 msgid "Scavenger Skirmisher"
-msgstr ""
+msgstr "Plundrarskärmytslare"
 
 #: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
 msgid "Picks fights it thinks it can win."
-msgstr ""
+msgstr "Väljer strider den tror att den kan vinna."
 
 #: Data/Character_Enemy_Variants/Spore_Hound.tres
 #: Data/Tutorial/Tutorial_Spore_Hound.tres
 msgid "Spore Hound"
-msgstr ""
+msgstr "Sporhund"
 
 #: Data/Character_Enemy_Variants/Spore_Hound.tres
 #: Data/Tutorial/Tutorial_Spore_Hound.tres
 msgid "Sniffs out wounds and closes in fast."
-msgstr ""
+msgstr "Vädrar sår och närmar sig snabbt."
 
 #: Data/Character_Enemy_Variants/Sporeback_Matron.tres
 #: Data/Tutorial/Tutorial_Sporeback_Matron.tres
 msgid "Sporeback Matron"
-msgstr ""
+msgstr "Sporryggsmatrona"
 
 #: Data/Character_Enemy_Variants/Sporeback_Matron.tres
 #: Data/Tutorial/Tutorial_Sporeback_Matron.tres
 msgid "The pack does not stay hurt for long around her."
-msgstr ""
+msgstr "Flocken förblir inte sårad länge i hennes närhet."
 
 #: Data/Character_Enemy_Variants/Statue_Boots.tres
 msgid "Vael"
-msgstr ""
+msgstr "Vael"
 
 #: Data/Character_Enemy_Variants/Statue_Boots.tres
 msgid "Winds itself tight, then spends the spring all at once."
-msgstr ""
+msgstr "Drar upp sig själv hårt och släpper sedan hela fjädern på en gång."
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 #: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
@@ -355,128 +355,128 @@ msgstr ""
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Grants all allies the Fortify buff for 2 turns."
-msgstr ""
+msgstr "Ger alla allierade buffen Befästning i 2 turer."
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Bor Bulwark"
-msgstr ""
+msgstr "Bor-bålverket"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Armored thick enough that ordinary blows barely mark it."
-msgstr ""
+msgstr "Så tjockt bepansrad att vanliga slag knappt lämnar ett märke."
 
 #: Data/Character_Enemy_Variants/Statue_Weapon.tres
 msgid "Ulfrac"
-msgstr ""
+msgstr "Ulfrac"
 
 #: Data/Character_Enemy_Variants/Statue_Weapon.tres
 msgid "Telegraphing a blow that will land eventually."
-msgstr ""
+msgstr "Bådar ett slag som förr eller senare träffar."
 
 #: Data/Character_Enemy_Variants/Vesper.tres
 msgid "Vesper"
-msgstr ""
+msgstr "Vesper"
 
 #: Data/Character_Enemy_Variants/Vesper.tres
 msgid "Its chant saps the strength of all who hear it, its own kin included."
-msgstr ""
+msgstr "Dess sång tömmer styrkan hos alla som hör den, även hos dess egna."
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
 msgid "Vinecutter"
-msgstr ""
+msgstr "Rankskärare"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
 msgid "Fast, and working the far edge of the line."
-msgstr ""
+msgstr "Snabb, och verkar i ledets bortre kant."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"
-msgstr ""
+msgstr "Alkemist"
 
 #: Data/Character_Player_Variants/Appraiser.tres
 msgid "Appraiser"
-msgstr ""
+msgstr "Värderingsman"
 
 #: Data/Character_Player_Variants/Architect.tres
 msgid "Architect"
-msgstr ""
+msgstr "Arkitekt"
 
 #: Data/Character_Player_Variants/Bar_Brawler.tres
 #: Data/Tutorial/Tutorial_Bar_Brawler.tres
 msgid "Bar Brawler"
-msgstr ""
+msgstr "Krogbråkare"
 
 #: Data/Character_Player_Variants/Bloodmage.tres
 msgid "Bloodmage"
-msgstr ""
+msgstr "Blodmagiker"
 
 #: Data/Character_Player_Variants/Centaur_Archivist.tres
 msgid "Centaur Archivist"
-msgstr ""
+msgstr "Kentaurarkivarie"
 
 #: Data/Character_Player_Variants/Centaur_Lancer.tres
 msgid "Centaur Lancer"
-msgstr ""
+msgstr "Kentaurlansiär"
 
 #: Data/Character_Player_Variants/Chronophage.tres
 msgid "Chronophage"
-msgstr ""
+msgstr "Kronofag"
 
 #: Data/Character_Player_Variants/Cultist.tres
 msgid "Cultist"
-msgstr ""
+msgstr "Kultist"
 
 #: Data/Character_Player_Variants/Diviner.tres
 msgid "Diviner"
-msgstr ""
+msgstr "Sierska"
 
 #: Data/Character_Player_Variants/Emissary.tres
 msgid "Emissary"
-msgstr ""
+msgstr "Sändebud"
 
 #: Data/Character_Player_Variants/Herald_of_the_loom.tres
 msgid "Herald of the Loom"
-msgstr ""
+msgstr "Vävstolens härold"
 
 #: Data/Character_Player_Variants/Hunter.tres
 msgid "Hunter"
-msgstr ""
+msgstr "Jägare"
 
 #: Data/Character_Player_Variants/Jester.tres
 msgid "Jester"
-msgstr ""
+msgstr "Narr"
 
 #: Data/Character_Player_Variants/Knight.tres
 msgid "Knight"
-msgstr ""
+msgstr "Riddare"
 
 #: Data/Character_Player_Variants/Plague_Doctor.tres
 msgid "Plague Doctor"
-msgstr ""
+msgstr "Pestdoktor"
 
 #: Data/Character_Player_Variants/Sorcerer.tres
 msgid "Sorcerer"
-msgstr ""
+msgstr "Trollkarl"
 
 #: Data/Character_Player_Variants/Symbiote.tres
 msgid "Symbiote"
-msgstr ""
+msgstr "Symbiont"
 
 #: Data/Character_Player_Variants/Tactician.tres
 msgid "Tactician"
-msgstr ""
+msgstr "Taktiker"
 
 #: Data/Character_Player_Variants/Thief.tres
 msgid "Thief"
-msgstr ""
+msgstr "Tjuv"
 
 #: Data/Character_Player_Variants/Tidal_Corsair.tres
 msgid "Tidal Corsair"
-msgstr ""
+msgstr "Tidvattenskorsar"
 
 #: Data/Character_Player_Variants/Warlord.tres
 msgid "Warlord"
-msgstr ""
+msgstr "Krigsherre"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
 msgid "Acrid Splash"
@@ -1405,6 +1405,14 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Sacrificed"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Devotion"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Comorbidity"
 msgstr ""
 
@@ -1418,6 +1426,10 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid "Chance to completely avoid incoming damage. The chance ramps up with each hit taken and resets on a successful avoidance."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Avoided!"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -1447,11 +1459,19 @@ msgid ""
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
+msgid "Gathered Light"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
 msgid "Hemoclarity"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "All colour and chance falls to me."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -1517,6 +1537,8 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 #: Scenes/ui/Battle_UI/Graft_Button.tscn
+#: Scripts/UI/Battle_UI/battle_ui.gd:73
+#: Scripts/UI/Battle_UI/battle_ui.gd:187
 msgid "Graft"
 msgstr ""
 
@@ -1556,6 +1578,14 @@ msgstr ""
 msgid ""
 "Stealing turn bar from an enemy absorbs {tithe}% of it as own progress.\n"
 "Moving an ally forward, with no other ally in their turn-bar section, grants Borrowed Time: their next damaging non-Echo skill Echoes once at {strength}% strength, repeating the bonuses it spent."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Turn claimed"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Time given"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -1865,6 +1895,18 @@ msgstr ""
 msgid ""
 "Enemy single-target skills aimed at any other ally with the lowest current [keyword]Health[/keyword] redirect {magnitude}% of the damage to the wearer.\n"
 "The wearer's damaging skills deal 35% less damage."
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Refracted!"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Bent back"
+msgstr ""
+
+#: Data/Localization/trait_text_source.tres
+msgid "Passes through"
 msgstr ""
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
@@ -2804,15 +2846,17 @@ msgstr ""
 
 #: Data/Tutorial/Battle_Tutorial_Spore_Hounds.tres
 msgid "Opponents attack the most durable champion."
-msgstr ""
+msgstr "Motståndarna anfaller den tåligaste kämpen."
 
 #: Data/Tutorial/adventure_tutorial_jungle.tres
 msgid "Tutorial"
-msgstr ""
+msgstr "Handledning"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
+#: Scripts/UI/Adventure/adventure_ui.gd:42
+#: Scripts/UI/Adventure/adventure_ui.gd:43
 msgid "Retreat"
-msgstr ""
+msgstr "Retirera"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
@@ -2823,11 +2867,11 @@ msgstr ""
 #: Scenes/ui/Settings_Menu.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Back"
-msgstr ""
+msgstr "Tillbaka"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 msgid "Finish Adventure"
-msgstr ""
+msgstr "Avsluta äventyret"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
@@ -2841,33 +2885,34 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Primary"
-msgstr ""
+msgstr "Primär"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Secondary"
-msgstr ""
+msgstr "Sekundär"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Tertiary"
-msgstr ""
+msgstr "Tertiär"
 
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 msgid "Engage"
-msgstr ""
+msgstr "Anfall"
 
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Close"
-msgstr ""
+msgstr "Stäng"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
+#: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses <"
-msgstr ""
+msgstr "Statusar <"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
 msgid "Battles left"
-msgstr ""
+msgstr "Strider kvar"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Row.tscn
 msgid "3"
@@ -2875,12 +2920,12 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Attention_Waystone.tscn
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
-msgstr ""
+msgstr "Högljudda dåd hörs långt. När ryktet om dig sprids samlas faran kring striderna framför dig. Ett nederlag låter den blekna."
 
 #: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
-msgstr ""
+msgstr "Byte"
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
@@ -2890,26 +2935,26 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
-msgstr ""
+msgstr "Inget insamlat än."
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Select an expedition"
-msgstr ""
+msgstr "Välj en expedition"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
-msgstr ""
+msgstr "Starta"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/MainMenu.tscn
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Exit"
-msgstr ""
+msgstr "Avsluta"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "Effect"
-msgstr ""
+msgstr "Effekt"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "0 Supplies"
@@ -2923,17 +2968,17 @@ msgstr ""
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 msgid "Recruitment"
-msgstr ""
+msgstr "Rekrytering"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Hollow Ledger"
-msgstr ""
+msgstr "Ihåliga bandet"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 msgid "Tally Board"
-msgstr ""
+msgstr "Skårtavlan"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
@@ -2941,7 +2986,7 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Town"
-msgstr ""
+msgstr "Stad"
 
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 #: Scenes/ui/Shop.tscn
@@ -2953,7 +2998,7 @@ msgstr ""
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Adventurers Guild"
-msgstr ""
+msgstr "Äventyrargillet"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -2961,14 +3006,14 @@ msgstr ""
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Shop"
-msgstr ""
+msgstr "Butik"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Armory"
-msgstr ""
+msgstr "Vapenförråd"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -2979,22 +3024,22 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Adventure"
-msgstr ""
+msgstr "Äventyr"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Quit"
-msgstr ""
+msgstr "Avsluta"
 
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Overworld"
-msgstr ""
+msgstr "Världskarta"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Quest Board"
-msgstr ""
+msgstr "Uppdragstavlan"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Next quest in 10 minutes"
@@ -3010,12 +3055,13 @@ msgstr ""
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Accepted: your next Adventure in this Act takes it along."
-msgstr ""
+msgstr "Antaget: ditt nästa äventyr i den här akten tar med det."
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:134
+#: Scripts/UI/quest_detail_panel.gd:26
 msgid "Accept"
-msgstr ""
+msgstr "Anta"
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scenes/ui/General_UI/Button_With_Options.tscn
@@ -3023,82 +3069,82 @@ msgstr ""
 #: Scenes/ui/Renown_Window.tscn
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 msgid "Cancel"
-msgstr ""
+msgstr "Avbryt"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 msgid "Clockwork Spire Region Map"
-msgstr ""
+msgstr "Regionkarta: Urverksspiran"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Quests"
-msgstr ""
+msgstr "Uppdrag"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Caravan"
-msgstr ""
+msgstr "Karavan"
 
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 msgid "Iron Ledger Region Map"
-msgstr ""
+msgstr "Regionkarta: Järnbandet"
 
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 msgid "Pirate Coves Region Map"
-msgstr ""
+msgstr "Regionkarta: Piratvikarna"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Victory"
-msgstr ""
+msgstr "Seger"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Replay"
-msgstr ""
+msgstr "Spela igen"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Edit team"
-msgstr ""
+msgstr "Ändra lag"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "End"
-msgstr ""
+msgstr "Avsluta"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Keep fighting"
-msgstr ""
+msgstr "Fortsätt strida"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Battle Menu"
-msgstr ""
+msgstr "Stridsmeny"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Return to Battle"
-msgstr ""
+msgstr "Tillbaka till striden"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Status Effects"
-msgstr ""
+msgstr "Statuseffekter"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Leave Battle"
-msgstr ""
+msgstr "Lämna striden"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "No active status effects."
-msgstr ""
+msgstr "Inga aktiva statuseffekter."
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Leaving counts as a loss."
-msgstr ""
+msgstr "Att lämna räknas som en förlust."
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:110
 msgid "Leave"
-msgstr ""
+msgstr "Lämna"
 
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Type"
@@ -3125,19 +3171,21 @@ msgid "What this status does."
 msgstr ""
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
+#: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
-msgstr ""
+msgstr "Byt hållning"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+#: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
-msgstr ""
+msgstr "Silver"
 
 #: Scenes/ui/Battle_UI/battle_ui.tscn
 msgid "Menu"
-msgstr ""
+msgstr "Meny"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 msgid "This is my Description"
@@ -3152,8 +3200,13 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
+#: Scripts/UI/inspect_collection_menu.gd:393
+#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:557
+#: Scripts/UI/inspect_collection_menu.gd:719
 msgid "Upgrade"
-msgstr ""
+msgstr "Uppgradera"
 
 #: Scenes/ui/General_UI/Frames_Per_Second_Overlay.tscn
 msgid "FPS: 0"
@@ -3161,19 +3214,19 @@ msgstr ""
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "Info"
-msgstr ""
+msgstr "Info"
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: Scenes/ui/General_UI/Loading_Screen.tscn
 msgid "Loading"
-msgstr ""
+msgstr "Laddar"
 
 #: Scenes/ui/General_UI/Notification_Box.tscn
 msgid "Notification"
-msgstr ""
+msgstr "Meddelande"
 
 #: Scenes/ui/General_UI/ToolTip.tscn
 msgid "Description text."
@@ -3181,210 +3234,215 @@ msgstr ""
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Champion_Odds"
-msgstr ""
+msgstr "Kämpodds"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Fortune's Favor has the following odds for the reward to be a Champion."
-msgstr ""
+msgstr "Fortunas gunst har följande odds för att belöningen ska vara en kämpe."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Natures"
-msgstr ""
+msgstr "Läggningar"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "A nature describes how likely an attribute is to be improved upon a level up of a character."
-msgstr ""
+msgstr "En läggning beskriver hur sannolikt det är att ett attribut förbättras när en karaktär går upp i nivå."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Effects"
-msgstr ""
+msgstr "Effekter"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "A glossary of every buff and debuff that can appear in combat."
-msgstr ""
+msgstr "En ordlista över alla buffar och debuffar som kan förekomma i strid."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Pity"
-msgstr ""
+msgstr "Garanti"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Each tier of Fortunes Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
-msgstr ""
+msgstr "Varje nivå av Fortunas gunst räknar sin egen svit av dubblettkämpar. Efter 5 dubbletter i rad får varje följande gunst på den nivån +10 % högre chans, som läggs ihop, att kämpbelöningen blir en du inte redan äger."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Available items"
-msgstr ""
+msgstr "Tillgängliga föremål"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:310
 msgid "Level ↓"
-msgstr ""
+msgstr "Nivå ↓"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Health: "
-msgstr ""
+msgstr "Hälsa: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:305
 msgid "Health"
-msgstr ""
+msgstr "Hälsa"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "How much damage a character can take before dying."
-msgstr ""
+msgstr "Hur mycket skada en karaktär tål innan den dör."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Attack: "
-msgstr ""
+msgstr "Attack: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:309
 msgid "Attack"
-msgstr ""
+msgstr "Attack"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "A main scaling attribute of skill damage."
-msgstr ""
+msgstr "Ett av huvudattributen som förmågornas skada skalar med."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Defence: "
-msgstr ""
+msgstr "Försvar: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:311
 msgid "Defence"
-msgstr ""
+msgstr "Försvar"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
-msgstr ""
+msgstr "Minskar skadan från förmågor som träffar."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Speed: "
-msgstr ""
+msgstr "Snabbhet: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:307
 msgid "Speed"
-msgstr ""
+msgstr "Snabbhet"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "How fast a character moves along the turn bar."
-msgstr ""
+msgstr "Hur snabbt en karaktär rör sig längs turmätaren."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Accuracy: "
-msgstr ""
+msgstr "Träffsäkerhet: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:313
 msgid "Accuracy"
-msgstr ""
+msgstr "Träffsäkerhet"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "The higher the more likely to place debuffs on targets."
-msgstr ""
+msgstr "Ju högre värde, desto troligare att debuffar fäster på målen."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mysticism: "
-msgstr ""
+msgstr "Mystik: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:317
 msgid "Mysticism"
-msgstr ""
+msgstr "Mystik"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Resistance: "
-msgstr ""
+msgstr "Motståndskraft: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:315
 msgid "Resistance"
-msgstr ""
+msgstr "Motståndskraft"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "The higher the more likely to avoid debuffs."
-msgstr ""
+msgstr "Ju högre värde, desto troligare att debuffar undviks."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Knowledge: "
-msgstr ""
+msgstr "Kunskap: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:319
 msgid "Knowledge"
-msgstr ""
+msgstr "Kunskap"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases effect of Zones & reduces damage received from [keyword]Critical[/keyword] Strikes."
-msgstr ""
+msgstr "Ökar effekten av zoner och minskar skadan från [keyword=Critical]kritiska[/keyword] träffar."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Chance: "
-msgstr ""
+msgstr "Kritisk chans: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:321
 msgid "Critical Chance"
-msgstr ""
+msgstr "Kritisk chans"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases the chance to deal a [keyword]critical[/keyword] strike."
-msgstr ""
+msgstr "Ökar chansen till en [keyword=critical]kritisk[/keyword] träff."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Damage: "
-msgstr ""
+msgstr "Kritisk skada: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:302
 msgid "Critical Damage"
-msgstr ""
+msgstr "Kritisk skada"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases the damage dealt with [keyword]critical[/keyword] strikes."
-msgstr ""
+msgstr "Ökar skadan från [keyword=critical]kritiska[/keyword] träffar."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Nature:"
-msgstr ""
+msgstr "Läggning:"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Passive"
-msgstr ""
+msgstr "Passiv"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:427
 msgid "Release"
-msgstr ""
+msgstr "Släpp"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend"
-msgstr ""
+msgstr "Upphöj"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Start Game"
-msgstr ""
+msgstr "Starta spel"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Save & Load"
-msgstr ""
+msgstr "Spara och ladda"
 
 #: Scenes/ui/MainMenu.tscn
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Settings"
-msgstr ""
+msgstr "Inställningar"
 
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Rewards"
-msgstr ""
+msgstr "Belöningar"
 
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Experience: 0"
@@ -3396,48 +3454,48 @@ msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Opposing force"
-msgstr ""
+msgstr "Motståndare"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
-msgstr ""
+msgstr "Garanterade belöningar"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Possible rewards"
-msgstr ""
+msgstr "Möjliga belöningar"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Tap anywhere to continue"
-msgstr ""
+msgstr "Tryck var som helst för att fortsätta"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Select champions for battle"
-msgstr ""
+msgstr "Välj kämpar till striden"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Select reagents for battle"
-msgstr ""
+msgstr "Välj reagenser till striden"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Next"
-msgstr ""
+msgstr "Nästa"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
-msgstr ""
+msgstr "Starta striden"
 
 #: Scenes/ui/Renown_Window.tscn
 msgid "Choose a Bonus"
-msgstr ""
+msgstr "Välj en bonus"
 
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 msgid "Delete this profile? This cannot be undone."
-msgstr ""
+msgstr "Radera den här profilen? Det går inte att ångra."
 
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Delete"
-msgstr ""
+msgstr "Radera"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 msgid "Save slot X"
@@ -3446,120 +3504,121 @@ msgstr ""
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 #: Scripts/UI/profile_data_slot.gd:17
 msgid "Empty"
-msgstr ""
+msgstr "Tom"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "No save data"
-msgstr ""
+msgstr "Ingen sparad data"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Highest difficulty"
-msgstr ""
+msgstr "Högsta svårighetsgrad"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Highest champion"
-msgstr ""
+msgstr "Högsta kämpe"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Champions"
-msgstr ""
+msgstr "Kämpar"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Unique champions"
-msgstr ""
+msgstr "Unika kämpar"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
+#: Scripts/UI/Battle_UI/drop_preview.gd:52
 #: Scripts/UI/Battle_UI/drop_preview.gd:80
 msgid "Supplies"
-msgstr ""
+msgstr "Förnödenheter"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Profiles"
-msgstr ""
+msgstr "Profiler"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Save"
-msgstr ""
+msgstr "Spara"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Load"
-msgstr ""
+msgstr "Ladda"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "New Game"
-msgstr ""
+msgstr "Nytt spel"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Master Volume"
-msgstr ""
+msgstr "Huvudvolym"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Music Volume"
-msgstr ""
+msgstr "Musikvolym"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Sound Effects Volume"
-msgstr ""
+msgstr "Ljudeffektsvolym"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Screen Shake"
-msgstr ""
+msgstr "Skärmskakning"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Targeting Help"
-msgstr ""
+msgstr "Målhjälp"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Skip Skill Effects"
-msgstr ""
+msgstr "Hoppa över förmågeeffekter"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Fullscreen"
-msgstr ""
+msgstr "Helskärm"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Show FPS"
-msgstr ""
+msgstr "Visa FPS"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "V-Sync"
-msgstr ""
+msgstr "V-Sync"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Frame Rate Limit"
-msgstr ""
+msgstr "Bildfrekvensgräns"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "30"
-msgstr ""
+msgstr "30"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "60"
-msgstr ""
+msgstr "60"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "90"
-msgstr ""
+msgstr "90"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "120"
-msgstr ""
+msgstr "120"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "150"
-msgstr ""
+msgstr "150"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "180"
-msgstr ""
+msgstr "180"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Language"
-msgstr ""
+msgstr "Språk"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "English"
@@ -3567,25 +3626,40 @@ msgstr ""
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Reset to Defaults"
-msgstr ""
+msgstr "Återställ standardvärden"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
+#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
+#: Scripts/UI/tally_board_menu.gd:23
 #: Scripts/UI/tally_board_slot.gd:33
 msgid "Buy"
-msgstr ""
+msgstr "Köp"
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:50
 msgid "{name} x{count}"
-msgstr ""
+msgstr "{name} x{count}"
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:51
 msgid "{name}: {description}"
-msgstr ""
+msgstr "{name}: {description}"
 
 #: Scripts/Battle/battle.gd:376
 msgid "Current bonus: +{percent}% damage."
+msgstr "Nuvarande bonus: +{percent} % skada."
+
+#: Scripts/Battle/battle.gd:782
+msgid "Critical Strike!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:801
+msgid "Resisted debuff!"
+msgstr ""
+
+#: Scripts/Battle/battle.gd:805
+msgid "Status Effects Full!"
 msgstr ""
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/calibration_trait.gd:54
@@ -3636,15 +3710,15 @@ msgstr ""
 
 #: Scripts/Character/fortune_favor_tier.gd:39
 msgid "Bone"
-msgstr ""
+msgstr "Ben"
 
 #: Scripts/Character/fortune_favor_tier.gd:41
 msgid "Brass"
-msgstr ""
+msgstr "Mässing"
 
 #: Scripts/Character/fortune_favor_tier.gd:42
 msgid "Parchment"
-msgstr ""
+msgstr "Pergament"
 
 #: Scripts/Gear/item_text.gd:22
 msgid "Relic {slot}"
@@ -3657,395 +3731,661 @@ msgstr ""
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:42
 #: Scripts/UI/Adventure/adventure_node_preview.gd:25
 msgid "Rest Stop"
-msgstr ""
+msgstr "Viloplats"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:44
 msgid "Choose how long to receive {status}."
-msgstr ""
+msgstr "Välj hur länge du ska få {status}."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:46
 msgid "{status} for next combat ({cost} Supplies)"
-msgstr ""
+msgstr "{status} till nästa strid ({cost} förnödenheter)"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:56
 msgid "{status} for next 3 combats ({cost} Supplies)"
-msgstr ""
+msgstr "{status} till de nästa 3 striderna ({cost} förnödenheter)"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:66
 msgid "{status} for rest of adventure ({cost} Supplies)"
-msgstr ""
+msgstr "{status} resten av äventyret ({cost} förnödenheter)"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:86
 #: Scripts/UI/Adventure/adventure_node_preview.gd:29
 msgid "Gamble"
-msgstr ""
+msgstr "Chansning"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:89
 msgid "50/50: win {buff} for {buff_combats} combats, or lose with {debuff} for {debuff_combats} combats."
-msgstr ""
+msgstr "50/50: vinn {buff} i {buff_combats} strider, eller förlora med {debuff} i {debuff_combats} strider."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:94
 msgid "Take the gamble"
-msgstr ""
+msgstr "Ta chansen"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:99
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:139
 msgid "Decline"
-msgstr ""
+msgstr "Avböj"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:107
 msgid "You won! Gained {status} for {count} combat."
 msgid_plural "You won! Gained {status} for {count} combats."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Du vann! Fick {status} i {count} strid."
+msgstr[1] "Du vann! Fick {status} i {count} strider."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:112
 msgid "You lost! Afflicted with {status} for {count} combat."
 msgid_plural "You lost! Afflicted with {status} for {count} combats."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Du förlorade! Drabbad av {status} i {count} strid."
+msgstr[1] "Du förlorade! Drabbad av {status} i {count} strider."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
+#: Scripts/UI/inspect_collection_menu.gd:496
 msgid "Continue"
-msgstr ""
+msgstr "Fortsätt"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:126
 #: Scripts/UI/Adventure/adventure_node_preview.gd:31
 msgid "Escalate Challenge"
-msgstr ""
+msgstr "Trappa upp utmaningen"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
 msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr ""
+msgstr "Få {silver} silver, {supplies} förnödenheter och ett reagens, men resten av äventyret blir svårare för gott (+{difficulty} svårighetsgrad)."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
 msgid "Quiet"
-msgstr ""
+msgstr "Lugn"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:168
 msgid "A sheltered hollow, well off the trail. Nothing to gain here, but lying low for a while lets the attention on you fade."
-msgstr ""
+msgstr "En skyddad sänka, en bra bit från stigen. Här finns inget att vinna, men att hålla sig undan en stund låter uppmärksamheten på dig blekna."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:171
 msgid "Lie low"
-msgstr ""
+msgstr "Håll dig undan"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:176
 msgid "Move on"
-msgstr ""
+msgstr "Gå vidare"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:23
 msgid "Battle"
-msgstr ""
+msgstr "Strid"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:27
 msgid "Boss"
-msgstr ""
+msgstr "Boss"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:33
 msgid "Mini-boss"
-msgstr ""
+msgstr "Miniboss"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:37
 msgid "Gauntlet"
+msgstr "Eldprov"
+
+#: Scripts/UI/Adventure/adventure_node_preview.gd:42
+msgid "Consecutive fights"
 msgstr ""
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Team starts with +{percent}% turn bar"
-msgstr ""
+msgstr "Laget börjar med +{percent} % på turmätaren"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
 msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr ""
+msgstr "Strid på +{difficulty} svårighetsgrad för bättre byte"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
+msgstr "Anfall (−{cost} förnödenheter)"
+
+#: Scripts/UI/Adventure/adventure_status_panel.gd:68
+msgid "Statuses >"
 msgstr ""
 
 #: Scripts/UI/Adventure/adventure_ui.gd:38
+#: Scripts/UI/Adventure/adventure_ui.gd:39
 msgid "Skip Tutorial"
+msgstr "Hoppa över handledningen"
+
+#: Scripts/UI/Adventure/adventure_ui.gd:39
+msgid "Skip the rest of the tutorial?"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:40
+msgid "Skip"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:42
+msgid "End this run and take your haul home?"
+msgstr ""
+
+#: Scripts/UI/Adventure/adventure_ui.gd:92
+msgid "Danger gathers ahead."
 msgstr ""
 
 #: Scripts/UI/Adventure/haul_window.gd:41
 #: Scripts/UI/Adventure/haul_window.gd:110
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
-msgstr ""
+msgstr "Silver: {amount}"
 
 #: Scripts/UI/Adventure/pre_adventure_menu.gd:59
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
 msgid "Difficulty {level}"
-msgstr ""
+msgstr "Svårighetsgrad {level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"
+msgstr "{amount} förnödenheter"
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:66
+msgid "Use"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:80
+msgid "Confirm"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:86
+msgid ""
+"A toggle to change stance in order of;\n"
+"Silver -> Gold -> Black -> Silver"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/battle_ui.gd:187
+msgid "Are you sure? This is permanent."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:54
+#: Scripts/UI/Battle_UI/drop_preview.gd:78
+msgid "Fortune's Favor"
+msgstr "Fortunas gunst"
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:61
+msgid "Earned from battles and used to purchase items and upgrades."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:63
+msgid "Spent at Rest Stops to temporarily empower your champions."
+msgstr ""
+
+#: Scripts/UI/Battle_UI/drop_preview.gd:65
+#: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:44
+#: Scripts/UI/shop_slot.gd:128
+msgid "Used to recruit new champions."
 msgstr ""
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:72
 msgid "Experience"
-msgstr ""
+msgstr "Erfarenhet"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:76
 msgid "Equipment"
-msgstr ""
-
-#: Scripts/UI/Battle_UI/drop_preview.gd:78
-msgid "Fortune's Favor"
-msgstr ""
+msgstr "Utrustning"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:81
 msgid "Reagent"
-msgstr ""
+msgstr "Reagens"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
 msgid "Lost"
+msgstr "Förlust"
+
+#: Scripts/UI/Battle_UI/post_battle_menu.gd:109
+msgid "Won so far"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:224
+msgid "Choose at least one champion"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
+msgstr "{champion} deltar i striden som gäst"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
+msgid "Only one character of each type per battle"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/status_row.gd:15
 msgid "{count} stack"
 msgid_plural "{count} stacks"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} stack"
+msgstr[1] "{count} stackar"
 
 #: Scripts/UI/Battle_UI/status_row.gd:17
 msgid "{count} turn"
 msgid_plural "{count} turns"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} tur"
+msgstr[1] "{count} turer"
 
 #: Scripts/UI/Battle_UI/status_row.gd:20
 msgid "{stacks}, {turns}"
-msgstr ""
+msgstr "{stacks}, {turns}"
 
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:31
 msgid "{item} ({rarity})"
+msgstr "{item} ({rarity})"
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
+msgid "Experience: {amount}"
 msgstr ""
 
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
 msgid "Supplies: {amount}"
+msgstr "Förnödenheter: {amount}"
+
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
+#: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
+msgid "Haul Silver: {amount}"
 msgstr ""
 
 #: Scripts/UI/confirm_delete_dialog.gd:9
 msgid "Delete \"{profile}\"? This cannot be undone."
-msgstr ""
+msgstr "Radera ”{profile}”? Det går inte att ångra."
 
 #: Scripts/UI/frames_per_second_overlay.gd:17
 msgid "FPS: {count}"
-msgstr ""
+msgstr "FPS: {count}"
 
 #: Scripts/UI/hollow_ledger_window.gd:55
 msgid "{tier} Fortune's Favor - {chance}%"
+msgstr "Fortunas gunst ({tier}) – {chance} %"
+
+#: Scripts/UI/hollow_ledger_window.gd:64
+msgid "{rarity}: {chance}%"
 msgstr ""
 
-#: Scripts/UI/hollow_ledger_window.gd:88
+#: Scripts/UI/hollow_ledger_window.gd:89
 msgid "{tier} - {count} duplicates in a row (all Champions owned)"
-msgstr ""
+msgstr "{tier} – {count} dubbletter i rad (du äger alla kämpar)"
 
-#: Scripts/UI/hollow_ledger_window.gd:90
+#: Scripts/UI/hollow_ledger_window.gd:91
 msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
-msgstr ""
+msgstr "{tier} – {count} dubbletter i rad, +{bonus} % bonus, {unowned} saknas"
 
-#: Scripts/UI/hollow_ledger_window.gd:214
+#: Scripts/UI/hollow_ledger_window.gd:215
 msgid "a variable amount"
+msgstr "ett varierande värde"
+
+#: Scripts/UI/inspect_collection_menu.gd:99
+#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:633
+msgid "Expand Roster"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:99
 msgid "Increase your roster capacity by {count} for Silver."
+msgstr "Utöka truppens kapacitet med {count} mot silver."
+
+#: Scripts/UI/inspect_collection_menu.gd:107
+#: Scripts/UI/inspect_collection_menu.gd:740
+msgid "Character Nature"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:117
+#: Scripts/UI/inspect_collection_menu.gd:124
+#: Scripts/UI/inspect_collection_menu.gd:389
+msgid "Equip"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:130
+#: Scripts/UI/inspect_collection_menu.gd:137
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:403
+#: Scripts/UI/inspect_collection_menu.gd:607
+msgid "Sell"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:177
 msgid "Level: {level}"
-msgstr ""
+msgstr "Nivå: {level}"
 
 #: Scripts/UI/inspect_collection_menu.gd:184
 msgid "Nature: {nature}"
-msgstr ""
+msgstr "Läggning: {nature}"
 
 #: Scripts/UI/inspect_collection_menu.gd:185
 msgid "{nature} Nature"
-msgstr ""
+msgstr "{nature} läggning"
 
 #: Scripts/UI/inspect_collection_menu.gd:191
 msgid "experience: {current} / {required}"
+msgstr "erfarenhet: {current} / {required}"
+
+#: Scripts/UI/inspect_collection_menu.gd:310
+msgid "Level ↑"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:401
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
-msgstr ""
+msgstr "Vill du verkligen sälja det här föremålet? Du får {silver} silver."
 
 #: Scripts/UI/inspect_collection_menu.gd:425
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
+msgstr "Vill du verkligen släppa den här kämpen? Du får {silver} silver, {supplies} förnödenheter och {tallies} skåror."
+
+#: Scripts/UI/inspect_collection_menu.gd:454
+msgid "You need a duplicate of this champion to Ascend."
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
+msgstr "Upphöj med {champion} (nivå {level}, {nature} läggning)? Kämpen förbrukas när du väljer bonusen."
+
+#: Scripts/UI/inspect_collection_menu.gd:549
+msgid "This item is already at maximum level."
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:555
 msgid "Upgrade to level {level} for {silver} silver."
-msgstr ""
+msgstr "Uppgradera till nivå {level} för {silver} silver."
 
 #: Scripts/UI/inspect_collection_menu.gd:607
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
+msgstr "Vill du verkligen sälja det här reagenset? Du får {silver} silver."
+
+#: Scripts/UI/inspect_collection_menu.gd:626
+msgid "Your roster is already at its maximum capacity."
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:633
 msgid "Increase your roster capacity by {count} for {silver} silver?"
+msgstr "Utöka truppens kapacitet med {count} för {silver} silver?"
+
+#: Scripts/UI/inspect_collection_menu.gd:717
+msgid "Unequip"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Nature: "
+msgstr "Läggning: "
+
+#: Scripts/UI/main_menu.gd:55
+#: Scripts/UI/profile_menu.gd:66
+#: Scripts/UI/profile_menu.gd:87
+#: Scripts/Worldview/save_manager.gd:137
+msgid "Could not save the game"
+msgstr ""
+
+#: Scripts/UI/main_menu.gd:59
+#: Scripts/UI/profile_menu.gd:77
+msgid "Could not load the game"
 msgstr ""
 
 #: Scripts/UI/profile_data_slot.gd:12
 msgid "Save slot {number}"
-msgstr ""
+msgstr "Sparplats {number}"
 
 #: Scripts/UI/profile_data_slot.gd:15
 msgid "Last saved: {time}"
-msgstr ""
+msgstr "Senast sparad: {time}"
 
 #: Scripts/UI/profile_details_panel.gd:22
 msgid "Lv %s"
+msgstr "Nv %s"
+
+#: Scripts/UI/profile_menu.gd:64
+msgid "Game saved"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:75
+msgid "Game loaded"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:98
+msgid "Profile deleted"
+msgstr ""
+
+#: Scripts/UI/profile_menu.gd:102
+msgid "Could not delete the profile"
 msgstr ""
 
 #: Scripts/UI/quest_board_menu.gd:80
 msgid "Next quest when a spot frees up"
-msgstr ""
+msgstr "Nästa uppdrag när en plats blir ledig"
 
 #: Scripts/UI/quest_board_menu.gd:82
 msgid "Next quest in {time}"
+msgstr "Nästa uppdrag om {time}"
+
+#: Scripts/UI/quest_detail_panel.gd:26
+msgid "Withdraw"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:26
+#: Scripts/UI/recruitment_menu.gd:70
+msgid "Recruit"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:60
+#: Scripts/UI/tally_board_menu.gd:36
+msgid "Roster Full"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:60
+msgid "Your roster is full. Make room before recruiting."
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:65
+msgid "No Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:65
+msgid "You don't have any Fortune's Favors of this tier."
+msgstr ""
+
+#: Scripts/UI/recruitment_menu.gd:70
+msgid "Spend 1 Fortune's Favor to recruit?"
+msgstr ""
+
+#: Scripts/UI/region_map_menu.gd:11
+msgid "No adventures lead out from here yet."
+msgstr ""
+
+#: Scripts/UI/region_map_menu.gd:17
+msgid "Not available in demo."
 msgstr ""
 
 #: Scripts/UI/renown_window.gd:18
 msgid "{attribute} (Rank {rank})   +{current}% -> +{next}%"
+msgstr "{attribute} (rang {rank})   +{current} % -> +{next} %"
+
+#: Scripts/UI/resource_bar.gd:27
+msgid "Tallies"
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:27
+msgid "Earned by releasing champions. Spent at the Tally Board."
+msgstr ""
+
+#: Scripts/UI/resource_bar.gd:55
+msgid "{tier} Fortune's Favor"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:27
+msgid "Not Enough Silver"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:27
+msgid "You don't have enough Silver for this purchase."
 msgstr ""
 
 #: Scripts/UI/shop_menu.gd:85
 #: Scripts/UI/tally_board_menu.gd:78
 msgid "Restocks in {time}"
-msgstr ""
+msgstr "Fylls på om {time}"
 
 #: Scripts/UI/shop_menu.gd:94
 msgid "{count} minute"
 msgid_plural "{count} minutes"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} minut"
+msgstr[1] "{count} minuter"
 
 #: Scripts/UI/shop_menu.gd:100
 #: Scripts/UI/shop_slot.gd:71
 msgid "{hours}h {minutes}m"
+msgstr "{hours} h {minutes} min"
+
+#: Scripts/UI/shop_menu.gd:113
+msgid "Confirm Purchase"
 msgstr ""
 
 #: Scripts/UI/shop_menu.gd:113
 msgid "Buy this for {price} Silver?"
+msgstr "Köpa detta för {price} silver?"
+
+#: Scripts/UI/shop_menu.gd:123
+msgid "Purchase Complete"
+msgstr ""
+
+#: Scripts/UI/shop_menu.gd:123
+msgid "The item has been added to your inventory."
 msgstr ""
 
 #: Scripts/UI/shop_slot.gd:53
 #: Scripts/UI/tally_board_slot.gd:42
 msgid "Sold Out"
-msgstr ""
+msgstr "Slutsåld"
 
 #: Scripts/UI/shop_slot.gd:59
 msgid "{time} left"
-msgstr ""
+msgstr "{time} kvar"
 
 #: Scripts/UI/shop_slot.gd:66
 msgid "{count} day"
 msgid_plural "{count} days"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} dag"
+msgstr[1] "{count} dagar"
+
+#: Scripts/UI/shop_slot.gd:104
+msgid "Supplies Bundle"
+msgstr ""
 
 #: Scripts/UI/shop_slot.gd:126
 msgid "Grants {amount} Supplies."
-msgstr ""
+msgstr "Ger {amount} förnödenheter."
 
 #: Scripts/UI/skill_list_row.gd:29
 msgid "CD {cooldown}"
-msgstr ""
+msgstr "Vänt. {cooldown}"
 
 #: Scripts/UI/skill_list_row.gd:33
 msgid "Ungrafted"
+msgstr "Oympad"
+
+#: Scripts/UI/tally_board_menu.gd:29
+msgid "Not Enough Tallies"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:29
+msgid "You don't have enough Tallies for this champion."
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:36
+msgid "Free up a roster slot before recruiting another champion."
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:93
+msgid "Confirm Recruitment"
 msgstr ""
 
 #: Scripts/UI/tally_board_menu.gd:94
 msgid "Recruit this champion for {price} Tallies?"
+msgstr "Rekrytera den här kämpen för {price} skåror?"
+
+#: Scripts/UI/tally_board_menu.gd:104
+msgid "Recruitment Complete"
+msgstr ""
+
+#: Scripts/UI/tally_board_menu.gd:104
+msgid "The champion has joined your roster."
+msgstr ""
+
+#: Scripts/UI/tally_board_slot.gd:27
+msgid "Recruits with a randomly rolled Nature."
 msgstr ""
 
 #: Scripts/Worldview/act_pack_loader.gd:114
 msgid "Could not download {act}, trying again"
+msgstr "Kunde inte ladda ned {act}, försöker igen"
+
+#: Scripts/Worldview/save_manager.gd:160
+msgid "Your save was damaged, so its previous version was restored"
 msgstr ""
 
 #: Scripts/common_enums.gd:278
 msgctxt "decimal separator"
 msgid "."
-msgstr ""
+msgstr ","
 
 #: Scripts/common_enums.gd:281
 msgid "Legendary"
-msgstr ""
+msgstr "Legendarisk"
 
 #: Scripts/common_enums.gd:284
 msgid "Common"
-msgstr ""
+msgstr "Vanlig"
 
 #: Scripts/common_enums.gd:286
 msgid "Uncommon"
-msgstr ""
+msgstr "Ovanlig"
 
 #: Scripts/common_enums.gd:288
 msgid "Rare"
-msgstr ""
+msgstr "Sällsynt"
 
 #: Scripts/common_enums.gd:290
 msgid "Epic"
-msgstr ""
+msgstr "Episk"
 
 #: Scripts/common_enums.gd:331
 msgid "Trinket"
-msgstr ""
+msgstr "Prydnad"
 
 #: Scripts/common_enums.gd:334
 msgid "Helmet"
-msgstr ""
+msgstr "Hjälm"
 
 #: Scripts/common_enums.gd:336
 msgid "Weapon"
-msgstr ""
+msgstr "Vapen"
 
 #: Scripts/common_enums.gd:338
 msgid "Off-Hand"
-msgstr ""
+msgstr "Sköldhand"
 
 #: Scripts/common_enums.gd:340
 msgid "Chest"
-msgstr ""
+msgstr "Bröst"
 
 #: Scripts/common_enums.gd:342
 msgid "Pants"
-msgstr ""
+msgstr "Byxor"
 
 #: Scripts/common_enums.gd:344
 msgid "Boots"
-msgstr ""
+msgstr "Stövlar"
 
 #: Scripts/common_enums.gd:346
 msgid "Gloves"
-msgstr ""
+msgstr "Handskar"
 
 #: Scripts/common_enums.gd:348
 msgid "Ring"
-msgstr ""
+msgstr "Ring"
 
 #: Scripts/common_enums.gd:350
 msgid "Amulet"
-msgstr ""
+msgstr "Amulett"
 
 msgid "Writborn Uprising"
-msgstr ""
+msgstr "Writborn Uprising"

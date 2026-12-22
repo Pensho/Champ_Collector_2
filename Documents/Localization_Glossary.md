@@ -69,6 +69,11 @@ translated as listed, everywhere it appears. English is the source text.
 | level | Stufe | nivel | niveau | nivå | |
 | experience | Erfahrung | experiencia | expérience | erfarenhet | |
 | difficulty | Schwierigkeit | dificultad | difficulté | svårighetsgrad | |
+| roster | Kader | plantilla | effectif | trupp | The champions a player owns |
+| rank | Rang | rango | rang | rang | |
+| stance | Haltung | postura | posture | hållning | The Herald of the Loom's held thread |
+| Release | Freilassen | Liberar | Libérer | Släpp | Giving up a champion for currency |
+| Ascend | Aufsteigen | Ascender | Élever | Upphöj | Spending a champion on another's bonus |
 
 ### Rarities
 
@@ -155,6 +160,8 @@ The Herald of the Loom's thread colours; Spanish and French agree with *hilo* an
 | Boss | Boss | Jefe | Boss | Boss | |
 | Mini-boss | Zwischenboss | Minijefe | Mini-boss | Miniboss | |
 | Haul | Beute | Botín | Butin | Byte | |
+| Overworld | Weltkarte | Mapa del mundo | Carte du monde | Världskarta | |
+| Tutorial | Tutorial | Tutorial | Tutoriel | Handledning | |
 
 ### Danger markers
 
