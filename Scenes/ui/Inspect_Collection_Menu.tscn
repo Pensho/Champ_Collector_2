@@ -100,8 +100,8 @@ _button_sort_level = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Coll
 _cancel_sacrifice_button = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort/Button_Cancel_Sacrifice")
 _grid_container_items = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Collection/ScrollContainer_Items/GridContainer")
 _selected_character_texture = NodePath("MarginContainer/ColorRect2/TextureRect")
-_release_button = NodePath("MarginContainer/HBoxContainer_Bottom_Actions/Button_Release")
-_ascend_button = NodePath("MarginContainer/HBoxContainer_Bottom_Actions/Button_Ascend")
+_release_button = NodePath("MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Release")
+_ascend_button = NodePath("MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Ascend")
 _renown_window = NodePath("RenownWindow")
 _buy_roster_slot = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Collection/ScrollContainer_Characters/GridContainer/MenuItemSlot_BuyRosterSlot")
 _selected_char_renown_pips = [NodePath("MarginContainer/ColorRect2/HBoxContainer_Renown_Pips/Pip_0"), NodePath("MarginContainer/ColorRect2/HBoxContainer_Renown_Pips/Pip_1"), NodePath("MarginContainer/ColorRect2/HBoxContainer_Renown_Pips/Pip_2"), NodePath("MarginContainer/ColorRect2/HBoxContainer_Renown_Pips/Pip_3"), NodePath("MarginContainer/ColorRect2/HBoxContainer_Renown_Pips/Pip_4")]
@@ -1040,33 +1040,32 @@ show_percentage = false
 
 [node name="Label" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/ProgressBar" unique_id=855714334]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -77.0
-offset_top = -15.5
-offset_right = 77.0
-offset_bottom = 14.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.5
+offset_bottom = 2.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_riq8p")
 theme_override_font_sizes/font_size = 22
 horizontal_alignment = 1
 vertical_alignment = 1
+text_overrun_behavior = 3
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer" unique_id=1195575698]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1161202465]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 10
 
 [node name="Label_Health" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2045482843]
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Health: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Health"
 description_text = "How much damage a character can take before dying."
@@ -1075,6 +1074,7 @@ description_text = "How much damage a character can take before dying."
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Attack: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Attack"
 description_text = "A main scaling attribute of skill damage."
@@ -1083,6 +1083,7 @@ description_text = "A main scaling attribute of skill damage."
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Defence: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Defence"
 description_text = "Mitigates received skill damage."
@@ -1091,6 +1092,7 @@ description_text = "Mitigates received skill damage."
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Speed: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Speed"
 description_text = "How fast a character moves along the turn bar."
@@ -1099,6 +1101,7 @@ description_text = "How fast a character moves along the turn bar."
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Accuracy: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Accuracy"
 description_text = "The higher the more likely to place debuffs on targets."
@@ -1109,30 +1112,35 @@ theme_override_constants/separation = 10
 
 [node name="Label_Health_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1701275825]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_Attack_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1156883985]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_Defense_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=384852516]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_Speed_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=443972591]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_Accuracy_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=909755940]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
@@ -1143,37 +1151,45 @@ theme_override_constants/separation = 10
 
 [node name="Label_Health_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000021]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Attack_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000022]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Defense_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000023]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Speed_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000024]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Accuracy_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown1" unique_id=900000025]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1518137742]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.4
 theme_override_constants/separation = 10
 
 [node name="Label_Mysticism" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1030475691]
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Mysticism: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Mysticism"
 description_text = "A main scaling attribute of skill damage."
@@ -1182,6 +1198,7 @@ description_text = "A main scaling attribute of skill damage."
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Resistance: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Resistance"
 description_text = "The higher the more likely to avoid debuffs."
@@ -1190,6 +1207,7 @@ description_text = "The higher the more likely to avoid debuffs."
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Knowledge: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Knowledge"
 description_text = "Increases effect of Zones & reduces damage received from [keyword]Critical[/keyword] Strikes."
@@ -1198,6 +1216,7 @@ description_text = "Increases effect of Zones & reduces damage received from [ke
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Crit Chance: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Critical Strike Chance"
 description_text = "Increases the chance to deal a [keyword]critical[/keyword] strike."
@@ -1206,6 +1225,7 @@ description_text = "Increases the chance to deal a [keyword]critical[/keyword] s
 layout_mode = 2
 theme = ExtResource("1_riq8p")
 text = "Crit Damage: "
+text_overrun_behavior = 3
 script = ExtResource("9_lgjj3")
 title_text = "Critical Strike Damage"
 description_text = "Increases the damage dealt with [keyword]critical[/keyword] strikes."
@@ -1216,30 +1236,35 @@ theme_override_constants/separation = 10
 
 [node name="Label_Mysticism_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1929977622]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_Resistance_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=192731491]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_Knowledge_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1983064750]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_CritCh_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=128795629]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
 
 [node name="Label_CritDmg_Val" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer4" unique_id=1380092998]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 text = "0"
@@ -1250,26 +1275,31 @@ theme_override_constants/separation = 10
 
 [node name="Label_Mysticism_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000027]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Resistance_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000028]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_Knowledge_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000029]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_CritCh_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000030]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
 [node name="Label_CritDmg_Renown" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/ColorRect/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer_Renown2" unique_id=900000031]
 layout_mode = 2
+auto_translate_mode = 2
 theme = ExtResource("1_riq8p")
 theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
 
@@ -1349,13 +1379,19 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 text = "Exit"
 
-[node name="HBoxContainer_Bottom_Actions" type="HBoxContainer" parent="MarginContainer" unique_id=900000013]
+[node name="Bottom_Actions_Area" type="MarginContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 420
+theme_override_constants/margin_right = 500
+
+[node name="HBoxContainer_Bottom_Actions" type="HBoxContainer" parent="MarginContainer/Bottom_Actions_Area" unique_id=900000013]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 20
 
-[node name="Button_Release" type="Button" parent="MarginContainer/HBoxContainer_Bottom_Actions" unique_id=900000012]
+[node name="Button_Release" type="Button" parent="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions" unique_id=900000012]
 visible = false
 layout_mode = 2
 theme = ExtResource("1_riq8p")
@@ -1363,7 +1399,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 text = "Release"
 
-[node name="Button_Ascend" type="Button" parent="MarginContainer/HBoxContainer_Bottom_Actions" unique_id=900000015]
+[node name="Button_Ascend" type="Button" parent="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions" unique_id=900000015]
 visible = false
 layout_mode = 2
 theme = ExtResource("1_riq8p")
@@ -1389,8 +1425,8 @@ script = ExtResource("12_ou6ko")
 buttons = Dictionary[NodePath, ExtResource("13_rbfub")]({
 NodePath("../MarginContainer/ColorRect2/Button_Deselect_Char"): ExtResource("14_7ugud"),
 NodePath("../MarginContainer/HBoxContainer/Exit"): ExtResource("14_7ugud"),
-NodePath("../MarginContainer/HBoxContainer_Bottom_Actions/Button_Release"): ExtResource("14_7ugud"),
-NodePath("../MarginContainer/HBoxContainer_Bottom_Actions/Button_Ascend"): ExtResource("14_7ugud")
+NodePath("../MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Release"): ExtResource("14_7ugud"),
+NodePath("../MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Ascend"): ExtResource("14_7ugud")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"
 
@@ -1400,7 +1436,7 @@ metadata/_custom_type_script = "uid://brborf0wdvmjy"
 [connection signal="pressed" from="MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort/Button_Cancel_Sacrifice" to="." method="_on_button_cancel_sacrifice_pressed"]
 [connection signal="tab_changed" from="MarginContainer/HBoxContainer2/VBoxContainer2/TabBar_GearSkills" to="." method="_on_tab_bar_gear_skills_tab_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/Exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer_Bottom_Actions/Button_Release" to="." method="_on_button_release_pressed"]
-[connection signal="pressed" from="MarginContainer/HBoxContainer_Bottom_Actions/Button_Ascend" to="." method="_on_button_ascend_pressed"]
+[connection signal="pressed" from="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Release" to="." method="_on_button_release_pressed"]
+[connection signal="pressed" from="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Ascend" to="." method="_on_button_ascend_pressed"]
 [connection signal="attribute_selected" from="RenownWindow" to="." method="_on_renown_window_attribute_selected"]
 [connection signal="cancelled" from="RenownWindow" to="." method="_on_renown_window_cancelled"]
