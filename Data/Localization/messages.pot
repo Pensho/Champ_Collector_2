@@ -1179,7 +1179,7 @@ msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defe
 msgstr ""
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
-msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
+msgid "Nothing touched her until the curse took hold. Each time we weakened her, her hoarded light cracked and fell like salt."
 msgstr ""
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
@@ -2429,7 +2429,7 @@ msgid "Couched Lance"
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
-msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
+msgid "Rending Charge deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -2795,8 +2795,8 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
-"Rending [keyword]Charge[/keyword] can never critically hit."
+"Rending Charge Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
+"Rending Charge can never critically hit."
 msgstr ""
 
 #: Data/Localization/trait_text_source.tres
@@ -3933,7 +3933,7 @@ msgstr ""
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
-#: Scripts/UI/inspect_collection_menu.gd:734
+#: Scripts/UI/inspect_collection_menu.gd:733
 msgid "0"
 msgstr ""
 
@@ -4146,9 +4146,7 @@ msgstr ""
 msgid "Switch Stance"
 msgstr ""
 
-#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
-#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
@@ -4171,11 +4169,11 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
-#: Scripts/UI/inspect_collection_menu.gd:393
-#: Scripts/UI/inspect_collection_menu.gd:549
-#: Scripts/UI/inspect_collection_menu.gd:555
-#: Scripts/UI/inspect_collection_menu.gd:557
-#: Scripts/UI/inspect_collection_menu.gd:719
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:548
+#: Scripts/UI/inspect_collection_menu.gd:554
+#: Scripts/UI/inspect_collection_menu.gd:556
+#: Scripts/UI/inspect_collection_menu.gd:718
 msgid "Upgrade"
 msgstr ""
 
@@ -4240,7 +4238,7 @@ msgid "Available items"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↓"
 msgstr ""
 
@@ -4387,14 +4385,14 @@ msgid "Passive"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:425
-#: Scripts/UI/inspect_collection_menu.gd:427
+#: Scripts/UI/inspect_collection_menu.gd:424
+#: Scripts/UI/inspect_collection_menu.gd:426
 msgid "Release"
 msgstr ""
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:454
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:453
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend"
 msgstr ""
 
@@ -4605,7 +4603,7 @@ msgstr ""
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
-#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/inspect_collection_menu.gd:634
 #: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
 #: Scripts/UI/tally_board_menu.gd:23
@@ -4665,6 +4663,11 @@ msgstr ""
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
+msgstr ""
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+msgctxt "thread"
+msgid "Silver"
 msgstr ""
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
@@ -4760,7 +4763,7 @@ msgstr[1] ""
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
-#: Scripts/UI/inspect_collection_menu.gd:496
+#: Scripts/UI/inspect_collection_menu.gd:495
 msgid "Continue"
 msgstr ""
 
@@ -5041,13 +5044,13 @@ msgstr ""
 msgid "Debuffs"
 msgstr ""
 
-#: Scripts/UI/hollow_ledger_window.gd:215
+#: Scripts/UI/hollow_ledger_window.gd:216
 msgid "a variable amount"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:99
-#: Scripts/UI/inspect_collection_menu.gd:626
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:625
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Expand Roster"
 msgstr ""
 
@@ -5056,86 +5059,91 @@ msgid "Increase your roster capacity by {count} for Silver."
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:107
-#: Scripts/UI/inspect_collection_menu.gd:740
+#: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Character Nature"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
-#: Scripts/UI/inspect_collection_menu.gd:389
+#: Scripts/UI/inspect_collection_menu.gd:388
 msgid "Equip"
 msgstr ""
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
-#: Scripts/UI/inspect_collection_menu.gd:392
-#: Scripts/UI/inspect_collection_menu.gd:401
-#: Scripts/UI/inspect_collection_menu.gd:403
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:391
+#: Scripts/UI/inspect_collection_menu.gd:400
+#: Scripts/UI/inspect_collection_menu.gd:402
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Sell"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:177
+#: Scripts/UI/inspect_collection_menu.gd:169
+#: Scripts/UI/inspect_collection_menu.gd:173
+msgid "{value}%"
+msgstr ""
+
+#: Scripts/UI/inspect_collection_menu.gd:176
 msgid "Level: {level}"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:184
+#: Scripts/UI/inspect_collection_menu.gd:183
 msgid "Nature: {nature}"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:185
+#: Scripts/UI/inspect_collection_menu.gd:184
 msgid "{nature} Nature"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:191
+#: Scripts/UI/inspect_collection_menu.gd:190
 msgid "experience: {current} / {required}"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↑"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:400
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:424
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:453
 msgid "You need a duplicate of this champion to Ascend."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:548
 msgid "This item is already at maximum level."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:554
 msgid "Upgrade to level {level} for {silver} silver."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:625
 msgid "Your roster is already at its maximum capacity."
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Increase your roster capacity by {count} for {silver} silver?"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:717
+#: Scripts/UI/inspect_collection_menu.gd:716
 msgid "Unequip"
 msgstr ""
 
-#: Scripts/UI/inspect_collection_menu.gd:739
+#: Scripts/UI/inspect_collection_menu.gd:738
 msgid "Nature: "
 msgstr ""
 
