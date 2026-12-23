@@ -43,10 +43,6 @@ Code plans:
   static layer nodes, refreshes only node states, and moves ambient particles onto
   `BiomeVisualData`.
 
-- `Plan_Localization.md` — the seven-step localization rollout and its conventions. Each
-  step gets a detailed plan when the step before it completes.
-- `Plan_Localization_Tier_1_Languages.md` — step 6: Swedish, German, Spanish and French,
-  translated against the glossary.
 - `Plan_Reagent_Attunement.md` — an account-wide Attunement experience track earned by
   consuming reagents, capping obtainable reagent rarity, plus lower reagent sell values.
 - `Plan_Tutorial_Adventure.md` — the new-save tutorial and the forced recruitment after it.
