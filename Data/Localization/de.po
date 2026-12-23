@@ -229,8 +229,8 @@ msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defe
 msgstr "Ein Körper aus Stahl, viel [keyword=Health]Leben[/keyword] und sehr hohe [keyword=Defence]Verteidigung[/keyword]."
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
-msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
-msgstr "Nichts konnte ihm etwas anhaben, bis der Fluch griff. Jedes Mal, wenn wir es schwächten, zersprang sein gehortetes Licht und rieselte herab wie Salz."
+msgid "Nothing touched her until the curse took hold. Each time we weakened her, her hoarded light cracked and fell like salt."
+msgstr "Nichts konnte ihr etwas anhaben, bis der Fluch griff. Jedes Mal, wenn wir sie schwächten, zersprang ihr gehortetes Licht und rieselte herab wie Salz."
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Almsbearer"
@@ -242,7 +242,7 @@ msgstr "Sammelt Licht zu einer Gestalt, die zuschlägt, sobald sie vollständig 
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Hue-Eater"
-msgstr "Farbfresser"
+msgstr "Farbfresserin"
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Light slips through her; only ill fortune makes her whole. The light she gathers is only as strong as she is."
@@ -1038,7 +1038,7 @@ msgstr "Aufprall abfangen"
 
 #: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
 msgid "Gain Rush for 1 turn. Until it ends, this character takes every [keyword]attack[/keyword] on allies at 50% damage, and attackers gain Enfeeble for 2 turns."
-msgstr "Erhalte 1 Zug lang Ansturm. Bis er endet, fängt dieser Charakter jeden [keyword=attack]Angriff[/keyword] auf Verbündete mit 50% Schaden ab, und die Angreifer erhalten 2 Züge lang Schwächung."
+msgstr "Erhalte 1 Zug lang Rausch. Bis er endet, fängt dieser Charakter jeden [keyword=attack]Angriff[/keyword] auf Verbündete mit 50% Schaden ab, und die Angreifer erhalten 2 Züge lang Schwächung."
 
 #: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
 msgid "Center Stage"
@@ -1540,7 +1540,7 @@ msgstr "Hämoklarheit"
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
-msgstr "Für je 1% fehlenden maximalen [keyword=Health]Lebens[/keyword] (bis höchstens 80%) erhältst du {rate}% [keyword=Mysticism]Mystik[/keyword], Heilung und [keyword=Barrier]Barrieren[/keyword]-Absorption."
+msgstr "Pro 1% fehlendem maximalem [keyword=Health]Leben[/keyword] (bis höchstens 80%) erhältst du {rate}% [keyword=Mysticism]Mystik[/keyword], Heilung und [keyword=Barrier]Barrieren[/keyword]-Absorption."
 
 #: Data/Localization/trait_text_source.tres
 msgid "All colour and chance falls to me."
@@ -1551,8 +1551,8 @@ msgid "Couched Lance"
 msgstr "Eingelegte Lanze"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
-msgstr "Reißender [keyword=Charge]Ansturm[/keyword] verursacht {bonus}% mehr Schaden pro Zugleisten-Abschnitt zwischen dem Lanzer und seinem Ziel und wirft den Lanzer dann pro zurückgelegtem Abschnitt um {recoil}% der Zugleiste zurück."
+msgid "Rending Charge deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
+msgstr "Reißender Ansturm verursacht {bonus}% mehr Schaden pro Zugleisten-Abschnitt zwischen dem Lanzer und seinem Ziel und wirft den Lanzer dann pro zurückgelegtem Abschnitt um {recoil}% der Zugleiste zurück."
 
 #: Data/Localization/trait_text_source.tres
 msgid "No Wasted Margin"
@@ -1560,7 +1560,7 @@ msgstr "Kein Spielraum verschenkt"
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every point of an ally's own [keyword]Critical[/keyword] Chance above 100%, that ally gains {rate} [keyword]Critical[/keyword] Damage per % point instead."
-msgstr "Für jeden Punkt der eigenen [keyword=Critical]Kritische[/keyword] Trefferchance eines Verbündeten über 100% erhält dieser stattdessen {rate} [keyword=Critical]Kritischer[/keyword] Schaden pro Prozentpunkt."
+msgstr "Für jeden Punkt der eigenen [keyword=Critical]Kritischen[/keyword] Trefferchance eines Verbündeten über 100% erhält dieser stattdessen {rate} [keyword=Critical]Kritischen[/keyword] Schaden pro Prozentpunkt."
 
 #: Data/Localization/trait_text_source.tres
 msgid "On the House!"
@@ -1745,7 +1745,7 @@ msgstr "Glasbrechung"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When hit by an [keyword]attack[/keyword], a chaotic backlash strikes the attacker for damage equal to {backlash}% of its own [keyword]Mysticism[/keyword]. Gains {mysticism}% [keyword]Mysticism[/keyword], at the cost of {resistance}% [keyword]Resistance[/keyword]."
-msgstr "Wird er von einem [keyword=attack]Angriffs[/keyword] getroffen, trifft ein chaotischer Rückschlag den Angreifer mit Schaden in Höhe von {backlash}% seiner eigenen [keyword=Mysticism]Mystik[/keyword]. Erhält {mysticism}% [keyword=Mysticism]Mystik[/keyword], auf Kosten von {resistance}% [keyword=Resistance]Widerstand[/keyword]."
+msgstr "Wird er von einem [keyword=attack]Angriff[/keyword] getroffen, trifft ein chaotischer Rückschlag den Angreifer mit Schaden in Höhe von {backlash}% seiner eigenen [keyword=Mysticism]Mystik[/keyword]. Erhält {mysticism}% [keyword=Mysticism]Mystik[/keyword], auf Kosten von {resistance}% [keyword=Resistance]Widerstand[/keyword]."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gravitic Rot"
@@ -1783,7 +1783,7 @@ msgstr "Wucherung"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally gains Regeneration for {duration} turn(s) and the [keyword]stacks[/keyword] reset."
-msgstr "Erhält zu Beginn jedes seiner Züge einen Wucherungs-[keyword=stack]Stapel[/keyword] und heilt 1% seines maximalen [keyword=Health]Lebens[/keyword] pro gehaltenem [keyword=stack]Stapel[/keyword]. Bei 6 [keyword=stacks]Stapel[/keyword] erhält jeder Verbündete {duration} Zug/Züge lang Regeneration, und die [keyword=stacks]Stapel[/keyword] werden zurückgesetzt."
+msgstr "Erhält zu Beginn jedes seiner Züge einen Wucherungs-[keyword=stack]Stapel[/keyword] und heilt 1% seines maximalen [keyword=Health]Lebens[/keyword] pro gehaltenem [keyword=stack]Stapel[/keyword]. Bei 6 [keyword=stacks]Stapeln[/keyword] erhält jeder Verbündete {duration} Zug/Züge lang Regeneration, und die [keyword=stacks]Stapel[/keyword] werden zurückgesetzt."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Reactive Plating"
@@ -1967,11 +1967,11 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
-"Rending [keyword]Charge[/keyword] can never critically hit."
+"Rending Charge Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
+"Rending Charge can never critically hit."
 msgstr ""
-"Reißender [keyword=Charge]Ansturm[/keyword] erzeugt einmal ein Echo mit {magnitude}% Stärke, wenn der Abstand zum Ziel mindestens {span} Zugleisten-Abschnitte beträgt.\n"
-"Reißender [keyword=Charge]Ansturm[/keyword] kann nie kritisch treffen."
+"Reißender Ansturm erzeugt einmal ein Echo mit {magnitude}% Stärke, wenn der Abstand zum Ziel mindestens {span} Zugleisten-Abschnitte beträgt.\n"
+"Reißender Ansturm kann nie kritisch treffen."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -2018,7 +2018,7 @@ msgid ""
 "While the wearer holds a buff granted by an ally, [keyword]critical[/keyword] hits deal +{magnitude}% [keyword]Critical[/keyword] Damage.\n"
 "The wearer can hold at most one buff at a time; a new buff replaces the one they hold."
 msgstr ""
-"Solange der Träger einen Buff von einem Verbündeten hält, verursachen [keyword=critical]kritische[/keyword] Treffer +{magnitude}% [keyword=Critical]Kritischer[/keyword] Schaden.\n"
+"Solange der Träger einen Buff von einem Verbündeten hält, verursachen [keyword=critical]kritische[/keyword] Treffer +{magnitude}% [keyword=Critical]Kritischen[/keyword] Schaden.\n"
 "Der Träger kann höchstens einen Buff gleichzeitig halten; ein neuer Buff ersetzt den bisherigen."
 
 #: Data/Localization/trait_text_source.tres
@@ -2607,7 +2607,7 @@ msgstr "Gesprungene Facette"
 
 #: Data/Status_Effects/Cracked_Facet.tres
 msgid "[keyword]Critical[/keyword] hits against the character deal bonus [keyword]Critical[/keyword] Damage equal to 60% of the applier's [keyword]Knowledge[/keyword] ({value}%)."
-msgstr "[keyword=Critical]Kritische[/keyword] Treffer gegen den Charakter verursachen zusätzlichen [keyword=Critical]Kritischer[/keyword] Schaden in Höhe von 60% des [keyword=Knowledge]Wissens[/keyword] des Anwenders ({value}%)."
+msgstr "[keyword=Critical]Kritische[/keyword] Treffer gegen den Charakter verursachen zusätzlichen [keyword=Critical]Kritischen[/keyword] Schaden in Höhe von 60% des [keyword=Knowledge]Wissens[/keyword] des Anwenders ({value}%)."
 
 #: Data/Status_Effects/Daunting_Strength.tres
 msgid "Daunting Strength"
@@ -2743,7 +2743,7 @@ msgstr "Tödliche Präzision"
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Increases [keyword]Critical[/keyword] Damage by the applier's own [keyword]Critical[/keyword] Damage ({value} percentage points)."
-msgstr "Erhöht den [keyword=Critical]Kritischer[/keyword] Schaden um den eigenen [keyword=Critical]Kritischer[/keyword] Schaden des Anwenders ({value} Prozentpunkte)."
+msgstr "Erhöht den [keyword=Critical]Kritischen[/keyword] Schaden um den eigenen [keyword=Critical]Kritischen[/keyword] Schaden des Anwenders ({value} Prozentpunkte)."
 
 #: Data/Status_Effects/Luck.tres
 msgid "Luck"
@@ -2847,7 +2847,7 @@ msgstr "Von Verbündeten platzierte Zonen wirken auf den Charakter doppelt so st
 
 #: Data/Status_Effects/Rush.tres
 msgid "Rush"
-msgstr "Ansturm"
+msgstr "Rausch"
 
 #: Data/Status_Effects/Rush.tres
 msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%. When the buff expires, it applies Stun to the character for 1 turn; this Stun cannot be resisted."
@@ -3123,7 +3123,7 @@ msgstr ""
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
-#: Scripts/UI/inspect_collection_menu.gd:734
+#: Scripts/UI/inspect_collection_menu.gd:733
 msgid "0"
 msgstr ""
 
@@ -3336,9 +3336,7 @@ msgstr ""
 msgid "Switch Stance"
 msgstr "Haltung wechseln"
 
-#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
-#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
@@ -3361,11 +3359,11 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
-#: Scripts/UI/inspect_collection_menu.gd:393
-#: Scripts/UI/inspect_collection_menu.gd:549
-#: Scripts/UI/inspect_collection_menu.gd:555
-#: Scripts/UI/inspect_collection_menu.gd:557
-#: Scripts/UI/inspect_collection_menu.gd:719
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:548
+#: Scripts/UI/inspect_collection_menu.gd:554
+#: Scripts/UI/inspect_collection_menu.gd:556
+#: Scripts/UI/inspect_collection_menu.gd:718
 msgid "Upgrade"
 msgstr "Verbessern"
 
@@ -3430,7 +3428,7 @@ msgid "Available items"
 msgstr "Verfügbare Gegenstände"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↓"
 msgstr "Stufe ↓"
 
@@ -3577,14 +3575,14 @@ msgid "Passive"
 msgstr "Passiv"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:425
-#: Scripts/UI/inspect_collection_menu.gd:427
+#: Scripts/UI/inspect_collection_menu.gd:424
+#: Scripts/UI/inspect_collection_menu.gd:426
 msgid "Release"
 msgstr "Freilassen"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:454
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:453
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend"
 msgstr "Aufsteigen"
 
@@ -3795,7 +3793,7 @@ msgstr "Auf Standard zurücksetzen"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
-#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/inspect_collection_menu.gd:634
 #: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
 #: Scripts/UI/tally_board_menu.gd:23
@@ -3858,6 +3856,11 @@ msgstr "Aktueller Faden: {thread}"
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
 msgstr "Aktuelle Spannung: {tension}"
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+msgctxt "thread"
+msgid "Silver"
+msgstr "Silber"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
 msgid "Golden"
@@ -3927,7 +3930,7 @@ msgstr "Glücksspiel"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:89
 msgid "50/50: win {buff} for {buff_combats} combats, or lose with {debuff} for {debuff_combats} combats."
-msgstr "50/50: Gewinne {buff} für {buff_combats} Kämpfe oder verliere mit {debuff} für {debuff_combats} Kämpfe."
+msgstr "50/50: Gewinne {buff} für {buff_combats} Kämpfe oder verliere und erhalte {debuff} für {debuff_combats} Kämpfe."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:94
 msgid "Take the gamble"
@@ -3952,7 +3955,7 @@ msgstr[1] "Verloren! {count} Kämpfe lang mit {status} belegt."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
-#: Scripts/UI/inspect_collection_menu.gd:496
+#: Scripts/UI/inspect_collection_menu.gd:495
 msgid "Continue"
 msgstr "Weiter"
 
@@ -4235,13 +4238,13 @@ msgstr "Buffs"
 msgid "Debuffs"
 msgstr "Debuffs"
 
-#: Scripts/UI/hollow_ledger_window.gd:215
+#: Scripts/UI/hollow_ledger_window.gd:216
 msgid "a variable amount"
 msgstr "einen variablen Wert"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
-#: Scripts/UI/inspect_collection_menu.gd:626
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:625
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Expand Roster"
 msgstr "Kader erweitern"
 
@@ -4250,86 +4253,91 @@ msgid "Increase your roster capacity by {count} for Silver."
 msgstr "Erweitere deinen Kader gegen Silber um {count} Plätze."
 
 #: Scripts/UI/inspect_collection_menu.gd:107
-#: Scripts/UI/inspect_collection_menu.gd:740
+#: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Character Nature"
 msgstr "Wesen des Charakters"
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
-#: Scripts/UI/inspect_collection_menu.gd:389
+#: Scripts/UI/inspect_collection_menu.gd:388
 msgid "Equip"
 msgstr "Ausrüsten"
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
-#: Scripts/UI/inspect_collection_menu.gd:392
-#: Scripts/UI/inspect_collection_menu.gd:401
-#: Scripts/UI/inspect_collection_menu.gd:403
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:391
+#: Scripts/UI/inspect_collection_menu.gd:400
+#: Scripts/UI/inspect_collection_menu.gd:402
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Sell"
 msgstr "Verkaufen"
 
-#: Scripts/UI/inspect_collection_menu.gd:177
+#: Scripts/UI/inspect_collection_menu.gd:169
+#: Scripts/UI/inspect_collection_menu.gd:173
+msgid "{value}%"
+msgstr "{value}%"
+
+#: Scripts/UI/inspect_collection_menu.gd:176
 msgid "Level: {level}"
 msgstr "Stufe: {level}"
 
-#: Scripts/UI/inspect_collection_menu.gd:184
+#: Scripts/UI/inspect_collection_menu.gd:183
 msgid "Nature: {nature}"
 msgstr "Wesen: {nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:185
+#: Scripts/UI/inspect_collection_menu.gd:184
 msgid "{nature} Nature"
 msgstr "Wesen: {nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:191
+#: Scripts/UI/inspect_collection_menu.gd:190
 msgid "experience: {current} / {required}"
 msgstr "Erfahrung: {current} / {required}"
 
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↑"
 msgstr "Stufe ↑"
 
-#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:400
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
 msgstr "Willst du diesen Gegenstand wirklich verkaufen? Du erhältst {silver} Silber."
 
-#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:424
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
 msgstr "Willst du diesen Champion wirklich freilassen? Du erhältst {silver} Silber, {supplies} Vorräte und {tallies} Kerben."
 
-#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:453
 msgid "You need a duplicate of this champion to Ascend."
 msgstr "Zum Aufsteigen brauchst du ein Duplikat dieses Champions."
 
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
-msgstr "Mit {champion} aufsteigen (Stufe {level}, Wesen: {nature})? Er wird verbraucht, sobald du den Bonus wählst."
+msgstr "Mit {champion} aufsteigen (Stufe {level}, Wesen: {nature})? Der Champion wird verbraucht, sobald du den Bonus wählst."
 
-#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:548
 msgid "This item is already at maximum level."
 msgstr "Dieser Gegenstand hat bereits die Höchststufe."
 
-#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:554
 msgid "Upgrade to level {level} for {silver} silver."
 msgstr "Für {silver} Silber auf Stufe {level} verbessern."
 
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
 msgstr "Willst du dieses Reagenz wirklich verkaufen? Du erhältst {silver} Silber."
 
-#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:625
 msgid "Your roster is already at its maximum capacity."
 msgstr "Dein Kader hat bereits die maximale Größe."
 
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Increase your roster capacity by {count} for {silver} silver?"
 msgstr "Deinen Kader für {silver} Silber um {count} Plätze erweitern?"
 
-#: Scripts/UI/inspect_collection_menu.gd:717
+#: Scripts/UI/inspect_collection_menu.gd:716
 msgid "Unequip"
 msgstr "Ablegen"
 
-#: Scripts/UI/inspect_collection_menu.gd:739
+#: Scripts/UI/inspect_collection_menu.gd:738
 msgid "Nature: "
 msgstr "Wesen: "
 

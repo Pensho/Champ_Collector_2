@@ -229,8 +229,8 @@ msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defe
 msgstr "钢铁之躯：[keyword=Health]生命[/keyword]较高，[keyword=Defence]防御[/keyword]极高。"
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
-msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
-msgstr "诅咒生根之前，什么都伤不了它。每当我们削弱它，它囤积的光便碎裂开来，如盐般洒落。"
+msgid "Nothing touched her until the curse took hold. Each time we weakened her, her hoarded light cracked and fell like salt."
+msgstr "诅咒生根之前，什么都伤不了她。每当我们削弱她，她囤积的光便碎裂开来，如盐般洒落。"
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Almsbearer"
@@ -1551,8 +1551,8 @@ msgid "Couched Lance"
 msgstr "平举骑枪"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
-msgstr "撕裂[keyword=Charge]冲锋[/keyword]在枪骑兵与目标之间每隔一个行动条区段，伤害提高{bonus}%，之后每冲锋一个区段，枪骑兵被弹回行动条的{recoil}%。"
+msgid "Rending Charge deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
+msgstr "撕裂冲锋在枪骑兵与目标之间每隔一个行动条区段，伤害提高{bonus}%，之后每冲锋一个区段，枪骑兵被弹回行动条的{recoil}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "No Wasted Margin"
@@ -1967,11 +1967,11 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
-"Rending [keyword]Charge[/keyword] can never critically hit."
+"Rending Charge Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
+"Rending Charge can never critically hit."
 msgstr ""
-"若与目标的距离至少为{span}个行动条区段，撕裂[keyword=Charge]冲锋[/keyword]以{magnitude}%强度回响一次。\n"
-"撕裂[keyword=Charge]冲锋[/keyword]永远无法暴击。"
+"若与目标的距离至少为{span}个行动条区段，撕裂冲锋以{magnitude}%强度回响一次。\n"
+"撕裂冲锋永远无法暴击。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -3123,7 +3123,7 @@ msgstr ""
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
-#: Scripts/UI/inspect_collection_menu.gd:734
+#: Scripts/UI/inspect_collection_menu.gd:733
 msgid "0"
 msgstr ""
 
@@ -3336,13 +3336,11 @@ msgstr ""
 msgid "Switch Stance"
 msgstr "切换丝线"
 
-#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
-#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
-msgstr "银"
+msgstr "银币"
 
 #: Scenes/ui/Battle_UI/battle_ui.tscn
 msgid "Menu"
@@ -3361,11 +3359,11 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
-#: Scripts/UI/inspect_collection_menu.gd:393
-#: Scripts/UI/inspect_collection_menu.gd:549
-#: Scripts/UI/inspect_collection_menu.gd:555
-#: Scripts/UI/inspect_collection_menu.gd:557
-#: Scripts/UI/inspect_collection_menu.gd:719
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:548
+#: Scripts/UI/inspect_collection_menu.gd:554
+#: Scripts/UI/inspect_collection_menu.gd:556
+#: Scripts/UI/inspect_collection_menu.gd:718
 msgid "Upgrade"
 msgstr "升级"
 
@@ -3430,7 +3428,7 @@ msgid "Available items"
 msgstr "可用物品"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↓"
 msgstr "等级 ↓"
 
@@ -3577,14 +3575,14 @@ msgid "Passive"
 msgstr "被动"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:425
-#: Scripts/UI/inspect_collection_menu.gd:427
+#: Scripts/UI/inspect_collection_menu.gd:424
+#: Scripts/UI/inspect_collection_menu.gd:426
 msgid "Release"
 msgstr "遣散"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:454
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:453
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend"
 msgstr "升华"
 
@@ -3795,7 +3793,7 @@ msgstr "恢复默认"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
-#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/inspect_collection_menu.gd:634
 #: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
 #: Scripts/UI/tally_board_menu.gd:23
@@ -3858,6 +3856,11 @@ msgstr "当前丝线：{thread}"
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
 msgstr "当前张力：{tension}"
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+msgctxt "thread"
+msgid "Silver"
+msgstr "银"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
 msgid "Golden"
@@ -3950,7 +3953,7 @@ msgstr[0] "你输了！承受{status}，持续{count}场战斗。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
-#: Scripts/UI/inspect_collection_menu.gd:496
+#: Scripts/UI/inspect_collection_menu.gd:495
 msgid "Continue"
 msgstr "继续"
 
@@ -4124,7 +4127,7 @@ msgstr "道具"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
 msgid "Lost"
-msgstr "失去"
+msgstr "失败"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109
 msgid "Won so far"
@@ -4231,13 +4234,13 @@ msgstr "增益"
 msgid "Debuffs"
 msgstr "减益"
 
-#: Scripts/UI/hollow_ledger_window.gd:215
+#: Scripts/UI/hollow_ledger_window.gd:216
 msgid "a variable amount"
 msgstr "不定数量"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
-#: Scripts/UI/inspect_collection_menu.gd:626
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:625
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Expand Roster"
 msgstr "扩充名册"
 
@@ -4246,86 +4249,91 @@ msgid "Increase your roster capacity by {count} for Silver."
 msgstr "花费银币，使名册容量增加{count}。"
 
 #: Scripts/UI/inspect_collection_menu.gd:107
-#: Scripts/UI/inspect_collection_menu.gd:740
+#: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Character Nature"
 msgstr "角色天性"
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
-#: Scripts/UI/inspect_collection_menu.gd:389
+#: Scripts/UI/inspect_collection_menu.gd:388
 msgid "Equip"
 msgstr "装备"
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
-#: Scripts/UI/inspect_collection_menu.gd:392
-#: Scripts/UI/inspect_collection_menu.gd:401
-#: Scripts/UI/inspect_collection_menu.gd:403
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:391
+#: Scripts/UI/inspect_collection_menu.gd:400
+#: Scripts/UI/inspect_collection_menu.gd:402
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Sell"
 msgstr "出售"
 
-#: Scripts/UI/inspect_collection_menu.gd:177
+#: Scripts/UI/inspect_collection_menu.gd:169
+#: Scripts/UI/inspect_collection_menu.gd:173
+msgid "{value}%"
+msgstr "{value}%"
+
+#: Scripts/UI/inspect_collection_menu.gd:176
 msgid "Level: {level}"
 msgstr "等级：{level}"
 
-#: Scripts/UI/inspect_collection_menu.gd:184
+#: Scripts/UI/inspect_collection_menu.gd:183
 msgid "Nature: {nature}"
 msgstr "天性：{nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:185
+#: Scripts/UI/inspect_collection_menu.gd:184
 msgid "{nature} Nature"
 msgstr "天性：{nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:191
+#: Scripts/UI/inspect_collection_menu.gd:190
 msgid "experience: {current} / {required}"
 msgstr "经验：{current} / {required}"
 
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↑"
 msgstr "等级 ↑"
 
-#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:400
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
 msgstr "确定要出售此物品吗？你将获得{silver}银币。"
 
-#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:424
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
 msgstr "确定要遣散这名英雄吗？你将获得{silver}银币、{supplies}补给和{tallies}刻痕。"
 
-#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:453
 msgid "You need a duplicate of this champion to Ascend."
 msgstr "需要这名英雄的重复角色才能升华。"
 
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
 msgstr "使用{champion}（{level}级，天性：{nature}）进行升华？选择加成后该角色将被消耗。"
 
-#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:548
 msgid "This item is already at maximum level."
 msgstr "此物品已达最高等级。"
 
-#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:554
 msgid "Upgrade to level {level} for {silver} silver."
 msgstr "花费{silver}银币升级到{level}级。"
 
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
 msgstr "确定要出售此道具吗？你将获得{silver}银币。"
 
-#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:625
 msgid "Your roster is already at its maximum capacity."
 msgstr "你的名册已达容量上限。"
 
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Increase your roster capacity by {count} for {silver} silver?"
 msgstr "花费{silver}银币，使名册容量增加{count}？"
 
-#: Scripts/UI/inspect_collection_menu.gd:717
+#: Scripts/UI/inspect_collection_menu.gd:716
 msgid "Unequip"
 msgstr "卸下"
 
-#: Scripts/UI/inspect_collection_menu.gd:739
+#: Scripts/UI/inspect_collection_menu.gd:738
 msgid "Nature: "
 msgstr "天性："
 

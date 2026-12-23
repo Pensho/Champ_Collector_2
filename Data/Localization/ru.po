@@ -229,8 +229,8 @@ msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defe
 msgstr "Стальное тело: много [keyword=Health]Здоровья[/keyword] и очень высокая [keyword=Defence]Защита[/keyword]."
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
-msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
-msgstr "Ничто не могло его задеть, пока не укоренилось проклятие. Всякий раз, когда мы его ослабляли, накопленный им свет трескался и осыпался, как соль."
+msgid "Nothing touched her until the curse took hold. Each time we weakened her, her hoarded light cracked and fell like salt."
+msgstr "Ничто не могло её задеть, пока не укоренилось проклятие. Всякий раз, когда мы её ослабляли, накопленный ею свет трескался и осыпался, как соль."
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Almsbearer"
@@ -1472,7 +1472,7 @@ msgid ""
 "When the Vessel dies, gain Attune for {attune} turns and +{devotion}% damage for the rest of the fight, then mark a new Vessel."
 msgstr ""
 "Отмечает другого случайного союзника как ваш Сосуд. Умения, вытягивающие из него силы, наносят на {power} % больше урона, и вытягивание может убить.\n"
-"Когда Сосуд погибает, вы получаете Настрой на {attune} ходов и +{devotion} % урона до конца боя, затем отмечаете новый Сосуд."
+"Когда Сосуд погибает, вы получаете Настрой (ходов: {attune}) и +{devotion} % урона до конца боя, затем отмечаете новый Сосуд."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Sacrificed"
@@ -1551,8 +1551,8 @@ msgid "Couched Lance"
 msgstr "Копьё наперевес"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
-msgstr "Разрывающий [keyword=Charge]натиск[/keyword] наносит на {bonus} % больше урона за каждый отрезок шкалы ходов между Копейщиком и целью, затем отбрасывает Копейщика на {recoil} % шкалы за каждый пройденный отрезок."
+msgid "Rending Charge deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
+msgstr "Разрывающий натиск наносит на {bonus} % больше урона за каждый отрезок шкалы ходов между Копейщиком и целью, затем отбрасывает Копейщика на {recoil} % шкалы за каждый пройденный отрезок."
 
 #: Data/Localization/trait_text_source.tres
 msgid "No Wasted Margin"
@@ -1906,7 +1906,7 @@ msgid ""
 "While at least one zone stands on the turn bar, attribute buffs and debuffs the wearer applies are +{magnitude}% points stronger. [keyword]Defence[/keyword], [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are excluded.\n"
 "Damaging skills that cannot go on cooldown deal 30% less damage, for everyone on the wearer's team."
 msgstr ""
-"Пока на шкале ходов есть хотя бы одна зона, баффы и дебаффы характеристик от владельца сильнее на {magnitude} процентных пункта. Кроме [keyword=Defence]Защиты[/keyword], шанса [keyword=Critical]крита[/keyword] и [keyword=Critical]критического[/keyword] урона.\n"
+"Пока на шкале ходов есть хотя бы одна зона, баффы и дебаффы характеристик от владельца сильнее на {magnitude} п. п. Кроме [keyword=Defence]Защиты[/keyword], шанса [keyword=Critical]крита[/keyword] и [keyword=Critical]критического[/keyword] урона.\n"
 "Атакующие умения без перезарядки наносят на 30 % меньше урона у всего отряда владельца."
 
 #: Data/Localization/trait_text_source.tres
@@ -1967,11 +1967,11 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
-"Rending [keyword]Charge[/keyword] can never critically hit."
+"Rending Charge Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
+"Rending Charge can never critically hit."
 msgstr ""
-"Разрывающий [keyword=Charge]натиск[/keyword] один раз отзывается Эхом с силой {magnitude} %, если до цели не меньше {span} отрезков шкалы ходов.\n"
-"Разрывающий [keyword=Charge]натиск[/keyword] никогда не наносит критических ударов."
+"Разрывающий натиск один раз отзывается Эхом с силой {magnitude} %, если до цели не меньше {span} отрезков шкалы ходов.\n"
+"Разрывающий натиск никогда не наносит критических ударов."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -2631,7 +2631,7 @@ msgstr "Оберег от смерти"
 
 #: Data/Status_Effects/Deathward.tres
 msgid "The next hit that would be fatal instead leaves the character at 1 [keyword]Health[/keyword], then the buff is consumed."
-msgstr "Следующий смертельный удар вместо этого оставляет персонажу 1 [keyword=Health]Здоровья[/keyword]; затем бафф расходуется."
+msgstr "Следующий смертельный удар вместо этого оставляет персонажу 1 единицу [keyword=Health]Здоровья[/keyword]; затем бафф расходуется."
 
 #: Data/Status_Effects/Empower.tres
 msgid "Empower"
@@ -2735,7 +2735,7 @@ msgstr "Острая кромка"
 
 #: Data/Status_Effects/Keen_Edge.tres
 msgid "Increases [keyword]Critical[/keyword] Chance by the applier's own [keyword]Critical[/keyword] Chance ({value} percentage points)."
-msgstr "Повышает шанс [keyword=Critical]крита[/keyword] на собственный шанс [keyword=Critical]крита[/keyword] наложившего ({value} процентных пунктов)."
+msgstr "Повышает шанс [keyword=Critical]крита[/keyword] на собственный шанс [keyword=Critical]крита[/keyword] наложившего ({value} п. п.)."
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Lethal Precision"
@@ -2743,7 +2743,7 @@ msgstr "Смертельная точность"
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Increases [keyword]Critical[/keyword] Damage by the applier's own [keyword]Critical[/keyword] Damage ({value} percentage points)."
-msgstr "Повышает [keyword=Critical]критический[/keyword] урон на собственный [keyword=Critical]критический[/keyword] урон наложившего ({value} процентных пунктов)."
+msgstr "Повышает [keyword=Critical]критический[/keyword] урон на собственный [keyword=Critical]критический[/keyword] урон наложившего ({value} п. п.)."
 
 #: Data/Status_Effects/Luck.tres
 msgid "Luck"
@@ -3123,7 +3123,7 @@ msgstr ""
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
-#: Scripts/UI/inspect_collection_menu.gd:734
+#: Scripts/UI/inspect_collection_menu.gd:733
 msgid "0"
 msgstr ""
 
@@ -3336,9 +3336,7 @@ msgstr ""
 msgid "Switch Stance"
 msgstr "Сменить нить"
 
-#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
-#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
@@ -3361,11 +3359,11 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
-#: Scripts/UI/inspect_collection_menu.gd:393
-#: Scripts/UI/inspect_collection_menu.gd:549
-#: Scripts/UI/inspect_collection_menu.gd:555
-#: Scripts/UI/inspect_collection_menu.gd:557
-#: Scripts/UI/inspect_collection_menu.gd:719
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:548
+#: Scripts/UI/inspect_collection_menu.gd:554
+#: Scripts/UI/inspect_collection_menu.gd:556
+#: Scripts/UI/inspect_collection_menu.gd:718
 msgid "Upgrade"
 msgstr "Улучшить"
 
@@ -3430,7 +3428,7 @@ msgid "Available items"
 msgstr "Доступные предметы"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↓"
 msgstr "Уровень ↓"
 
@@ -3577,14 +3575,14 @@ msgid "Passive"
 msgstr "Пассивное умение"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:425
-#: Scripts/UI/inspect_collection_menu.gd:427
+#: Scripts/UI/inspect_collection_menu.gd:424
+#: Scripts/UI/inspect_collection_menu.gd:426
 msgid "Release"
 msgstr "Отпустить"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:454
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:453
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend"
 msgstr "Возвысить"
 
@@ -3795,7 +3793,7 @@ msgstr "Сбросить настройки"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
-#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/inspect_collection_menu.gd:634
 #: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
 #: Scripts/UI/tally_board_menu.gd:23
@@ -3858,6 +3856,11 @@ msgstr "Текущая нить: {thread}"
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
 msgstr "Текущее Натяжение: {tension}"
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+msgctxt "thread"
+msgid "Silver"
+msgstr "Серебряная"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
 msgid "Golden"
@@ -3954,7 +3957,7 @@ msgstr[2] "Проигрыш! Наложено: {status} на {count} боёв."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
-#: Scripts/UI/inspect_collection_menu.gd:496
+#: Scripts/UI/inspect_collection_menu.gd:495
 msgid "Continue"
 msgstr "Продолжить"
 
@@ -4128,7 +4131,7 @@ msgstr "Реагент"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
 msgid "Lost"
-msgstr "Потеряно"
+msgstr "Поражение"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109
 msgid "Won so far"
@@ -4239,101 +4242,106 @@ msgstr "Баффы"
 msgid "Debuffs"
 msgstr "Дебаффы"
 
-#: Scripts/UI/hollow_ledger_window.gd:215
+#: Scripts/UI/hollow_ledger_window.gd:216
 msgid "a variable amount"
 msgstr "переменное значение"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
-#: Scripts/UI/inspect_collection_menu.gd:626
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:625
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Expand Roster"
-msgstr "Расширить отряд"
+msgstr "Расширить коллекцию"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
 msgid "Increase your roster capacity by {count} for Silver."
-msgstr "Увеличить вместимость отряда на {count} за серебро."
+msgstr "Увеличить вместимость коллекции на {count} за серебро."
 
 #: Scripts/UI/inspect_collection_menu.gd:107
-#: Scripts/UI/inspect_collection_menu.gd:740
+#: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Character Nature"
 msgstr "Характер персонажа"
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
-#: Scripts/UI/inspect_collection_menu.gd:389
+#: Scripts/UI/inspect_collection_menu.gd:388
 msgid "Equip"
 msgstr "Надеть"
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
-#: Scripts/UI/inspect_collection_menu.gd:392
-#: Scripts/UI/inspect_collection_menu.gd:401
-#: Scripts/UI/inspect_collection_menu.gd:403
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:391
+#: Scripts/UI/inspect_collection_menu.gd:400
+#: Scripts/UI/inspect_collection_menu.gd:402
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Sell"
 msgstr "Продать"
 
-#: Scripts/UI/inspect_collection_menu.gd:177
+#: Scripts/UI/inspect_collection_menu.gd:169
+#: Scripts/UI/inspect_collection_menu.gd:173
+msgid "{value}%"
+msgstr "{value} %"
+
+#: Scripts/UI/inspect_collection_menu.gd:176
 msgid "Level: {level}"
 msgstr "Уровень: {level}"
 
-#: Scripts/UI/inspect_collection_menu.gd:184
+#: Scripts/UI/inspect_collection_menu.gd:183
 msgid "Nature: {nature}"
 msgstr "Характер: {nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:185
+#: Scripts/UI/inspect_collection_menu.gd:184
 msgid "{nature} Nature"
 msgstr "{nature} характер"
 
-#: Scripts/UI/inspect_collection_menu.gd:191
+#: Scripts/UI/inspect_collection_menu.gd:190
 msgid "experience: {current} / {required}"
 msgstr "опыт: {current} / {required}"
 
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↑"
 msgstr "Уровень ↑"
 
-#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:400
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
 msgstr "Продать этот предмет? Вы получите серебро: {silver}."
 
-#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:424
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
 msgstr "Отпустить этого чемпиона? Вы получите серебро ({silver}), припасы ({supplies}) и зарубки ({tallies})."
 
-#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:453
 msgid "You need a duplicate of this champion to Ascend."
 msgstr "Чтобы возвысить чемпиона, нужен его дубликат."
 
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
 msgstr "Возвысить за счёт чемпиона: {champion} (уровень {level}, {nature} характер)? Он будет потрачен, когда вы выберете бонус."
 
-#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:548
 msgid "This item is already at maximum level."
 msgstr "Этот предмет уже максимального уровня."
 
-#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:554
 msgid "Upgrade to level {level} for {silver} silver."
 msgstr "Улучшить до уровня {level} за серебро: {silver}."
 
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
 msgstr "Продать этот реагент? Вы получите серебро: {silver}."
 
-#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:625
 msgid "Your roster is already at its maximum capacity."
-msgstr "Отряд уже максимальной вместимости."
+msgstr "Коллекция уже максимальной вместимости."
 
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Increase your roster capacity by {count} for {silver} silver?"
-msgstr "Увеличить вместимость отряда на {count} за серебро: {silver}?"
+msgstr "Увеличить вместимость коллекции на {count} за серебро: {silver}?"
 
-#: Scripts/UI/inspect_collection_menu.gd:717
+#: Scripts/UI/inspect_collection_menu.gd:716
 msgid "Unequip"
 msgstr "Снять"
 
-#: Scripts/UI/inspect_collection_menu.gd:739
+#: Scripts/UI/inspect_collection_menu.gd:738
 msgid "Nature: "
 msgstr "Характер: "
 
@@ -4397,11 +4405,11 @@ msgstr "Завербовать"
 #: Scripts/UI/recruitment_menu.gd:60
 #: Scripts/UI/tally_board_menu.gd:36
 msgid "Roster Full"
-msgstr "Отряд заполнен"
+msgstr "Коллекция заполнена"
 
 #: Scripts/UI/recruitment_menu.gd:60
 msgid "Your roster is full. Make room before recruiting."
-msgstr "Отряд заполнен. Освободите место перед вербовкой."
+msgstr "Коллекция заполнена. Освободите место перед вербовкой."
 
 #: Scripts/UI/recruitment_menu.gd:65
 msgid "No Fortune's Favor"
@@ -4522,7 +4530,7 @@ msgstr "У вас не хватает зарубок для этого чемп�
 
 #: Scripts/UI/tally_board_menu.gd:36
 msgid "Free up a roster slot before recruiting another champion."
-msgstr "Освободите место в отряде, прежде чем вербовать ещё чемпиона."
+msgstr "Освободите место в коллекции, прежде чем вербовать ещё чемпиона."
 
 #: Scripts/UI/tally_board_menu.gd:93
 msgid "Confirm Recruitment"
@@ -4538,7 +4546,7 @@ msgstr "Вербовка завершена"
 
 #: Scripts/UI/tally_board_menu.gd:104
 msgid "The champion has joined your roster."
-msgstr "Чемпион вступил в отряд."
+msgstr "Чемпион пополнил коллекцию."
 
 #: Scripts/UI/tally_board_slot.gd:27
 msgid "Recruits with a randomly rolled Nature."

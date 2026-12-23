@@ -229,7 +229,7 @@ msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defe
 msgstr "Un corps d'acier : [keyword=Health]Vie[/keyword] élevée et [keyword=Defence]Défense[/keyword] très élevée."
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
-msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
+msgid "Nothing touched her until the curse took hold. Each time we weakened her, her hoarded light cracked and fell like salt."
 msgstr "Rien ne l'atteignait avant que la malédiction ne s'installe. Chaque fois que nous l'affaiblissions, sa lumière amassée se fendait et tombait comme du sel."
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
@@ -960,7 +960,7 @@ msgid ""
 "Plunge you weapon against an enemy.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
-"Plonge votre arme dans un ennemi.\n"
+"Plonge son arme dans un ennemi.\n"
 "Dépend de l'[keyword=attack]Attaque[/keyword]."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
@@ -1551,8 +1551,8 @@ msgid "Couched Lance"
 msgstr "Lance couchée"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
-msgstr "[keyword=Charge]Charge[/keyword] déchirante inflige {bonus} % de dégâts en plus par section de la barre de tour entre le Lancier et sa cible, puis renvoie le Lancier de {recoil} % de la barre de tour par section parcourue."
+msgid "Rending Charge deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
+msgstr "Charge déchirante inflige {bonus} % de dégâts en plus par section de la barre de tour entre le Lancier et sa cible, puis renvoie le Lancier de {recoil} % de la barre de tour par section parcourue."
 
 #: Data/Localization/trait_text_source.tres
 msgid "No Wasted Margin"
@@ -1967,11 +1967,11 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
-"Rending [keyword]Charge[/keyword] can never critically hit."
+"Rending Charge Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
+"Rending Charge can never critically hit."
 msgstr ""
-"[keyword=Charge]Charge[/keyword] déchirante produit un écho à {magnitude} % de puissance si la cible est à au moins {span} sections de la barre de tour.\n"
-"[keyword=Charge]Charge[/keyword] déchirante ne peut jamais porter de coup critique."
+"Charge déchirante produit un écho à {magnitude} % de puissance si la cible est à au moins {span} sections de la barre de tour.\n"
+"Charge déchirante ne peut jamais porter de coup critique."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -2155,19 +2155,19 @@ msgstr "Idole fracturée"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
 msgid "Takes 18% max [keyword]Health[/keyword] as damage (cannot kill) and grants +16% bonus to damage dealt."
-msgstr "Inflige 18 % de la [keyword=Health]Vie[/keyword] maximale en dégâts (ne peut pas tuer) et donne +16 % de dégâts infligés."
+msgstr "Subit des dégâts égaux à 18 % de la [keyword=Health]Vie[/keyword] maximale (ne peut pas tuer) et donne +16 % de dégâts infligés."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
 msgid "Takes 22% max [keyword]Health[/keyword] as damage (cannot kill) and grants +20% bonus to damage dealt."
-msgstr "Inflige 22 % de la [keyword=Health]Vie[/keyword] maximale en dégâts (ne peut pas tuer) et donne +20 % de dégâts infligés."
+msgstr "Subit des dégâts égaux à 22 % de la [keyword=Health]Vie[/keyword] maximale (ne peut pas tuer) et donne +20 % de dégâts infligés."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
 msgid "Takes 14% max [keyword]Health[/keyword] as damage (cannot kill) and grants +13% bonus to damage dealt."
-msgstr "Inflige 14 % de la [keyword=Health]Vie[/keyword] maximale en dégâts (ne peut pas tuer) et donne +13 % de dégâts infligés."
+msgstr "Subit des dégâts égaux à 14 % de la [keyword=Health]Vie[/keyword] maximale (ne peut pas tuer) et donne +13 % de dégâts infligés."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
 msgid "Takes 10% max [keyword]Health[/keyword] as damage (cannot kill) and grants +10% bonus to damage dealt."
-msgstr "Inflige 10 % de la [keyword=Health]Vie[/keyword] maximale en dégâts (ne peut pas tuer) et donne +10 % de dégâts infligés."
+msgstr "Subit des dégâts égaux à 10 % de la [keyword=Health]Vie[/keyword] maximale (ne peut pas tuer) et donne +10 % de dégâts infligés."
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
@@ -3123,7 +3123,7 @@ msgstr ""
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
-#: Scripts/UI/inspect_collection_menu.gd:734
+#: Scripts/UI/inspect_collection_menu.gd:733
 msgid "0"
 msgstr ""
 
@@ -3336,13 +3336,11 @@ msgstr ""
 msgid "Switch Stance"
 msgstr "Changer de posture"
 
-#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
-#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
-msgstr "Argenté"
+msgstr "Argent"
 
 #: Scenes/ui/Battle_UI/battle_ui.tscn
 msgid "Menu"
@@ -3361,11 +3359,11 @@ msgid "Middle"
 msgstr ""
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
-#: Scripts/UI/inspect_collection_menu.gd:393
-#: Scripts/UI/inspect_collection_menu.gd:549
-#: Scripts/UI/inspect_collection_menu.gd:555
-#: Scripts/UI/inspect_collection_menu.gd:557
-#: Scripts/UI/inspect_collection_menu.gd:719
+#: Scripts/UI/inspect_collection_menu.gd:392
+#: Scripts/UI/inspect_collection_menu.gd:548
+#: Scripts/UI/inspect_collection_menu.gd:554
+#: Scripts/UI/inspect_collection_menu.gd:556
+#: Scripts/UI/inspect_collection_menu.gd:718
 msgid "Upgrade"
 msgstr "Améliorer"
 
@@ -3430,7 +3428,7 @@ msgid "Available items"
 msgstr "Objets disponibles"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↓"
 msgstr "Niveau ↓"
 
@@ -3577,14 +3575,14 @@ msgid "Passive"
 msgstr "Passif"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:425
-#: Scripts/UI/inspect_collection_menu.gd:427
+#: Scripts/UI/inspect_collection_menu.gd:424
+#: Scripts/UI/inspect_collection_menu.gd:426
 msgid "Release"
 msgstr "Libérer"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
-#: Scripts/UI/inspect_collection_menu.gd:454
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:453
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend"
 msgstr "Élever"
 
@@ -3795,7 +3793,7 @@ msgstr "Rétablir les valeurs par défaut"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
-#: Scripts/UI/inspect_collection_menu.gd:635
+#: Scripts/UI/inspect_collection_menu.gd:634
 #: Scripts/UI/shop_menu.gd:21
 #: Scripts/UI/shop_slot.gd:39
 #: Scripts/UI/tally_board_menu.gd:23
@@ -3858,6 +3856,11 @@ msgstr "Fil actuel : {thread}"
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
 msgstr "Tension actuelle : {tension}"
+
+#: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:99
+msgctxt "thread"
+msgid "Silver"
+msgstr "Argenté"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
 msgid "Golden"
@@ -3952,7 +3955,7 @@ msgstr[1] "Perdu ! Vous subissez {status} pendant {count} combats."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
-#: Scripts/UI/inspect_collection_menu.gd:496
+#: Scripts/UI/inspect_collection_menu.gd:495
 msgid "Continue"
 msgstr "Continuer"
 
@@ -4126,7 +4129,7 @@ msgstr "Réactif"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
 msgid "Lost"
-msgstr "Perdu"
+msgstr "Défaite"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109
 msgid "Won so far"
@@ -4235,13 +4238,13 @@ msgstr "Bonus"
 msgid "Debuffs"
 msgstr "Malus"
 
-#: Scripts/UI/hollow_ledger_window.gd:215
+#: Scripts/UI/hollow_ledger_window.gd:216
 msgid "a variable amount"
 msgstr "une quantité variable"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
-#: Scripts/UI/inspect_collection_menu.gd:626
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:625
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Expand Roster"
 msgstr "Agrandir l'effectif"
 
@@ -4250,86 +4253,91 @@ msgid "Increase your roster capacity by {count} for Silver."
 msgstr "Augmente la capacité de votre effectif de {count} contre de l'argent."
 
 #: Scripts/UI/inspect_collection_menu.gd:107
-#: Scripts/UI/inspect_collection_menu.gd:740
+#: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Character Nature"
 msgstr "Tempérament du personnage"
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
-#: Scripts/UI/inspect_collection_menu.gd:389
+#: Scripts/UI/inspect_collection_menu.gd:388
 msgid "Equip"
 msgstr "Équiper"
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
-#: Scripts/UI/inspect_collection_menu.gd:392
-#: Scripts/UI/inspect_collection_menu.gd:401
-#: Scripts/UI/inspect_collection_menu.gd:403
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:391
+#: Scripts/UI/inspect_collection_menu.gd:400
+#: Scripts/UI/inspect_collection_menu.gd:402
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Sell"
 msgstr "Vendre"
 
-#: Scripts/UI/inspect_collection_menu.gd:177
+#: Scripts/UI/inspect_collection_menu.gd:169
+#: Scripts/UI/inspect_collection_menu.gd:173
+msgid "{value}%"
+msgstr "{value} %"
+
+#: Scripts/UI/inspect_collection_menu.gd:176
 msgid "Level: {level}"
 msgstr "Niveau : {level}"
 
-#: Scripts/UI/inspect_collection_menu.gd:184
+#: Scripts/UI/inspect_collection_menu.gd:183
 msgid "Nature: {nature}"
 msgstr "Tempérament : {nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:185
+#: Scripts/UI/inspect_collection_menu.gd:184
 msgid "{nature} Nature"
 msgstr "Tempérament : {nature}"
 
-#: Scripts/UI/inspect_collection_menu.gd:191
+#: Scripts/UI/inspect_collection_menu.gd:190
 msgid "experience: {current} / {required}"
 msgstr "expérience : {current} / {required}"
 
-#: Scripts/UI/inspect_collection_menu.gd:310
+#: Scripts/UI/inspect_collection_menu.gd:309
 msgid "Level ↑"
 msgstr "Niveau ↑"
 
-#: Scripts/UI/inspect_collection_menu.gd:401
+#: Scripts/UI/inspect_collection_menu.gd:400
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
 msgstr "Voulez-vous vraiment vendre cet objet ? Vous gagnerez {silver} pièces d'argent."
 
-#: Scripts/UI/inspect_collection_menu.gd:425
+#: Scripts/UI/inspect_collection_menu.gd:424
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
 msgstr "Voulez-vous vraiment libérer ce champion ? Vous gagnerez {silver} pièces d'argent, {supplies} provisions et {tallies} encoches."
 
-#: Scripts/UI/inspect_collection_menu.gd:454
+#: Scripts/UI/inspect_collection_menu.gd:453
 msgid "You need a duplicate of this champion to Ascend."
 msgstr "Il vous faut un doublon de ce champion pour l'élever."
 
-#: Scripts/UI/inspect_collection_menu.gd:493
+#: Scripts/UI/inspect_collection_menu.gd:492
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
 msgstr "Élever avec {champion} (niveau {level}, tempérament {nature}) ? Il est consommé dès que vous choisissez le bonus."
 
-#: Scripts/UI/inspect_collection_menu.gd:549
+#: Scripts/UI/inspect_collection_menu.gd:548
 msgid "This item is already at maximum level."
 msgstr "Cet objet est déjà au niveau maximal."
 
-#: Scripts/UI/inspect_collection_menu.gd:555
+#: Scripts/UI/inspect_collection_menu.gd:554
 msgid "Upgrade to level {level} for {silver} silver."
 msgstr "Améliorer au niveau {level} pour {silver} pièces d'argent."
 
-#: Scripts/UI/inspect_collection_menu.gd:607
+#: Scripts/UI/inspect_collection_menu.gd:606
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
 msgstr "Voulez-vous vraiment vendre ce réactif ? Vous gagnerez {silver} pièces d'argent."
 
-#: Scripts/UI/inspect_collection_menu.gd:626
+#: Scripts/UI/inspect_collection_menu.gd:625
 msgid "Your roster is already at its maximum capacity."
 msgstr "Votre effectif a déjà atteint sa capacité maximale."
 
-#: Scripts/UI/inspect_collection_menu.gd:633
+#: Scripts/UI/inspect_collection_menu.gd:632
 msgid "Increase your roster capacity by {count} for {silver} silver?"
 msgstr "Augmenter la capacité de votre effectif de {count} pour {silver} pièces d'argent ?"
 
-#: Scripts/UI/inspect_collection_menu.gd:717
+#: Scripts/UI/inspect_collection_menu.gd:716
 msgid "Unequip"
 msgstr "Retirer"
 
-#: Scripts/UI/inspect_collection_menu.gd:739
+#: Scripts/UI/inspect_collection_menu.gd:738
 msgid "Nature: "
 msgstr "Tempérament : "
 
