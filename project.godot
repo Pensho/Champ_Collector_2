@@ -62,6 +62,10 @@ folder_colors={
 "res://Scripts/": "purple"
 }
 
+[gui]
+
+theme/custom_font="res://Assets/Champ_Collector/Fonts/Default_Font.tres"
+
 [input]
 
 skill_1={
