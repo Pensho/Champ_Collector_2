@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_script")
 display_name = "Rewinding Cog"
-description = "Reduces an allies cooldown of all skills by 2 turn."
+description = "Reduces the cooldown of all of an ally's skills by 2 turns."
 icon = ExtResource("2_icon")
 rarity = 5
 effect_kind = 4

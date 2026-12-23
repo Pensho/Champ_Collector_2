@@ -12,7 +12,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 	super.Init(p_rarity)
 	_magnitude_by_rarity = [0.25, 0.30, 0.35, 0.40, 0.50]
 	_body = ("Gain +{magnitude}% max [keyword]Health[/keyword].\n"
-			+ "Enemies target the wearer {targeting}% less likely.")
+			+ "Enemies are {targeting}% less likely to target the wearer.")
 	_body_values = {"magnitude": roundi(Magnitude() * 100),
 			"targeting": roundi((1.0 - TargetingWeightMultiplier()) * 100)}
 

@@ -18,7 +18,7 @@ func Init(p_rarity: Types.Rarity) -> void:
 	_lowest_health_bonus = LOWEST_HEALTH_BONUS_PER_RARITY.get(p_rarity, 0.0)
 	_title = "Bloodscent"
 	_body = ("Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword]."
-			+ "Otherwise, deal {bonus}% more damage to the enemy"
+			+ " Otherwise, deals {bonus}% more damage to the enemy"
 			+ " with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a"
 			+ " killing blow.")
 	_body_values = {"penalty": roundi(ABOVE_HALF_PENALTY * 100), "bonus": roundi(_lowest_health_bonus * 100)}

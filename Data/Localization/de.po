@@ -522,7 +522,7 @@ msgstr "Blutgeschoss"
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
-"Costs 3% of the casters max [keyword]Health[/keyword]."
+"Costs 3% of the caster's max [keyword]Health[/keyword]."
 msgstr ""
 "Verursacht Schaden an einem Gegner, skaliert mit [keyword=Mysticism]Mystik[/keyword].\n"
 "Kostet 3% des maximalen [keyword=Health]Lebens[/keyword] des Anwenders."
@@ -561,7 +561,7 @@ msgstr "Brennende Bolas"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid ""
-"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.\n"
+"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, making them [keyword]burn[/keyword], and hexing their luck.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
 "Schleudert [keyword=burning]brennende[/keyword] Bolas auf das Ziel, verursacht Schaden, setzt es in [keyword=burn]Brand[/keyword] und verhext sein Glück.\n"
@@ -957,7 +957,7 @@ msgstr "Stich"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid ""
-"Plunge you weapon against an enemy.\n"
+"Plunge your weapon into an enemy.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
 "Stößt die Waffe in einen Gegner.\n"
@@ -1265,7 +1265,7 @@ msgid "Lava Zone"
 msgstr "Lavazone"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
-msgid "Burns enemies that stands in it."
+msgid "Burns enemies that stand in it."
 msgstr "Verbrennt Gegner, die darin stehen."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
@@ -1690,7 +1690,7 @@ msgid "Bloodscent"
 msgstr "Blutwitterung"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
+msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword]. Otherwise, deals {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
 msgstr "Verursacht {penalty}% weniger Schaden an jedem Gegner über 50% [keyword=Health]Leben[/keyword]. Andernfalls verursacht er {bonus}% mehr Schaden am Gegner mit dem niedrigsten aktuellen [keyword=Health]Leben[/keyword] und heilt bei einem tödlichen Schlag 15% seines eigenen maximalen [keyword=Health]Lebens[/keyword]."
 
 #: Data/Localization/trait_text_source.tres
@@ -1856,7 +1856,7 @@ msgstr ""
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "After the wearer takes a single hit exceeding 15% of their max [keyword]Health[/keyword], their next damaging skill deals +{magnitude}% damage.\n"
-"Enemies target the wearer 50% more likely."
+"Enemies are 50% more likely to target the wearer."
 msgstr ""
 "Erleidet der Träger einen einzelnen Treffer über 15% seines maximalen [keyword=Health]Lebens[/keyword], verursacht seine nächste schadende Fertigkeit +{magnitude}% Schaden.\n"
 "Gegner nehmen den Träger 50% wahrscheinlicher ins Ziel."
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Forward turn-bar bumps the wearer grants an ally gain +{magnitude}% increased effect.\n"
+"Turn-bar pushes the wearer gives an ally are +{magnitude}% stronger.\n"
 "Buffs placed by the wearer's team have 30% reduced effect."
 msgstr ""
 "Vorschübe auf der Zugleiste, die der Träger einem Verbündeten gewährt, wirken +{magnitude}% stärker.\n"
@@ -1992,7 +1992,7 @@ msgstr ""
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Gain +{magnitude}% max [keyword]Health[/keyword].\n"
-"Enemies target the wearer {targeting}% less likely."
+"Enemies are {targeting}% less likely to target the wearer."
 msgstr ""
 "Erhalte +{magnitude}% maximales [keyword=Health]Leben[/keyword].\n"
 "Gegner nehmen den Träger {targeting}% seltener ins Ziel."
@@ -2225,11 +2225,11 @@ msgstr "Rückdrehendes Zahnrad"
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
-msgid "Reduces an allies cooldown of all skills by 1 turn."
+msgid "Reduces the cooldown of all of an ally's skills by 1 turn."
 msgstr "Verringert die Abklingzeit aller Fertigkeiten eines Verbündeten um 1 Zug."
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
-msgid "Reduces an allies cooldown of all skills by 2 turn."
+msgid "Reduces the cooldown of all of an ally's skills by 2 turns."
 msgstr "Verringert die Abklingzeit aller Fertigkeiten eines Verbündeten um 2 Züge."
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
@@ -2476,7 +2476,7 @@ msgstr "Entfernt bis zu 2 zufällige Buffs von einem Gegner."
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
-msgid "Removes up to 1 random buffs on one enemy."
+msgid "Removes up to 1 random buff from one enemy."
 msgstr "Entfernt bis zu 1 zufälligen Buff von einem Gegner."
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
@@ -4083,8 +4083,8 @@ msgstr "Bestätigen"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:86
 msgid ""
-"A toggle to change stance in order of;\n"
-"Silver -> Gold -> Black -> Silver"
+"A toggle to change stance in this order:\n"
+"Silver -> Golden -> Black -> Silver"
 msgstr ""
 "Wechselt die Haltung in dieser Reihenfolge:\n"
 "Silber -> Gold -> Schwarz -> Silber"

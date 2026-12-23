@@ -26,7 +26,7 @@ damage_scaling = Dictionary[int, float]({
 [resource]
 script = ExtResource("1_fxdmv")
 name = "Burning Bolas"
-description = "Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.
+description = "Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, making them [keyword]burn[/keyword], and hexing their luck.
 Based on [keyword]attack[/keyword]."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Burning_Bolas/burning_bolas_3.jpg"
 cooldown = 2

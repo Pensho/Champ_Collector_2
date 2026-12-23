@@ -20,7 +20,7 @@ visual_scene = ExtResource("4_visual")
 [resource]
 script = ExtResource("1_ejmff")
 name = "Lava Zone"
-description = "Burns enemies that stands in it."
+description = "Burns enemies that stand in it."
 icon_path = "res://Assets/Champ_Collector/Icons/Abilities/Role_Active_Skills/Righteous_Fire/Righteous_Fire_1.jpg"
 target = 8
 cooldown = 3

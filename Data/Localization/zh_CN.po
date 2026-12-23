@@ -522,7 +522,7 @@ msgstr "血箭"
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
-"Costs 3% of the casters max [keyword]Health[/keyword]."
+"Costs 3% of the caster's max [keyword]Health[/keyword]."
 msgstr ""
 "对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升。\n"
 "消耗施放者最大[keyword=Health]生命[/keyword]的3%。"
@@ -561,7 +561,7 @@ msgstr "燃烧流星索"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid ""
-"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.\n"
+"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, making them [keyword]burn[/keyword], and hexing their luck.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
 "向目标掷出一副[keyword=burning]燃烧[/keyword]的流星索，造成伤害，使其[keyword=burn]灼烧[/keyword]，并诅咒其运气。\n"
@@ -957,7 +957,7 @@ msgstr "刺击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid ""
-"Plunge you weapon against an enemy.\n"
+"Plunge your weapon into an enemy.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
 "将武器刺入敌人体内。\n"
@@ -1265,7 +1265,7 @@ msgid "Lava Zone"
 msgstr "熔岩区域"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
-msgid "Burns enemies that stands in it."
+msgid "Burns enemies that stand in it."
 msgstr "灼烧其中的敌人。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
@@ -1690,7 +1690,7 @@ msgid "Bloodscent"
 msgstr "嗅血"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
+msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword]. Otherwise, deals {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
 msgstr "对[keyword=Health]生命[/keyword]高于50%的敌人伤害降低{penalty}%。否则，对当前[keyword=Health]生命[/keyword]最低的敌人伤害提高{bonus}%，击杀时恢复自身最大[keyword=Health]生命[/keyword]的15%。"
 
 #: Data/Localization/trait_text_source.tres
@@ -1856,7 +1856,7 @@ msgstr ""
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "After the wearer takes a single hit exceeding 15% of their max [keyword]Health[/keyword], their next damaging skill deals +{magnitude}% damage.\n"
-"Enemies target the wearer 50% more likely."
+"Enemies are 50% more likely to target the wearer."
 msgstr ""
 "佩戴者单次受到超过最大[keyword=Health]生命[/keyword]15%的伤害后，其下一个伤害技能伤害+{magnitude}%。\n"
 "敌人选择佩戴者为目标的几率提高50%。"
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Forward turn-bar bumps the wearer grants an ally gain +{magnitude}% increased effect.\n"
+"Turn-bar pushes the wearer gives an ally are +{magnitude}% stronger.\n"
 "Buffs placed by the wearer's team have 30% reduced effect."
 msgstr ""
 "佩戴者给予友方的行动条推进效果+{magnitude}%。\n"
@@ -1992,7 +1992,7 @@ msgstr ""
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Gain +{magnitude}% max [keyword]Health[/keyword].\n"
-"Enemies target the wearer {targeting}% less likely."
+"Enemies are {targeting}% less likely to target the wearer."
 msgstr ""
 "获得+{magnitude}%最大[keyword=Health]生命[/keyword]。\n"
 "敌人选择佩戴者为目标的几率降低{targeting}%。"
@@ -2225,11 +2225,11 @@ msgstr "倒转齿轮"
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
-msgid "Reduces an allies cooldown of all skills by 1 turn."
+msgid "Reduces the cooldown of all of an ally's skills by 1 turn."
 msgstr "一名友方所有技能的冷却减少1回合。"
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
-msgid "Reduces an allies cooldown of all skills by 2 turn."
+msgid "Reduces the cooldown of all of an ally's skills by 2 turns."
 msgstr "一名友方所有技能的冷却减少2回合。"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
@@ -2476,7 +2476,7 @@ msgstr "随机移除一名敌人最多2个增益。"
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
-msgid "Removes up to 1 random buffs on one enemy."
+msgid "Removes up to 1 random buff from one enemy."
 msgstr "随机移除一名敌人最多1个增益。"
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
@@ -4081,8 +4081,8 @@ msgstr "确认"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:86
 msgid ""
-"A toggle to change stance in order of;\n"
-"Silver -> Gold -> Black -> Silver"
+"A toggle to change stance in this order:\n"
+"Silver -> Golden -> Black -> Silver"
 msgstr ""
 "按以下顺序切换丝线：\n"
 "银 -> 金 -> 黑 -> 银"

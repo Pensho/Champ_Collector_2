@@ -522,7 +522,7 @@ msgstr "피의 화살"
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
-"Costs 3% of the casters max [keyword]Health[/keyword]."
+"Costs 3% of the caster's max [keyword]Health[/keyword]."
 msgstr ""
 "적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다.\n"
 "시전자의 최대 [keyword=Health]체력[/keyword] 3%를 소모합니다."
@@ -561,7 +561,7 @@ msgstr "불타는 볼라"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid ""
-"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.\n"
+"Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, making them [keyword]burn[/keyword], and hexing their luck.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
 "[keyword=burning]불타는[/keyword] 볼라를 대상에게 던져 피해를 주고, [keyword=burn]화상[/keyword]을 입히며, 운을 저주합니다.\n"
@@ -957,7 +957,7 @@ msgstr "찌르기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid ""
-"Plunge you weapon against an enemy.\n"
+"Plunge your weapon into an enemy.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
 "무기로 적을 찌릅니다.\n"
@@ -1265,7 +1265,7 @@ msgid "Lava Zone"
 msgstr "용암 구역"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
-msgid "Burns enemies that stands in it."
+msgid "Burns enemies that stand in it."
 msgstr "구역 안의 적을 불태웁니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
@@ -1690,7 +1690,7 @@ msgid "Bloodscent"
 msgstr "피 냄새"
 
 #: Data/Localization/trait_text_source.tres
-msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
+msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword]. Otherwise, deals {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
 msgstr "[keyword=Health]체력[/keyword]이 50%를 넘는 적에게는 피해가 {penalty}% 감소합니다. 그 외에는 현재 [keyword=Health]체력[/keyword]이 가장 낮은 적에게 피해가 {bonus}% 증가하며, 처치하면 자신의 최대 [keyword=Health]체력[/keyword] 15%를 회복합니다."
 
 #: Data/Localization/trait_text_source.tres
@@ -1856,7 +1856,7 @@ msgstr ""
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "After the wearer takes a single hit exceeding 15% of their max [keyword]Health[/keyword], their next damaging skill deals +{magnitude}% damage.\n"
-"Enemies target the wearer 50% more likely."
+"Enemies are 50% more likely to target the wearer."
 msgstr ""
 "착용자가 한 번에 최대 [keyword=Health]체력[/keyword]의 15%를 넘는 피해를 받으면, 다음 공격 스킬의 피해가 +{magnitude}%.\n"
 "적이 착용자를 50% 더 자주 노립니다."
@@ -1975,7 +1975,7 @@ msgstr ""
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
-"Forward turn-bar bumps the wearer grants an ally gain +{magnitude}% increased effect.\n"
+"Turn-bar pushes the wearer gives an ally are +{magnitude}% stronger.\n"
 "Buffs placed by the wearer's team have 30% reduced effect."
 msgstr ""
 "착용자가 아군을 턴 게이지에서 앞으로 밀어 주는 효과가 {magnitude}% 증가합니다.\n"
@@ -1992,7 +1992,7 @@ msgstr ""
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Gain +{magnitude}% max [keyword]Health[/keyword].\n"
-"Enemies target the wearer {targeting}% less likely."
+"Enemies are {targeting}% less likely to target the wearer."
 msgstr ""
 "최대 [keyword=Health]체력[/keyword] +{magnitude}%.\n"
 "적이 착용자를 {targeting}% 덜 노립니다."
@@ -2225,11 +2225,11 @@ msgstr "되감기 톱니"
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
-msgid "Reduces an allies cooldown of all skills by 1 turn."
+msgid "Reduces the cooldown of all of an ally's skills by 1 turn."
 msgstr "아군 하나의 모든 스킬 재사용 대기시간을 1턴 줄입니다."
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
-msgid "Reduces an allies cooldown of all skills by 2 turn."
+msgid "Reduces the cooldown of all of an ally's skills by 2 turns."
 msgstr "아군 하나의 모든 스킬 재사용 대기시간을 2턴 줄입니다."
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
@@ -2476,7 +2476,7 @@ msgstr "적 하나의 무작위 버프를 최대 2개 제거합니다."
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
-msgid "Removes up to 1 random buffs on one enemy."
+msgid "Removes up to 1 random buff from one enemy."
 msgstr "적 하나의 무작위 버프를 1개 제거합니다."
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
@@ -4081,8 +4081,8 @@ msgstr "확인"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:86
 msgid ""
-"A toggle to change stance in order of;\n"
-"Silver -> Gold -> Black -> Silver"
+"A toggle to change stance in this order:\n"
+"Silver -> Golden -> Black -> Silver"
 msgstr ""
 "실을 다음 순서로 바꿉니다:\n"
 "은 -> 금 -> 흑 -> 은"
