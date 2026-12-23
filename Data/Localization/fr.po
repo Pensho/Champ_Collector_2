@@ -3544,7 +3544,7 @@ msgstr "Augmente l'effet des zones et réduit les dégâts reçus des [keyword=C
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Chance: "
-msgstr "Chance de critique : "
+msgstr "Chance de crit. : "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:321

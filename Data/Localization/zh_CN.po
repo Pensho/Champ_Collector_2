@@ -10,92 +10,92 @@ msgstr ""
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Clockwork Spire"
-msgstr ""
+msgstr "发条尖塔"
 
 #: Data/Adventure_Data/Acts/act_iron_ledger.tres
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Iron Ledger"
-msgstr ""
+msgstr "铁账簿"
 
 #: Data/Adventure_Data/Acts/act_pirate_coves.tres
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Pirate Coves"
-msgstr ""
+msgstr "海盗湾"
 
 #: Data/Adventure_Data/Acts/act_reclaimed_city.tres
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Reclaimed City"
-msgstr ""
+msgstr "野化之城"
 
 #: Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres
 msgid "Jungle"
-msgstr ""
+msgstr "丛林"
 
 #: Data/Adventure_Data/Adventures/adventure_reclaimed_city_magic_ruins.tres
 msgid "Magic Ruins"
-msgstr ""
+msgstr "魔法遗迹"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_generic.tres
 msgid "Generic"
-msgstr ""
+msgstr "通用"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_magic_ruins_rubble_region.tres
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_rubble.tres
 msgid "Rubble"
-msgstr ""
+msgstr "瓦砾"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_magic_ruins_structures_region.tres
 msgid "Structures"
-msgstr ""
+msgstr "建筑"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_clearing.tres
 msgid "Clearing"
-msgstr ""
+msgstr "林间空地"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_forest.tres
 msgid "Forest"
-msgstr ""
+msgstr "森林"
 
 #: Data/Adventure_Data/Danger_Effects/Ambush.tres
 msgid "Ambush"
-msgstr ""
+msgstr "伏击"
 
 #: Data/Adventure_Data/Danger_Effects/Ambush.tres
 msgid "Opponents start ahead on the turn bar."
-msgstr ""
+msgstr "敌人开局在行动条上领先。"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
 msgid "Hardened"
-msgstr ""
+msgstr "硬化"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
 msgid "Opponents are one level of difficulty stronger."
-msgstr ""
+msgstr "敌人强度提高一级难度。"
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Harried"
-msgstr ""
+msgstr "袭扰"
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Your team starts weakened."
-msgstr ""
+msgstr "你的队伍开局时处于削弱状态。"
 
 #: Data/Adventure_Data/Danger_Effects/Watched.tres
 msgid "Watched"
-msgstr ""
+msgstr "监视"
 
 #: Data/Adventure_Data/Danger_Effects/Watched.tres
 msgid "No Prepare or Bait, and your adventure buffs do not help here."
-msgstr ""
+msgstr "无法备战或使用诱饵，你的冒险增益在此也不起作用。"
 
 #: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
 msgid "Placeholder Challenge Quest"
-msgstr ""
+msgstr "占位：挑战任务"
 
 #: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
 msgid "Challenge quest"
-msgstr ""
+msgstr "挑战任务"
 
 #: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
 #: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
@@ -103,515 +103,527 @@ msgstr ""
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
 msgid "A placeholder quest. It has no effect on a run yet."
-msgstr ""
+msgstr "占位任务，目前对冒险没有任何影响。"
 
 #: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
 msgid "Placeholder Main Quest"
-msgstr ""
+msgstr "占位：主线任务"
 
 #: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
 msgid "Main quest"
-msgstr ""
+msgstr "主线任务"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
 msgid "Placeholder Side Quest 1"
-msgstr ""
+msgstr "占位：支线任务1"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Side quest"
-msgstr ""
+msgstr "支线任务"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
 msgid "Placeholder Side Quest 2"
-msgstr ""
+msgstr "占位：支线任务2"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
 msgid "Placeholder Side Quest 3"
-msgstr ""
+msgstr "占位：支线任务3"
 
 #: Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres
 msgid "Placeholder Unique Node"
-msgstr ""
+msgstr "占位：独特地点"
 
 #: Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres
 msgid "Something here is worth remembering. It will not be found again."
-msgstr ""
+msgstr "这里有值得铭记的东西。错过便再也找不到了。"
 
 #: Data/Attribute_Weights/Arcane.tres
 msgid "Arcane"
-msgstr ""
+msgstr "奥术"
 
 #: Data/Attribute_Weights/Arcane.tres
 msgid "Favors [keyword]Mysticism[/keyword] and [keyword]Knowledge[/keyword]. With a weak body as cost."
-msgstr ""
+msgstr "偏重[keyword=Mysticism]秘法[/keyword]与[keyword=Knowledge]学识[/keyword]，代价是体质孱弱。"
 
 #: Data/Attribute_Weights/Calculating.tres
 msgid "Calculating"
-msgstr ""
+msgstr "精算"
 
 #: Data/Attribute_Weights/Calculating.tres
 msgid "Trained for [keyword]Defence[/keyword] and [keyword]Knowledge[/keyword] but is found lacking in offensive measures."
-msgstr ""
+msgstr "擅长[keyword=Defence]防御[/keyword]与[keyword=Knowledge]学识[/keyword]，但攻击手段不足。"
 
 #: Data/Attribute_Weights/Conjurer.tres
 msgid "Conjurer"
-msgstr ""
+msgstr "召唤"
 
 #: Data/Attribute_Weights/Conjurer.tres
 msgid "While very attuned to [keyword]Mysticism[/keyword] and good [keyword]Accuracy[/keyword] but [keyword]Attack[/keyword] falls short."
-msgstr ""
+msgstr "与[keyword=Mysticism]秘法[/keyword]高度契合，[keyword=Accuracy]命中[/keyword]良好，但[keyword=Attack]攻击[/keyword]欠缺。"
 
 #: Data/Attribute_Weights/Dexterous.tres
 msgid "Dexterous"
-msgstr ""
+msgstr "灵巧"
 
 #: Data/Attribute_Weights/Dexterous.tres
 msgid "Momentum is key so [keyword]Speed[/keyword] is high, but otherwise neutral in all regards."
-msgstr ""
+msgstr "势头就是一切，因此[keyword=Speed]速度[/keyword]很高，其余各项平平。"
 
 #: Data/Attribute_Weights/Fierce.tres
 msgid "Fierce"
-msgstr ""
+msgstr "凶猛"
 
 #: Data/Attribute_Weights/Fierce.tres
 msgid "Hit hard, hit once. Very high [keyword]Attack[/keyword] and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "一击必重。[keyword=Attack]攻击[/keyword]极高，[keyword=Accuracy]命中[/keyword]尚可。"
 
 #: Data/Attribute_Weights/Gluttonous.tres
 msgid "Gluttonous"
-msgstr ""
+msgstr "贪食"
 
 #: Data/Attribute_Weights/Gluttonous.tres
 msgid "Outlive them all! Very high [keyword]Health[/keyword] and decent [keyword]Resistance[/keyword], otherwise not much."
-msgstr ""
+msgstr "活得比谁都久！[keyword=Health]生命[/keyword]极高，[keyword=Resistance]抗性[/keyword]尚可，别的就不多了。"
 
 #: Data/Attribute_Weights/Learned.tres
 msgid "Learned"
-msgstr ""
+msgstr "博学"
 
 #: Data/Attribute_Weights/Learned.tres
 msgid "Mind over matter with very high [keyword]Knowledge[/keyword] and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "心胜于物：[keyword=Knowledge]学识[/keyword]极高，[keyword=Accuracy]命中[/keyword]尚可。"
 
 #: Data/Attribute_Weights/Marksman.tres
 msgid "Marksman"
-msgstr ""
+msgstr "神射"
 
 #: Data/Attribute_Weights/Marksman.tres
 msgid "There is nothing that cannot be hit. Very high [keyword]Accuracy[/keyword] and decent survivability."
-msgstr ""
+msgstr "没有打不中的目标。[keyword=Accuracy]命中[/keyword]极高，生存能力尚可。"
 
 #: Data/Attribute_Weights/Reckless.tres
 msgid "Reckless"
-msgstr ""
+msgstr "鲁莽"
 
 #: Data/Attribute_Weights/Reckless.tres
 msgid "All out offence with [keyword]Attack[/keyword] and [keyword]Mysticism[/keyword], while disregarding everything else."
-msgstr ""
+msgstr "全力进攻，凭借[keyword=Attack]攻击[/keyword]与[keyword=Mysticism]秘法[/keyword]，其余一概不顾。"
 
 #: Data/Attribute_Weights/Resilient.tres
 msgid "Resilient"
-msgstr ""
+msgstr "坚韧"
 
 #: Data/Attribute_Weights/Resilient.tres
 msgid "Body made to endure, [keyword]Resistance[/keyword] & [keyword]Health[/keyword] high and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "生来耐苦：[keyword=Resistance]抗性[/keyword]与[keyword=Health]生命[/keyword]较高，[keyword=Accuracy]命中[/keyword]尚可。"
 
 #: Data/Attribute_Weights/Sturdy.tres
 msgid "Sturdy"
-msgstr ""
+msgstr "强健"
 
 #: Data/Attribute_Weights/Sturdy.tres
 msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "钢铁之躯：[keyword=Health]生命[/keyword]较高，[keyword=Defence]防御[/keyword]极高。"
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
 msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
-msgstr ""
+msgstr "诅咒生根之前，什么都伤不了它。每当我们削弱它，它囤积的光便碎裂开来，如盐般洒落。"
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Almsbearer"
-msgstr ""
+msgstr "施舍者"
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Gathers light into a shape that strikes once whole. Weakness breaks it apart."
-msgstr ""
+msgstr "将光聚成形，成形后便会出击。虚弱会令其溃散。"
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Hue-Eater"
-msgstr ""
+msgstr "噬色者"
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Light slips through her; only ill fortune makes her whole. The light she gathers is only as strong as she is."
-msgstr ""
+msgstr "光从她身上流走，唯有厄运能让她完整。她聚起的光，与她自身一样强。"
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "The light bends to me!"
-msgstr ""
+msgstr "光向我屈服！"
 
 #: Data/Character_Enemy_Variants/Lotling.tres
 msgid "Lotling"
-msgstr ""
+msgstr "Lotling"
 
 #: Data/Character_Enemy_Variants/Lotling.tres
 msgid "Every toss of its slab is a gamble with luck."
-msgstr ""
+msgstr "它每掷一次石板，都是与运气的赌博。"
 
 #: Data/Character_Enemy_Variants/Militia.tres
 msgid "Militia"
-msgstr ""
+msgstr "民兵"
 
 #: Data/Character_Enemy_Variants/Militia.tres
 msgid "Just another conscript with a blade — nothing more."
-msgstr ""
+msgstr "不过是又一个拿着刀的新兵而已。"
 
 #: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
 msgid "Molten Glass Hound"
-msgstr ""
+msgstr "熔玻猎犬"
 
 #: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
 msgid "Light through its red pane sets the ground ablaze."
-msgstr ""
+msgstr "穿过它红色玻璃的光会点燃地面。"
 
 #: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
 msgid "Ossuary Keeper"
-msgstr ""
+msgstr "骨堂守卫"
 
 #: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
 msgid "It tends the windows and strikes whoever disturbs them."
-msgstr ""
+msgstr "它看护着彩窗，谁打扰就攻击谁。"
 
 #: Data/Character_Enemy_Variants/Ridge_Marksman.tres
 msgid "Ridge Marksman"
-msgstr ""
+msgstr "山脊射手"
 
 #: Data/Character_Enemy_Variants/Ridge_Marksman.tres
 msgid "Watching for whoever looks weakest."
-msgstr ""
+msgstr "盯着看起来最弱的那个。"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
 msgid "Rubble Breaker"
-msgstr ""
+msgstr "碎石者"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
 msgid "Clearing a path through whoever stands at the near end."
-msgstr ""
+msgstr "从最前面的人身上开出一条路。"
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
-msgstr ""
+msgstr "拾荒男爵"
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Sizing up the party for whoever is worth the least."
-msgstr ""
+msgstr "打量着队伍，找出最不值钱的那个。"
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Time to collect!"
-msgstr ""
+msgstr "收账的时候到了！"
 
 #: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
 msgid "Scavenger Skirmisher"
-msgstr ""
+msgstr "拾荒游击兵"
 
 #: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
 msgid "Picks fights it thinks it can win."
-msgstr ""
+msgstr "只挑自认为能赢的仗打。"
 
 #: Data/Character_Enemy_Variants/Spore_Hound.tres
 #: Data/Tutorial/Tutorial_Spore_Hound.tres
 msgid "Spore Hound"
-msgstr ""
+msgstr "孢子猎犬"
 
 #: Data/Character_Enemy_Variants/Spore_Hound.tres
 #: Data/Tutorial/Tutorial_Spore_Hound.tres
 msgid "Sniffs out wounds and closes in fast."
-msgstr ""
+msgstr "嗅出伤口，迅速逼近。"
 
 #: Data/Character_Enemy_Variants/Sporeback_Matron.tres
 #: Data/Tutorial/Tutorial_Sporeback_Matron.tres
 msgid "Sporeback Matron"
-msgstr ""
+msgstr "孢背母兽"
 
 #: Data/Character_Enemy_Variants/Sporeback_Matron.tres
 #: Data/Tutorial/Tutorial_Sporeback_Matron.tres
 msgid "The pack does not stay hurt for long around her."
-msgstr ""
+msgstr "有她在，兽群的伤不会持续太久。"
 
 #: Data/Character_Enemy_Variants/Statue_Boots.tres
 msgid "Vael"
-msgstr ""
+msgstr "Vael"
 
 #: Data/Character_Enemy_Variants/Statue_Boots.tres
 msgid "Winds itself tight, then spends the spring all at once."
-msgstr ""
+msgstr "先把自己上紧，再一口气释放发条。"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 #: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
 msgid "Hold the Line"
-msgstr ""
+msgstr "坚守阵线"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Grants all allies the Fortify buff for 2 turns."
-msgstr ""
+msgstr "为所有友方施加坚固增益，持续2回合。"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Bor Bulwark"
-msgstr ""
+msgstr "博尔壁垒"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Armored thick enough that ordinary blows barely mark it."
-msgstr ""
+msgstr "装甲厚重，寻常攻击几乎留不下痕迹。"
 
 #: Data/Character_Enemy_Variants/Statue_Weapon.tres
 msgid "Ulfrac"
-msgstr ""
+msgstr "Ulfrac"
 
 #: Data/Character_Enemy_Variants/Statue_Weapon.tres
 msgid "Telegraphing a blow that will land eventually."
-msgstr ""
+msgstr "预示着终将落下的一击。"
 
 #: Data/Character_Enemy_Variants/Vesper.tres
 msgid "Vesper"
-msgstr ""
+msgstr "Vesper"
 
 #: Data/Character_Enemy_Variants/Vesper.tres
 msgid "Its chant saps the strength of all who hear it, its own kin included."
-msgstr ""
+msgstr "它的吟诵会削弱所有听到的人，连同类也不例外。"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
 msgid "Vinecutter"
-msgstr ""
+msgstr "斩藤者"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
 msgid "Fast, and working the far edge of the line."
-msgstr ""
+msgstr "动作迅速，专攻阵线远端。"
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"
-msgstr ""
+msgstr "炼金术士"
 
 #: Data/Character_Player_Variants/Appraiser.tres
 msgid "Appraiser"
-msgstr ""
+msgstr "鉴定师"
 
 #: Data/Character_Player_Variants/Architect.tres
 msgid "Architect"
-msgstr ""
+msgstr "建筑师"
 
 #: Data/Character_Player_Variants/Bar_Brawler.tres
 #: Data/Tutorial/Tutorial_Bar_Brawler.tres
 msgid "Bar Brawler"
-msgstr ""
+msgstr "酒馆斗士"
 
 #: Data/Character_Player_Variants/Bloodmage.tres
 msgid "Bloodmage"
-msgstr ""
+msgstr "血法师"
 
 #: Data/Character_Player_Variants/Centaur_Archivist.tres
 msgid "Centaur Archivist"
-msgstr ""
+msgstr "半人马档案官"
 
 #: Data/Character_Player_Variants/Centaur_Lancer.tres
 msgid "Centaur Lancer"
-msgstr ""
+msgstr "半人马枪骑兵"
 
 #: Data/Character_Player_Variants/Chronophage.tres
 msgid "Chronophage"
-msgstr ""
+msgstr "噬时者"
 
 #: Data/Character_Player_Variants/Cultist.tres
 msgid "Cultist"
-msgstr ""
+msgstr "邪教徒"
 
 #: Data/Character_Player_Variants/Diviner.tres
 msgid "Diviner"
-msgstr ""
+msgstr "占卜师"
 
 #: Data/Character_Player_Variants/Emissary.tres
 msgid "Emissary"
-msgstr ""
+msgstr "使者"
 
 #: Data/Character_Player_Variants/Herald_of_the_loom.tres
 msgid "Herald of the Loom"
-msgstr ""
+msgstr "织机传令者"
 
 #: Data/Character_Player_Variants/Hunter.tres
 msgid "Hunter"
-msgstr ""
+msgstr "猎人"
 
 #: Data/Character_Player_Variants/Jester.tres
 msgid "Jester"
-msgstr ""
+msgstr "弄臣"
 
 #: Data/Character_Player_Variants/Knight.tres
 msgid "Knight"
-msgstr ""
+msgstr "骑士"
 
 #: Data/Character_Player_Variants/Plague_Doctor.tres
 msgid "Plague Doctor"
-msgstr ""
+msgstr "瘟疫医生"
 
 #: Data/Character_Player_Variants/Sorcerer.tres
 msgid "Sorcerer"
-msgstr ""
+msgstr "术士"
 
 #: Data/Character_Player_Variants/Symbiote.tres
 msgid "Symbiote"
-msgstr ""
+msgstr "共生体"
 
 #: Data/Character_Player_Variants/Tactician.tres
 msgid "Tactician"
-msgstr ""
+msgstr "战术家"
 
 #: Data/Character_Player_Variants/Thief.tres
 msgid "Thief"
-msgstr ""
+msgstr "盗贼"
 
 #: Data/Character_Player_Variants/Tidal_Corsair.tres
 msgid "Tidal Corsair"
-msgstr ""
+msgstr "潮汐私掠者"
 
 #: Data/Character_Player_Variants/Warlord.tres
 msgid "Warlord"
-msgstr ""
+msgstr "军阀"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
 msgid "Acrid Splash"
-msgstr ""
+msgstr "酸液泼溅"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Aimed_Shot.tres
 msgid "Aimed Shot"
-msgstr ""
+msgstr "瞄准射击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Aimed_Shot.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Cash_In.tres
 msgid "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成大量伤害，随[keyword=Attack]攻击[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Arc_Lash.tres
 msgid "Arc Lash"
-msgstr ""
+msgstr "电弧鞭"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Arc_Lash.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
 "25% chance to apply Warped for 1 turn."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升。\n"
+"25%几率施加扭曲，持续1回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Bar_Fight.tres
 msgid "Bar Fight"
-msgstr ""
+msgstr "酒馆斗殴"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Bar_Fight.tres
 msgid "Applies Dead Weight to one enemy for 2 turns, then all allies use their basic skill on it."
-msgstr ""
+msgstr "对一名敌人施加累赘，持续2回合，随后所有友方对其使用基础技能。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid "Blood Bolt"
-msgstr ""
+msgstr "血箭"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
 "Costs 3% of the casters max [keyword]Health[/keyword]."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升。\n"
+"消耗施放者最大[keyword=Health]生命[/keyword]的3%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Boarding_Strike.tres
 msgid "Boarding Strike"
-msgstr ""
+msgstr "接舷攻击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Boarding_Strike.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Steel [keyword]stack[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，并获得1[keyword=stack]层[/keyword]钢。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Breaching_Charge.tres
 msgid "Breaching Charge"
-msgstr ""
+msgstr "破阵冲锋"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Breaching_Charge.tres
 msgid "Deals damage to the left-most enemy, scaled by [keyword]Attack[/keyword], and grants the user one Momentum [keyword]stack[/keyword]."
-msgstr ""
+msgstr "对最左侧的敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，并使使用者获得1[keyword=stack]层[/keyword]冲势。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Break_Guard.tres
 msgid "Break Guard"
-msgstr ""
+msgstr "破防"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Break_Guard.tres
 msgid ""
 "A blunt tackle to break and throw the enemy off their balance, lowers [keyword]Defence[/keyword].\n"
 "Based on [keyword]Attack[/keyword]."
 msgstr ""
+"一记猛烈冲撞，打破敌人的架势使其失衡，降低[keyword=Defence]防御[/keyword]。\n"
+"基于[keyword=Attack]攻击[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid "Burning Bolas"
-msgstr ""
+msgstr "燃烧流星索"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid ""
 "Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"向目标掷出一副[keyword=burning]燃烧[/keyword]的流星索，造成伤害，使其[keyword=burn]灼烧[/keyword]，并诅咒其运气。\n"
+"基于[keyword=attack]攻击[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cash_In.tres
 msgid "Cash In"
-msgstr ""
+msgstr "兑现"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cataclysm.tres
 msgid "Cataclysm"
-msgstr ""
+msgstr "浩劫"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cataclysm.tres
 msgid ""
 "Deals damage to all enemies, scaled by [keyword]Mysticism[/keyword], and Echoes with Instability.\n"
 "Warped targets take 30% more damage."
 msgstr ""
+"对所有敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，并按不稳产生回响。\n"
+"扭曲状态的目标受到的伤害提高30%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Sermon.tres
 msgid "Cinder Sermon"
-msgstr ""
+msgstr "余烬布道"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Sermon.tres
 msgid ""
 "Deals damage to all enemies, scaled by [keyword]Mysticism[/keyword].\n"
 "Each cast becomes 20% stronger."
 msgstr ""
+"对所有敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升。\n"
+"每次施放强度提高20%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Spit.tres
 msgid "Cinder Spit"
-msgstr ""
+msgstr "余烬吐息"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Spit.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Leech_Light.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Septic_Lance.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Citation.tres
 msgid "Citation"
-msgstr ""
+msgstr "传票"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Citation.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], increased per Infraction on the target."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升，目标每有一次违规伤害就更高。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cornerstone.tres
 msgid "Cornerstone"
-msgstr ""
+msgstr "基石"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cornerstone.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and generates one Calibration [keyword]charge[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升，并产生1点校准[keyword=charge]充能[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Corsairs_Reckoning.tres
 msgid "Corsair's Reckoning"
-msgstr ""
+msgstr "私掠者的清算"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Corsairs_Reckoning.tres
 msgid ""
@@ -620,84 +632,98 @@ msgid ""
 "Sea only: 3 Gilded Deck [keyword]charges[/keyword] per Sea [keyword]stack[/keyword].\n"
 "Mixed: 1 Gilded Deck [keyword]charge[/keyword] per Sea [keyword]stack[/keyword], and other allies gain Slipstream for 2 turns and Haste for 1."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，并消耗所有[keyword=stacks]层数[/keyword]。\n"
+"仅有钢：每[keyword=stack]层[/keyword]钢造成额外伤害。\n"
+"仅有海：每[keyword=stack]层[/keyword]海获得3点镀金甲板[keyword=charges]充能[/keyword]。\n"
+"混合：每[keyword=stack]层[/keyword]海获得1点镀金甲板[keyword=charge]充能[/keyword]，其他友方获得尾流2回合和急速1回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Crush.tres
 msgid "Crush"
-msgstr ""
+msgstr "碾碎"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Crush.tres
 msgid ""
 "A very strong single target hit.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"威力极强的单体攻击。\n"
+"基于[keyword=attack]攻击[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_Purse.tres
 msgid "Cut Purse"
-msgstr ""
+msgstr "扒窃"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_Purse.tres
 msgid ""
 "Deals damage to a single enemy, scaling with [keyword]Attack[/keyword].\n"
 "Steals one of its buffs, which lasts one extra turn on the Thief (a permanent buff lasts 3 turns), and grants the Thief Opportunist for 2 turns."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升。\n"
+"偷取其一个增益，在盗贼身上多持续1回合（永久增益持续3回合），并使盗贼获得投机2回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_the_Cloth.tres
 msgid "Cut the Cloth"
-msgstr ""
+msgstr "量体裁衣"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_the_Cloth.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
 "Echoes once per Tension held, then spends all Tension."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升。\n"
+"每有1点张力回响一次，随后消耗所有张力。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Desecrated_Blade.tres
 msgid "Desecrated Blade"
-msgstr ""
+msgstr "亵渎之刃"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Desecrated_Blade.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword].\n"
 "+25% damage while the Vessel is below half max [keyword]Health[/keyword]."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升。\n"
+"容器的[keyword=Health]生命[/keyword]低于最大值一半时，伤害+25%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Devour_Blessing.tres
 msgid "Devour Blessing"
-msgstr ""
+msgstr "吞噬祝福"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Devour_Blessing.tres
 msgid ""
 "Consumes all buffs on the ally holding the most, then deals damage to a single enemy, scaled by [keyword]Attack[/keyword], +25% per buff consumed. \n"
 "Drains 10% of the Vessel's max [keyword]Health[/keyword]."
 msgstr ""
+"消耗增益最多的友方身上的所有增益，然后对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，每消耗一个增益伤害+25%。\n"
+"吸取容器最大[keyword=Health]生命[/keyword]的10%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Disarm.tres
 msgid "Disarm"
-msgstr ""
+msgstr "缴械"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Disarm.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], applies Enfeeble for 2 turns, and pushes them backward 10% on the turn bar."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，施加虚弱2回合，并将其在行动条上后推10%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Escapement_Kick.tres
 msgid "Escapement Kick"
-msgstr ""
+msgstr "擒纵踢"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Escapement_Kick.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Speed]速度[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Fateful_Glimpse.tres
 msgid "Fateful Glimpse"
-msgstr ""
+msgstr "命运一瞥"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Fateful_Glimpse.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and restores [keyword]Health[/keyword] to the most injured ally."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，并为伤势最重的友方恢复[keyword=Health]生命[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Final_Calculation.tres
 msgid "Final Calculation"
-msgstr ""
+msgstr "终极演算"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Final_Calculation.tres
 msgid ""
@@ -705,83 +731,90 @@ msgid ""
 "At 5+ [keyword]charges[/keyword]: also applies Expose Weakness, 2% stronger per [keyword]charge[/keyword] above 5.\n"
 "At 9+ [keyword]charges[/keyword]: also rebuilds your zone, or refills it to 8 [keyword]charges[/keyword] if it still stands."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]和校准[keyword=charges]充能[/keyword]提升。\n"
+"5点以上[keyword=charges]充能[/keyword]：同时施加破绽，超过5点后每点[keyword=charge]充能[/keyword]使其增强2%。\n"
+"9点以上[keyword=charges]充能[/keyword]：同时重建你的区域，若区域仍在则补满至8点[keyword=charges]充能[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Flank_Cut.tres
 msgid "Flank Cut"
-msgstr ""
+msgstr "侧翼斩"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Flank_Cut.tres
 msgid "Deals damage to the right-most enemy, scaled by [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "对最右侧的敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
 msgid "Foreclosure"
-msgstr ""
+msgstr "查封"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
 msgid "Deals damage to a single enemy, scaling with [keyword]Attack[/keyword], increased by 20% per buff the user holds."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，使用者每有一个增益伤害提高20%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Heap_On.tres
 msgid "Heap On"
-msgstr ""
+msgstr "变本加厉"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Heap_On.tres
 msgid ""
 "Slams the opponent with your full weight, increasing damage per use.\n"
 "Based on [keyword]Health[/keyword]."
 msgstr ""
+"以全身重量撞向对手，每次使用伤害都会提高。\n"
+"基于[keyword=Health]生命[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Ill_Omen.tres
 msgid "Ill Omen"
-msgstr ""
+msgstr "凶兆"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Ill_Omen.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Hexed for 2 turns and Slow for 1 turn."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，并施加诅咒2回合、减速1回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscribe.tres
 msgid "Inscribe"
-msgstr ""
+msgstr "铭刻"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscribe.tres
 msgid ""
 "Deals damage to a single enemy, scaling with [keyword]Mysticism[/keyword], and writes a Wild Glyph zone into the left-most empty turn bar section, if any.\n"
 "Affected enemies take damage scaling with [keyword]Mysticism[/keyword] and gain the Warped debuff."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，并在行动条最左侧的空区段写入狂野符文区域（若有空位）。\n"
+"受影响的敌人受到随[keyword=Mysticism]秘法[/keyword]提升的伤害，并获得扭曲减益。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscription_Surge.tres
 msgid "Inscription Surge"
-msgstr ""
+msgstr "铭文涌动"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscription_Surge.tres
 msgid "Deals damage to all enemies, scaling with [keyword]Mysticism[/keyword], increased by 30% per zone standing on the turn bar -- regardless of who placed it."
-msgstr ""
+msgstr "对所有敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，行动条上每存在一个区域伤害提高30%，无论区域由谁放置。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Lance_Thrust.tres
 msgid "Lance Thrust"
-msgstr ""
+msgstr "长枪突刺"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Lance_Thrust.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Signal_Strike.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Leech_Light.tres
 msgid "Leech Light"
-msgstr ""
+msgstr "吸光"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Outbreak.tres
 msgid "Outbreak"
-msgstr ""
+msgstr "爆发"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Outbreak.tres
 msgid "Applies Plague for 3 turns & deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], +8% per distinct debuff on the target."
-msgstr ""
+msgstr "施加瘟疫3回合，并对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，目标身上每有一种不同的减益伤害+8%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pierce_Weakness.tres
 msgid "Pierce Weakness"
-msgstr ""
+msgstr "洞穿弱点"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pierce_Weakness.tres
 msgid ""
@@ -789,327 +822,348 @@ msgid ""
 "Ignores 2.5x the Thief's usual [keyword]Defence[/keyword] bypass.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"以精准手法找出弱点，绕过防御。\n"
+"无视的[keyword=Defence]防御[/keyword]是盗贼平时的2.5倍。\n"
+"基于[keyword=attack]攻击[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pratfall_Sting.tres
 msgid "Pratfall Sting"
-msgstr ""
+msgstr "摔跤一刺"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pratfall_Sting.tres
 msgid ""
 "Deals damage to a single enemy, scaling with [keyword]Accuracy[/keyword].\n"
 "Deals +30% damage if the caster avoided an [keyword]attack[/keyword] since their last turn."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Accuracy]命中[/keyword]提升。\n"
+"若施放者自上回合以来躲开过一次[keyword=attack]攻击[/keyword]，伤害+30%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Prismatic_Rain.tres
 msgid "Prismatic Rain"
-msgstr ""
+msgstr "棱彩之雨"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Prismatic_Rain.tres
 msgid "Five beams strike a spinning crystal die; each hits a random enemy or bends back at the caster."
-msgstr ""
+msgstr "五道光束射向旋转的水晶骰子，每道随机命中一名敌人或折回施放者。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pull_the_Thread.tres
 msgid "Pull the Thread"
-msgstr ""
+msgstr "抽丝"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pull_the_Thread.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], pushes it back 12% on the turn bar, applies Temporal Leak for 3 turns, and grants 2 Tension."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，将其在行动条上后推12%，施加时间泄漏3回合，并获得2点张力。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rending_Charge.tres
 msgid "Rending Charge"
-msgstr ""
+msgstr "撕裂冲锋"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rending_Charge.tres
 msgid ""
 "Heavy damage to one enemy, scaled by [keyword]Attack[/keyword] and by the turn-bar distance charged.\n"
 "Applies [keyword]Bleed[/keyword] for 2 turns, then throws the Lancer back half that distance."
 msgstr ""
+"对一名敌人造成大量伤害，随[keyword=Attack]攻击[/keyword]和在行动条上冲锋的距离提升。\n"
+"施加[keyword=Bleed]流血[/keyword]2回合，随后枪骑兵被弹回该距离的一半。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rite_of_Severance.tres
 msgid "Rite of Severance"
-msgstr ""
+msgstr "断绝仪式"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rite_of_Severance.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Severance for 2 turns.\n"
 "Drains 25% of the Vessel's max [keyword]Health[/keyword]."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，并施加断绝2回合。\n"
+"吸取容器最大[keyword=Health]生命[/keyword]的25%。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Saltwater_Shot.tres
 msgid "Saltwater Shot"
-msgstr ""
+msgstr "海水射击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Saltwater_Shot.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Sea [keyword]stack[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，并获得1[keyword=stack]层[/keyword]海。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Septic_Lance.tres
 msgid "Septic Lance"
-msgstr ""
+msgstr "腐毒长枪"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sharp_Rebuttal.tres
 msgid "Sharp Rebuttal"
-msgstr ""
+msgstr "犀利反驳"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sharp_Rebuttal.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword].\n"
 "If any zone stands on the turn bar, also applies Suppress for 1 turn."
 msgstr ""
+"对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升。\n"
+"若行动条上存在区域，同时施加压制1回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Shield_Slam.tres
 msgid "Shield Slam"
-msgstr ""
+msgstr "盾击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Shield_Slam.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Defence]防御[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Signal_Strike.tres
 msgid "Signal Strike"
-msgstr ""
+msgstr "信号打击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Size_Up.tres
 msgid "Size Up"
-msgstr ""
+msgstr "打量"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Size_Up.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Spotting_Shot.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Spotted for 2 turns to the lowest-priority enemy."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Attack]攻击[/keyword]提升，并对优先级最低的敌人施加锁定2回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sizing_Cut.tres
 msgid "Sizing Cut"
-msgstr ""
+msgstr "量身斩"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sizing_Cut.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies Exposed Facet for 1 turn."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升，并施加暴露面1回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres
 msgid "Slab Toss"
-msgstr ""
+msgstr "掷石板"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres
 msgid "Tosses its slab and strikes an enemy. A lucky toss strikes again; an unlucky one strikes weakly and leaves it Hexed."
-msgstr ""
+msgstr "掷出石板攻击一名敌人。运气好会再打一次；运气差则打得很轻，并让自己陷入诅咒。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Spore_Lash.tres
 msgid "Spore Lash"
-msgstr ""
+msgstr "孢子鞭"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Spore_Lash.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Resistance]抗性[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Spotting_Shot.tres
 msgid "Spotting Shot"
-msgstr ""
+msgstr "标记射击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid "Stab"
-msgstr ""
+msgstr "刺击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid ""
 "Plunge you weapon against an enemy.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"将武器刺入敌人体内。\n"
+"基于[keyword=attack]攻击[/keyword]。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
 msgid "Thread Snap"
-msgstr ""
+msgstr "断丝"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Suppress for 1 turn."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升，并施加压制1回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Tithe_of_Vitality.tres
 msgid "Tithe of Vitality"
-msgstr ""
+msgstr "生命什一税"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Tithe_of_Vitality.tres
 msgid ""
 "Drains 10% of max [keyword]Health[/keyword] from each living ally (caster excluded).\n"
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword] (+35% per wounded ally), and applies Hemorrhage for 3 turns."
 msgstr ""
+"吸取每名存活友方（施放者除外）最大[keyword=Health]生命[/keyword]的10%。\n"
+"对单个敌人造成伤害，随[keyword=Mysticism]秘法[/keyword]提升（每名受伤友方+35%），并施加大出血3回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Vault_Slam.tres
 msgid "Vault Slam"
-msgstr ""
+msgstr "跃击"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Vault_Slam.tres
 msgid "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Dead Weight for 2 turns."
-msgstr ""
+msgstr "对单个敌人造成大量伤害，随[keyword=Attack]攻击[/keyword]提升，并施加累赘2回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Wind_the_Mainspring.tres
 msgid "Wind the Mainspring"
-msgstr ""
+msgstr "上紧发条"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Wind_the_Mainspring.tres
 msgid "Grants the caster the Haste buff and applies the Slow debuff to all enemies for 2 turns."
-msgstr ""
+msgstr "使施放者获得急速增益，并对所有敌人施加减速减益，持续2回合。"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Writ_of_Seizure.tres
 msgid "Writ of Seizure"
-msgstr ""
+msgstr "扣押令"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Writ_of_Seizure.tres
 msgid ""
 "Steals one buff from a random enemy and applies it to the user's ward with a fresh 2-turn duration.\n"
 "Deals damage to the same enemy, scaling with [keyword]Knowledge[/keyword]."
 msgstr ""
+"从随机一名敌人身上偷取一个增益，转给使用者的保护对象，持续时间重置为2回合。\n"
+"对该敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Bash.tres
 msgid "Bash"
-msgstr ""
+msgstr "猛击"
 
 #: Data/Character_Skill_Variants/Bash.tres
 msgid ""
 "Attacks one enemy.\n"
 "Based on [keyword]defence[/keyword]."
 msgstr ""
+"攻击一名敌人。\n"
+"基于[keyword=defence]防御[/keyword]。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Battle_Orders.tres
 #: Data/Status_Effects/Battle_Orders.tres
 msgid "Battle Orders"
-msgstr ""
+msgstr "战令"
 
 #: Data/Character_Skill_Variants/Support_Skills/Battle_Orders.tres
 msgid "Grants a single ally the Battle Orders buff for 2 turns and Haste for 1 turn."
-msgstr ""
+msgstr "使一名友方获得战令增益2回合和急速1回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
 msgid "Brace for Impact"
-msgstr ""
+msgstr "严阵以待"
 
 #: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
 msgid "Gain Rush for 1 turn. Until it ends, this character takes every [keyword]attack[/keyword] on allies at 50% damage, and attackers gain Enfeeble for 2 turns."
-msgstr ""
+msgstr "获得亢奋1回合。在其结束前，该角色承受所有针对友方的[keyword=attack]攻击[/keyword]，伤害减半，攻击者获得虚弱2回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
 msgid "Center Stage"
-msgstr ""
+msgstr "万众瞩目"
 
 #: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
 msgid "The Jester gains the Spotlight buff for 2 turns and the Luck buff for 1 turn."
-msgstr ""
+msgstr "弄臣获得聚光增益2回合和幸运增益1回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Chant.tres
 msgid "Chant"
-msgstr ""
+msgstr "吟诵"
 
 #: Data/Character_Skill_Variants/Support_Skills/Chant.tres
 msgid "Chants a dirge that Enfeebles everyone, friend and foe."
-msgstr ""
+msgstr "吟唱一首挽歌，使敌我所有人陷入虚弱。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Dissolving_Agent.tres
 msgid "Dissolving Agent"
-msgstr ""
+msgstr "溶解剂"
 
 #: Data/Character_Skill_Variants/Support_Skills/Dissolving_Agent.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies the Unravel and Expose Weakness debuffs for 2 turns."
-msgstr ""
+msgstr "对单个敌人造成伤害，随[keyword=Knowledge]学识[/keyword]提升，并施加瓦解和破绽减益2回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Expose_Fallacy.tres
 msgid "Expose Fallacy"
-msgstr ""
+msgstr "揭穿谬误"
 
 #: Data/Character_Skill_Variants/Support_Skills/Expose_Fallacy.tres
 msgid "Applies the Confound debuff to a single enemy for 2 turns, and grants all allies the Opportunist buff for 2 turns."
-msgstr ""
+msgstr "对一名敌人施加混淆减益2回合，并使所有友方获得投机增益2回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Fatal_Flaw.tres
 msgid "Fatal Flaw"
-msgstr ""
+msgstr "致命缺陷"
 
 #: Data/Character_Skill_Variants/Support_Skills/Fatal_Flaw.tres
 msgid "Through a trained eye, allowing their allies to deal a monstrous blow!"
-msgstr ""
+msgstr "凭借训练有素的眼光，让盟友打出惊天一击！"
 
 #: Data/Character_Skill_Variants/Support_Skills/Flaw_Analysis.tres
 msgid "Flaw Analysis"
-msgstr ""
+msgstr "缺陷分析"
 
 #: Data/Character_Skill_Variants/Support_Skills/Flaw_Analysis.tres
 msgid "Applies Confound and Cracked Facet to a single enemy for 3 turns."
-msgstr ""
+msgstr "对一名敌人施加混淆和裂面3回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Full_Appraisal.tres
 msgid "Full Appraisal"
-msgstr ""
+msgstr "全面鉴定"
 
 #: Data/Character_Skill_Variants/Support_Skills/Full_Appraisal.tres
 msgid "Consigns the caster's own [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage to an ally for 3 turns as Keen Edge and Lethal Precision, zeroing both in the caster's own hands meanwhile."
-msgstr ""
+msgstr "将施放者自身的[keyword=Critical]暴击[/keyword]率与[keyword=Critical]暴击[/keyword]伤害以锋锐和致命精准的形式托付给一名友方3回合，期间施放者自身两项归零。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Grafted_Flesh.tres
 msgid "Grafted Flesh"
-msgstr ""
+msgstr "嫁接血肉"
 
 #: Data/Character_Skill_Variants/Support_Skills/Grafted_Flesh.tres
 msgid ""
 "The caster loses 10% of its max [keyword]Health[/keyword]; one ally gains the Regeneration buff for 4 turns and moves forward 12% on the turn bar.\n"
 "The caster gains Slow for 1 turn."
 msgstr ""
+"施放者失去最大[keyword=Health]生命[/keyword]的10%；一名友方获得再生增益4回合，并在行动条上前进12%。\n"
+"施放者获得减速1回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
 msgid "All allies gain Fortify for 2 turns and Aegis for 1 turn. The caster's Fortify is doubled and they also gain Slow for 1 turn."
-msgstr ""
+msgstr "所有友方获得坚固2回合和神盾1回合。施放者的坚固效果翻倍，同时获得减速1回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Levied_Sanction.tres
 msgid "Levied Sanction"
-msgstr ""
+msgstr "课以制裁"
 
 #: Data/Character_Skill_Variants/Support_Skills/Levied_Sanction.tres
 msgid "Applies Sanction to a single enemy for 2 turns, scaled by its Infractions when applied."
-msgstr ""
+msgstr "对一名敌人施加制裁2回合，强度取决于施加时其违规次数。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Liquid_Courage.tres
 msgid "Liquid Courage"
-msgstr ""
+msgstr "酒壮怂人胆"
 
 #: Data/Character_Skill_Variants/Support_Skills/Liquid_Courage.tres
 msgid "Gain Vigor for 2 turns, heal 15% of max [keyword]Health[/keyword], and remove one random debuff."
-msgstr ""
+msgstr "获得活力2回合，恢复最大[keyword=Health]生命[/keyword]的15%，并移除一个随机减益。"
 
 #: Data/Character_Skill_Variants/Support_Skills/March_Cadence.tres
 msgid "March Cadence"
-msgstr ""
+msgstr "行军节拍"
 
 #: Data/Character_Skill_Variants/Support_Skills/March_Cadence.tres
 msgid "All other allies gain 10% turn bar progress."
-msgstr ""
+msgstr "所有其他友方在行动条上前进10%。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Power_Tide.tres
 msgid "Power Tide"
-msgstr ""
+msgstr "力量之潮"
 
 #: Data/Character_Skill_Variants/Support_Skills/Power_Tide.tres
 msgid "Grants all allies increased [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "提高所有友方的[keyword=Attack]攻击[/keyword]。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Premonition.tres
 #: Data/Status_Effects/Premonition.tres
 msgid "Premonition"
-msgstr ""
+msgstr "预兆"
 
 #: Data/Character_Skill_Variants/Support_Skills/Premonition.tres
 msgid "Grants a single ally the Premonition buff for 1 turn: the next [keyword]attack[/keyword] against them automatically misses and they retaliate with their basic skill."
-msgstr ""
+msgstr "使一名友方获得预兆增益1回合：针对其的下一次[keyword=attack]攻击[/keyword]必定落空，并以基础技能反击。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Rally_the_Crew.tres
 msgid "Rally the Crew"
-msgstr ""
+msgstr "鼓舞船员"
 
 #: Data/Character_Skill_Variants/Support_Skills/Rally_the_Crew.tres
 msgid "Grants one other ally the Empower buff for 2 turns."
-msgstr ""
+msgstr "使另一名友方获得增强增益2回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Refutation.tres
 msgid "Refutation"
-msgstr ""
+msgstr "驳斥"
 
 #: Data/Character_Skill_Variants/Support_Skills/Refutation.tres
 msgid ""
@@ -1118,405 +1172,423 @@ msgid ""
 "10% damage increase per [keyword]charge[/keyword] remaining.\n"
 "If ally-placed, the placing ally's zone skill has its cooldown reduced by 2."
 msgstr ""
+"从行动条上移除一个你选择的区域。\n"
+"若由敌方放置，对其放置者造成伤害，随[keyword=Knowledge]学识[/keyword]提升。\n"
+"每剩余1点[keyword=charge]充能[/keyword]，伤害提高10%。\n"
+"若由友方放置，该友方区域技能的冷却减少2。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Reliquary_Ward.tres
 msgid "Reliquary Ward"
-msgstr ""
+msgstr "圣匣庇护"
 
 #: Data/Character_Skill_Variants/Support_Skills/Reliquary_Ward.tres
 msgid "Grants one ally a protection, alternating with each use: odd uses grant a [keyword]Barrier[/keyword] absorbing 60% of that ally's max [keyword]Health[/keyword] for 2 turns; even uses grant the Deathward buff for 2 turns."
-msgstr ""
+msgstr "为一名友方提供保护，每次使用交替：奇数次给予可吸收其最大[keyword=Health]生命[/keyword]60%的[keyword=Barrier]屏障[/keyword]，持续2回合；偶数次给予护命增益2回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Signed_Writ.tres
 #: Data/Status_Effects/Signed_Writ.tres
 msgid "Signed Writ"
-msgstr ""
+msgstr "签署令状"
 
 #: Data/Character_Skill_Variants/Support_Skills/Signed_Writ.tres
 msgid ""
 "Shortens the target's buffs by 1 turn and applies Signed Writ for 1 turn.\n"
 "At 6+ Infractions: shortens by 2 turns, and Signed Writ lasts 2 turns."
 msgstr ""
+"目标的增益缩短1回合，并施加签署令状1回合。\n"
+"违规6次以上：缩短2回合，签署令状持续2回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Sporeburst_Mend.tres
 #: Data/Tutorial/Tutorial_Sporeburst_Mend.tres
 msgid "Sporeburst Mend"
-msgstr ""
+msgstr "孢爆愈合"
 
 #: Data/Character_Skill_Variants/Support_Skills/Sporeburst_Mend.tres
 #: Data/Tutorial/Tutorial_Sporeburst_Mend.tres
 msgid "Restores [keyword]Health[/keyword] to all allies, scaled by [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "为所有友方恢复[keyword=Health]生命[/keyword]，随[keyword=Mysticism]秘法[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Symbiotic_Overdrive.tres
 msgid "Symbiotic Overdrive"
-msgstr ""
+msgstr "共生超载"
 
 #: Data/Character_Skill_Variants/Support_Skills/Symbiotic_Overdrive.tres
 msgid "Grants the caster the Exert buff for 4 turns."
-msgstr ""
+msgstr "使施放者获得透支增益4回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Transfusion.tres
 msgid "Transfusion"
-msgstr ""
+msgstr "输血"
 
 #: Data/Character_Skill_Variants/Support_Skills/Transfusion.tres
 msgid "The caster sacrifices 15% of max [keyword]Health[/keyword]; all other allies gain a [keyword]Barrier[/keyword] absorbing 200% of the [keyword]Health[/keyword] sacrificed (lasting 2 turns) and Sanguine Pact for 3 turns."
-msgstr ""
+msgstr "施放者牺牲最大[keyword=Health]生命[/keyword]的15%；所有其他友方获得可吸收所牺牲[keyword=Health]生命[/keyword]200%的[keyword=Barrier]屏障[/keyword]（持续2回合），以及血契3回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Woven_Blessing.tres
 msgid "Woven Blessing"
-msgstr ""
+msgstr "编织祝福"
 
 #: Data/Character_Skill_Variants/Support_Skills/Woven_Blessing.tres
 msgid "Grants a single ally the Attune buff for 2 turns."
-msgstr ""
+msgstr "使一名友方获得调谐增益2回合。"
 
 #: Data/Character_Skill_Variants/Zap.tres
 msgid "Zap"
-msgstr ""
+msgstr "电击"
 
 #: Data/Character_Skill_Variants/Zap.tres
 msgid ""
 "Attacks one enemy.\n"
 "Based on [keyword]speed[/keyword]"
 msgstr ""
+"攻击一名敌人。\n"
+"基于[keyword=speed]速度[/keyword]"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Catalyst_Cloud.tres
 msgid "Catalyst Cloud"
-msgstr ""
+msgstr "催化云"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Catalyst_Cloud.tres
 msgid "Creates a zone on the turn bar, granting allies the Catalyst buff."
-msgstr ""
+msgstr "在行动条上创造一个区域，使友方获得催化增益。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Flicker_Zone.tres
 msgid "Flicker Zone"
-msgstr ""
+msgstr "闪烁区域"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Flicker_Zone.tres
 msgid "Creates a zone on the turn bar, giving allies a quick boost in [keyword]speed[/keyword] when triggered."
-msgstr ""
+msgstr "在行动条上创造一个区域，触发时使友方[keyword=speed]速度[/keyword]短暂提升。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
 msgid "Lava Zone"
-msgstr ""
+msgstr "熔岩区域"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
 msgid "Burns enemies that stands in it."
-msgstr ""
+msgstr "灼烧其中的敌人。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid "Miasma"
-msgstr ""
+msgstr "瘴气"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid ""
 "Creates a zone on the turn bar.\n"
 "Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
 msgstr ""
+"在行动条上创造一个区域。\n"
+"被触发波及的敌人身上所有生效的减益立即再生效一次，且不减少持续时间，并获得枯萎2回合。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Raise_the_Frame.tres
 msgid "Raise the Frame"
-msgstr ""
+msgstr "搭建框架"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Raise_the_Frame.tres
 msgid "Constructs a zone that grants [keyword]Barrier[/keyword] to allies, scaled by [keyword]Knowledge[/keyword] and Calibration [keyword]charges[/keyword]."
-msgstr ""
+msgstr "建造一个为友方提供[keyword=Barrier]屏障[/keyword]的区域，随[keyword=Knowledge]学识[/keyword]和校准[keyword=charges]充能[/keyword]提升。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Temporal_Sinkhole.tres
 msgid "Temporal Sinkhole"
-msgstr ""
+msgstr "时间陷坑"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Temporal_Sinkhole.tres
 msgid "Creates a zone on the turn bar, draining the turn bar progress of enemies."
-msgstr ""
+msgstr "在行动条上创造一个区域，吸走敌人在行动条上的进度。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Unstable_Rift.tres
 msgid "Unstable Rift"
-msgstr ""
+msgstr "不稳裂隙"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Unstable_Rift.tres
 msgid ""
 "Creates a zone.\n"
 "Every character it affects, ally or enemy, gains Warped for 2 turns and takes damage scaled by [keyword]Mysticism[/keyword]; allies take half as much."
 msgstr ""
+"创造一个区域。\n"
+"受其影响的每个角色，无论敌我，获得扭曲2回合，并受到随[keyword=Mysticism]秘法[/keyword]提升的伤害；友方伤害减半。"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Weight_of_Law.tres
 msgid "Weight of Law"
-msgstr ""
+msgstr "法律之重"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Weight_of_Law.tres
 msgid "Creates a zone on the turn bar, Stunning enemies for their next turn."
-msgstr ""
+msgstr "在行动条上创造一个区域，使敌人在其下一回合陷入眩晕。"
 
 #: Data/Item_Presets/Briar_Staff.tres
 #: Data/Item_Sub_Types/Briar_Staff.tres
 msgid "Briar Staff"
-msgstr ""
+msgstr "荆棘法杖"
 
 #: Data/Item_Presets/Hueless_Slippers.tres
 #: Data/Item_Sub_Types/Hueless_Slippers.tres
 msgid "Hueless Slippers"
-msgstr ""
+msgstr "褪色拖鞋"
 
 #: Data/Item_Presets/Pew_Shield.tres
 #: Data/Item_Sub_Types/Pew_Shield.tres
 msgid "Pew Shield"
-msgstr ""
+msgstr "长椅盾"
 
 #: Data/Item_Presets/Relics/Ceded_Ground.tres
 msgid "Ceded Ground"
-msgstr ""
+msgstr "让出之地"
 
 #: Data/Item_Presets/Relics/Flintbrace.tres
 msgid "Flintbrace"
-msgstr ""
+msgstr "燧石护腕"
 
 #: Data/Item_Presets/Relics/Kiln_Brand.tres
 msgid "Kiln Brand"
-msgstr ""
+msgstr "窑火之剑"
 
 #: Data/Item_Presets/Relics/Laden_Coffer.tres
 msgid "Laden Coffer"
-msgstr ""
+msgstr "满载宝箱"
 
 #: Data/Item_Presets/Relics/Lantern_of_the_Standing_Ward.tres
 msgid "Lantern of the Standing Ward"
-msgstr ""
+msgstr "驻守之灯"
 
 #: Data/Item_Presets/Relics/Mercy_Stitch.tres
 msgid "Mercy Stitch"
-msgstr ""
+msgstr "慈悲针脚"
 
 #: Data/Item_Presets/Relics/Prism_of_Small_Favors.tres
 msgid "Prism of Small Favors"
-msgstr ""
+msgstr "小恩棱镜"
 
 #: Data/Item_Presets/Relics/Quorum_Bell.tres
 msgid "Quorum Bell"
-msgstr ""
+msgstr "法定之钟"
 
 #: Data/Item_Presets/Relics/Remnant_Fed_Edge.tres
 msgid "Remnant-Fed Edge"
-msgstr ""
+msgstr "噬残之刃"
 
 #: Data/Item_Presets/Relics/Signatorys_Seal.tres
 msgid "Signatory's Seal"
-msgstr ""
+msgstr "签署人印章"
 
 #: Data/Item_Presets/Relics/Sunderplate_Nail.tres
 msgid "Sunderplate Nail"
-msgstr ""
+msgstr "裂甲钉"
 
 #: Data/Item_Presets/Relics/The_Answering_Boss.tres
 msgid "The Answering Boss"
-msgstr ""
+msgstr "回应之盾心"
 
 #: Data/Item_Presets/Relics/The_Closed_Wound.tres
 msgid "The Closed Wound"
-msgstr ""
+msgstr "愈合之伤"
 
 #: Data/Item_Presets/Relics/The_Even_Tread.tres
 msgid "The Even Tread"
-msgstr ""
+msgstr "稳步"
 
 #: Data/Item_Presets/Relics/The_Frayed_Hour.tres
 msgid "The Frayed Hour"
-msgstr ""
+msgstr "磨损之时"
 
 #: Data/Item_Presets/Relics/The_Long_Furrow.tres
 msgid "The Long Furrow"
-msgstr ""
+msgstr "长垄"
 
 #: Data/Item_Presets/Relics/The_Long_Second.tres
 msgid "The Long Second"
-msgstr ""
+msgstr "漫长一秒"
 
 #: Data/Item_Presets/Relics/The_Ossuary_Ledger.tres
 msgid "The Ossuary Ledger"
-msgstr ""
+msgstr "骨堂账簿"
 
 #: Data/Item_Presets/Relics/The_Quiet_Mass.tres
 msgid "The Quiet Mass"
-msgstr ""
+msgstr "静默之躯"
 
 #: Data/Item_Presets/Relics/The_Sealed_Docket.tres
 msgid "The Sealed Docket"
-msgstr ""
+msgstr "密封案卷"
 
 #: Data/Item_Presets/Relics/The_Solvent_Mark.tres
 msgid "The Solvent Mark"
-msgstr ""
+msgstr "清偿印记"
 
 #: Data/Item_Presets/Relics/The_Unguarded_Glass.tres
 msgid "The Unguarded Glass"
-msgstr ""
+msgstr "无防之镜"
 
 #: Data/Item_Presets/Relics/Threefold_Bite.tres
 msgid "Threefold Bite"
-msgstr ""
+msgstr "三重噬咬"
 
 #: Data/Item_Presets/Relics/Understudys_Coat.tres
 msgid "Understudy's Coat"
-msgstr ""
+msgstr "替角外套"
 
 #: Data/Item_Presets/Scaled_Greaves.tres
 #: Data/Item_Sub_Types/Scaled_Greaves.tres
 msgid "Scaled Greaves"
-msgstr ""
+msgstr "鳞甲护胫"
 
 #: Data/Item_Presets/Seed_Lantern.tres
 #: Data/Item_Sub_Types/Seed_Lantern.tres
 msgid "Seed Lantern"
-msgstr ""
+msgstr "种子灯笼"
 
 #: Data/Item_Presets/Shard_Pike.tres
 #: Data/Item_Sub_Types/Shard_Pike.tres
 msgid "Shard Pike"
-msgstr ""
+msgstr "碎片长枪"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Between the Plates"
-msgstr ""
+msgstr "甲缝之间"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Every [keyword]attack[/keyword] ignores {ignore}% of the target's [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "每次[keyword=attack]攻击[/keyword]无视目标{ignore}%的[keyword=Defence]防御[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Calibration"
-msgstr ""
+msgstr "校准"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Cornerstone and each use of your zone grant 1 Calibration [keyword]charge[/keyword], up to {max_charges}.\n"
 "Each [keyword]charge[/keyword] spent adds {potency}% to the skill spending it. Raise the Frame spends up to {frame_cap}; Final Calculation spends all."
 msgstr ""
+"基石和你的区域每次生效，都会获得1点校准[keyword=charge]充能[/keyword]，上限{max_charges}点。\n"
+"每消耗1点[keyword=charge]充能[/keyword]，使消耗它的技能提高{potency}%。搭建框架最多消耗{frame_cap}点；终极演算全部消耗。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Chosen Vessel"
-msgstr ""
+msgstr "天选容器"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Marks another random ally as your Vessel. Skills that drain it deal {power}% more damage, and the drain can kill.\n"
 "When the Vessel dies, gain Attune for {attune} turns and +{devotion}% damage for the rest of the fight, then mark a new Vessel."
 msgstr ""
+"随机将另一名友方标记为你的容器。吸取容器的技能伤害提高{power}%，且吸取可以致死。\n"
+"容器死亡时，获得调谐{attune}回合，并在本场战斗剩余时间内伤害+{devotion}%，然后标记新的容器。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Sacrificed"
-msgstr ""
+msgstr "已献祭"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Devotion"
-msgstr ""
+msgstr "虔诚"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Comorbidity"
-msgstr ""
+msgstr "并发症"
 
 #: Data/Localization/trait_text_source.tres
 msgid "This character's debuffs activate again for every distinct debuff type on the target. Each activation makes later ones stronger: {growth}% at first, less each time."
-msgstr ""
+msgstr "目标身上每有一种不同的减益，该角色的减益就再生效一次。每次生效都会使之后的生效更强：起初为{growth}%，之后逐次递减。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Double the fun!"
-msgstr ""
+msgstr "双倍快乐！"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Chance to completely avoid incoming damage. The chance ramps up with each hit taken and resets on a successful avoidance."
-msgstr ""
+msgstr "有几率完全避开受到的伤害。每次受击几率都会提高，成功避开后重置。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Avoided!"
-msgstr ""
+msgstr "闪避！"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Field of Study"
-msgstr ""
+msgstr "研究领域"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Every attribute buff or debuff the team applies is {points} percentage points stronger. [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are unaffected."
-msgstr ""
+msgstr "队伍施加的每个属性增益或减益增强{points}个百分点。[keyword=Critical]暴击[/keyword]率与[keyword=Critical]暴击[/keyword]伤害不受影响。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Foresight"
-msgstr ""
+msgstr "远见"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Applies Enfeeble to enemies who are close enough behind on the turn bar."
-msgstr ""
+msgstr "对行动条上紧随其后的敌人施加虚弱。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Fresh Batch"
-msgstr ""
+msgstr "新鲜出炉"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "At the start of combat, brews one concoction drawn at random from the Fresh Batch-exclusive brew pool.\n"
 "Whenever any ally consumes a reagent, the whole team gains a +{damage}% damage buff for {turns} turns."
 msgstr ""
+"战斗开始时，从新鲜出炉专属的药剂池中随机调制一份药剂。\n"
+"任意友方消耗道具时，全队获得伤害+{damage}%的增益，持续{turns}回合。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gathered Light"
-msgstr ""
+msgstr "聚光之形"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Hemoclarity"
-msgstr ""
+msgstr "血明"
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
-msgstr ""
+msgstr "最大[keyword=Health]生命[/keyword]每损失1%（上限80%），获得{rate}%的[keyword=Mysticism]秘法[/keyword]、治疗量和[keyword=Barrier]屏障[/keyword]吸收量。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "All colour and chance falls to me."
-msgstr ""
+msgstr "所有色彩与运气，尽归于我。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Couched Lance"
-msgstr ""
+msgstr "平举骑枪"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
-msgstr ""
+msgstr "撕裂[keyword=Charge]冲锋[/keyword]在枪骑兵与目标之间每隔一个行动条区段，伤害提高{bonus}%，之后每冲锋一个区段，枪骑兵被弹回行动条的{recoil}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "No Wasted Margin"
-msgstr ""
+msgstr "物尽其用"
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every point of an ally's own [keyword]Critical[/keyword] Chance above 100%, that ally gains {rate} [keyword]Critical[/keyword] Damage per % point instead."
-msgstr ""
+msgstr "友方自身[keyword=Critical]暴击[/keyword]率超过100%的部分，每个百分点改为使其获得{rate}点[keyword=Critical]暴击[/keyword]伤害。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "On the House!"
-msgstr ""
+msgstr "本店请客！"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Whenever the Bar Brawler gains a buff, all living player characters heal {heal}% of their own max [keyword]Health[/keyword]. This can happen at most once between his turns."
-msgstr ""
+msgstr "酒馆斗士每获得一个增益，所有存活的玩家角色恢复自身最大[keyword=Health]生命[/keyword]的{heal}%。在他两个回合之间最多触发一次。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Plan ahead"
-msgstr ""
+msgstr "未雨绸缪"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Casts Empower on allies who are close enough behind on the turn bar."
-msgstr ""
+msgstr "对行动条上紧随其后的友方施放增强。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Shield Wall"
-msgstr ""
+msgstr "盾墙"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Allies within 15% on the turn bar pass {redirect}% of [keyword]attack[/keyword] damage and 1 turn of enemy debuffs to the Warlord, keeping at least 1 turn."
-msgstr ""
+msgstr "行动条上相距15%以内的友方将{redirect}%的[keyword=attack]攻击[/keyword]伤害和敌方减益的1回合转给军阀，至少保留1回合。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Arcane Instability"
-msgstr ""
+msgstr "奥术不稳"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1524,73 +1596,80 @@ msgid ""
 "Gaining Instability at {max} releases a Surge that damages everyone, then resets Instability to 0.\n"
 "Cataclysm Echoes once per Instability held. The first Echo hits at {first}%, each later one {compounding}% harder."
 msgstr ""
+"每次使用技能后获得1点不稳，上限{max}点。消耗道具获得{reagent}点，并使道具效果提高{amplification}%。\n"
+"在{max}点时再获得不稳会释放一次涌动，伤及所有人，然后不稳归零。\n"
+"浩劫每有1点不稳就回响一次。第一次回响为{first}%，之后每次增强{compounding}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Standing Record"
-msgstr ""
+msgstr "在案记录"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Every enemy keeps an Infraction tally, up to {cap}. It grows when they gain a buff, place a zone, debuff one of your allies, or lose a buff to Signed Writ.\n"
 "Each Infraction is worth {rate}% to Citation and Sanction."
 msgstr ""
+"每个敌人都有违规记录，上限{cap}次。敌人获得增益、放置区域、对你的友方施加减益，或因签署令状失去增益时，记录增加。\n"
+"每次违规使传票与制裁提高{rate}%。"
 
 #: Data/Localization/trait_text_source.tres
 #: Scenes/ui/Battle_UI/Graft_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:73
 #: Scripts/UI/Battle_UI/battle_ui.gd:187
 msgid "Graft"
-msgstr ""
+msgstr "嫁接"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Target a living enemy and graft onto it. This grants an effect, scaling with this Symbiote's own rarity. Grafting is permanent and can never be undone or replaced."
-msgstr ""
+msgstr "选择一名存活的敌人并嫁接到其身上。由此获得一项效果，强度取决于此共生体的稀有度。嫁接是永久的，永远无法撤销或替换。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Steel Stack"
-msgstr ""
+msgstr "钢层"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel [keyword]stack[/keyword]."
-msgstr ""
+msgstr "私掠者的清算只消耗钢时，每[keyword=stack]层[/keyword]钢使伤害+{damage}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Sea Stack"
-msgstr ""
+msgstr "海层"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Corsair's Reckoning spends it for Gilded Deck [keyword]charges[/keyword]. If no Deck stands, it is raised on the section holding the most allies."
-msgstr ""
+msgstr "私掠者的清算会消耗它换取镀金甲板[keyword=charges]充能[/keyword]。若没有甲板，则在友方最多的区段上架起。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Empty Stack"
-msgstr ""
+msgstr "空层"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Boarding Strike and Saltwater Shot fill this slot."
-msgstr ""
+msgstr "接舷攻击和海水射击会填充此栏位。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Time Tithe"
-msgstr ""
+msgstr "时间什一税"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Stealing turn bar from an enemy absorbs {tithe}% of it as own progress.\n"
 "Moving an ally forward, with no other ally in their turn-bar section, grants Borrowed Time: their next damaging non-Echo skill Echoes once at {strength}% strength, repeating the bonuses it spent."
 msgstr ""
+"从敌人身上偷取行动条时，吸收其中{tithe}%作为自身进度。\n"
+"推进一名友方且其所在行动条区段没有其他友方时，使其获得借时：其下一个非回响的伤害技能以{strength}%强度回响一次，并重复其消耗的加成。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Turn claimed"
-msgstr ""
+msgstr "夺得回合"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Time given"
-msgstr ""
+msgstr "赠予时间"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Weft and Warp"
-msgstr ""
+msgstr "经纬"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1600,26 +1679,31 @@ msgid ""
 "Black: Cut the Cloth Echoes once more.\n"
 "Your Echoes deal {bonus}% more damage."
 msgstr ""
+"持有一根丝线；在你的回合内可自由切换。\n"
+"金：你的两个回合之间，其他友方首次行动时获得1点张力，上限{max}点。\n"
+"银：你的减益无法被抵抗，且多持续1回合。\n"
+"黑：量体裁衣多回响一次。\n"
+"你的回响伤害提高{bonus}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Bloodscent"
-msgstr ""
+msgstr "嗅血"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
-msgstr ""
+msgstr "对[keyword=Health]生命[/keyword]高于50%的敌人伤害降低{penalty}%。否则，对当前[keyword=Health]生命[/keyword]最低的敌人伤害提高{bonus}%，击杀时恢复自身最大[keyword=Health]生命[/keyword]的15%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Caravan Cadence"
-msgstr ""
+msgstr "商队节拍"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of its turn, pushes the ally furthest behind themself on the turn bar forward {push}%. Gains {knowledge}% [keyword]Knowledge[/keyword]. Can never be pushed forward on the turn bar itself."
-msgstr ""
+msgstr "回合开始时，将行动条上落在自己身后最远的友方向前推进{push}%。获得{knowledge}%[keyword=Knowledge]学识[/keyword]。自身在行动条上永远无法被推前。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Carrion Bloom"
-msgstr ""
+msgstr "腐尸之花"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1627,58 +1711,61 @@ msgid ""
 "At the start of its turn, heals the lowest-[keyword]Health[/keyword] living ally for {heal}% of that ally's max [keyword]Health[/keyword].\n"
 "Healing it receives itself is reduced by {reduction}%."
 msgstr ""
+"获得{health}%最大[keyword=Health]生命[/keyword]。\n"
+"回合开始时，为[keyword=Health]生命[/keyword]最低的存活友方恢复其最大[keyword=Health]生命[/keyword]的{heal}%。\n"
+"自身受到的治疗降低{reduction}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Contagion Bond"
-msgstr ""
+msgstr "传染纽带"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When it gains a buff, the nearest ally within {width}% of the turn bar gains a copy for 1 turn. When a debuff lands on it, the nearest enemy within that width catches a copy, contested against the enemy's [keyword]Resistance[/keyword]. Debuffs on it last {bonus} turns longer."
-msgstr ""
+msgstr "获得增益时，行动条上{width}%范围内最近的友方获得一份副本，持续1回合。被施加减益时，该范围内最近的敌人也会染上一份副本，与敌人的[keyword=Resistance]抗性[/keyword]对抗判定。其身上的减益多持续{bonus}回合。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Detritivore"
-msgstr ""
+msgstr "食腐者"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Whenever a reagent is consumed, a buff expires, or a zone dissipates anywhere in battle, heals {heal}% of max [keyword]Health[/keyword] and gains a permanent Scrap [keyword]stack[/keyword] worth +{scrap}% [keyword]Resistance[/keyword], uncapped. Starts each battle at {penalty}% [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "战斗中任何地方有道具被消耗、增益结束或区域消散时，恢复最大[keyword=Health]生命[/keyword]的{heal}%，并获得1[keyword=stack]层[/keyword]永久废料，每层[keyword=Resistance]抗性[/keyword]+{scrap}%，无上限。每场战斗开始时[keyword=Resistance]抗性[/keyword]为{penalty}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Glamour"
-msgstr ""
+msgstr "魅惑"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Single-target attacks have a {redirect}% chance to be redirected onto a random other character. Deals {dealt}% more damage, but takes {taken}% more damage and is targeted {targeted}% more often."
-msgstr ""
+msgstr "单体攻击有{redirect}%几率被转移到随机另一名角色身上。造成的伤害提高{dealt}%，但受到的伤害提高{taken}%，被选为目标的几率提高{targeted}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Glass Refraction"
-msgstr ""
+msgstr "玻璃折射"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When hit by an [keyword]attack[/keyword], a chaotic backlash strikes the attacker for damage equal to {backlash}% of its own [keyword]Mysticism[/keyword]. Gains {mysticism}% [keyword]Mysticism[/keyword], at the cost of {resistance}% [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "受到[keyword=attack]攻击[/keyword]时，混沌反冲对攻击者造成相当于自身{backlash}%[keyword=Mysticism]秘法[/keyword]的伤害。获得{mysticism}%[keyword=Mysticism]秘法[/keyword]，代价是{resistance}%[keyword=Resistance]抗性[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gravitic Rot"
-msgstr ""
+msgstr "重力腐蚀"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of its turn, every enemy within {proximity}% behind on the turn bar loses {drain}% turn bar. Losing {speed}% [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "回合开始时，行动条上在其身后{proximity}%以内的每个敌人失去{drain}%行动条。失去{speed}%[keyword=Speed]速度[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Hollow Hunger"
-msgstr ""
+msgstr "空虚饥饿"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Heals for {lifesteal}% of the damage it deals. Losing 15% max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "按造成伤害的{lifesteal}%恢复生命。失去15%最大[keyword=Health]生命[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Living Bloom"
-msgstr ""
+msgstr "活体之花"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1686,1202 +1773,1255 @@ msgid ""
 "At the start of combat, plants a Spore Bloom with {charges} [keyword]charges[/keyword] that regenerates allies standing in it and blights enemies.\n"
 "The Bloom regains {regain} [keyword]charge[/keyword] at the start of each of its turns."
 msgstr ""
+"获得{knowledge}%[keyword=Knowledge]学识[/keyword]。\n"
+"战斗开始时，种下一朵拥有{charges}点[keyword=charges]充能[/keyword]的孢子花，使其中的友方再生、敌人枯萎。\n"
+"其每回合开始时，孢子花恢复{regain}点[keyword=charge]充能[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Overgrowth"
-msgstr ""
+msgstr "疯长"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally gains Regeneration for {duration} turn(s) and the [keyword]stacks[/keyword] reset."
-msgstr ""
+msgstr "每回合开始时获得1[keyword=stack]层[/keyword]疯长，每有1[keyword=stack]层[/keyword]恢复最大[keyword=Health]生命[/keyword]的1%。达到6[keyword=stacks]层[/keyword]时，所有友方获得再生{duration}回合，[keyword=stacks]层数[/keyword]重置。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Reactive Plating"
-msgstr ""
+msgstr "反应装甲"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gains a Hardened [keyword]stack[/keyword] each time taking [keyword]attack[/keyword] damage, raising [keyword]Defence[/keyword] by {defence}% per [keyword]stack[/keyword], up to 9 [keyword]stacks[/keyword] lasting the rest of the battle. Losing {speed}% [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "每次受到[keyword=attack]攻击[/keyword]伤害时获得1[keyword=stack]层[/keyword]硬化，每[keyword=stack]层[/keyword]使[keyword=Defence]防御[/keyword]提高{defence}%，最多9[keyword=stacks]层[/keyword]，持续到战斗结束。失去{speed}%[keyword=Speed]速度[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Rootfeeder"
-msgstr ""
+msgstr "吸根者"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Whenever affected by any zone, heals for {heal}% of max [keyword]Health[/keyword] on top of the zone's own effect.\n"
 "Zone effects from enemy-owned zones are {strength}% as strong."
 msgstr ""
+"每当受到任何区域影响时，除区域本身效果外，额外恢复最大[keyword=Health]生命[/keyword]的{heal}%。\n"
+"敌方区域的效果只有{strength}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Spreading Rot"
-msgstr ""
+msgstr "蔓延腐烂"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Attacks apply Blight to their targets for {duration} turn(s). Gaining {health}% [keyword]Health[/keyword]. At the start of each of its turns, the Symbiote takes rot damage equal to 3% of its max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "攻击对目标施加枯萎{duration}回合。获得{health}%[keyword=Health]生命[/keyword]。每回合开始时，共生体受到相当于其最大[keyword=Health]生命[/keyword]3%的腐烂伤害。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Strength in Numbers"
-msgstr ""
+msgstr "人多力量大"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gains {bonus}% [keyword]Resistance[/keyword] and [keyword]Defence[/keyword] for each other living ally, up to two. While alone, loses {penalty}% [keyword]Resistance[/keyword] instead."
-msgstr ""
+msgstr "每有一名其他存活友方（最多两名），获得{bonus}%[keyword=Resistance]抗性[/keyword]和[keyword=Defence]防御[/keyword]。孤身一人时，改为失去{penalty}%[keyword=Resistance]抗性[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Symbiotic Anchor"
-msgstr ""
+msgstr "共生锚"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and [keyword]Attack[/keyword]. Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but loses {defence}% [keyword]Defence[/keyword] and {critical}% Critical Damage."
-msgstr ""
+msgstr "与随机一名存活友方相连，分享此共生体{share}%的[keyword=Resistance]抗性[/keyword]和[keyword=Attack]攻击[/keyword]。相连的友方死亡时，改连新的友方。获得{resistance}%[keyword=Resistance]抗性[/keyword]，但失去{defence}%[keyword=Defence]防御[/keyword]和{critical}%暴击伤害。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Undertow"
-msgstr ""
+msgstr "暗流"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When hit by an enemy, pulls that attacker back {pull}% on the turn bar, at the cost of losing {loss}% of its own. Gains {health}% [keyword]Health[/keyword]."
-msgstr ""
+msgstr "被敌人击中时，将该攻击者在行动条上拉回{pull}%，代价是自身失去{loss}%。获得{health}%[keyword=Health]生命[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Wretched Conscript"
-msgstr ""
+msgstr "可怜的新兵"
 
 #: Data/Localization/trait_text_source.tres
 msgid "A soldier fused on and worn like a second hide. Gaining {defence}% [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "一名被融合上身、如第二层皮般披着的士兵。获得{defence}%[keyword=Defence]防御[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "When an ally lands a [keyword]critical[/keyword] hit while holding a buff the wearer applied, that ally heals for {magnitude}% of the damage dealt.\n"
 "The healing is paid out of the wearer's own [keyword]Health[/keyword], and the wearer's [keyword]Mysticism[/keyword] is reduced by 50%."
 msgstr ""
+"持有佩戴者所施增益的友方打出[keyword=critical]暴击[/keyword]时，该友方恢复所造成伤害的{magnitude}%。\n"
+"治疗量从佩戴者自身[keyword=Health]生命[/keyword]中扣除，且佩戴者的[keyword=Mysticism]秘法[/keyword]降低50%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "After the wearer takes a single hit exceeding 15% of their max [keyword]Health[/keyword], their next damaging skill deals +{magnitude}% damage.\n"
 "Enemies target the wearer 50% more likely."
 msgstr ""
+"佩戴者单次受到超过最大[keyword=Health]生命[/keyword]15%的伤害后，其下一个伤害技能伤害+{magnitude}%。\n"
+"敌人选择佩戴者为目标的几率提高50%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Skills that can go on cooldown deal +{magnitude}% damage.\n"
 "The wearer's damaging skills that can apply a debuff deal 40% less damage."
 msgstr ""
+"有冷却的技能伤害+{magnitude}%。\n"
+"佩戴者能施加减益的伤害技能伤害降低40%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Rewards from a battle the wearer fought in are increased by +{magnitude}%. Only the largest bonus among the fielded team applies.\n"
 "The wearer's [keyword]Speed[/keyword] is reduced by 30%."
 msgstr ""
+"佩戴者参与的战斗奖励提高{magnitude}%。出战队伍中只取最高的一项加成。\n"
+"佩戴者的[keyword=Speed]速度[/keyword]降低30%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Each zone the wearer places Echoes once for the first [keyword]charge[/keyword] spent, at {magnitude}% strength.\n"
 "Every reagent consumed by anyone on the wearer's team has 50% effect."
 msgstr ""
+"佩戴者放置的每个区域在消耗第一点[keyword=charge]充能[/keyword]时以{magnitude}%强度回响一次。\n"
+"佩戴者队伍中任何人消耗的道具效果只有50%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Once per battle, damage that would take the wearer below 25% [keyword]Health[/keyword] instead leaves them there, and heals them for {magnitude}% of max [keyword]Health[/keyword].\n"
 "While at or below 40% [keyword]Health[/keyword], the wearer's damaging skills deal 40% less damage."
 msgstr ""
+"每场战斗一次，会使佩戴者[keyword=Health]生命[/keyword]低于25%的伤害改为让其停在25%，并恢复最大[keyword=Health]生命[/keyword]的{magnitude}%。\n"
+"[keyword=Health]生命[/keyword]不高于40%时，佩戴者的伤害技能伤害降低40%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Each buff the wearer holds, up to {magnitude} of them, grants +12% points [keyword]Critical[/keyword] Chance.\n"
 "Buffs the wearer holds have half their effect."
 msgstr ""
+"佩戴者每持有一个增益（最多{magnitude}个），[keyword=Critical]暴击[/keyword]率+12个百分点。\n"
+"佩戴者持有的增益效果减半。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While at least one zone stands on the turn bar, attribute buffs and debuffs the wearer applies are +{magnitude}% points stronger. [keyword]Defence[/keyword], [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are excluded.\n"
 "Damaging skills that cannot go on cooldown deal 30% less damage, for everyone on the wearer's team."
 msgstr ""
+"行动条上至少有一个区域时，佩戴者施加的属性增益和减益增强{magnitude}个百分点。[keyword=Defence]防御[/keyword]、[keyword=Critical]暴击[/keyword]率和[keyword=Critical]暴击[/keyword]伤害除外。\n"
+"佩戴者队伍中所有人无冷却的伤害技能伤害降低30%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "The first damaging skill cast after consuming a reagent deals +{magnitude}% damage.\n"
 "Reagents the wearer consumes have 40% less effect."
 msgstr ""
+"消耗道具后施放的第一个伤害技能伤害+{magnitude}%。\n"
+"佩戴者消耗的道具效果降低40%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "The first {magnitude} debuffs applied to each enemy in a battle cannot be resisted.\n"
 "The wearer can never resist debuffs."
 msgstr ""
+"每场战斗中对每个敌人施加的前{magnitude}个减益无法被抵抗。\n"
+"佩戴者永远无法抵抗减益。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "The wearer's damaging skills treat the target's [keyword]Defence[/keyword] as {magnitude}% lower.\n"
 "The wearer loses 10% of their max [keyword]Health[/keyword] whenever they gain a buff."
 msgstr ""
+"佩戴者的伤害技能视目标[keyword=Defence]防御[/keyword]降低{magnitude}%。\n"
+"佩戴者每获得一个增益，失去最大[keyword=Health]生命[/keyword]的10%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While the wearer holds a [keyword]Barrier[/keyword], damaging skills deal +{magnitude}% damage.\n"
 "The wearer's max [keyword]Health[/keyword] is reduced by 30%."
 msgstr ""
+"佩戴者持有[keyword=Barrier]屏障[/keyword]时，伤害技能伤害+{magnitude}%。\n"
+"佩戴者的最大[keyword=Health]生命[/keyword]降低30%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Damaging skills deal +{magnitude}% damage.\n"
 "No one on the wearer's team can be healed, by any source."
 msgstr ""
+"伤害技能伤害+{magnitude}%。\n"
+"佩戴者队伍中的任何人都无法受到任何来源的治疗。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Buffs the wearer applies are +{magnitude}% stronger.\n"
 "The wearer's allies cannot critically hit."
 msgstr ""
+"佩戴者施加的增益增强{magnitude}%。\n"
+"佩戴者的友方无法暴击。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Temporal Leak applied by the wearer has +{magnitude}% its effect.\n"
 "Barriers on the wearer's team have 75% less effect."
 msgstr ""
+"佩戴者施加的时间泄漏效果+{magnitude}%。\n"
+"佩戴者队伍的屏障效果降低75%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
 "Rending [keyword]Charge[/keyword] can never critically hit."
 msgstr ""
+"若与目标的距离至少为{span}个行动条区段，撕裂[keyword=Charge]冲锋[/keyword]以{magnitude}%强度回响一次。\n"
+"撕裂[keyword=Charge]冲锋[/keyword]永远无法暴击。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Forward turn-bar bumps the wearer grants an ally gain +{magnitude}% increased effect.\n"
 "Buffs placed by the wearer's team have 30% reduced effect."
 msgstr ""
+"佩戴者给予友方的行动条推进效果+{magnitude}%。\n"
+"佩戴者队伍施加的增益效果降低30%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "When an ally dies, the wearer deals +{magnitude}% damage for the rest of the battle.\n"
 "The wearer can never gain a buff, from any source."
 msgstr ""
+"有友方死亡时，佩戴者在本场战斗剩余时间内伤害+{magnitude}%。\n"
+"佩戴者永远无法从任何来源获得增益。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Gain +{magnitude}% max [keyword]Health[/keyword].\n"
 "Enemies target the wearer {targeting}% less likely."
 msgstr ""
+"获得+{magnitude}%最大[keyword=Health]生命[/keyword]。\n"
+"敌人选择佩戴者为目标的几率降低{targeting}%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While the target carries four or more distinct debuff types, damaging skills deal +{magnitude}% damage.\n"
 "Echoes produced by anyone on the wearer's team resolve at half strength."
 msgstr ""
+"目标身上有四种或更多不同减益时，伤害技能伤害+{magnitude}%。\n"
+"佩戴者队伍中任何人产生的回响强度减半。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Unravel, Expose Weakness, Blight and Blind applied by the wearer are +{magnitude}% stronger, and none of the four can be applied to the wearer.\n"
 "Debuffs affecting the wearer have double effect."
 msgstr ""
+"佩戴者施加的瓦解、破绽、枯萎和致盲增强{magnitude}%，且这四种都无法施加到佩戴者身上。\n"
+"影响佩戴者的减益效果翻倍。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While the wearer holds a buff granted by an ally, [keyword]critical[/keyword] hits deal +{magnitude}% [keyword]Critical[/keyword] Damage.\n"
 "The wearer can hold at most one buff at a time; a new buff replaces the one they hold."
 msgstr ""
+"佩戴者持有友方给予的增益时，[keyword=critical]暴击[/keyword]的[keyword=Critical]暴击[/keyword]伤害+{magnitude}%。\n"
+"佩戴者同时最多持有一个增益；新的增益会替换已有的。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Every third Echo a single action produces deals +{magnitude}% damage.\n"
 "Damage that is not an Echo is reduced by 30%."
 msgstr ""
+"同一次行动产生的每第三次回响伤害+{magnitude}%。\n"
+"非回响的伤害降低30%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Enemy single-target skills aimed at any other ally with the lowest current [keyword]Health[/keyword] redirect {magnitude}% of the damage to the wearer.\n"
 "The wearer's damaging skills deal 35% less damage."
 msgstr ""
+"敌方针对当前[keyword=Health]生命[/keyword]最低的其他友方的单体技能，将{magnitude}%的伤害转移给佩戴者。\n"
+"佩戴者的伤害技能伤害降低35%。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Refracted!"
-msgstr ""
+msgstr "折射！"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Bent back"
-msgstr ""
+msgstr "折回"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Passes through"
-msgstr ""
+msgstr "穿透"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Fortune Favor Odds"
-msgstr ""
+msgstr "命运眷顾概率"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Fortune Mercy"
-msgstr ""
+msgstr "命运垂怜"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Characters"
-msgstr ""
+msgstr "角色"
 
 #: Data/Localization/trait_text_source.tres
 #: Scripts/UI/shop_slot.gd:88
 msgid "Gear"
-msgstr ""
+msgstr "装备"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Reagents"
-msgstr ""
+msgstr "道具"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Skills"
-msgstr ""
+msgstr "技能"
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Uncommon.tres
 msgid "Absolving Tablet"
-msgstr ""
+msgstr "赦罪石板"
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
 msgid "Removes up to 2 debuffs."
-msgstr ""
+msgstr "移除最多2个减益。"
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Uncommon.tres
 msgid "Removes up to 1 debuff."
-msgstr ""
+msgstr "移除最多1个减益。"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Barrier_Brew.tres
 msgid "Lesser Barrier Brew"
-msgstr ""
+msgstr "次级屏障药剂"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Barrier_Brew.tres
 msgid "Grants a [keyword]Barrier[/keyword] absorbing 40% of the consumer's max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "给予一层可吸收使用者最大[keyword=Health]生命[/keyword]40%的[keyword=Barrier]屏障[/keyword]。"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Purging_Brew.tres
 msgid "Lesser Purging Brew"
-msgstr ""
+msgstr "次级净化药剂"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Purging_Brew.tres
 msgid "Removes 1 debuff."
-msgstr ""
+msgstr "移除1个减益。"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Restorative_Brew.tres
 msgid "Lesser Restorative Brew"
-msgstr ""
+msgstr "次级恢复药剂"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Restorative_Brew.tres
 msgid "Heals for 10% of their max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "恢复最大[keyword=Health]生命[/keyword]的10%。"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Tincture.tres
 msgid "Lesser Tincture"
-msgstr ""
+msgstr "次级酊剂"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Tincture.tres
 msgid "+5% increase to a random attribute."
-msgstr ""
+msgstr "随机一项属性+5%。"
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Epic.tres
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Legendary.tres
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Rare.tres
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Uncommon.tres
 msgid "Chaotic Blessing"
-msgstr ""
+msgstr "混沌祝福"
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Epic.tres
 msgid "Applies a random buff (+25% to one attribute) for 3 turns."
-msgstr ""
+msgstr "施加一个随机增益（一项属性+25%），持续3回合。"
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Legendary.tres
 msgid "Applies a random buff (+30% to one attribute) for 3 turns."
-msgstr ""
+msgstr "施加一个随机增益（一项属性+30%），持续3回合。"
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Rare.tres
 msgid "Applies a random buff (+20% to one attribute) for 3 turns."
-msgstr ""
+msgstr "施加一个随机增益（一项属性+20%），持续3回合。"
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Uncommon.tres
 msgid "Applies a random buff (+15% to one attribute) for 3 turns."
-msgstr ""
+msgstr "施加一个随机增益（一项属性+15%），持续3回合。"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
 msgid "Fractured Idol"
-msgstr ""
+msgstr "破碎神像"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
 msgid "Takes 18% max [keyword]Health[/keyword] as damage (cannot kill) and grants +16% bonus to damage dealt."
-msgstr ""
+msgstr "受到最大[keyword=Health]生命[/keyword]18%的伤害（不会致死），造成的伤害+16%。"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
 msgid "Takes 22% max [keyword]Health[/keyword] as damage (cannot kill) and grants +20% bonus to damage dealt."
-msgstr ""
+msgstr "受到最大[keyword=Health]生命[/keyword]22%的伤害（不会致死），造成的伤害+20%。"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
 msgid "Takes 14% max [keyword]Health[/keyword] as damage (cannot kill) and grants +13% bonus to damage dealt."
-msgstr ""
+msgstr "受到最大[keyword=Health]生命[/keyword]14%的伤害（不会致死），造成的伤害+13%。"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
 msgid "Takes 10% max [keyword]Health[/keyword] as damage (cannot kill) and grants +10% bonus to damage dealt."
-msgstr ""
+msgstr "受到最大[keyword=Health]生命[/keyword]10%的伤害（不会致死），造成的伤害+10%。"
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Rare.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Uncommon.tres
 msgid "Mending Icon"
-msgstr ""
+msgstr "治愈圣像"
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
 msgid "Heals for 25% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "恢复最大[keyword=Health]生命[/keyword]的25%。"
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
 msgid "Heals for 30% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "恢复最大[keyword=Health]生命[/keyword]的30%。"
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Rare.tres
 msgid "Heals for 20% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "恢复最大[keyword=Health]生命[/keyword]的20%。"
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Uncommon.tres
 msgid "Heals for 15% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "恢复最大[keyword=Health]生命[/keyword]的15%。"
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Epic.tres
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Legendary.tres
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Rare.tres
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Uncommon.tres
 msgid "Pilgrim's Waystone"
-msgstr ""
+msgstr "朝圣者路石"
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Epic.tres
 msgid "Moves an ally forward 21% on the turn bar."
-msgstr ""
+msgstr "使一名友方在行动条上前进21%。"
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Legendary.tres
 msgid "Moves an ally forward 24% on the turn bar."
-msgstr ""
+msgstr "使一名友方在行动条上前进24%。"
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Rare.tres
 msgid "Moves an ally forward 18% on the turn bar."
-msgstr ""
+msgstr "使一名友方在行动条上前进18%。"
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Uncommon.tres
 msgid "Moves an ally forward 15% on the turn bar."
-msgstr ""
+msgstr "使一名友方在行动条上前进15%。"
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
 msgid "Rewinding Cog"
-msgstr ""
+msgstr "倒转齿轮"
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
 msgid "Reduces an allies cooldown of all skills by 1 turn."
-msgstr ""
+msgstr "一名友方所有技能的冷却减少1回合。"
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
 msgid "Reduces an allies cooldown of all skills by 2 turn."
-msgstr ""
+msgstr "一名友方所有技能的冷却减少2回合。"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Legendary.tres
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Rare.tres
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Uncommon.tres
 msgid "Second Wind Chime"
-msgstr ""
+msgstr "重振风铃"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
 msgid "Next turn starts at 25% progress on the turn bar."
-msgstr ""
+msgstr "下一回合从行动条25%处开始。"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Legendary.tres
 msgid "Next turn starts at 30% progress on the turn bar."
-msgstr ""
+msgstr "下一回合从行动条30%处开始。"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Rare.tres
 msgid "Next turn starts at 20% progress on the turn bar."
-msgstr ""
+msgstr "下一回合从行动条20%处开始。"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Uncommon.tres
 msgid "Next turn starts at 15% progress on the turn bar."
-msgstr ""
+msgstr "下一回合从行动条15%处开始。"
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Epic.tres
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Legendary.tres
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Rare.tres
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Uncommon.tres
 msgid "Sigil of Accuracy"
-msgstr ""
+msgstr "命中符印"
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Epic.tres
 msgid "+12% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]命中[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Legendary.tres
 msgid "+15% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]命中[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Rare.tres
 msgid "+9% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]命中[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Uncommon.tres
 msgid "+6% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]命中[/keyword]+6%。"
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Epic.tres
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Legendary.tres
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Rare.tres
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Uncommon.tres
 msgid "Sigil of Attack"
-msgstr ""
+msgstr "攻击符印"
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Epic.tres
 msgid "+12% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Legendary.tres
 msgid "+15% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Rare.tres
 msgid "+9% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Uncommon.tres
 msgid "+6% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]+6%。"
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Epic.tres
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Legendary.tres
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Rare.tres
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Uncommon.tres
 msgid "Sigil of Critical Chance"
-msgstr ""
+msgstr "暴击率符印"
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Epic.tres
 msgid "+12% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]率+12%。"
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Legendary.tres
 msgid "+15% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]率+15%。"
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Rare.tres
 msgid "+9% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]率+9%。"
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Uncommon.tres
 msgid "+6% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]率+6%。"
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Epic.tres
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Legendary.tres
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Rare.tres
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Uncommon.tres
 msgid "Sigil of Critical Damage"
-msgstr ""
+msgstr "暴击伤害符印"
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Epic.tres
 msgid "+12% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]伤害+12%。"
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Legendary.tres
 msgid "+15% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]伤害+15%。"
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Rare.tres
 msgid "+9% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]伤害+9%。"
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Uncommon.tres
 msgid "+6% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]伤害+6%。"
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Epic.tres
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Legendary.tres
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Rare.tres
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Uncommon.tres
 msgid "Sigil of Defence"
-msgstr ""
+msgstr "防御符印"
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Epic.tres
 msgid "+12% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]防御[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Legendary.tres
 msgid "+15% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]防御[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Rare.tres
 msgid "+9% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]防御[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Uncommon.tres
 msgid "+6% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]防御[/keyword]+6%。"
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Epic.tres
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Legendary.tres
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Rare.tres
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Uncommon.tres
 msgid "Sigil of Knowledge"
-msgstr ""
+msgstr "学识符印"
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Epic.tres
 msgid "+12% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]学识[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Legendary.tres
 msgid "+15% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]学识[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Rare.tres
 msgid "+9% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]学识[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Uncommon.tres
 msgid "+6% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]学识[/keyword]+6%。"
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Epic.tres
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Legendary.tres
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Rare.tres
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Uncommon.tres
 msgid "Sigil of Mysticism"
-msgstr ""
+msgstr "秘法符印"
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Epic.tres
 msgid "+12% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]秘法[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Legendary.tres
 msgid "+15% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]秘法[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Rare.tres
 msgid "+9% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]秘法[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Uncommon.tres
 msgid "+6% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]秘法[/keyword]+6%。"
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Epic.tres
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Legendary.tres
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Rare.tres
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Uncommon.tres
 msgid "Sigil of Resistance"
-msgstr ""
+msgstr "抗性符印"
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Epic.tres
 msgid "+12% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]抗性[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Legendary.tres
 msgid "+15% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]抗性[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Rare.tres
 msgid "+9% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]抗性[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Uncommon.tres
 msgid "+6% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]抗性[/keyword]+6%。"
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Epic.tres
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Legendary.tres
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Rare.tres
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Uncommon.tres
 msgid "Sigil of Speed"
-msgstr ""
+msgstr "速度符印"
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Epic.tres
 msgid "+12% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]+12%。"
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Legendary.tres
 msgid "+15% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]+15%。"
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Rare.tres
 msgid "+9% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]+9%。"
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Uncommon.tres
 msgid "+6% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]+6%。"
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Epic.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Legendary.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
 msgid "Thief's Regret"
-msgstr ""
+msgstr "盗贼之悔"
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Epic.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Legendary.tres
 msgid "Removes up to 2 random buffs on one enemy."
-msgstr ""
+msgstr "随机移除一名敌人最多2个增益。"
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
 msgid "Removes up to 1 random buffs on one enemy."
-msgstr ""
+msgstr "随机移除一名敌人最多1个增益。"
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Legendary.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Rare.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Uncommon.tres
 msgid "Unbinding Shard"
-msgstr ""
+msgstr "解缚碎片"
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Legendary.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Rare.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Uncommon.tres
 msgid "Clears one targeted zone section."
-msgstr ""
+msgstr "清除一个选定的区域区段。"
 
 #: Data/Status_Effects/Aegis.tres
 msgid "Aegis"
-msgstr ""
+msgstr "神盾"
 
 #: Data/Status_Effects/Aegis.tres
 msgid "Blocks the next debuff that would land on the character, then the buff is consumed."
-msgstr ""
+msgstr "抵挡下一个将施加在角色身上的减益，随后此增益被消耗。"
 
 #: Data/Status_Effects/Anchor.tres
 msgid "Anchor"
-msgstr ""
+msgstr "锚定"
 
 #: Data/Status_Effects/Anchor.tres
 msgid "The character cannot be pushed forward or backward on the turn bar by skills."
-msgstr ""
+msgstr "角色在行动条上的位置不会被技能推前或推后。"
 
 #: Data/Status_Effects/Attune.tres
 msgid "Attune"
-msgstr ""
+msgstr "调谐"
 
 #: Data/Status_Effects/Attune.tres
 msgid "Increases [keyword]Mysticism[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Mysticism]秘法[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Barrier.tres
 msgid "Barrier"
-msgstr ""
+msgstr "屏障"
 
 #: Data/Status_Effects/Barrier.tres
 msgid "A shield that absorbs damage up to a set amount before [keyword]Health[/keyword] is touched. Barriers do not [keyword]stack[/keyword]; a new [keyword]Barrier[/keyword] replaces an existing one only if it is larger."
-msgstr ""
+msgstr "在[keyword=Health]生命[/keyword]受损前吸收一定量伤害的护盾。屏障不可[keyword=stack]叠层[/keyword]；新的[keyword=Barrier]屏障[/keyword]只有更大时才会替换现有屏障。"
 
 #: Data/Status_Effects/Battle_Orders.tres
 msgid "When the character takes damage from an attacker, all allies gain 5% turn bar."
-msgstr ""
+msgstr "角色受到攻击者的伤害时，所有友方获得5%行动条。"
 
 #: Data/Status_Effects/Bleed.tres
 msgid "Bleed"
-msgstr ""
+msgstr "流血"
 
 #: Data/Status_Effects/Bleed.tres
 msgid "At the start of the character's turn, they take damage equal to 40% of the caster's [keyword]Attack[/keyword], snapshotted at the moment of application."
-msgstr ""
+msgstr "角色回合开始时，受到等同于施加者40%[keyword=Attack]攻击[/keyword]的伤害，数值在施加时确定。"
 
 #: Data/Status_Effects/Blight.tres
 msgid "Blight"
-msgstr ""
+msgstr "枯萎"
 
 #: Data/Status_Effects/Blight.tres
 msgid "Healing received is reduced by 50%."
-msgstr ""
+msgstr "受到的治疗降低50%。"
 
 #: Data/Status_Effects/Blind.tres
 msgid "Blind"
-msgstr ""
+msgstr "致盲"
 
 #: Data/Status_Effects/Blind.tres
 msgid "Reduces [keyword]Accuracy[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Accuracy]命中[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Borrowed_Time.tres
 msgid "Borrowed Time"
-msgstr ""
+msgstr "借时"
 
 #: Data/Status_Effects/Borrowed_Time.tres
 msgid "The holder's next Non-Echo damaging skill Echoes once, at reduced strength, repeating the bonuses it spent."
-msgstr ""
+msgstr "持有者下一个非回响的伤害技能会以较低强度回响一次，并重复其消耗的加成。"
 
 #: Data/Status_Effects/Burning.tres
 msgid "Burning"
-msgstr ""
+msgstr "灼烧"
 
 #: Data/Status_Effects/Burning.tres
 msgid "Deals 2-10% of max [keyword]Health[/keyword] as damage per [keyword]stack[/keyword] each turn."
-msgstr ""
+msgstr "每回合每[keyword=stack]层[/keyword]造成最大[keyword=Health]生命[/keyword]2-10%的伤害。"
 
 #: Data/Status_Effects/Catalyst.tres
 msgid "Catalyst"
-msgstr ""
+msgstr "催化"
 
 #: Data/Status_Effects/Catalyst.tres
 msgid "The next reagent the character consumes has +50% effect."
-msgstr ""
+msgstr "角色消耗的下一个道具效果+50%。"
 
 #: Data/Status_Effects/Clarity.tres
 msgid "Clarity"
-msgstr ""
+msgstr "清明"
 
 #: Data/Status_Effects/Clarity.tres
 msgid "Increases [keyword]Resistance[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Resistance]抗性[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Confound.tres
 msgid "Confound"
-msgstr ""
+msgstr "混淆"
 
 #: Data/Status_Effects/Confound.tres
 msgid "Reduces [keyword]Knowledge[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Knowledge]学识[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Consigned.tres
 msgid "Consigned"
-msgstr ""
+msgstr "托付"
 
 #: Data/Status_Effects/Consigned.tres
 msgid "[keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are zero."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]率与[keyword=Critical]暴击[/keyword]伤害为零。"
 
 #: Data/Status_Effects/Cracked_Facet.tres
 msgid "Cracked Facet"
-msgstr ""
+msgstr "裂面"
 
 #: Data/Status_Effects/Cracked_Facet.tres
 msgid "[keyword]Critical[/keyword] hits against the character deal bonus [keyword]Critical[/keyword] Damage equal to 60% of the applier's [keyword]Knowledge[/keyword] ({value}%)."
-msgstr ""
+msgstr "对该角色的[keyword=Critical]暴击[/keyword]额外造成相当于施加者60%[keyword=Knowledge]学识[/keyword]的[keyword=Critical]暴击[/keyword]伤害（{value}%）。"
 
 #: Data/Status_Effects/Daunting_Strength.tres
 msgid "Daunting Strength"
-msgstr ""
+msgstr "威慑之力"
 
 #: Data/Status_Effects/Daunting_Strength.tres
 msgid "Doubles the damage of the next [keyword]attack[/keyword]."
-msgstr ""
+msgstr "下一次[keyword=attack]攻击[/keyword]的伤害翻倍。"
 
 #: Data/Status_Effects/Dead_Weight.tres
 msgid "Dead Weight"
-msgstr ""
+msgstr "累赘"
 
 #: Data/Status_Effects/Dead_Weight.tres
 msgid "When the character takes damage from an attacker, they lose 3% turn bar."
-msgstr ""
+msgstr "角色受到攻击者的伤害时，失去3%行动条。"
 
 #: Data/Status_Effects/Deathward.tres
 msgid "Deathward"
-msgstr ""
+msgstr "护命"
 
 #: Data/Status_Effects/Deathward.tres
 msgid "The next hit that would be fatal instead leaves the character at 1 [keyword]Health[/keyword], then the buff is consumed."
-msgstr ""
+msgstr "下一次致命攻击改为让角色保留1点[keyword=Health]生命[/keyword]，随后此增益被消耗。"
 
 #: Data/Status_Effects/Empower.tres
 msgid "Empower"
-msgstr ""
+msgstr "增强"
 
 #: Data/Status_Effects/Empower.tres
 msgid "Increases [keyword]Attack[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Enfeeble.tres
 msgid "Enfeeble"
-msgstr ""
+msgstr "虚弱"
 
 #: Data/Status_Effects/Enfeeble.tres
 msgid "Reduces [keyword]Attack[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Exert.tres
 msgid "Exert"
-msgstr ""
+msgstr "透支"
 
 #: Data/Status_Effects/Exert.tres
 msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%, but the character loses 5% of their max [keyword]Health[/keyword] every time they take a turn."
-msgstr ""
+msgstr "除[keyword=Health]生命[/keyword]外的所有主属性提高{percent}%，但角色每次行动都会失去最大[keyword=Health]生命[/keyword]的5%。"
 
 #: Data/Status_Effects/Expose_Weakness.tres
 msgid "Expose Weakness"
-msgstr ""
+msgstr "破绽"
 
 #: Data/Status_Effects/Expose_Weakness.tres
 msgid "Reduces [keyword]Defence[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Defence]防御[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Exposed_Facet.tres
 msgid "Exposed Facet"
-msgstr ""
+msgstr "暴露面"
 
 #: Data/Status_Effects/Exposed_Facet.tres
 msgid "Attacks against the character gain +15 percentage points [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "针对该角色的攻击[keyword=Critical]暴击[/keyword]率+15个百分点。"
 
 #: Data/Status_Effects/Fatigue.tres
 msgid "Fatigue"
-msgstr ""
+msgstr "疲劳"
 
 #: Data/Status_Effects/Fatigue.tres
 msgid "The character's skill cooldowns do not tick down."
-msgstr ""
+msgstr "角色的技能冷却不会减少。"
 
 #: Data/Status_Effects/Fortify.tres
 msgid "Fortify"
-msgstr ""
+msgstr "坚固"
 
 #: Data/Status_Effects/Fortify.tres
 msgid "Increases [keyword]Defence[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Defence]防御[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Frenzy.tres
 msgid "Frenzy"
-msgstr ""
+msgstr "狂乱"
 
 #: Data/Status_Effects/Frenzy.tres
 msgid "Increases [keyword]Attack[/keyword] and [keyword]Speed[/keyword] by {percent}% but reduces [keyword]Defence[/keyword] and [keyword]Accuracy[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Attack]攻击[/keyword]与[keyword=Speed]速度[/keyword]提高{percent}%，但[keyword=Defence]防御[/keyword]与[keyword=Accuracy]命中[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Haste.tres
 msgid "Haste"
-msgstr ""
+msgstr "急速"
 
 #: Data/Status_Effects/Haste.tres
 msgid "Increases [keyword]Speed[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Hemorrhage.tres
 msgid "Hemorrhage"
-msgstr ""
+msgstr "大出血"
 
 #: Data/Status_Effects/Hemorrhage.tres
 msgid "Attacks against the holder deal +6% damage per 10% of the holder's own missing [keyword]Health[/keyword]."
-msgstr ""
+msgstr "持有者每损失10%[keyword=Health]生命[/keyword]，针对其的攻击伤害+6%。"
 
 #: Data/Status_Effects/Hexed.tres
 msgid "Hexed"
-msgstr ""
+msgstr "诅咒"
 
 #: Data/Status_Effects/Hexed.tres
 msgid "Roll calculations twice and take the worse result."
-msgstr ""
+msgstr "判定掷两次，取较差的结果。"
 
 #: Data/Status_Effects/Insight.tres
 msgid "Insight"
-msgstr ""
+msgstr "洞察"
 
 #: Data/Status_Effects/Insight.tres
 msgid "Increases [keyword]Knowledge[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Knowledge]学识[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Keen_Edge.tres
 msgid "Keen Edge"
-msgstr ""
+msgstr "锋锐"
 
 #: Data/Status_Effects/Keen_Edge.tres
 msgid "Increases [keyword]Critical[/keyword] Chance by the applier's own [keyword]Critical[/keyword] Chance ({value} percentage points)."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]率提高施加者自身的[keyword=Critical]暴击[/keyword]率（{value}个百分点）。"
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Lethal Precision"
-msgstr ""
+msgstr "致命精准"
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Increases [keyword]Critical[/keyword] Damage by the applier's own [keyword]Critical[/keyword] Damage ({value} percentage points)."
-msgstr ""
+msgstr "[keyword=Critical]暴击[/keyword]伤害提高施加者自身的[keyword=Critical]暴击[/keyword]伤害（{value}个百分点）。"
 
 #: Data/Status_Effects/Luck.tres
 msgid "Luck"
-msgstr ""
+msgstr "幸运"
 
 #: Data/Status_Effects/Luck.tres
 msgid "Roll calculations twice and take the better result."
-msgstr ""
+msgstr "判定掷两次，取较好的结果。"
 
 #: Data/Status_Effects/Mana_Burn.tres
 msgid "Mana Burn"
-msgstr ""
+msgstr "法力燃烧"
 
 #: Data/Status_Effects/Mana_Burn.tres
 msgid "Deals damage whenever the target uses a non-basic skill, scaling with the target's [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "目标每次使用非基础技能时受到伤害，伤害随目标的[keyword=Mysticism]秘法[/keyword]提升。"
 
 #: Data/Status_Effects/Mirror_Coat.tres
 msgid "Mirror Coat"
-msgstr ""
+msgstr "镜甲"
 
 #: Data/Status_Effects/Mirror_Coat.tres
 msgid "When a debuff lands on the character, a copy is applied to the attacker."
-msgstr ""
+msgstr "当减益施加到角色身上时，攻击者也会被施加一份副本。"
 
 #: Data/Status_Effects/Momentum.tres
 msgid "Momentum"
-msgstr ""
+msgstr "冲势"
 
 #: Data/Status_Effects/Momentum.tres
 msgid "Increases damage dealt by 15% per [keyword]stack[/keyword]. [keyword]Stacks[/keyword] up to 10 times."
-msgstr ""
+msgstr "每[keyword=stack]层[/keyword]使造成的伤害提高15%。最多[keyword=Stacks]叠加[/keyword]10层。"
 
 #: Data/Status_Effects/Opportunist.tres
 msgid "Opportunist"
-msgstr ""
+msgstr "投机"
 
 #: Data/Status_Effects/Opportunist.tres
 msgid "The character's attacks deal +10% damage per debuff on the target."
-msgstr ""
+msgstr "目标身上每有一个减益，角色的攻击伤害+10%。"
 
 #: Data/Status_Effects/Overflow.tres
 msgid "Overflow"
-msgstr ""
+msgstr "溢流"
 
 #: Data/Status_Effects/Overflow.tres
 msgid "When this buff expires, it deals damage to all enemies, scaling with the holder's [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "此增益结束时，对所有敌人造成伤害，伤害随持有者的[keyword=Mysticism]秘法[/keyword]提升。"
 
 #: Data/Status_Effects/Phalanx_Guard.tres
 msgid "Phalanx Guard"
-msgstr ""
+msgstr "方阵守护"
 
 #: Data/Status_Effects/Phalanx_Guard.tres
 msgid "Gain bonus [keyword]Defence[/keyword] per [keyword]stack[/keyword] of momentum consumed."
-msgstr ""
+msgstr "每消耗一[keyword=stack]层[/keyword]冲势，获得额外[keyword=Defence]防御[/keyword]。"
 
 #: Data/Status_Effects/Plague.tres
 msgid "Plague"
-msgstr ""
+msgstr "瘟疫"
 
 #: Data/Status_Effects/Plague.tres
 msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] tick independently."
-msgstr ""
+msgstr "每回合造成等同于施加者30%[keyword=Mysticism]秘法[/keyword]的伤害，数值在施加时确定。多[keyword=stacks]层[/keyword]各自独立生效。"
 
 #: Data/Status_Effects/Premonition.tres
 msgid "The next [keyword]attack[/keyword] against the character automatically misses, the buff is consumed, and the character immediately retaliates with their basic skill."
-msgstr ""
+msgstr "针对角色的下一次[keyword=attack]攻击[/keyword]必定落空，此增益被消耗，角色立即以基础技能反击。"
 
 #: Data/Status_Effects/Refracted.tres
 msgid "Refracted"
-msgstr ""
+msgstr "折射"
 
 #: Data/Status_Effects/Refracted.tres
 msgid "The character's single-target skills hit a random character instead, allies included."
-msgstr ""
+msgstr "角色的单体技能改为命中随机一名角色，包括友方。"
 
 #: Data/Status_Effects/Regeneration.tres
 msgid "Regeneration"
-msgstr ""
+msgstr "再生"
 
 #: Data/Status_Effects/Regeneration.tres
 msgid "Heals 4% of max [keyword]Health[/keyword] at the start of each turn."
-msgstr ""
+msgstr "每回合开始时恢复最大[keyword=Health]生命[/keyword]的4%。"
 
 #: Data/Status_Effects/Rehearsed.tres
 msgid "Rehearsed"
-msgstr ""
+msgstr "排练"
 
 #: Data/Status_Effects/Rehearsed.tres
 msgid "The character's next non-basic skill does not go on cooldown, then the buff is consumed."
-msgstr ""
+msgstr "角色的下一个非基础技能不进入冷却，随后此增益被消耗。"
 
 #: Data/Status_Effects/Resonance.tres
 msgid "Resonance"
-msgstr ""
+msgstr "共鸣"
 
 #: Data/Status_Effects/Resonance.tres
 msgid "Ally-placed zones affect the character at double effect."
-msgstr ""
+msgstr "友方放置的区域对该角色的效果翻倍。"
 
 #: Data/Status_Effects/Rush.tres
 msgid "Rush"
-msgstr ""
+msgstr "亢奋"
 
 #: Data/Status_Effects/Rush.tres
 msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%. When the buff expires, it applies Stun to the character for 1 turn; this Stun cannot be resisted."
-msgstr ""
+msgstr "除[keyword=Health]生命[/keyword]外的所有主属性提高{percent}%。此增益结束时，对角色施加眩晕，持续1回合；此眩晕无法抵抗。"
 
 #: Data/Status_Effects/Sanction.tres
 msgid "Sanction"
-msgstr ""
+msgstr "制裁"
 
 #: Data/Status_Effects/Sanction.tres
 msgid "Attacks against the holder deal {attacker_damage_percent}% more damage, and its primary attributes except [keyword]Health[/keyword] are reduced by {attribute_percent}%."
-msgstr ""
+msgstr "针对持有者的攻击伤害提高{attacker_damage_percent}%，其除[keyword=Health]生命[/keyword]外的主属性降低{attribute_percent}%。"
 
 #: Data/Status_Effects/Sanguine_Pact.tres
 msgid "Sanguine Pact"
-msgstr ""
+msgstr "血契"
 
 #: Data/Status_Effects/Sanguine_Pact.tres
 msgid "Damage rises 12% per 10% of missing [keyword]Health[/keyword], Echoes excepted. 30% of damage taken goes to whoever applied this Pact."
-msgstr ""
+msgstr "每损失10%[keyword=Health]生命[/keyword]，伤害提高12%（回响除外）。受到伤害的30%转移给施加此契约者。"
 
 #: Data/Status_Effects/Sea_Legs.tres
 msgid "Sea Legs"
-msgstr ""
+msgstr "稳如船老大"
 
 #: Data/Status_Effects/Sea_Legs.tres
 msgid "+{percent_decimal}% to the holder's highest attribute other than [keyword]Health[/keyword]. Gained by stopping on The Gilded Deck Zone, up to 5 times."
-msgstr ""
+msgstr "持有者除[keyword=Health]生命[/keyword]外最高的属性+{percent_decimal}%。停留在镀金甲板区域时获得，最多5次。"
 
 #: Data/Status_Effects/Sequence_Lock.tres
 msgid "Sequence Lock"
-msgstr ""
+msgstr "序列锁"
 
 #: Data/Status_Effects/Sequence_Lock.tres
 msgid "[keyword]Speed[/keyword] cannot be increased or decreased."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]无法被提高或降低。"
 
 #: Data/Status_Effects/Severance.tres
 msgid "Severance"
-msgstr ""
+msgstr "断绝"
 
 #: Data/Status_Effects/Severance.tres
 msgid "The character cannot gain new buffs."
-msgstr ""
+msgstr "角色无法获得新的增益。"
 
 #: Data/Status_Effects/Signed_Writ.tres
 msgid "The character cannot resist debuffs."
-msgstr ""
+msgstr "角色无法抵抗减益。"
 
 #: Data/Status_Effects/Slipstream.tres
 msgid "Slipstream"
-msgstr ""
+msgstr "尾流"
 
 #: Data/Status_Effects/Slipstream.tres
 msgid "The character passes through enemy-placed zones without triggering them."
-msgstr ""
+msgstr "角色穿过敌方放置的区域时不会触发它们。"
 
 #: Data/Status_Effects/Slow.tres
 msgid "Slow"
-msgstr ""
+msgstr "减速"
 
 #: Data/Status_Effects/Slow.tres
 msgid "Reduces [keyword]Speed[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Speed]速度[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Spotlight.tres
 msgid "Spotlight"
-msgstr ""
+msgstr "聚光"
 
 #: Data/Status_Effects/Spotlight.tres
 msgid "The character is much more likely to be targeted by enemies and takes 20% less damage."
-msgstr ""
+msgstr "角色更容易成为敌人的目标，受到的伤害降低20%。"
 
 #: Data/Status_Effects/Spotted.tres
 msgid "Spotted"
-msgstr ""
+msgstr "锁定"
 
 #: Data/Status_Effects/Spotted.tres
 msgid "Opposing single-target skills must target this character."
-msgstr ""
+msgstr "敌方单体技能必须以该角色为目标。"
 
 #: Data/Status_Effects/Steadfast.tres
 msgid "Steadfast"
-msgstr ""
+msgstr "坚定"
 
 #: Data/Status_Effects/Steadfast.tres
 msgid "The character cannot be moved backward on the turn bar."
-msgstr ""
+msgstr "角色在行动条上无法被后推。"
 
 #: Data/Status_Effects/Stun.tres
 msgid "Stun"
-msgstr ""
+msgstr "眩晕"
 
 #: Data/Status_Effects/Stun.tres
 msgid "The character skips their next turn."
-msgstr ""
+msgstr "角色跳过下一回合。"
 
 #: Data/Status_Effects/Suppress.tres
 msgid "Suppress"
-msgstr ""
+msgstr "压制"
 
 #: Data/Status_Effects/Suppress.tres
 msgid "Reduces [keyword]Mysticism[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Mysticism]秘法[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Temporal_Leak.tres
 msgid "Temporal Leak"
-msgstr ""
+msgstr "时间泄漏"
 
 #: Data/Status_Effects/Temporal_Leak.tres
 msgid "Every time this character moves 10% of the turn bar, they take damage equal to 5% of their own [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "该角色在行动条上每前进10%，受到相当于自身[keyword=Speed]速度[/keyword]5%的伤害。"
 
 #: Data/Status_Effects/True_Aim.tres
 msgid "True Aim"
-msgstr ""
+msgstr "准星"
 
 #: Data/Status_Effects/True_Aim.tres
 msgid "Increases [keyword]Accuracy[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Accuracy]命中[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Unravel.tres
 msgid "Unravel"
-msgstr ""
+msgstr "瓦解"
 
 #: Data/Status_Effects/Unravel.tres
 msgid "Reduces [keyword]Resistance[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Resistance]抗性[/keyword]降低{percent}%。"
 
 #: Data/Status_Effects/Vigor.tres
 msgid "Vigor"
-msgstr ""
+msgstr "活力"
 
 #: Data/Status_Effects/Vigor.tres
 msgid "Increases max [keyword]Health[/keyword] by {percent}%."
-msgstr ""
+msgstr "最大[keyword=Health]生命[/keyword]提高{percent}%。"
 
 #: Data/Status_Effects/Volatile_Mixture.tres
 msgid "Volatile Mixture"
-msgstr ""
+msgstr "挥发混剂"
 
 #: Data/Status_Effects/Volatile_Mixture.tres
 msgid "The team's next [keyword]attack[/keyword] deals +{percent}% damage, granted whenever any ally consumes a reagent."
-msgstr ""
+msgstr "任意友方消耗道具时获得：队伍的下一次[keyword=attack]攻击[/keyword]伤害+{percent}%。"
 
 #: Data/Status_Effects/Wanderlust.tres
 msgid "Wanderlust"
-msgstr ""
+msgstr "漫游癖"
 
 #: Data/Status_Effects/Wanderlust.tres
 msgid "At the start of each of the character's turns, gain +20% to one random primary stat until their next turn."
-msgstr ""
+msgstr "角色每回合开始时，随机一项主属性+20%，直到其下一回合。"
 
 #: Data/Status_Effects/Warped.tres
 msgid "Warped"
-msgstr ""
+msgstr "扭曲"
 
 #: Data/Status_Effects/Warped.tres
 msgid "The character's damage dealt scales with [keyword]Mysticism[/keyword] instead of the skill's normal attribute."
-msgstr ""
+msgstr "角色造成的伤害改为随[keyword=Mysticism]秘法[/keyword]提升，而非技能的原有属性。"
 
 #: Data/Tutorial/Battle_Tutorial_Spore_Hounds.tres
 msgid "Opponents attack the most durable champion."
-msgstr ""
+msgstr "敌人会攻击最耐打的英雄。"
 
 #: Data/Tutorial/adventure_tutorial_jungle.tres
 msgid "Tutorial"
-msgstr ""
+msgstr "教程"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 #: Scripts/UI/Adventure/adventure_ui.gd:42
 #: Scripts/UI/Adventure/adventure_ui.gd:43
 msgid "Retreat"
-msgstr ""
+msgstr "撤退"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
@@ -2895,11 +3035,11 @@ msgstr ""
 #: Scenes/ui/Settings_Menu.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Back"
-msgstr ""
+msgstr "返回"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 msgid "Finish Adventure"
-msgstr ""
+msgstr "结束冒险"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
@@ -2913,34 +3053,34 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Primary"
-msgstr ""
+msgstr "主位"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Secondary"
-msgstr ""
+msgstr "次位"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Tertiary"
-msgstr ""
+msgstr "三位"
 
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 msgid "Engage"
-msgstr ""
+msgstr "进发"
 
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses <"
-msgstr ""
+msgstr "状态 <"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
 msgid "Battles left"
-msgstr ""
+msgstr "剩余战斗"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Row.tscn
 msgid "3"
@@ -2948,12 +3088,12 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Attention_Waystone.tscn
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
-msgstr ""
+msgstr "声名远播。你的事迹传得越广，前方的战斗就越凶险。一次失败会让它平息。"
 
 #: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
-msgstr ""
+msgstr "战利品"
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
@@ -2963,19 +3103,19 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
-msgstr ""
+msgstr "尚未收集到任何东西。"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Select an expedition"
-msgstr ""
+msgstr "选择一次远征"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
-msgstr ""
+msgstr "开始"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "Effect"
-msgstr ""
+msgstr "效果"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "0 Supplies"
@@ -2989,17 +3129,17 @@ msgstr ""
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 msgid "Recruitment"
-msgstr ""
+msgstr "招募"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Hollow Ledger"
-msgstr ""
+msgstr "空洞账簿"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 msgid "Tally Board"
-msgstr ""
+msgstr "刻痕榜"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
@@ -3007,7 +3147,7 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Town"
-msgstr ""
+msgstr "城镇"
 
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 #: Scenes/ui/Shop.tscn
@@ -3019,7 +3159,7 @@ msgstr ""
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Adventurers Guild"
-msgstr ""
+msgstr "冒险者公会"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -3027,14 +3167,14 @@ msgstr ""
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Shop"
-msgstr ""
+msgstr "商店"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Armory"
-msgstr ""
+msgstr "军械库"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -3045,22 +3185,22 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Adventure"
-msgstr ""
+msgstr "冒险"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Quit"
-msgstr ""
+msgstr "退出"
 
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Overworld"
-msgstr ""
+msgstr "世界地图"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Quest Board"
-msgstr ""
+msgstr "任务板"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Next quest in 10 minutes"
@@ -3076,13 +3216,13 @@ msgstr ""
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Accepted: your next Adventure in this Act takes it along."
-msgstr ""
+msgstr "已接受：你在本幕的下一次冒险会带上它。"
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:134
 #: Scripts/UI/quest_detail_panel.gd:26
 msgid "Accept"
-msgstr ""
+msgstr "接受"
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scenes/ui/General_UI/Button_With_Options.tscn
@@ -3090,82 +3230,82 @@ msgstr ""
 #: Scenes/ui/Renown_Window.tscn
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 msgid "Clockwork Spire Region Map"
-msgstr ""
+msgstr "发条尖塔区域地图"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Quests"
-msgstr ""
+msgstr "任务"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Caravan"
-msgstr ""
+msgstr "商队"
 
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 msgid "Iron Ledger Region Map"
-msgstr ""
+msgstr "铁账簿区域地图"
 
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 msgid "Pirate Coves Region Map"
-msgstr ""
+msgstr "海盗湾区域地图"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Victory"
-msgstr ""
+msgstr "胜利"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Replay"
-msgstr ""
+msgstr "重玩"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Edit team"
-msgstr ""
+msgstr "编辑队伍"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "End"
-msgstr ""
+msgstr "结束"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Keep fighting"
-msgstr ""
+msgstr "继续战斗"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Battle Menu"
-msgstr ""
+msgstr "战斗菜单"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Return to Battle"
-msgstr ""
+msgstr "返回战斗"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Status Effects"
-msgstr ""
+msgstr "状态效果"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Leave Battle"
-msgstr ""
+msgstr "离开战斗"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "No active status effects."
-msgstr ""
+msgstr "没有生效的状态效果。"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Leaving counts as a loss."
-msgstr ""
+msgstr "离开将视为战败。"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:110
 msgid "Leave"
-msgstr ""
+msgstr "离开"
 
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Type"
@@ -3194,7 +3334,7 @@ msgstr ""
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
-msgstr ""
+msgstr "切换丝线"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
@@ -3202,11 +3342,11 @@ msgstr ""
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
-msgstr ""
+msgstr "银"
 
 #: Scenes/ui/Battle_UI/battle_ui.tscn
 msgid "Menu"
-msgstr ""
+msgstr "菜单"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 msgid "This is my Description"
@@ -3227,7 +3367,7 @@ msgstr ""
 #: Scripts/UI/inspect_collection_menu.gd:557
 #: Scripts/UI/inspect_collection_menu.gd:719
 msgid "Upgrade"
-msgstr ""
+msgstr "升级"
 
 #: Scenes/ui/General_UI/Frames_Per_Second_Overlay.tscn
 msgid "FPS: 0"
@@ -3235,19 +3375,19 @@ msgstr ""
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "Info"
-msgstr ""
+msgstr "信息"
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "OK"
-msgstr ""
+msgstr "确定"
 
 #: Scenes/ui/General_UI/Loading_Screen.tscn
 msgid "Loading"
-msgstr ""
+msgstr "加载中"
 
 #: Scenes/ui/General_UI/Notification_Box.tscn
 msgid "Notification"
-msgstr ""
+msgstr "通知"
 
 #: Scenes/ui/General_UI/ToolTip.tscn
 msgid "Description text."
@@ -3255,219 +3395,219 @@ msgstr ""
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Champion_Odds"
-msgstr ""
+msgstr "英雄概率"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Fortune's Favor has the following odds for the reward to be a Champion."
-msgstr ""
+msgstr "命运眷顾的奖励为英雄的概率如下。"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Natures"
-msgstr ""
+msgstr "天性"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "A nature describes how likely an attribute is to be improved upon a level up of a character."
-msgstr ""
+msgstr "天性决定角色升级时各项属性提升的可能性。"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Effects"
-msgstr ""
+msgstr "效果"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "A glossary of every buff and debuff that can appear in combat."
-msgstr ""
+msgstr "战斗中可能出现的所有增益和减益一览。"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Pity"
-msgstr ""
+msgstr "保底"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Each tier of Fortune's Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
-msgstr ""
+msgstr "每一阶命运眷顾都会单独记录连续获得重复英雄的次数。连续重复超过5次后，该阶之后的每次眷顾，其英雄奖励为你尚未拥有的英雄的概率累计+10%。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Available items"
-msgstr ""
+msgstr "可用物品"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:310
 msgid "Level ↓"
-msgstr ""
+msgstr "等级 ↓"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Health: "
-msgstr ""
+msgstr "生命："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:305
 msgid "Health"
-msgstr ""
+msgstr "生命"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "How much damage a character can take before dying."
-msgstr ""
+msgstr "角色死亡前能承受的伤害量。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Attack: "
-msgstr ""
+msgstr "攻击："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:309
 msgid "Attack"
-msgstr ""
+msgstr "攻击"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "A main scaling attribute of skill damage."
-msgstr ""
+msgstr "技能伤害的主要成长属性之一。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Defence: "
-msgstr ""
+msgstr "防御："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:311
 msgid "Defence"
-msgstr ""
+msgstr "防御"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
-msgstr ""
+msgstr "减轻受到的技能伤害。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Speed: "
-msgstr ""
+msgstr "速度："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:307
 msgid "Speed"
-msgstr ""
+msgstr "速度"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "How fast a character moves along the turn bar."
-msgstr ""
+msgstr "角色在行动条上前进的快慢。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Accuracy: "
-msgstr ""
+msgstr "命中："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:313
 msgid "Accuracy"
-msgstr ""
+msgstr "命中"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "The higher the more likely to place debuffs on targets."
-msgstr ""
+msgstr "越高越容易对目标施加减益。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mysticism: "
-msgstr ""
+msgstr "秘法："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:317
 msgid "Mysticism"
-msgstr ""
+msgstr "秘法"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Resistance: "
-msgstr ""
+msgstr "抗性："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:315
 msgid "Resistance"
-msgstr ""
+msgstr "抗性"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "The higher the more likely to avoid debuffs."
-msgstr ""
+msgstr "越高越容易避开减益。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Knowledge: "
-msgstr ""
+msgstr "学识："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:319
 msgid "Knowledge"
-msgstr ""
+msgstr "学识"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases effect of Zones & reduces damage received from [keyword]Critical[/keyword] Strikes."
-msgstr ""
+msgstr "提高区域效果，并减少受到的[keyword=Critical]暴击[/keyword]伤害。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Chance: "
-msgstr ""
+msgstr "暴击率："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:321
 msgid "Critical Chance"
-msgstr ""
+msgstr "暴击率"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases the chance to deal a [keyword]critical[/keyword] strike."
-msgstr ""
+msgstr "提高造成[keyword=critical]暴击[/keyword]的几率。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Damage: "
-msgstr ""
+msgstr "暴击伤害："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:302
 msgid "Critical Damage"
-msgstr ""
+msgstr "暴击伤害"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases the damage dealt with [keyword]critical[/keyword] strikes."
-msgstr ""
+msgstr "提高[keyword=critical]暴击[/keyword]造成的伤害。"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Nature:"
-msgstr ""
+msgstr "天性："
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Passive"
-msgstr ""
+msgstr "被动"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:425
 #: Scripts/UI/inspect_collection_menu.gd:427
 msgid "Release"
-msgstr ""
+msgstr "遣散"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:454
 #: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend"
-msgstr ""
+msgstr "升华"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Start Game"
-msgstr ""
+msgstr "开始游戏"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Save & Load"
-msgstr ""
+msgstr "存档与读档"
 
 #: Scenes/ui/MainMenu.tscn
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Exit"
-msgstr ""
+msgstr "退出"
 
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Rewards"
-msgstr ""
+msgstr "奖励"
 
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Experience: 0"
@@ -3479,48 +3619,48 @@ msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Opposing force"
-msgstr ""
+msgstr "敌方阵容"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
-msgstr ""
+msgstr "必得奖励"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Possible rewards"
-msgstr ""
+msgstr "可能奖励"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Tap anywhere to continue"
-msgstr ""
+msgstr "点击任意位置继续"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Select champions for battle"
-msgstr ""
+msgstr "选择出战英雄"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Select reagents for battle"
-msgstr ""
+msgstr "选择战斗道具"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Next"
-msgstr ""
+msgstr "下一步"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
-msgstr ""
+msgstr "开始战斗"
 
 #: Scenes/ui/Renown_Window.tscn
 msgid "Choose a Bonus"
-msgstr ""
+msgstr "选择一项加成"
 
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 msgid "Delete this profile? This cannot be undone."
-msgstr ""
+msgstr "删除此档案？此操作无法撤销。"
 
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 msgid "Save slot X"
@@ -3529,121 +3669,121 @@ msgstr ""
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 #: Scripts/UI/profile_data_slot.gd:17
 msgid "Empty"
-msgstr ""
+msgstr "空"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "No save data"
-msgstr ""
+msgstr "无存档"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Highest difficulty"
-msgstr ""
+msgstr "最高难度"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Highest champion"
-msgstr ""
+msgstr "最强英雄"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Champions"
-msgstr ""
+msgstr "英雄"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Unique champions"
-msgstr ""
+msgstr "不同英雄"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scripts/UI/Battle_UI/drop_preview.gd:52
 #: Scripts/UI/Battle_UI/drop_preview.gd:80
 msgid "Supplies"
-msgstr ""
+msgstr "补给"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Profiles"
-msgstr ""
+msgstr "档案"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Save"
-msgstr ""
+msgstr "存档"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Load"
-msgstr ""
+msgstr "读档"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "New Game"
-msgstr ""
+msgstr "新游戏"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Master Volume"
-msgstr ""
+msgstr "主音量"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Music Volume"
-msgstr ""
+msgstr "音乐音量"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Sound Effects Volume"
-msgstr ""
+msgstr "音效音量"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Screen Shake"
-msgstr ""
+msgstr "屏幕震动"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Targeting Help"
-msgstr ""
+msgstr "目标提示"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Skip Skill Effects"
-msgstr ""
+msgstr "跳过技能特效"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Fullscreen"
-msgstr ""
+msgstr "全屏"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Show FPS"
-msgstr ""
+msgstr "显示帧率"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "V-Sync"
-msgstr ""
+msgstr "垂直同步"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Frame Rate Limit"
-msgstr ""
+msgstr "帧率上限"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "30"
-msgstr ""
+msgstr "30"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "60"
-msgstr ""
+msgstr "60"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "90"
-msgstr ""
+msgstr "90"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "120"
-msgstr ""
+msgstr "120"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "150"
-msgstr ""
+msgstr "150"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "180"
-msgstr ""
+msgstr "180"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Language"
-msgstr ""
+msgstr "语言"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "English"
@@ -3651,7 +3791,7 @@ msgstr ""
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Reset to Defaults"
-msgstr ""
+msgstr "恢复默认"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
@@ -3661,456 +3801,460 @@ msgstr ""
 #: Scripts/UI/tally_board_menu.gd:23
 #: Scripts/UI/tally_board_slot.gd:33
 msgid "Buy"
-msgstr ""
+msgstr "购买"
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:50
 msgid "{name} x{count}"
-msgstr ""
+msgstr "{name} x{count}"
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:51
 msgid "{name}: {description}"
-msgstr ""
+msgstr "{name}：{description}"
 
 #: Scripts/Battle/battle.gd:376
 msgid "Current bonus: +{percent}% damage."
-msgstr ""
+msgstr "当前加成：伤害+{percent}%。"
 
 #: Scripts/Battle/battle.gd:782
 msgid "Critical Strike!"
-msgstr ""
+msgstr "暴击！"
 
 #: Scripts/Battle/battle.gd:801
 msgid "Resisted debuff!"
-msgstr ""
+msgstr "抵抗了减益！"
 
 #: Scripts/Battle/battle.gd:805
 msgid "Status Effects Full!"
-msgstr ""
+msgstr "状态效果已满！"
 
 #: Scripts/Battle/battle.gd:869
 msgid "Stunned!"
-msgstr ""
+msgstr "眩晕！"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/calibration_trait.gd:54
 msgid "Current [keyword]Charges[/keyword]: {count}"
-msgstr ""
+msgstr "当前[keyword=Charges]充能[/keyword]：{count}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/chosen_vessel_trait.gd:59
 msgid "Devotion: {count} (+{percent}% damage)"
-msgstr ""
+msgstr "虔诚：{count}（伤害+{percent}%）"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/double_the_fun_trait.gd:53
 msgid ""
 "Avoidance chance:\n"
 "{current}% / {maximum}%"
 msgstr ""
+"闪避几率：\n"
+"{current}% / {maximum}%"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/sorcerer_trait.gd:78
 msgid "Current Instability: {count}"
-msgstr ""
+msgstr "当前不稳：{count}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:88
 msgid "Current Thread: {thread}"
-msgstr ""
+msgstr "当前丝线：{thread}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
-msgstr ""
+msgstr "当前张力：{tension}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
 msgid "Golden"
-msgstr ""
+msgstr "金"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:102
 msgid "Black"
-msgstr ""
+msgstr "黑"
 
 #: Scripts/Character/character_traits/Grafts/detritivore_graft.gd:44
 msgid "Current [keyword]Resistance[/keyword] modifier: {percent}%"
-msgstr ""
+msgstr "当前[keyword=Resistance]抗性[/keyword]修正：{percent}%"
 
 #: Scripts/Character/character_traits/Grafts/overgrowth_graft.gd:35
 msgid "Current [keyword]Stacks[/keyword]: {count}"
-msgstr ""
+msgstr "当前[keyword=Stacks]层数[/keyword]：{count}"
 
 #: Scripts/Character/character_traits/Grafts/reactive_plating_graft.gd:34
 msgid "Current Hardened [keyword]Stacks[/keyword]: {count}"
-msgstr ""
+msgstr "当前硬化[keyword=Stacks]层数[/keyword]：{count}"
 
 #: Scripts/Character/fortune_favor_tier.gd:39
 msgid "Bone"
-msgstr ""
+msgstr "骨"
 
 #: Scripts/Character/fortune_favor_tier.gd:41
 msgid "Brass"
-msgstr ""
+msgstr "黄铜"
 
 #: Scripts/Character/fortune_favor_tier.gd:42
 msgid "Parchment"
-msgstr ""
+msgstr "羊皮纸"
 
 #: Scripts/Gear/item_text.gd:22
 msgid "Relic {slot}"
-msgstr ""
+msgstr "遗物{slot}"
 
 #: Scripts/Gear/item_text.gd:47
 msgid "{attribute} {value}"
-msgstr ""
+msgstr "{attribute} {value}"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:42
 #: Scripts/UI/Adventure/adventure_node_preview.gd:25
 msgid "Rest Stop"
-msgstr ""
+msgstr "休憩地"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:44
 msgid "Choose how long to receive {status}."
-msgstr ""
+msgstr "选择获得{status}的持续时间。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:46
 msgid "{status} for next combat ({cost} Supplies)"
-msgstr ""
+msgstr "下一场战斗获得{status}（{cost}补给）"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:56
 msgid "{status} for next 3 combats ({cost} Supplies)"
-msgstr ""
+msgstr "之后3场战斗获得{status}（{cost}补给）"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:66
 msgid "{status} for rest of adventure ({cost} Supplies)"
-msgstr ""
+msgstr "本次冒险剩余时间获得{status}（{cost}补给）"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:86
 #: Scripts/UI/Adventure/adventure_node_preview.gd:29
 msgid "Gamble"
-msgstr ""
+msgstr "赌局"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:89
 msgid "50/50: win {buff} for {buff_combats} combats, or lose with {debuff} for {debuff_combats} combats."
-msgstr ""
+msgstr "五五开：赢则获得{buff}，持续{buff_combats}场战斗；输则承受{debuff}，持续{debuff_combats}场战斗。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:94
 msgid "Take the gamble"
-msgstr ""
+msgstr "赌一把"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:99
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:139
 msgid "Decline"
-msgstr ""
+msgstr "拒绝"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:107
 msgid "You won! Gained {status} for {count} combat."
 msgid_plural "You won! Gained {status} for {count} combats."
-msgstr[0] ""
+msgstr[0] "你赢了！获得{status}，持续{count}场战斗。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:112
 msgid "You lost! Afflicted with {status} for {count} combat."
 msgid_plural "You lost! Afflicted with {status} for {count} combats."
-msgstr[0] ""
+msgstr[0] "你输了！承受{status}，持续{count}场战斗。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
 #: Scripts/UI/inspect_collection_menu.gd:496
 msgid "Continue"
-msgstr ""
+msgstr "继续"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:126
 #: Scripts/UI/Adventure/adventure_node_preview.gd:31
 msgid "Escalate Challenge"
-msgstr ""
+msgstr "提升挑战"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
 msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr ""
+msgstr "获得{silver}银币、{supplies}补给和一个道具，但本次冒险余下部分将永久变难（难度+{difficulty}）。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
 msgid "Quiet"
-msgstr ""
+msgstr "宁静"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:168
 msgid "A sheltered hollow, well off the trail. Nothing to gain here, but lying low for a while lets the attention on you fade."
-msgstr ""
+msgstr "远离小路的一处隐蔽洼地。这里没什么可得，但暂避风头能让盯着你的目光渐渐散去。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:171
 msgid "Lie low"
-msgstr ""
+msgstr "暂避风头"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:176
 msgid "Move on"
-msgstr ""
+msgstr "继续前进"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:23
 msgid "Battle"
-msgstr ""
+msgstr "战斗"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:27
 msgid "Boss"
-msgstr ""
+msgstr "首领"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:33
 msgid "Mini-boss"
-msgstr ""
+msgstr "精英"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:37
 msgid "Gauntlet"
-msgstr ""
+msgstr "试炼"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:42
 msgid "Consecutive fights"
-msgstr ""
+msgstr "连续战斗"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Prepare"
-msgstr ""
+msgstr "备战"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Team starts with +{percent}% turn bar"
-msgstr ""
+msgstr "队伍开局行动条+{percent}%"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
 msgid "Bait"
-msgstr ""
+msgstr "诱饵"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
 msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr ""
+msgstr "以+{difficulty}难度作战，换取更好的战利品"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
-msgstr ""
+msgstr "进发（−{cost}补给）"
 
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses >"
-msgstr ""
+msgstr "状态 >"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:38
 #: Scripts/UI/Adventure/adventure_ui.gd:39
 msgid "Skip Tutorial"
-msgstr ""
+msgstr "跳过教程"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:39
 msgid "Skip the rest of the tutorial?"
-msgstr ""
+msgstr "跳过剩余教程？"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:40
 msgid "Skip"
-msgstr ""
+msgstr "跳过"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:42
 msgid "End this run and take your haul home?"
-msgstr ""
+msgstr "结束本次冒险，带着战利品回家？"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:46
 #: Scripts/UI/Adventure/adventure_ui.gd:170
 #: Scripts/UI/Adventure/adventure_ui.gd:177
 msgid "Victorious"
-msgstr ""
+msgstr "凯旋"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:92
 msgid "Danger gathers ahead."
-msgstr ""
+msgstr "前方危机四伏。"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:177
 msgid "Retreated"
-msgstr ""
+msgstr "已撤退"
 
 #: Scripts/UI/Adventure/haul_window.gd:41
 #: Scripts/UI/Adventure/haul_window.gd:110
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
-msgstr ""
+msgstr "银币：{amount}"
 
 #: Scripts/UI/Adventure/pre_adventure_menu.gd:59
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
 msgid "Difficulty {level}"
-msgstr ""
+msgstr "难度{level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"
-msgstr ""
+msgstr "{amount}补给"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:66
 msgid "Use"
-msgstr ""
+msgstr "使用"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:80
 msgid "Confirm"
-msgstr ""
+msgstr "确认"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:86
 msgid ""
 "A toggle to change stance in order of;\n"
 "Silver -> Gold -> Black -> Silver"
 msgstr ""
+"按以下顺序切换丝线：\n"
+"银 -> 金 -> 黑 -> 银"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:187
 msgid "Are you sure? This is permanent."
-msgstr ""
+msgstr "确定吗？此操作不可逆。"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:54
 #: Scripts/UI/Battle_UI/drop_preview.gd:78
 msgid "Fortune's Favor"
-msgstr ""
+msgstr "命运眷顾"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:61
 msgid "Earned from battles and used to purchase items and upgrades."
-msgstr ""
+msgstr "通过战斗获得，用于购买物品和升级。"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:63
 msgid "Spent at Rest Stops to temporarily empower your champions."
-msgstr ""
+msgstr "在休憩地消耗，可暂时强化你的英雄。"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:65
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:44
 #: Scripts/UI/shop_slot.gd:128
 msgid "Used to recruit new champions."
-msgstr ""
+msgstr "用于招募新英雄。"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:72
 msgid "Experience"
-msgstr ""
+msgstr "经验"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:76
 msgid "Equipment"
-msgstr ""
+msgstr "装备"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:81
 msgid "Reagent"
-msgstr ""
+msgstr "道具"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
 msgid "Lost"
-msgstr ""
+msgstr "失去"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109
 msgid "Won so far"
-msgstr ""
+msgstr "目前所得"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:224
 msgid "Choose at least one champion"
-msgstr ""
+msgstr "至少选择一名英雄"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
-msgstr ""
+msgstr "{champion}作为客串加入本场战斗"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"
-msgstr ""
+msgstr "每场战斗同类角色只能上场一名"
 
 #: Scripts/UI/Battle_UI/status_row.gd:15
 msgid "{count} stack"
 msgid_plural "{count} stacks"
-msgstr[0] ""
+msgstr[0] "{count}层"
 
 #: Scripts/UI/Battle_UI/status_row.gd:17
 msgid "{count} turn"
 msgid_plural "{count} turns"
-msgstr[0] ""
+msgstr[0] "{count}回合"
 
 #: Scripts/UI/Battle_UI/status_row.gd:20
 msgid "{stacks}, {turns}"
-msgstr ""
+msgstr "{stacks}，{turns}"
 
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:31
 msgid "{item} ({rarity})"
-msgstr ""
+msgstr "{item}（{rarity}）"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
 msgid "Experience: {amount}"
-msgstr ""
+msgstr "经验：{amount}"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
 msgid "Supplies: {amount}"
-msgstr ""
+msgstr "补给：{amount}"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:56
 msgid "Losses"
-msgstr ""
+msgstr "损失"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
 msgid "Haul Silver: {amount}"
-msgstr ""
+msgstr "战利品银币：{amount}"
 
 #: Scripts/UI/confirm_delete_dialog.gd:9
 msgid "Delete \"{profile}\"? This cannot be undone."
-msgstr ""
+msgstr "删除「{profile}」？此操作无法撤销。"
 
 #: Scripts/UI/frames_per_second_overlay.gd:17
 msgid "FPS: {count}"
-msgstr ""
+msgstr "帧率：{count}"
 
 #: Scripts/UI/hollow_ledger_window.gd:55
 msgid "{tier} Fortune's Favor - {chance}%"
-msgstr ""
+msgstr "{tier}命运眷顾：{chance}%"
 
 #: Scripts/UI/hollow_ledger_window.gd:64
 msgid "{rarity}: {chance}%"
-msgstr ""
+msgstr "{rarity}：{chance}%"
 
 #: Scripts/UI/hollow_ledger_window.gd:89
 msgid "{tier} - {count} duplicates in a row (all Champions owned)"
-msgstr ""
+msgstr "{tier}：连续重复{count}次（已拥有全部英雄）"
 
 #: Scripts/UI/hollow_ledger_window.gd:91
 msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
-msgstr ""
+msgstr "{tier}：连续重复{count}次，加成+{bonus}%，未拥有{unowned}名"
 
 #: Scripts/UI/hollow_ledger_window.gd:138
 msgctxt "attribute weight"
 msgid "None"
-msgstr ""
+msgstr "无"
 
 #: Scripts/UI/hollow_ledger_window.gd:141
 #: Scripts/UI/hollow_ledger_window.gd:146
 msgctxt "attribute weight"
 msgid "Medium"
-msgstr ""
+msgstr "中"
 
 #: Scripts/UI/hollow_ledger_window.gd:143
 msgctxt "attribute weight"
 msgid "Low"
-msgstr ""
+msgstr "低"
 
 #: Scripts/UI/hollow_ledger_window.gd:145
 msgctxt "attribute weight"
 msgid "High"
-msgstr ""
+msgstr "高"
 
 #: Scripts/UI/hollow_ledger_window.gd:153
 msgid "Buffs"
-msgstr ""
+msgstr "增益"
 
 #: Scripts/UI/hollow_ledger_window.gd:161
 msgid "Debuffs"
-msgstr ""
+msgstr "减益"
 
 #: Scripts/UI/hollow_ledger_window.gd:215
 msgid "a variable amount"
-msgstr ""
+msgstr "不定数量"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
 #: Scripts/UI/inspect_collection_menu.gd:626
 #: Scripts/UI/inspect_collection_menu.gd:633
 msgid "Expand Roster"
-msgstr ""
+msgstr "扩充名册"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
 msgid "Increase your roster capacity by {count} for Silver."
-msgstr ""
+msgstr "花费银币，使名册容量增加{count}。"
 
 #: Scripts/UI/inspect_collection_menu.gd:107
 #: Scripts/UI/inspect_collection_menu.gd:740
 msgid "Character Nature"
-msgstr ""
+msgstr "角色天性"
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
 #: Scripts/UI/inspect_collection_menu.gd:389
 msgid "Equip"
-msgstr ""
+msgstr "装备"
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
@@ -4119,347 +4263,347 @@ msgstr ""
 #: Scripts/UI/inspect_collection_menu.gd:403
 #: Scripts/UI/inspect_collection_menu.gd:607
 msgid "Sell"
-msgstr ""
+msgstr "出售"
 
 #: Scripts/UI/inspect_collection_menu.gd:177
 msgid "Level: {level}"
-msgstr ""
+msgstr "等级：{level}"
 
 #: Scripts/UI/inspect_collection_menu.gd:184
 msgid "Nature: {nature}"
-msgstr ""
+msgstr "天性：{nature}"
 
 #: Scripts/UI/inspect_collection_menu.gd:185
 msgid "{nature} Nature"
-msgstr ""
+msgstr "天性：{nature}"
 
 #: Scripts/UI/inspect_collection_menu.gd:191
 msgid "experience: {current} / {required}"
-msgstr ""
+msgstr "经验：{current} / {required}"
 
 #: Scripts/UI/inspect_collection_menu.gd:310
 msgid "Level ↑"
-msgstr ""
+msgstr "等级 ↑"
 
 #: Scripts/UI/inspect_collection_menu.gd:401
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
-msgstr ""
+msgstr "确定要出售此物品吗？你将获得{silver}银币。"
 
 #: Scripts/UI/inspect_collection_menu.gd:425
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
-msgstr ""
+msgstr "确定要遣散这名英雄吗？你将获得{silver}银币、{supplies}补给和{tallies}刻痕。"
 
 #: Scripts/UI/inspect_collection_menu.gd:454
 msgid "You need a duplicate of this champion to Ascend."
-msgstr ""
+msgstr "需要这名英雄的重复角色才能升华。"
 
 #: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
-msgstr ""
+msgstr "使用{champion}（{level}级，天性：{nature}）进行升华？选择加成后该角色将被消耗。"
 
 #: Scripts/UI/inspect_collection_menu.gd:549
 msgid "This item is already at maximum level."
-msgstr ""
+msgstr "此物品已达最高等级。"
 
 #: Scripts/UI/inspect_collection_menu.gd:555
 msgid "Upgrade to level {level} for {silver} silver."
-msgstr ""
+msgstr "花费{silver}银币升级到{level}级。"
 
 #: Scripts/UI/inspect_collection_menu.gd:607
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
-msgstr ""
+msgstr "确定要出售此道具吗？你将获得{silver}银币。"
 
 #: Scripts/UI/inspect_collection_menu.gd:626
 msgid "Your roster is already at its maximum capacity."
-msgstr ""
+msgstr "你的名册已达容量上限。"
 
 #: Scripts/UI/inspect_collection_menu.gd:633
 msgid "Increase your roster capacity by {count} for {silver} silver?"
-msgstr ""
+msgstr "花费{silver}银币，使名册容量增加{count}？"
 
 #: Scripts/UI/inspect_collection_menu.gd:717
 msgid "Unequip"
-msgstr ""
+msgstr "卸下"
 
 #: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Nature: "
-msgstr ""
+msgstr "天性："
 
 #: Scripts/UI/main_menu.gd:55
 #: Scripts/UI/profile_menu.gd:66
 #: Scripts/UI/profile_menu.gd:87
 #: Scripts/Worldview/save_manager.gd:137
 msgid "Could not save the game"
-msgstr ""
+msgstr "无法保存游戏"
 
 #: Scripts/UI/main_menu.gd:59
 #: Scripts/UI/profile_menu.gd:77
 msgid "Could not load the game"
-msgstr ""
+msgstr "无法读取游戏"
 
 #: Scripts/UI/profile_data_slot.gd:12
 msgid "Save slot {number}"
-msgstr ""
+msgstr "存档位{number}"
 
 #: Scripts/UI/profile_data_slot.gd:15
 msgid "Last saved: {time}"
-msgstr ""
+msgstr "上次保存：{time}"
 
 #: Scripts/UI/profile_details_panel.gd:22
 msgid "Lv %s"
-msgstr ""
+msgstr "%s级"
 
 #: Scripts/UI/profile_menu.gd:64
 msgid "Game saved"
-msgstr ""
+msgstr "游戏已保存"
 
 #: Scripts/UI/profile_menu.gd:75
 msgid "Game loaded"
-msgstr ""
+msgstr "游戏已读取"
 
 #: Scripts/UI/profile_menu.gd:98
 msgid "Profile deleted"
-msgstr ""
+msgstr "档案已删除"
 
 #: Scripts/UI/profile_menu.gd:102
 msgid "Could not delete the profile"
-msgstr ""
+msgstr "无法删除档案"
 
 #: Scripts/UI/quest_board_menu.gd:80
 msgid "Next quest when a spot frees up"
-msgstr ""
+msgstr "空出位置后刷新下一个任务"
 
 #: Scripts/UI/quest_board_menu.gd:82
 msgid "Next quest in {time}"
-msgstr ""
+msgstr "下一个任务：{time}后"
 
 #: Scripts/UI/quest_detail_panel.gd:26
 msgid "Withdraw"
-msgstr ""
+msgstr "撤回"
 
 #: Scripts/UI/recruitment_menu.gd:26
 #: Scripts/UI/recruitment_menu.gd:70
 msgid "Recruit"
-msgstr ""
+msgstr "招募"
 
 #: Scripts/UI/recruitment_menu.gd:60
 #: Scripts/UI/tally_board_menu.gd:36
 msgid "Roster Full"
-msgstr ""
+msgstr "名册已满"
 
 #: Scripts/UI/recruitment_menu.gd:60
 msgid "Your roster is full. Make room before recruiting."
-msgstr ""
+msgstr "你的名册已满。请先腾出位置再招募。"
 
 #: Scripts/UI/recruitment_menu.gd:65
 msgid "No Fortune's Favor"
-msgstr ""
+msgstr "没有命运眷顾"
 
 #: Scripts/UI/recruitment_menu.gd:65
 msgid "You don't have any Fortune's Favors of this tier."
-msgstr ""
+msgstr "你没有这一阶的命运眷顾。"
 
 #: Scripts/UI/recruitment_menu.gd:70
 msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr ""
+msgstr "消耗1个命运眷顾进行招募？"
 
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
-msgstr ""
+msgstr "这里暂时还没有通往外界的冒险。"
 
 #: Scripts/UI/region_map_menu.gd:17
 msgid "Not available in demo."
-msgstr ""
+msgstr "试玩版不可用。"
 
 #: Scripts/UI/renown_window.gd:18
 msgid "{attribute} (Rank {rank})   +{current}% -> +{next}%"
-msgstr ""
+msgstr "{attribute}（{rank}阶）   +{current}% -> +{next}%"
 
 #: Scripts/UI/resource_bar.gd:27
 msgid "Tallies"
-msgstr ""
+msgstr "刻痕"
 
 #: Scripts/UI/resource_bar.gd:27
 msgid "Earned by releasing champions. Spent at the Tally Board."
-msgstr ""
+msgstr "遣散英雄获得，在刻痕榜消耗。"
 
 #: Scripts/UI/resource_bar.gd:55
 msgid "{tier} Fortune's Favor"
-msgstr ""
+msgstr "{tier}命运眷顾"
 
 #: Scripts/UI/shop_menu.gd:27
 msgid "Not Enough Silver"
-msgstr ""
+msgstr "银币不足"
 
 #: Scripts/UI/shop_menu.gd:27
 msgid "You don't have enough Silver for this purchase."
-msgstr ""
+msgstr "你的银币不足以购买此物。"
 
 #: Scripts/UI/shop_menu.gd:85
 #: Scripts/UI/tally_board_menu.gd:78
 msgid "Restocks in {time}"
-msgstr ""
+msgstr "{time}后补货"
 
 #: Scripts/UI/shop_menu.gd:94
 msgid "{count} minute"
 msgid_plural "{count} minutes"
-msgstr[0] ""
+msgstr[0] "{count}分钟"
 
 #: Scripts/UI/shop_menu.gd:100
 #: Scripts/UI/shop_slot.gd:71
 msgid "{hours}h {minutes}m"
-msgstr ""
+msgstr "{hours}小时{minutes}分"
 
 #: Scripts/UI/shop_menu.gd:113
 msgid "Confirm Purchase"
-msgstr ""
+msgstr "确认购买"
 
 #: Scripts/UI/shop_menu.gd:113
 msgid "Buy this for {price} Silver?"
-msgstr ""
+msgstr "花费{price}银币购买？"
 
 #: Scripts/UI/shop_menu.gd:123
 msgid "Purchase Complete"
-msgstr ""
+msgstr "购买成功"
 
 #: Scripts/UI/shop_menu.gd:123
 msgid "The item has been added to your inventory."
-msgstr ""
+msgstr "物品已放入你的库存。"
 
 #: Scripts/UI/shop_slot.gd:53
 #: Scripts/UI/tally_board_slot.gd:42
 msgid "Sold Out"
-msgstr ""
+msgstr "售罄"
 
 #: Scripts/UI/shop_slot.gd:59
 msgid "{time} left"
-msgstr ""
+msgstr "剩余{time}"
 
 #: Scripts/UI/shop_slot.gd:66
 msgid "{count} day"
 msgid_plural "{count} days"
-msgstr[0] ""
+msgstr[0] "{count}天"
 
 #: Scripts/UI/shop_slot.gd:104
 msgid "Supplies Bundle"
-msgstr ""
+msgstr "补给包"
 
 #: Scripts/UI/shop_slot.gd:126
 msgid "Grants {amount} Supplies."
-msgstr ""
+msgstr "获得{amount}补给。"
 
 #: Scripts/UI/skill_list_row.gd:29
 msgid "CD {cooldown}"
-msgstr ""
+msgstr "冷却{cooldown}"
 
 #: Scripts/UI/skill_list_row.gd:33
 msgid "Ungrafted"
-msgstr ""
+msgstr "未嫁接"
 
 #: Scripts/UI/tally_board_menu.gd:29
 msgid "Not Enough Tallies"
-msgstr ""
+msgstr "刻痕不足"
 
 #: Scripts/UI/tally_board_menu.gd:29
 msgid "You don't have enough Tallies for this champion."
-msgstr ""
+msgstr "你的刻痕不足以招募这名英雄。"
 
 #: Scripts/UI/tally_board_menu.gd:36
 msgid "Free up a roster slot before recruiting another champion."
-msgstr ""
+msgstr "请先空出名册位置再招募其他英雄。"
 
 #: Scripts/UI/tally_board_menu.gd:93
 msgid "Confirm Recruitment"
-msgstr ""
+msgstr "确认招募"
 
 #: Scripts/UI/tally_board_menu.gd:94
 msgid "Recruit this champion for {price} Tallies?"
-msgstr ""
+msgstr "花费{price}刻痕招募这名英雄？"
 
 #: Scripts/UI/tally_board_menu.gd:104
 msgid "Recruitment Complete"
-msgstr ""
+msgstr "招募成功"
 
 #: Scripts/UI/tally_board_menu.gd:104
 msgid "The champion has joined your roster."
-msgstr ""
+msgstr "英雄已加入你的名册。"
 
 #: Scripts/UI/tally_board_slot.gd:27
 msgid "Recruits with a randomly rolled Nature."
-msgstr ""
+msgstr "招募时天性随机。"
 
 #: Scripts/Worldview/act_pack_loader.gd:114
 msgid "Could not download {act}, trying again"
-msgstr ""
+msgstr "无法下载{act}，正在重试"
 
 #: Scripts/Worldview/save_manager.gd:160
 msgid "Your save was damaged, so its previous version was restored"
-msgstr ""
+msgstr "你的存档已损坏，已恢复到上一版本"
 
 #: Scripts/common_enums.gd:278
 msgctxt "decimal separator"
 msgid "."
-msgstr ""
+msgstr "."
 
 #: Scripts/common_enums.gd:281
 msgid "Legendary"
-msgstr ""
+msgstr "传说"
 
 #: Scripts/common_enums.gd:284
 msgid "Common"
-msgstr ""
+msgstr "普通"
 
 #: Scripts/common_enums.gd:286
 msgid "Uncommon"
-msgstr ""
+msgstr "优秀"
 
 #: Scripts/common_enums.gd:288
 msgid "Rare"
-msgstr ""
+msgstr "稀有"
 
 #: Scripts/common_enums.gd:290
 msgid "Epic"
-msgstr ""
+msgstr "史诗"
 
 #: Scripts/common_enums.gd:331
 msgid "Trinket"
-msgstr ""
+msgstr "饰品"
 
 #: Scripts/common_enums.gd:334
 msgid "Helmet"
-msgstr ""
+msgstr "头盔"
 
 #: Scripts/common_enums.gd:336
 msgid "Weapon"
-msgstr ""
+msgstr "武器"
 
 #: Scripts/common_enums.gd:338
 msgid "Off-Hand"
-msgstr ""
+msgstr "副手"
 
 #: Scripts/common_enums.gd:340
 msgid "Chest"
-msgstr ""
+msgstr "胸甲"
 
 #: Scripts/common_enums.gd:342
 msgid "Pants"
-msgstr ""
+msgstr "护腿"
 
 #: Scripts/common_enums.gd:344
 msgid "Boots"
-msgstr ""
+msgstr "靴子"
 
 #: Scripts/common_enums.gd:346
 msgid "Gloves"
-msgstr ""
+msgstr "手套"
 
 #: Scripts/common_enums.gd:348
 msgid "Ring"
-msgstr ""
+msgstr "戒指"
 
 #: Scripts/common_enums.gd:350
 msgid "Amulet"
-msgstr ""
+msgstr "护符"
 
 msgid "Writborn Uprising"
-msgstr ""
+msgstr "Writborn Uprising"

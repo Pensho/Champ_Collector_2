@@ -6,7 +6,7 @@ languages, translated against `Documents/Localization_Glossary.md`, following
 
 ## Status
 
-Phases A and B done.
+Phases A and B done. Phase C: Chinese is fully translated; Russian and Korean remain.
 
 ## Phases
 
