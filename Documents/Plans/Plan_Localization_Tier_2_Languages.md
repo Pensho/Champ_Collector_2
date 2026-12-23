@@ -11,9 +11,8 @@ Phases A to D done. Phase E awaits approval.
 ## Phases
 
 ### A. Fonts
-- `Assets/Champ_Collector/Fonts/` gains one font resource per game font (IM Fell for the theme,
-  Alagard for `Button_With_Options`), each falling back to Old Standard TT for Cyrillic, then
-  Noto Serif SC, then Noto Serif KR. The theme and `Button_With_Options` use these resources.
+- `Assets/Champ_Collector/Fonts/Default_Font.tres` holds IM Fell, falling back to Old Standard TT
+  for Cyrillic, then Noto Serif SC, then Noto Serif KR. The theme and `Button_With_Options` use it.
 - Project Settings → Internationalization → Locale → Include Text Server Data is on, so exports
   break Chinese lines without spaces; `Tools/refresh_translation_sources.gd` sets it.
 - `Font_Credit.txt` credits the three new fonts, and IM Fell, and their licence.

@@ -56,6 +56,5 @@ afterwards; it slows the game down.
 5. Translate it as above, in the batches the template's areas suggest: interface, names, statuses,
    skills, passives and relics, items and adventures.
 6. Run `test_translation_files.gd`. If its glyph check fails, add a font covering the script to the
-   fallbacks of both `Default_Font.tres` and `Alagard_Font.tres`, and credit it in
-   `Font_Credit.txt`.
+   fallbacks of `Default_Font.tres`, and credit it in `Font_Credit.txt`.
 7. Measure its longest attribute names on the inspect grid and walk the screens in it.
