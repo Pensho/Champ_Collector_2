@@ -6,7 +6,7 @@ languages, translated against `Documents/Localization_Glossary.md`, following
 
 ## Status
 
-Phases A to C done. Phase D is next.
+Phases A to D done. Phase E awaits approval.
 
 ## Phases
 

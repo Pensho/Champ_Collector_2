@@ -323,6 +323,10 @@ for new text and new languages.
   template into every `.po` file through `TranslationCatalog`, creating missing ones from its
   `PLURAL_RULES`. Untranslated text shows in English. The language dropdown names each
   language in itself and is not translated.
+- The theme font `Default_Font.tres` (IM Fell) and the option buttons' `Alagard_Font.tres` fall
+  back to Old Standard TT (Cyrillic), Noto Serif SC (Chinese) and Noto Serif KR (Korean), in that
+  order, for any character the main font lacks. Exports carry the text server data that breaks
+  Chinese lines without spaces.
 - Labels that only show numbers set `auto_translate_mode` to disabled. A label short of room
   shortens its text with an ellipsis, its tooltip holding the full text, rather than widening its
   panel.
