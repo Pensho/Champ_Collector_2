@@ -37,7 +37,6 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 520.0
 offset_bottom = 48.0
-tooltip_text = "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
 theme = ExtResource("2_theme")
 script = ExtResource("1_script")
 _glow_left = NodePath("Groove_Left")

@@ -204,5 +204,5 @@ func _LeaveRun(p_is_tutorial: bool) -> void:
 
 func _on_hub_pressed() -> void:
 	var context_container: ContextContainer = ContextContainer.new()
-	context_container._scene = _hub_scene
+	context_container._scene = Main_Instance.MAIN_MENU_SCENE if TutorialFlow.IsTutorial(_state) else _hub_scene
 	main.GetInstance().change_scene(context_container)

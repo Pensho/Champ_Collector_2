@@ -16,9 +16,6 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **True Revive Reagent** *(Priority: Low | Effort: M)*
   If true revival ever exists, it should be a Legendary-only reagent rather than any role's skill. Currently the Deathward Charm reagent (prevention, not resurrection) is the only death counterplay; whether resurrection should exist at all is undecided.
 
-- **Alternative Battle Objectives** *(Priority: Low | Effort: L)*
-  Win/loss conditions beyond defeating all enemies: survive N rounds, protect a target, defeat a specific enemy before their Nth turn. A combat-core extension (coordinate with Plans/Plan_Headless_Combat_Core.md if picked up); would serve story-mode escape and protection beats. Not planned for now.
-
 - **Rework Orphaned Turn Bar Effects** *(Priority: Medium | Effort: M)*
   Three of the seven turn bar effects in Concept_Document 3.2.3.1 (Anchor, Steadfast, Resonance) are still unclaimed, largely because their effects are too weak to spend a skill slot on. Revisit them — strengthen, replace, or design new turn bar effects — before assigning them to future kits, opponent skills, or the passive pass. Slipstream left the list by being granted as a rider bundled with Haste rather than costing a slot (Role_Kit_Design.md section 9.13), which is one answer to the weakness.
 
@@ -68,9 +65,6 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **New Role: The Underwriter (declared wagers)** *(Priority: Medium | Effort: L)*
   A role built on a mechanic type new to the genre: its skills declare a wager on an outcome before it happens (e.g. "this enemy dies within 3 of the Underwriter's turns", "this ally takes no Health damage before my next turn") and settle later — a party payoff if the prediction holds, a penalty on the Underwriter if it fails. Skill effects are placeholders to be tweaked; the declare-then-settle structure is the idea. Lore home: Iron Ledger actuarial insurance or the Arrears' Grey Ledger.
 
-- **Nature Reroll for Tallies** *(Priority: Low | Effort: S)*
-  Spend the duplicate-conversion currency to reroll an owned champion's Nature, with the current Nature excluded from the pool so the roll always changes. Sits on the existing inspect screen as a button and a confirm. The price is the design: it must stay worse in expectation than pulling for the Nature, so it reads as a pity valve for a champion the player has already committed to rather than a replacement for the hunt.
-
 ---
 
 ## Content & Encounters
@@ -81,9 +75,6 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **Echo-Disrupting Boss** *(Priority: Medium | Effort: M)*
   A boss mechanic that targets Echo build-up — draining the resources Echo counts read (Instability, Tension) or cutting a cascade short — giving engine-targeting locks (Concept 1.2) a Channel 3 target.
 
-- **Run Multiplier** *(Priority: Medium | Effort: S)*
-  Let the player select a multiplier (e.g. x3, x5) before entering a repeatable encounter to auto-run it that many times and batch the rewards. Reduces friction for grinding.
-
 - **Caravan Node** *(Priority: Medium | Effort: M)*
   An adventure node themed on the God of Adventure's caravan, selling 3 rolled offers for Supplies: a borrowed reagent in an extra slot that is lost when the adventure ends (5), +15% to one champion's highest primary attribute for 3 combats (8), or removal of an active Gamble or Escalate debuff (6). Needs a new node type, a small shop panel, and adventure-spanning effects that can target a single champion.
 
@@ -91,13 +82,13 @@ Effort: **S** = hours, **M** = days, **L** = week+
 
 ## UI & Quality of Life
 
-- **Show a character's Role** *(Priority: Medium | Effort: S)*
+- **Show a character's Role** *(Priority: Low | Effort: S)*
   The UI never shows a Role, so the one-per-Role notification does not explain Knight against Centaur Lancer.
 
 - **Explain the haul and Attention on first encounter** *(Priority: High | Effort: M)*
   Teach how the haul works (what waits in it, Retreat, the lost-battle payment) and how Attention and danger markers work when the player first meets them in a real adventure, rather than in the tutorial run.
 
-- **Enemy Passive Reveal-on-Trigger with Bestiary** *(Priority: Medium | Effort: L)*
+- **Enemy Passive Reveal-on-Trigger with Bestiary** *(Priority: Low | Effort: L)*
   Enemy passives show only a name and a flavor line until the effect triggers once, then the full mechanical text unlocks — for the rest of the battle and permanently in a bestiary, so knowledge transfers across encounters re-using the variant. Upgrade path from the current rule (enemy passives not inspectable at all, Concept_Document 3.2); needs investigation of screen-space budget and reveal handling first.
 
 - **Luck and Hexed roll callout** *(Priority: Medium | Effort: S)*
@@ -105,9 +96,6 @@ Effort: **S** = hours, **M** = days, **L** = week+
 
 - **On-character trait state markers** *(Priority: Medium | Effort: M)*
   Show trait state on the character representations instead of in passive tooltips: the Cultist's Vessel, marked by a start-of-combat passive effect; each enemy's Infraction tally; and the stack and charge counts passives write into their tooltip today (Instability, Calibration, Tension, Devotion).
-
-- **Backing out of the tutorial lands in the hub** *(Priority: Medium | Effort: S)*
-  Bug: choosing "Back" during the tutorial sends the player to the hub instead of the main menu.
 
 - **Tooltips open on clipped-out controls** *(Priority: Low | Effort: S)*
   Bug: `tooltip.gd` opens whenever the pointer is inside its control's rect while the control is visible in the tree, even when a `clip_contents` ancestor or the screen edge hides it. It should open only over the part of the control the player can see.
@@ -118,7 +106,7 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **Desktop Window Size Option** *(Priority: Low | Effort: S)*
   A window-size dropdown in settings for Windows/Linux windowed mode, clamped to the screen size and persisted in `settings.gd`. Add if playtesters ask for it. Switching the stretch aspect from `keep` to `expand` (no letterboxing on non-16:9 screens) is a separate, larger decision: every UI scene's anchors must hold, and `post_battle_menu.gd` hard-codes a 1280×720 background.
 
-- **Designed loading screen** *(Priority: Low | Effort: M)*
+- **Designed loading screen** *(Priority: Medium | Effort: M)*
   Replace the placeholder `Loading_Screen.tscn` (dark background, label, progress bar) with a designed loading screen, possibly a transition animation between scenes.
 
 ---
@@ -141,5 +129,3 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **Hub faction recruitment weighting** *(Priority: Low | Effort: M)*
   A hub's ruling faction weights which Champions its Adventurers Guild offers (Concept_Document section 3.6).
 
-- **Faction Reputation Meter** *(Priority: Low | Effort: M)*
-  Track player standing with each faction. Higher rep unlocks exclusive characters or gear in that faction's hub. Reinforces the faction/synergy system noted in Concept_Document section 3.1.2.

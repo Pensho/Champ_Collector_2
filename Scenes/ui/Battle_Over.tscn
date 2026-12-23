@@ -30,7 +30,7 @@ offset_bottom = 720.0
 texture = ExtResource("2_qbyvt")
 expand_mode = 1
 
-[node name="TextureRect_Loss_Background" type="TextureRect" parent="."]
+[node name="TextureRect_Loss_Background" type="TextureRect" parent="." unique_id=1511463147]
 visible = false
 layout_mode = 0
 offset_right = 1280.0
@@ -97,7 +97,7 @@ focus_previous = NodePath("../Button_Edit_Team")
 theme = ExtResource("1_euu8f")
 text = "End"
 
-[node name="Button_Keep_Fighting" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Button_Keep_Fighting" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1085350942]
 visible = false
 layout_mode = 2
 theme = ExtResource("1_euu8f")
