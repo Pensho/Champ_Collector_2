@@ -10,92 +10,92 @@ msgstr ""
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Clockwork Spire"
-msgstr ""
+msgstr "태엽 첨탑"
 
 #: Data/Adventure_Data/Acts/act_iron_ledger.tres
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Iron Ledger"
-msgstr ""
+msgstr "철의 장부"
 
 #: Data/Adventure_Data/Acts/act_pirate_coves.tres
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Pirate Coves"
-msgstr ""
+msgstr "해적 만"
 
 #: Data/Adventure_Data/Acts/act_reclaimed_city.tres
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Reclaimed City"
-msgstr ""
+msgstr "잠식된 도시"
 
 #: Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres
 msgid "Jungle"
-msgstr ""
+msgstr "정글"
 
 #: Data/Adventure_Data/Adventures/adventure_reclaimed_city_magic_ruins.tres
 msgid "Magic Ruins"
-msgstr ""
+msgstr "마법 유적"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_generic.tres
 msgid "Generic"
-msgstr ""
+msgstr "일반"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_magic_ruins_rubble_region.tres
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_rubble.tres
 msgid "Rubble"
-msgstr ""
+msgstr "잔해"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_magic_ruins_structures_region.tres
 msgid "Structures"
-msgstr ""
+msgstr "건축물"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_clearing.tres
 msgid "Clearing"
-msgstr ""
+msgstr "숲속 빈터"
 
 #: Data/Adventure_Data/Biome_Visuals/Regions/region_reclaimed_city_forest.tres
 msgid "Forest"
-msgstr ""
+msgstr "숲"
 
 #: Data/Adventure_Data/Danger_Effects/Ambush.tres
 msgid "Ambush"
-msgstr ""
+msgstr "매복"
 
 #: Data/Adventure_Data/Danger_Effects/Ambush.tres
 msgid "Opponents start ahead on the turn bar."
-msgstr ""
+msgstr "적이 턴 게이지에서 앞서 시작합니다."
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
 msgid "Hardened"
-msgstr ""
+msgstr "단련됨"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
 msgid "Opponents are one level of difficulty stronger."
-msgstr ""
+msgstr "적이 난이도 한 단계만큼 더 강합니다."
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Harried"
-msgstr ""
+msgstr "시달림"
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Your team starts weakened."
-msgstr ""
+msgstr "아군 팀이 약해진 상태로 시작합니다."
 
 #: Data/Adventure_Data/Danger_Effects/Watched.tres
 msgid "Watched"
-msgstr ""
+msgstr "감시당함"
 
 #: Data/Adventure_Data/Danger_Effects/Watched.tres
 msgid "No Prepare or Bait, and your adventure buffs do not help here."
-msgstr ""
+msgstr "준비와 미끼를 쓸 수 없고, 모험 버프도 여기서는 소용없습니다."
 
 #: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
 msgid "Placeholder Challenge Quest"
-msgstr ""
+msgstr "임시: 도전 의뢰"
 
 #: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
 msgid "Challenge quest"
-msgstr ""
+msgstr "도전 의뢰"
 
 #: Data/Adventure_Data/Quests/Placeholder_Challenge_Quest.tres
 #: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
@@ -103,515 +103,527 @@ msgstr ""
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
 msgid "A placeholder quest. It has no effect on a run yet."
-msgstr ""
+msgstr "임시 의뢰입니다. 아직 모험에 아무 영향도 없습니다."
 
 #: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
 msgid "Placeholder Main Quest"
-msgstr ""
+msgstr "임시: 주요 의뢰"
 
 #: Data/Adventure_Data/Quests/Placeholder_Main_Quest.tres
 msgid "Main quest"
-msgstr ""
+msgstr "주요 의뢰"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
 msgid "Placeholder Side Quest 1"
-msgstr ""
+msgstr "임시: 보조 의뢰 1"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_1.tres
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Side quest"
-msgstr ""
+msgstr "보조 의뢰"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_2.tres
 msgid "Placeholder Side Quest 2"
-msgstr ""
+msgstr "임시: 보조 의뢰 2"
 
 #: Data/Adventure_Data/Quests/Placeholder_Side_Quest_3.tres
 msgid "Placeholder Side Quest 3"
-msgstr ""
+msgstr "임시: 보조 의뢰 3"
 
 #: Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres
 msgid "Placeholder Unique Node"
-msgstr ""
+msgstr "임시: 고유 지점"
 
 #: Data/Adventure_Data/Unique_Nodes/Placeholder_Unique_Node.tres
 msgid "Something here is worth remembering. It will not be found again."
-msgstr ""
+msgstr "이곳에는 기억할 만한 무언가가 있습니다. 다시는 찾을 수 없을 것입니다."
 
 #: Data/Attribute_Weights/Arcane.tres
 msgid "Arcane"
-msgstr ""
+msgstr "비전"
 
 #: Data/Attribute_Weights/Arcane.tres
 msgid "Favors [keyword]Mysticism[/keyword] and [keyword]Knowledge[/keyword]. With a weak body as cost."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword]과 [keyword=Knowledge]지식[/keyword]이 잘 오릅니다. 대가로 몸이 약합니다."
 
 #: Data/Attribute_Weights/Calculating.tres
 msgid "Calculating"
-msgstr ""
+msgstr "계산적"
 
 #: Data/Attribute_Weights/Calculating.tres
 msgid "Trained for [keyword]Defence[/keyword] and [keyword]Knowledge[/keyword] but is found lacking in offensive measures."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword]과 [keyword=Knowledge]지식[/keyword]을 단련했지만 공격 수단이 부족합니다."
 
 #: Data/Attribute_Weights/Conjurer.tres
 msgid "Conjurer"
-msgstr ""
+msgstr "소환사"
 
 #: Data/Attribute_Weights/Conjurer.tres
 msgid "While very attuned to [keyword]Mysticism[/keyword] and good [keyword]Accuracy[/keyword] but [keyword]Attack[/keyword] falls short."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword]에 매우 밝고 [keyword=Accuracy]적중[/keyword]도 좋지만 [keyword=Attack]공격력[/keyword]이 부족합니다."
 
 #: Data/Attribute_Weights/Dexterous.tres
 msgid "Dexterous"
-msgstr ""
+msgstr "민첩"
 
 #: Data/Attribute_Weights/Dexterous.tres
 msgid "Momentum is key so [keyword]Speed[/keyword] is high, but otherwise neutral in all regards."
-msgstr ""
+msgstr "기세가 핵심이라 [keyword=Speed]속도[/keyword]가 높지만, 그 외에는 모두 평범합니다."
 
 #: Data/Attribute_Weights/Fierce.tres
 msgid "Fierce"
-msgstr ""
+msgstr "맹렬"
 
 #: Data/Attribute_Weights/Fierce.tres
 msgid "Hit hard, hit once. Very high [keyword]Attack[/keyword] and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "세게, 한 번에. [keyword=Attack]공격력[/keyword]이 매우 높고 [keyword=Accuracy]적중[/keyword]도 괜찮습니다."
 
 #: Data/Attribute_Weights/Gluttonous.tres
 msgid "Gluttonous"
-msgstr ""
+msgstr "탐식"
 
 #: Data/Attribute_Weights/Gluttonous.tres
 msgid "Outlive them all! Very high [keyword]Health[/keyword] and decent [keyword]Resistance[/keyword], otherwise not much."
-msgstr ""
+msgstr "누구보다 오래 살아남자! [keyword=Health]체력[/keyword]이 매우 높고 [keyword=Resistance]저항[/keyword]도 괜찮지만, 그 밖에는 별로입니다."
 
 #: Data/Attribute_Weights/Learned.tres
 msgid "Learned"
-msgstr ""
+msgstr "박식"
 
 #: Data/Attribute_Weights/Learned.tres
 msgid "Mind over matter with very high [keyword]Knowledge[/keyword] and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "정신이 육체를 이깁니다. [keyword=Knowledge]지식[/keyword]이 매우 높고 [keyword=Accuracy]적중[/keyword]도 괜찮습니다."
 
 #: Data/Attribute_Weights/Marksman.tres
 msgid "Marksman"
-msgstr ""
+msgstr "명사수"
 
 #: Data/Attribute_Weights/Marksman.tres
 msgid "There is nothing that cannot be hit. Very high [keyword]Accuracy[/keyword] and decent survivability."
-msgstr ""
+msgstr "맞히지 못할 것은 없습니다. [keyword=Accuracy]적중[/keyword]이 매우 높고 생존력도 괜찮습니다."
 
 #: Data/Attribute_Weights/Reckless.tres
 msgid "Reckless"
-msgstr ""
+msgstr "무모"
 
 #: Data/Attribute_Weights/Reckless.tres
 msgid "All out offence with [keyword]Attack[/keyword] and [keyword]Mysticism[/keyword], while disregarding everything else."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword]과 [keyword=Mysticism]신비력[/keyword]으로 총공격하고, 나머지는 모두 무시합니다."
 
 #: Data/Attribute_Weights/Resilient.tres
 msgid "Resilient"
-msgstr ""
+msgstr "강인"
 
 #: Data/Attribute_Weights/Resilient.tres
 msgid "Body made to endure, [keyword]Resistance[/keyword] & [keyword]Health[/keyword] high and decent [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "견디도록 만들어진 몸. [keyword=Resistance]저항[/keyword]과 [keyword=Health]체력[/keyword]이 높고 [keyword=Accuracy]적중[/keyword]도 괜찮습니다."
 
 #: Data/Attribute_Weights/Sturdy.tres
 msgid "Sturdy"
-msgstr ""
+msgstr "튼튼"
 
 #: Data/Attribute_Weights/Sturdy.tres
 msgid "Body of steel, high [keyword]Health[/keyword] and very high [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "강철 같은 몸. [keyword=Health]체력[/keyword]이 높고 [keyword=Defence]방어력[/keyword]이 매우 높습니다."
 
 #: Data/Battle_Variants/Battle_Hue_Eater.tres
 msgid "Nothing touched it until the curse took hold. Each time we weakened it, its hoarded light cracked and fell like salt."
-msgstr ""
+msgstr "저주가 뿌리내리기 전까지는 무엇도 그것을 건드리지 못했다. 우리가 약하게 만들 때마다, 쌓아 둔 빛이 금 가며 소금처럼 떨어져 내렸다."
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Almsbearer"
-msgstr ""
+msgstr "구호품 운반자"
 
 #: Data/Character_Enemy_Variants/Almsbearer.tres
 msgid "Gathers light into a shape that strikes once whole. Weakness breaks it apart."
-msgstr ""
+msgstr "빛을 모아 온전해지면 한 번 내려치는 형체를 빚습니다. 약해지면 그 형체는 부서집니다."
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Hue-Eater"
-msgstr ""
+msgstr "색 포식자"
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "Light slips through her; only ill fortune makes her whole. The light she gathers is only as strong as she is."
-msgstr ""
+msgstr "빛은 그녀를 스쳐 지나갑니다. 오직 불운만이 그녀를 온전하게 합니다. 그녀가 모으는 빛은 그녀 자신만큼만 강합니다."
 
 #: Data/Character_Enemy_Variants/Hue_Eater.tres
 msgid "The light bends to me!"
-msgstr ""
+msgstr "빛은 내게 굴복한다!"
 
 #: Data/Character_Enemy_Variants/Lotling.tres
 msgid "Lotling"
-msgstr ""
+msgstr "Lotling"
 
 #: Data/Character_Enemy_Variants/Lotling.tres
 msgid "Every toss of its slab is a gamble with luck."
-msgstr ""
+msgstr "석판을 던질 때마다 운을 건 도박입니다."
 
 #: Data/Character_Enemy_Variants/Militia.tres
 msgid "Militia"
-msgstr ""
+msgstr "민병"
 
 #: Data/Character_Enemy_Variants/Militia.tres
 msgid "Just another conscript with a blade — nothing more."
-msgstr ""
+msgstr "칼을 든 또 하나의 징집병일 뿐, 그 이상은 아닙니다."
 
 #: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
 msgid "Molten Glass Hound"
-msgstr ""
+msgstr "녹은 유리 사냥개"
 
 #: Data/Character_Enemy_Variants/Molten_Glass_Hound.tres
 msgid "Light through its red pane sets the ground ablaze."
-msgstr ""
+msgstr "붉은 유리를 통과한 빛이 땅을 불태웁니다."
 
 #: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
 msgid "Ossuary Keeper"
-msgstr ""
+msgstr "납골당 관리인"
 
 #: Data/Character_Enemy_Variants/Ossuary_Keeper.tres
 msgid "It tends the windows and strikes whoever disturbs them."
-msgstr ""
+msgstr "창을 돌보며, 그것을 건드리는 자를 공격합니다."
 
 #: Data/Character_Enemy_Variants/Ridge_Marksman.tres
 msgid "Ridge Marksman"
-msgstr ""
+msgstr "능선 사수"
 
 #: Data/Character_Enemy_Variants/Ridge_Marksman.tres
 msgid "Watching for whoever looks weakest."
-msgstr ""
+msgstr "가장 약해 보이는 자를 노립니다."
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
 msgid "Rubble Breaker"
-msgstr ""
+msgstr "잔해 파쇄자"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
 msgid "Clearing a path through whoever stands at the near end."
-msgstr ""
+msgstr "가장 앞에 선 자를 밀어내며 길을 엽니다."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
-msgstr ""
+msgstr "고물 남작"
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Sizing up the party for whoever is worth the least."
-msgstr ""
+msgstr "파티에서 가장 값어치 없는 자를 가늠합니다."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Time to collect!"
-msgstr ""
+msgstr "수금할 시간이다!"
 
 #: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
 msgid "Scavenger Skirmisher"
-msgstr ""
+msgstr "약탈자 척후병"
 
 #: Data/Character_Enemy_Variants/Scavenger_Skirmisher.tres
 msgid "Picks fights it thinks it can win."
-msgstr ""
+msgstr "이길 수 있다고 생각하는 싸움만 겁니다."
 
 #: Data/Character_Enemy_Variants/Spore_Hound.tres
 #: Data/Tutorial/Tutorial_Spore_Hound.tres
 msgid "Spore Hound"
-msgstr ""
+msgstr "포자 사냥개"
 
 #: Data/Character_Enemy_Variants/Spore_Hound.tres
 #: Data/Tutorial/Tutorial_Spore_Hound.tres
 msgid "Sniffs out wounds and closes in fast."
-msgstr ""
+msgstr "상처의 냄새를 맡고 재빨리 덮쳐 옵니다."
 
 #: Data/Character_Enemy_Variants/Sporeback_Matron.tres
 #: Data/Tutorial/Tutorial_Sporeback_Matron.tres
 msgid "Sporeback Matron"
-msgstr ""
+msgstr "포자등 여왕"
 
 #: Data/Character_Enemy_Variants/Sporeback_Matron.tres
 #: Data/Tutorial/Tutorial_Sporeback_Matron.tres
 msgid "The pack does not stay hurt for long around her."
-msgstr ""
+msgstr "그녀 곁에서는 무리가 오래 다친 채로 있지 않습니다."
 
 #: Data/Character_Enemy_Variants/Statue_Boots.tres
 msgid "Vael"
-msgstr ""
+msgstr "Vael"
 
 #: Data/Character_Enemy_Variants/Statue_Boots.tres
 msgid "Winds itself tight, then spends the spring all at once."
-msgstr ""
+msgstr "태엽을 단단히 감았다가 한꺼번에 풀어 버립니다."
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 #: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
 msgid "Hold the Line"
-msgstr ""
+msgstr "전선 사수"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Grants all allies the Fortify buff for 2 turns."
-msgstr ""
+msgstr "모든 아군에게 2턴 동안 견고 버프를 부여합니다."
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Bor Bulwark"
-msgstr ""
+msgstr "보르 방벽"
 
 #: Data/Character_Enemy_Variants/Statue_Shield.tres
 msgid "Armored thick enough that ordinary blows barely mark it."
-msgstr ""
+msgstr "갑옷이 두꺼워 평범한 공격으로는 흠집조차 나지 않습니다."
 
 #: Data/Character_Enemy_Variants/Statue_Weapon.tres
 msgid "Ulfrac"
-msgstr ""
+msgstr "Ulfrac"
 
 #: Data/Character_Enemy_Variants/Statue_Weapon.tres
 msgid "Telegraphing a blow that will land eventually."
-msgstr ""
+msgstr "언젠가 반드시 떨어질 일격을 예고합니다."
 
 #: Data/Character_Enemy_Variants/Vesper.tres
 msgid "Vesper"
-msgstr ""
+msgstr "Vesper"
 
 #: Data/Character_Enemy_Variants/Vesper.tres
 msgid "Its chant saps the strength of all who hear it, its own kin included."
-msgstr ""
+msgstr "그 영창은 듣는 모든 이의 힘을 빼앗습니다. 제 동족까지도."
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
 msgid "Vinecutter"
-msgstr ""
+msgstr "덩굴 절단자"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
 msgid "Fast, and working the far edge of the line."
-msgstr ""
+msgstr "빠르며, 대열의 먼 끝을 노립니다."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"
-msgstr ""
+msgstr "연금술사"
 
 #: Data/Character_Player_Variants/Appraiser.tres
 msgid "Appraiser"
-msgstr ""
+msgstr "감정사"
 
 #: Data/Character_Player_Variants/Architect.tres
 msgid "Architect"
-msgstr ""
+msgstr "건축가"
 
 #: Data/Character_Player_Variants/Bar_Brawler.tres
 #: Data/Tutorial/Tutorial_Bar_Brawler.tres
 msgid "Bar Brawler"
-msgstr ""
+msgstr "술집 싸움꾼"
 
 #: Data/Character_Player_Variants/Bloodmage.tres
 msgid "Bloodmage"
-msgstr ""
+msgstr "혈마법사"
 
 #: Data/Character_Player_Variants/Centaur_Archivist.tres
 msgid "Centaur Archivist"
-msgstr ""
+msgstr "켄타우로스 기록관"
 
 #: Data/Character_Player_Variants/Centaur_Lancer.tres
 msgid "Centaur Lancer"
-msgstr ""
+msgstr "켄타우로스 창기병"
 
 #: Data/Character_Player_Variants/Chronophage.tres
 msgid "Chronophage"
-msgstr ""
+msgstr "시간 포식자"
 
 #: Data/Character_Player_Variants/Cultist.tres
 msgid "Cultist"
-msgstr ""
+msgstr "광신도"
 
 #: Data/Character_Player_Variants/Diviner.tres
 msgid "Diviner"
-msgstr ""
+msgstr "점술가"
 
 #: Data/Character_Player_Variants/Emissary.tres
 msgid "Emissary"
-msgstr ""
+msgstr "사절"
 
 #: Data/Character_Player_Variants/Herald_of_the_loom.tres
 msgid "Herald of the Loom"
-msgstr ""
+msgstr "베틀의 전령"
 
 #: Data/Character_Player_Variants/Hunter.tres
 msgid "Hunter"
-msgstr ""
+msgstr "사냥꾼"
 
 #: Data/Character_Player_Variants/Jester.tres
 msgid "Jester"
-msgstr ""
+msgstr "광대"
 
 #: Data/Character_Player_Variants/Knight.tres
 msgid "Knight"
-msgstr ""
+msgstr "기사"
 
 #: Data/Character_Player_Variants/Plague_Doctor.tres
 msgid "Plague Doctor"
-msgstr ""
+msgstr "역병 의사"
 
 #: Data/Character_Player_Variants/Sorcerer.tres
 msgid "Sorcerer"
-msgstr ""
+msgstr "마법사"
 
 #: Data/Character_Player_Variants/Symbiote.tres
 msgid "Symbiote"
-msgstr ""
+msgstr "공생체"
 
 #: Data/Character_Player_Variants/Tactician.tres
 msgid "Tactician"
-msgstr ""
+msgstr "전술가"
 
 #: Data/Character_Player_Variants/Thief.tres
 msgid "Thief"
-msgstr ""
+msgstr "도적"
 
 #: Data/Character_Player_Variants/Tidal_Corsair.tres
 msgid "Tidal Corsair"
-msgstr ""
+msgstr "조류의 사략선장"
 
 #: Data/Character_Player_Variants/Warlord.tres
 msgid "Warlord"
-msgstr ""
+msgstr "군벌"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
 msgid "Acrid Splash"
-msgstr ""
+msgstr "산성 물보라"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Acrid_Splash.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Aimed_Shot.tres
 msgid "Aimed Shot"
-msgstr ""
+msgstr "조준 사격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Aimed_Shot.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Cash_In.tres
 msgid "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 큰 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Arc_Lash.tres
 msgid "Arc Lash"
-msgstr ""
+msgstr "전호 채찍"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Arc_Lash.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
 "25% chance to apply Warped for 1 turn."
 msgstr ""
+"적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다.\n"
+"25% 확률로 1턴 동안 왜곡을 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Bar_Fight.tres
 msgid "Bar Fight"
-msgstr ""
+msgstr "술집 난투"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Bar_Fight.tres
 msgid "Applies Dead Weight to one enemy for 2 turns, then all allies use their basic skill on it."
-msgstr ""
+msgstr "적 하나에게 2턴 동안 짐덩이를 건 뒤, 모든 아군이 그 적에게 기본 스킬을 사용합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid "Blood Bolt"
-msgstr ""
+msgstr "피의 화살"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Blood_Bolt.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
 "Costs 3% of the casters max [keyword]Health[/keyword]."
 msgstr ""
+"적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다.\n"
+"시전자의 최대 [keyword=Health]체력[/keyword] 3%를 소모합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Boarding_Strike.tres
 msgid "Boarding Strike"
-msgstr ""
+msgstr "승선 공격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Boarding_Strike.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Steel [keyword]stack[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주고 강철 [keyword=stack]중첩[/keyword]을 하나 얻습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Breaching_Charge.tres
 msgid "Breaching Charge"
-msgstr ""
+msgstr "돌파 돌격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Breaching_Charge.tres
 msgid "Deals damage to the left-most enemy, scaled by [keyword]Attack[/keyword], and grants the user one Momentum [keyword]stack[/keyword]."
-msgstr ""
+msgstr "가장 왼쪽의 적에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주고, 사용자에게 기세 [keyword=stack]중첩[/keyword]을 하나 부여합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Break_Guard.tres
 msgid "Break Guard"
-msgstr ""
+msgstr "방어 파괴"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Break_Guard.tres
 msgid ""
 "A blunt tackle to break and throw the enemy off their balance, lowers [keyword]Defence[/keyword].\n"
 "Based on [keyword]Attack[/keyword]."
 msgstr ""
+"둔탁한 몸통 박치기로 적의 균형을 무너뜨리고 [keyword=Defence]방어력[/keyword]을 낮춥니다.\n"
+"[keyword=Attack]공격력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid "Burning Bolas"
-msgstr ""
+msgstr "불타는 볼라"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Burning_Bolas.tres
 msgid ""
 "Fling a set of [keyword]burning[/keyword] bolas onto the target, dealing damage, make them [keyword]burn[/keyword], and hex their luck.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"[keyword=burning]불타는[/keyword] 볼라를 대상에게 던져 피해를 주고, [keyword=burn]화상[/keyword]을 입히며, 운을 저주합니다.\n"
+"[keyword=attack]공격력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cash_In.tres
 msgid "Cash In"
-msgstr ""
+msgstr "현금화"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cataclysm.tres
 msgid "Cataclysm"
-msgstr ""
+msgstr "대격변"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cataclysm.tres
 msgid ""
 "Deals damage to all enemies, scaled by [keyword]Mysticism[/keyword], and Echoes with Instability.\n"
 "Warped targets take 30% more damage."
 msgstr ""
+"모든 적에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고, 불안정만큼 메아리칩니다.\n"
+"왜곡된 대상은 피해를 30% 더 받습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Sermon.tres
 msgid "Cinder Sermon"
-msgstr ""
+msgstr "잿불 설교"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Sermon.tres
 msgid ""
 "Deals damage to all enemies, scaled by [keyword]Mysticism[/keyword].\n"
 "Each cast becomes 20% stronger."
 msgstr ""
+"모든 적에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다.\n"
+"시전할 때마다 20%씩 강해집니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Spit.tres
 msgid "Cinder Spit"
-msgstr ""
+msgstr "잿불 뱉기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cinder_Spit.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Leech_Light.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Septic_Lance.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Citation.tres
 msgid "Citation"
-msgstr ""
+msgstr "소환장"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Citation.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], increased per Infraction on the target."
-msgstr ""
+msgstr "적 하나에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 주며, 대상의 위반 하나당 피해가 증가합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cornerstone.tres
 msgid "Cornerstone"
-msgstr ""
+msgstr "초석"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cornerstone.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and generates one Calibration [keyword]charge[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 주고 보정 [keyword=charge]충전[/keyword]을 하나 생성합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Corsairs_Reckoning.tres
 msgid "Corsair's Reckoning"
-msgstr ""
+msgstr "사략선장의 청산"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Corsairs_Reckoning.tres
 msgid ""
@@ -620,84 +632,98 @@ msgid ""
 "Sea only: 3 Gilded Deck [keyword]charges[/keyword] per Sea [keyword]stack[/keyword].\n"
 "Mixed: 1 Gilded Deck [keyword]charge[/keyword] per Sea [keyword]stack[/keyword], and other allies gain Slipstream for 2 turns and Haste for 1."
 msgstr ""
+"적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주고 모든 [keyword=stacks]중첩[/keyword]을 소모합니다.\n"
+"강철만: 강철 [keyword=stack]중첩[/keyword]당 추가 피해.\n"
+"바다만: 바다 [keyword=stack]중첩[/keyword]당 도금된 갑판 [keyword=charges]충전[/keyword] 3.\n"
+"혼합: 바다 [keyword=stack]중첩[/keyword]당 도금된 갑판 [keyword=charge]충전[/keyword] 1, 다른 아군은 2턴 동안 후류, 1턴 동안 가속을 얻습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Crush.tres
 msgid "Crush"
-msgstr ""
+msgstr "분쇄"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Crush.tres
 msgid ""
 "A very strong single target hit.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"매우 강력한 단일 대상 공격입니다.\n"
+"[keyword=attack]공격력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_Purse.tres
 msgid "Cut Purse"
-msgstr ""
+msgstr "소매치기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_Purse.tres
 msgid ""
 "Deals damage to a single enemy, scaling with [keyword]Attack[/keyword].\n"
 "Steals one of its buffs, which lasts one extra turn on the Thief (a permanent buff lasts 3 turns), and grants the Thief Opportunist for 2 turns."
 msgstr ""
+"적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 줍니다.\n"
+"버프 하나를 훔치며, 도적에게서는 1턴 더 지속됩니다(영구 버프는 3턴 지속). 도적은 2턴 동안 기회주의를 얻습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_the_Cloth.tres
 msgid "Cut the Cloth"
-msgstr ""
+msgstr "옷감 재단"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Cut_the_Cloth.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword].\n"
 "Echoes once per Tension held, then spends all Tension."
 msgstr ""
+"적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다.\n"
+"보유한 장력 하나당 한 번 메아리친 뒤, 장력을 모두 소모합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Desecrated_Blade.tres
 msgid "Desecrated Blade"
-msgstr ""
+msgstr "모독된 칼날"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Desecrated_Blade.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword].\n"
 "+25% damage while the Vessel is below half max [keyword]Health[/keyword]."
 msgstr ""
+"적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 줍니다.\n"
+"그릇의 [keyword=Health]체력[/keyword]이 최대치의 절반 미만이면 피해 +25%."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Devour_Blessing.tres
 msgid "Devour Blessing"
-msgstr ""
+msgstr "축복 포식"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Devour_Blessing.tres
 msgid ""
 "Consumes all buffs on the ally holding the most, then deals damage to a single enemy, scaled by [keyword]Attack[/keyword], +25% per buff consumed. \n"
 "Drains 10% of the Vessel's max [keyword]Health[/keyword]."
 msgstr ""
+"버프가 가장 많은 아군의 버프를 모두 소모한 뒤, 적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 줍니다. 소모한 버프 하나당 +25%.\n"
+"그릇의 최대 [keyword=Health]체력[/keyword] 10%를 흡수합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Disarm.tres
 msgid "Disarm"
-msgstr ""
+msgstr "무장 해제"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Disarm.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], applies Enfeeble for 2 turns, and pushes them backward 10% on the turn bar."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주고, 2턴 동안 약화를 걸며, 턴 게이지에서 10% 뒤로 밀어냅니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Escapement_Kick.tres
 msgid "Escapement Kick"
-msgstr ""
+msgstr "탈진기 차기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Escapement_Kick.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Speed]속도[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Fateful_Glimpse.tres
 msgid "Fateful Glimpse"
-msgstr ""
+msgstr "운명의 일별"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Fateful_Glimpse.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and restores [keyword]Health[/keyword] to the most injured ally."
-msgstr ""
+msgstr "적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고, 가장 많이 다친 아군의 [keyword=Health]체력[/keyword]을 회복합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Final_Calculation.tres
 msgid "Final Calculation"
-msgstr ""
+msgstr "최후의 계산"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Final_Calculation.tres
 msgid ""
@@ -705,83 +731,90 @@ msgid ""
 "At 5+ [keyword]charges[/keyword]: also applies Expose Weakness, 2% stronger per [keyword]charge[/keyword] above 5.\n"
 "At 9+ [keyword]charges[/keyword]: also rebuilds your zone, or refills it to 8 [keyword]charges[/keyword] if it still stands."
 msgstr ""
+"적 하나에게 [keyword=Knowledge]지식[/keyword]과 보정 [keyword=charges]충전[/keyword]에 비례한 피해를 줍니다.\n"
+"[keyword=charges]충전[/keyword] 5 이상: 약점 노출도 걸며, 5를 넘는 [keyword=charge]충전[/keyword]당 2% 강해집니다.\n"
+"[keyword=charges]충전[/keyword] 9 이상: 구역을 다시 세우거나, 아직 서 있다면 [keyword=charges]충전[/keyword] 8까지 채웁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Flank_Cut.tres
 msgid "Flank Cut"
-msgstr ""
+msgstr "측면 베기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Flank_Cut.tres
 msgid "Deals damage to the right-most enemy, scaled by [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "가장 오른쪽의 적에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
 msgid "Foreclosure"
-msgstr ""
+msgstr "압류"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
 msgid "Deals damage to a single enemy, scaling with [keyword]Attack[/keyword], increased by 20% per buff the user holds."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주며, 사용자가 보유한 버프 하나당 20% 증가합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Heap_On.tres
 msgid "Heap On"
-msgstr ""
+msgstr "설상가상"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Heap_On.tres
 msgid ""
 "Slams the opponent with your full weight, increasing damage per use.\n"
 "Based on [keyword]Health[/keyword]."
 msgstr ""
+"온몸의 무게를 실어 적을 들이받으며, 사용할 때마다 피해가 증가합니다.\n"
+"[keyword=Health]체력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Ill_Omen.tres
 msgid "Ill Omen"
-msgstr ""
+msgstr "흉조"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Ill_Omen.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Hexed for 2 turns and Slow for 1 turn."
-msgstr ""
+msgstr "적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고, 2턴 동안 저주, 1턴 동안 감속을 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscribe.tres
 msgid "Inscribe"
-msgstr ""
+msgstr "새기기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscribe.tres
 msgid ""
 "Deals damage to a single enemy, scaling with [keyword]Mysticism[/keyword], and writes a Wild Glyph zone into the left-most empty turn bar section, if any.\n"
 "Affected enemies take damage scaling with [keyword]Mysticism[/keyword] and gain the Warped debuff."
 msgstr ""
+"적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고, 턴 게이지의 가장 왼쪽 빈 구간이 있으면 그곳에 야생 문양 구역을 새깁니다.\n"
+"영향을 받은 적은 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 받고 왜곡 디버프를 얻습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscription_Surge.tres
 msgid "Inscription Surge"
-msgstr ""
+msgstr "각인 쇄도"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Inscription_Surge.tres
 msgid "Deals damage to all enemies, scaling with [keyword]Mysticism[/keyword], increased by 30% per zone standing on the turn bar -- regardless of who placed it."
-msgstr ""
+msgstr "모든 적에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주며, 턴 게이지에 있는 구역 하나당 30% 증가합니다. 누가 설치했는지는 상관없습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Lance_Thrust.tres
 msgid "Lance Thrust"
-msgstr ""
+msgstr "창 찌르기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Lance_Thrust.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Signal_Strike.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Leech_Light.tres
 msgid "Leech Light"
-msgstr ""
+msgstr "빛 흡수"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Outbreak.tres
 msgid "Outbreak"
-msgstr ""
+msgstr "창궐"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Outbreak.tres
 msgid "Applies Plague for 3 turns & deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], +8% per distinct debuff on the target."
-msgstr ""
+msgstr "적 하나에게 3턴 동안 역병을 걸고 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다. 대상의 서로 다른 디버프 하나당 +8%."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pierce_Weakness.tres
 msgid "Pierce Weakness"
-msgstr ""
+msgstr "약점 관통"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pierce_Weakness.tres
 msgid ""
@@ -789,327 +822,348 @@ msgid ""
 "Ignores 2.5x the Thief's usual [keyword]Defence[/keyword] bypass.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"정밀하게 약점을 찾아 방어를 우회합니다.\n"
+"도적의 평소 [keyword=Defence]방어력[/keyword] 무시량의 2.5배를 무시합니다.\n"
+"[keyword=attack]공격력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pratfall_Sting.tres
 msgid "Pratfall Sting"
-msgstr ""
+msgstr "엉덩방아 찌르기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pratfall_Sting.tres
 msgid ""
 "Deals damage to a single enemy, scaling with [keyword]Accuracy[/keyword].\n"
 "Deals +30% damage if the caster avoided an [keyword]attack[/keyword] since their last turn."
 msgstr ""
+"적 하나에게 [keyword=Accuracy]적중[/keyword]에 비례한 피해를 줍니다.\n"
+"시전자가 지난 턴 이후 [keyword=attack]공격[/keyword]을 회피했다면 피해 +30%."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Prismatic_Rain.tres
 msgid "Prismatic Rain"
-msgstr ""
+msgstr "무지갯빛 비"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Prismatic_Rain.tres
 msgid "Five beams strike a spinning crystal die; each hits a random enemy or bends back at the caster."
-msgstr ""
+msgstr "다섯 줄기 빛이 회전하는 수정 주사위에 부딪힙니다. 각 빛은 무작위 적을 맞히거나 시전자에게 꺾여 돌아옵니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pull_the_Thread.tres
 msgid "Pull the Thread"
-msgstr ""
+msgstr "실 당기기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Pull_the_Thread.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], pushes it back 12% on the turn bar, applies Temporal Leak for 3 turns, and grants 2 Tension."
-msgstr ""
+msgstr "적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고, 턴 게이지에서 12% 뒤로 밀며, 3턴 동안 시간 누수를 걸고, 장력 2를 얻습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rending_Charge.tres
 msgid "Rending Charge"
-msgstr ""
+msgstr "찢는 돌격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rending_Charge.tres
 msgid ""
 "Heavy damage to one enemy, scaled by [keyword]Attack[/keyword] and by the turn-bar distance charged.\n"
 "Applies [keyword]Bleed[/keyword] for 2 turns, then throws the Lancer back half that distance."
 msgstr ""
+"적 하나에게 [keyword=Attack]공격력[/keyword]과 돌격한 턴 게이지 거리에 비례한 큰 피해를 줍니다.\n"
+"2턴 동안 [keyword=Bleed]출혈[/keyword]을 건 뒤, 창기병은 그 거리의 절반만큼 뒤로 밀려납니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rite_of_Severance.tres
 msgid "Rite of Severance"
-msgstr ""
+msgstr "단절의 의식"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Rite_of_Severance.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Severance for 2 turns.\n"
 "Drains 25% of the Vessel's max [keyword]Health[/keyword]."
 msgstr ""
+"적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고 2턴 동안 단절을 겁니다.\n"
+"그릇의 최대 [keyword=Health]체력[/keyword] 25%를 흡수합니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Saltwater_Shot.tres
 msgid "Saltwater Shot"
-msgstr ""
+msgstr "바닷물 사격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Saltwater_Shot.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and gains a Sea [keyword]stack[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주고 바다 [keyword=stack]중첩[/keyword]을 하나 얻습니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Septic_Lance.tres
 msgid "Septic Lance"
-msgstr ""
+msgstr "부패의 창"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sharp_Rebuttal.tres
 msgid "Sharp Rebuttal"
-msgstr ""
+msgstr "날카로운 반론"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sharp_Rebuttal.tres
 msgid ""
 "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword].\n"
 "If any zone stands on the turn bar, also applies Suppress for 1 turn."
 msgstr ""
+"적 하나에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 줍니다.\n"
+"턴 게이지에 구역이 있으면 1턴 동안 억제도 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Shield_Slam.tres
 msgid "Shield Slam"
-msgstr ""
+msgstr "방패 강타"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Shield_Slam.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Defence]방어력[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Signal_Strike.tres
 msgid "Signal Strike"
-msgstr ""
+msgstr "신호 공격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Size_Up.tres
 msgid "Size Up"
-msgstr ""
+msgstr "견적 내기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Size_Up.tres
 #: Data/Character_Skill_Variants/Attack_Skills/Spotting_Shot.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Spotted for 2 turns to the lowest-priority enemy."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 피해를 주고, 우선순위가 가장 낮은 적에게 2턴 동안 포착을 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sizing_Cut.tres
 msgid "Sizing Cut"
-msgstr ""
+msgstr "치수 베기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Sizing_Cut.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies Exposed Facet for 1 turn."
-msgstr ""
+msgstr "적 하나에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 주고 1턴 동안 드러난 단면을 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres
 msgid "Slab Toss"
-msgstr ""
+msgstr "석판 던지기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Slab_Toss.tres
 msgid "Tosses its slab and strikes an enemy. A lucky toss strikes again; an unlucky one strikes weakly and leaves it Hexed."
-msgstr ""
+msgstr "석판을 던져 적을 칩니다. 운이 좋으면 한 번 더 치고, 운이 나쁘면 약하게 치고 자신이 저주에 걸립니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Spore_Lash.tres
 msgid "Spore Lash"
-msgstr ""
+msgstr "포자 채찍"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Spore_Lash.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "적 하나에게 [keyword=Resistance]저항[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Spotting_Shot.tres
 msgid "Spotting Shot"
-msgstr ""
+msgstr "포착 사격"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid "Stab"
-msgstr ""
+msgstr "찌르기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Stab.tres
 msgid ""
 "Plunge you weapon against an enemy.\n"
 "Based on [keyword]attack[/keyword]."
 msgstr ""
+"무기로 적을 찌릅니다.\n"
+"[keyword=attack]공격력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
 msgid "Thread Snap"
-msgstr ""
+msgstr "실 끊기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Thread_Snap.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword], and applies Suppress for 1 turn."
-msgstr ""
+msgstr "적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 주고 1턴 동안 억제를 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Tithe_of_Vitality.tres
 msgid "Tithe of Vitality"
-msgstr ""
+msgstr "생명의 십일조"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Tithe_of_Vitality.tres
 msgid ""
 "Drains 10% of max [keyword]Health[/keyword] from each living ally (caster excluded).\n"
 "Deals damage to a single enemy, scaled by [keyword]Mysticism[/keyword] (+35% per wounded ally), and applies Hemorrhage for 3 turns."
 msgstr ""
+"살아 있는 각 아군(시전자 제외)에게서 최대 [keyword=Health]체력[/keyword]의 10%를 흡수합니다.\n"
+"적 하나에게 [keyword=Mysticism]신비력[/keyword]에 비례한 피해(다친 아군 하나당 +35%)를 주고 3턴 동안 대출혈을 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Vault_Slam.tres
 msgid "Vault Slam"
-msgstr ""
+msgstr "도약 강타"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Vault_Slam.tres
 msgid "Deals heavy damage to a single enemy, scaled by [keyword]Attack[/keyword], and applies Dead Weight for 2 turns."
-msgstr ""
+msgstr "적 하나에게 [keyword=Attack]공격력[/keyword]에 비례한 큰 피해를 주고 2턴 동안 짐덩이를 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Wind_the_Mainspring.tres
 msgid "Wind the Mainspring"
-msgstr ""
+msgstr "태엽 감기"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Wind_the_Mainspring.tres
 msgid "Grants the caster the Haste buff and applies the Slow debuff to all enemies for 2 turns."
-msgstr ""
+msgstr "2턴 동안 시전자에게 가속 버프를 부여하고 모든 적에게 감속 디버프를 겁니다."
 
 #: Data/Character_Skill_Variants/Attack_Skills/Writ_of_Seizure.tres
 msgid "Writ of Seizure"
-msgstr ""
+msgstr "압수 영장"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Writ_of_Seizure.tres
 msgid ""
 "Steals one buff from a random enemy and applies it to the user's ward with a fresh 2-turn duration.\n"
 "Deals damage to the same enemy, scaling with [keyword]Knowledge[/keyword]."
 msgstr ""
+"무작위 적에게서 버프 하나를 훔쳐 사용자의 보호 대상에게 새로 2턴 동안 부여합니다.\n"
+"같은 적에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Character_Skill_Variants/Bash.tres
 msgid "Bash"
-msgstr ""
+msgstr "강타"
 
 #: Data/Character_Skill_Variants/Bash.tres
 msgid ""
 "Attacks one enemy.\n"
 "Based on [keyword]defence[/keyword]."
 msgstr ""
+"적 하나를 공격합니다.\n"
+"[keyword=defence]방어력[/keyword] 기반."
 
 #: Data/Character_Skill_Variants/Support_Skills/Battle_Orders.tres
 #: Data/Status_Effects/Battle_Orders.tres
 msgid "Battle Orders"
-msgstr ""
+msgstr "전투 명령"
 
 #: Data/Character_Skill_Variants/Support_Skills/Battle_Orders.tres
 msgid "Grants a single ally the Battle Orders buff for 2 turns and Haste for 1 turn."
-msgstr ""
+msgstr "아군 하나에게 2턴 동안 전투 명령 버프를, 1턴 동안 가속을 부여합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
 msgid "Brace for Impact"
-msgstr ""
+msgstr "충격 대비"
 
 #: Data/Character_Skill_Variants/Support_Skills/Brace_for_Impact.tres
 msgid "Gain Rush for 1 turn. Until it ends, this character takes every [keyword]attack[/keyword] on allies at 50% damage, and attackers gain Enfeeble for 2 turns."
-msgstr ""
+msgstr "1턴 동안 질주를 얻습니다. 질주가 끝날 때까지 이 캐릭터가 아군을 향한 모든 [keyword=attack]공격[/keyword]을 50% 피해로 대신 받고, 공격자는 2턴 동안 약화를 얻습니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
 msgid "Center Stage"
-msgstr ""
+msgstr "무대 중앙"
 
 #: Data/Character_Skill_Variants/Support_Skills/Center_Stage.tres
 msgid "The Jester gains the Spotlight buff for 2 turns and the Luck buff for 1 turn."
-msgstr ""
+msgstr "광대가 2턴 동안 스포트라이트 버프를, 1턴 동안 행운 버프를 얻습니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Chant.tres
 msgid "Chant"
-msgstr ""
+msgstr "영창"
 
 #: Data/Character_Skill_Variants/Support_Skills/Chant.tres
 msgid "Chants a dirge that Enfeebles everyone, friend and foe."
-msgstr ""
+msgstr "만가를 읊어 적과 아군 모두에게 약화를 겁니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Dissolving_Agent.tres
 msgid "Dissolving Agent"
-msgstr ""
+msgstr "용해제"
 
 #: Data/Character_Skill_Variants/Support_Skills/Dissolving_Agent.tres
 msgid "Deals damage to a single enemy, scaled by [keyword]Knowledge[/keyword], and applies the Unravel and Expose Weakness debuffs for 2 turns."
-msgstr ""
+msgstr "적 하나에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 주고 2턴 동안 해체와 약점 노출 디버프를 겁니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Expose_Fallacy.tres
 msgid "Expose Fallacy"
-msgstr ""
+msgstr "오류 폭로"
 
 #: Data/Character_Skill_Variants/Support_Skills/Expose_Fallacy.tres
 msgid "Applies the Confound debuff to a single enemy for 2 turns, and grants all allies the Opportunist buff for 2 turns."
-msgstr ""
+msgstr "적 하나에게 2턴 동안 혼란 디버프를 걸고, 모든 아군에게 2턴 동안 기회주의 버프를 부여합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Fatal_Flaw.tres
 msgid "Fatal Flaw"
-msgstr ""
+msgstr "치명적 결함"
 
 #: Data/Character_Skill_Variants/Support_Skills/Fatal_Flaw.tres
 msgid "Through a trained eye, allowing their allies to deal a monstrous blow!"
-msgstr ""
+msgstr "숙련된 눈으로 아군이 괴물 같은 일격을 날리게 합니다!"
 
 #: Data/Character_Skill_Variants/Support_Skills/Flaw_Analysis.tres
 msgid "Flaw Analysis"
-msgstr ""
+msgstr "결함 분석"
 
 #: Data/Character_Skill_Variants/Support_Skills/Flaw_Analysis.tres
 msgid "Applies Confound and Cracked Facet to a single enemy for 3 turns."
-msgstr ""
+msgstr "적 하나에게 3턴 동안 혼란과 금 간 단면을 겁니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Full_Appraisal.tres
 msgid "Full Appraisal"
-msgstr ""
+msgstr "정밀 감정"
 
 #: Data/Character_Skill_Variants/Support_Skills/Full_Appraisal.tres
 msgid "Consigns the caster's own [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage to an ally for 3 turns as Keen Edge and Lethal Precision, zeroing both in the caster's own hands meanwhile."
-msgstr ""
+msgstr "시전자 자신의 [keyword=Critical]치명타[/keyword] 확률과 [keyword=Critical]치명타[/keyword] 피해를 3턴 동안 예리한 날과 치명적 정밀로 아군에게 위탁합니다. 그동안 시전자의 두 수치는 0이 됩니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Grafted_Flesh.tres
 msgid "Grafted Flesh"
-msgstr ""
+msgstr "접목된 살점"
 
 #: Data/Character_Skill_Variants/Support_Skills/Grafted_Flesh.tres
 msgid ""
 "The caster loses 10% of its max [keyword]Health[/keyword]; one ally gains the Regeneration buff for 4 turns and moves forward 12% on the turn bar.\n"
 "The caster gains Slow for 1 turn."
 msgstr ""
+"시전자가 최대 [keyword=Health]체력[/keyword]의 10%를 잃고, 아군 하나가 4턴 동안 재생 버프를 얻으며 턴 게이지에서 12% 앞으로 나아갑니다.\n"
+"시전자는 1턴 동안 감속을 얻습니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
 msgid "All allies gain Fortify for 2 turns and Aegis for 1 turn. The caster's Fortify is doubled and they also gain Slow for 1 turn."
-msgstr ""
+msgstr "모든 아군이 2턴 동안 견고를, 1턴 동안 아이기스를 얻습니다. 시전자의 견고는 두 배가 되며, 1턴 동안 감속도 얻습니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Levied_Sanction.tres
 msgid "Levied Sanction"
-msgstr ""
+msgstr "부과된 제재"
 
 #: Data/Character_Skill_Variants/Support_Skills/Levied_Sanction.tres
 msgid "Applies Sanction to a single enemy for 2 turns, scaled by its Infractions when applied."
-msgstr ""
+msgstr "적 하나에게 2턴 동안 제재를 겁니다. 효과는 걸 때의 위반 수에 비례합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Liquid_Courage.tres
 msgid "Liquid Courage"
-msgstr ""
+msgstr "술김의 용기"
 
 #: Data/Character_Skill_Variants/Support_Skills/Liquid_Courage.tres
 msgid "Gain Vigor for 2 turns, heal 15% of max [keyword]Health[/keyword], and remove one random debuff."
-msgstr ""
+msgstr "2턴 동안 활력을 얻고, 최대 [keyword=Health]체력[/keyword]의 15%를 회복하며, 무작위 디버프 하나를 제거합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/March_Cadence.tres
 msgid "March Cadence"
-msgstr ""
+msgstr "행진 박자"
 
 #: Data/Character_Skill_Variants/Support_Skills/March_Cadence.tres
 msgid "All other allies gain 10% turn bar progress."
-msgstr ""
+msgstr "다른 모든 아군이 턴 게이지에서 10% 앞으로 나아갑니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Power_Tide.tres
 msgid "Power Tide"
-msgstr ""
+msgstr "힘의 물결"
 
 #: Data/Character_Skill_Variants/Support_Skills/Power_Tide.tres
 msgid "Grants all allies increased [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "모든 아군의 [keyword=Attack]공격력[/keyword]을 높입니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Premonition.tres
 #: Data/Status_Effects/Premonition.tres
 msgid "Premonition"
-msgstr ""
+msgstr "예감"
 
 #: Data/Character_Skill_Variants/Support_Skills/Premonition.tres
 msgid "Grants a single ally the Premonition buff for 1 turn: the next [keyword]attack[/keyword] against them automatically misses and they retaliate with their basic skill."
-msgstr ""
+msgstr "아군 하나에게 1턴 동안 예감 버프를 부여합니다. 그 아군을 향한 다음 [keyword=attack]공격[/keyword]은 자동으로 빗나가고, 아군은 기본 스킬로 반격합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Rally_the_Crew.tres
 msgid "Rally the Crew"
-msgstr ""
+msgstr "선원 규합"
 
 #: Data/Character_Skill_Variants/Support_Skills/Rally_the_Crew.tres
 msgid "Grants one other ally the Empower buff for 2 turns."
-msgstr ""
+msgstr "다른 아군 하나에게 2턴 동안 강화 버프를 부여합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Refutation.tres
 msgid "Refutation"
-msgstr ""
+msgstr "반박"
 
 #: Data/Character_Skill_Variants/Support_Skills/Refutation.tres
 msgid ""
@@ -1118,405 +1172,423 @@ msgid ""
 "10% damage increase per [keyword]charge[/keyword] remaining.\n"
 "If ally-placed, the placing ally's zone skill has its cooldown reduced by 2."
 msgstr ""
+"턴 게이지에서 원하는 구역 하나를 제거합니다.\n"
+"적이 설치한 구역이면, 설치한 적에게 [keyword=Knowledge]지식[/keyword]에 비례한 피해를 줍니다.\n"
+"남은 [keyword=charge]충전[/keyword] 하나당 피해 10% 증가.\n"
+"아군이 설치한 구역이면, 그 아군의 구역 스킬 재사용 대기시간이 2 줄어듭니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Reliquary_Ward.tres
 msgid "Reliquary Ward"
-msgstr ""
+msgstr "성유물함 수호"
 
 #: Data/Character_Skill_Variants/Support_Skills/Reliquary_Ward.tres
 msgid "Grants one ally a protection, alternating with each use: odd uses grant a [keyword]Barrier[/keyword] absorbing 60% of that ally's max [keyword]Health[/keyword] for 2 turns; even uses grant the Deathward buff for 2 turns."
-msgstr ""
+msgstr "아군 하나에게 사용할 때마다 번갈아 보호를 부여합니다. 홀수 번째 사용은 2턴 동안 그 아군의 최대 [keyword=Health]체력[/keyword] 60%를 흡수하는 [keyword=Barrier]보호막[/keyword]을, 짝수 번째 사용은 2턴 동안 죽음 방지 버프를 부여합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Signed_Writ.tres
 #: Data/Status_Effects/Signed_Writ.tres
 msgid "Signed Writ"
-msgstr ""
+msgstr "서명된 영장"
 
 #: Data/Character_Skill_Variants/Support_Skills/Signed_Writ.tres
 msgid ""
 "Shortens the target's buffs by 1 turn and applies Signed Writ for 1 turn.\n"
 "At 6+ Infractions: shortens by 2 turns, and Signed Writ lasts 2 turns."
 msgstr ""
+"대상의 버프를 1턴 줄이고 1턴 동안 서명된 영장을 겁니다.\n"
+"위반 6 이상: 2턴 줄이고, 서명된 영장이 2턴 지속됩니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Sporeburst_Mend.tres
 #: Data/Tutorial/Tutorial_Sporeburst_Mend.tres
 msgid "Sporeburst Mend"
-msgstr ""
+msgstr "포자 폭발 치유"
 
 #: Data/Character_Skill_Variants/Support_Skills/Sporeburst_Mend.tres
 #: Data/Tutorial/Tutorial_Sporeburst_Mend.tres
 msgid "Restores [keyword]Health[/keyword] to all allies, scaled by [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "모든 아군의 [keyword=Health]체력[/keyword]을 [keyword=Mysticism]신비력[/keyword]에 비례해 회복합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Symbiotic_Overdrive.tres
 msgid "Symbiotic Overdrive"
-msgstr ""
+msgstr "공생 폭주"
 
 #: Data/Character_Skill_Variants/Support_Skills/Symbiotic_Overdrive.tres
 msgid "Grants the caster the Exert buff for 4 turns."
-msgstr ""
+msgstr "시전자에게 4턴 동안 혹사 버프를 부여합니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Transfusion.tres
 msgid "Transfusion"
-msgstr ""
+msgstr "수혈"
 
 #: Data/Character_Skill_Variants/Support_Skills/Transfusion.tres
 msgid "The caster sacrifices 15% of max [keyword]Health[/keyword]; all other allies gain a [keyword]Barrier[/keyword] absorbing 200% of the [keyword]Health[/keyword] sacrificed (lasting 2 turns) and Sanguine Pact for 3 turns."
-msgstr ""
+msgstr "시전자가 최대 [keyword=Health]체력[/keyword]의 15%를 희생합니다. 다른 모든 아군은 희생한 [keyword=Health]체력[/keyword]의 200%를 흡수하는 [keyword=Barrier]보호막[/keyword](2턴 지속)과 3턴 동안 피의 계약을 얻습니다."
 
 #: Data/Character_Skill_Variants/Support_Skills/Woven_Blessing.tres
 msgid "Woven Blessing"
-msgstr ""
+msgstr "엮인 축복"
 
 #: Data/Character_Skill_Variants/Support_Skills/Woven_Blessing.tres
 msgid "Grants a single ally the Attune buff for 2 turns."
-msgstr ""
+msgstr "아군 하나에게 2턴 동안 조율 버프를 부여합니다."
 
 #: Data/Character_Skill_Variants/Zap.tres
 msgid "Zap"
-msgstr ""
+msgstr "찌릿"
 
 #: Data/Character_Skill_Variants/Zap.tres
 msgid ""
 "Attacks one enemy.\n"
 "Based on [keyword]speed[/keyword]"
 msgstr ""
+"적 하나를 공격합니다.\n"
+"[keyword=speed]속도[/keyword] 기반"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Catalyst_Cloud.tres
 msgid "Catalyst Cloud"
-msgstr ""
+msgstr "촉매 구름"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Catalyst_Cloud.tres
 msgid "Creates a zone on the turn bar, granting allies the Catalyst buff."
-msgstr ""
+msgstr "턴 게이지에 구역을 만들어 아군에게 촉매 버프를 부여합니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Flicker_Zone.tres
 msgid "Flicker Zone"
-msgstr ""
+msgstr "명멸 구역"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Flicker_Zone.tres
 msgid "Creates a zone on the turn bar, giving allies a quick boost in [keyword]speed[/keyword] when triggered."
-msgstr ""
+msgstr "턴 게이지에 구역을 만들며, 발동하면 아군의 [keyword=speed]속도[/keyword]를 잠시 높입니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
 msgid "Lava Zone"
-msgstr ""
+msgstr "용암 구역"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Lava_Zone.tres
 msgid "Burns enemies that stands in it."
-msgstr ""
+msgstr "구역 안의 적을 불태웁니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid "Miasma"
-msgstr ""
+msgstr "독기"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid ""
 "Creates a zone on the turn bar.\n"
 "Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
 msgstr ""
+"턴 게이지에 구역을 만듭니다.\n"
+"발동에 휘말린 적은 걸린 모든 디버프가 지속시간 감소 없이 즉시 한 번 더 작동하고, 2턴 동안 마름병을 얻습니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Raise_the_Frame.tres
 msgid "Raise the Frame"
-msgstr ""
+msgstr "골조 세우기"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Raise_the_Frame.tres
 msgid "Constructs a zone that grants [keyword]Barrier[/keyword] to allies, scaled by [keyword]Knowledge[/keyword] and Calibration [keyword]charges[/keyword]."
-msgstr ""
+msgstr "아군에게 [keyword=Barrier]보호막[/keyword]을 부여하는 구역을 세웁니다. 보호막은 [keyword=Knowledge]지식[/keyword]과 보정 [keyword=charges]충전[/keyword]에 비례합니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Temporal_Sinkhole.tres
 msgid "Temporal Sinkhole"
-msgstr ""
+msgstr "시간 함몰"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Temporal_Sinkhole.tres
 msgid "Creates a zone on the turn bar, draining the turn bar progress of enemies."
-msgstr ""
+msgstr "턴 게이지에 구역을 만들어 적의 턴 게이지 진행도를 빼앗습니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Unstable_Rift.tres
 msgid "Unstable Rift"
-msgstr ""
+msgstr "불안정한 균열"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Unstable_Rift.tres
 msgid ""
 "Creates a zone.\n"
 "Every character it affects, ally or enemy, gains Warped for 2 turns and takes damage scaled by [keyword]Mysticism[/keyword]; allies take half as much."
 msgstr ""
+"구역을 만듭니다.\n"
+"영향을 받는 모든 캐릭터는 아군이든 적이든 2턴 동안 왜곡을 얻고 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 받습니다. 아군은 절반만 받습니다."
 
 #: Data/Character_Skill_Variants/Zone_Skills/Weight_of_Law.tres
 msgid "Weight of Law"
-msgstr ""
+msgstr "법의 무게"
 
 #: Data/Character_Skill_Variants/Zone_Skills/Weight_of_Law.tres
 msgid "Creates a zone on the turn bar, Stunning enemies for their next turn."
-msgstr ""
+msgstr "턴 게이지에 구역을 만들어 적을 다음 턴 동안 기절시킵니다."
 
 #: Data/Item_Presets/Briar_Staff.tres
 #: Data/Item_Sub_Types/Briar_Staff.tres
 msgid "Briar Staff"
-msgstr ""
+msgstr "가시나무 지팡이"
 
 #: Data/Item_Presets/Hueless_Slippers.tres
 #: Data/Item_Sub_Types/Hueless_Slippers.tres
 msgid "Hueless Slippers"
-msgstr ""
+msgstr "빛바랜 슬리퍼"
 
 #: Data/Item_Presets/Pew_Shield.tres
 #: Data/Item_Sub_Types/Pew_Shield.tres
 msgid "Pew Shield"
-msgstr ""
+msgstr "장의자 방패"
 
 #: Data/Item_Presets/Relics/Ceded_Ground.tres
 msgid "Ceded Ground"
-msgstr ""
+msgstr "내어준 땅"
 
 #: Data/Item_Presets/Relics/Flintbrace.tres
 msgid "Flintbrace"
-msgstr ""
+msgstr "부싯돌 팔찌"
 
 #: Data/Item_Presets/Relics/Kiln_Brand.tres
 msgid "Kiln Brand"
-msgstr ""
+msgstr "가마불 검"
 
 #: Data/Item_Presets/Relics/Laden_Coffer.tres
 msgid "Laden Coffer"
-msgstr ""
+msgstr "가득 찬 금고"
 
 #: Data/Item_Presets/Relics/Lantern_of_the_Standing_Ward.tres
 msgid "Lantern of the Standing Ward"
-msgstr ""
+msgstr "상주 경비의 등불"
 
 #: Data/Item_Presets/Relics/Mercy_Stitch.tres
 msgid "Mercy Stitch"
-msgstr ""
+msgstr "자비의 바늘땀"
 
 #: Data/Item_Presets/Relics/Prism_of_Small_Favors.tres
 msgid "Prism of Small Favors"
-msgstr ""
+msgstr "작은 호의의 프리즘"
 
 #: Data/Item_Presets/Relics/Quorum_Bell.tres
 msgid "Quorum Bell"
-msgstr ""
+msgstr "정족수 종"
 
 #: Data/Item_Presets/Relics/Remnant_Fed_Edge.tres
 msgid "Remnant-Fed Edge"
-msgstr ""
+msgstr "잔반 먹은 칼날"
 
 #: Data/Item_Presets/Relics/Signatorys_Seal.tres
 msgid "Signatory's Seal"
-msgstr ""
+msgstr "서명인의 인장"
 
 #: Data/Item_Presets/Relics/Sunderplate_Nail.tres
 msgid "Sunderplate Nail"
-msgstr ""
+msgstr "갑옷 쪼개는 못"
 
 #: Data/Item_Presets/Relics/The_Answering_Boss.tres
 msgid "The Answering Boss"
-msgstr ""
+msgstr "응답하는 방패 돌기"
 
 #: Data/Item_Presets/Relics/The_Closed_Wound.tres
 msgid "The Closed Wound"
-msgstr ""
+msgstr "아문 상처"
 
 #: Data/Item_Presets/Relics/The_Even_Tread.tres
 msgid "The Even Tread"
-msgstr ""
+msgstr "고른 발걸음"
 
 #: Data/Item_Presets/Relics/The_Frayed_Hour.tres
 msgid "The Frayed Hour"
-msgstr ""
+msgstr "해진 시간"
 
 #: Data/Item_Presets/Relics/The_Long_Furrow.tres
 msgid "The Long Furrow"
-msgstr ""
+msgstr "긴 고랑"
 
 #: Data/Item_Presets/Relics/The_Long_Second.tres
 msgid "The Long Second"
-msgstr ""
+msgstr "긴 1초"
 
 #: Data/Item_Presets/Relics/The_Ossuary_Ledger.tres
 msgid "The Ossuary Ledger"
-msgstr ""
+msgstr "납골당 장부"
 
 #: Data/Item_Presets/Relics/The_Quiet_Mass.tres
 msgid "The Quiet Mass"
-msgstr ""
+msgstr "고요한 덩어리"
 
 #: Data/Item_Presets/Relics/The_Sealed_Docket.tres
 msgid "The Sealed Docket"
-msgstr ""
+msgstr "봉인된 사건 기록"
 
 #: Data/Item_Presets/Relics/The_Solvent_Mark.tres
 msgid "The Solvent Mark"
-msgstr ""
+msgstr "청산의 표식"
 
 #: Data/Item_Presets/Relics/The_Unguarded_Glass.tres
 msgid "The Unguarded Glass"
-msgstr ""
+msgstr "무방비한 유리"
 
 #: Data/Item_Presets/Relics/Threefold_Bite.tres
 msgid "Threefold Bite"
-msgstr ""
+msgstr "세 겹 물기"
 
 #: Data/Item_Presets/Relics/Understudys_Coat.tres
 msgid "Understudy's Coat"
-msgstr ""
+msgstr "대역의 외투"
 
 #: Data/Item_Presets/Scaled_Greaves.tres
 #: Data/Item_Sub_Types/Scaled_Greaves.tres
 msgid "Scaled Greaves"
-msgstr ""
+msgstr "비늘 경갑"
 
 #: Data/Item_Presets/Seed_Lantern.tres
 #: Data/Item_Sub_Types/Seed_Lantern.tres
 msgid "Seed Lantern"
-msgstr ""
+msgstr "씨앗 등불"
 
 #: Data/Item_Presets/Shard_Pike.tres
 #: Data/Item_Sub_Types/Shard_Pike.tres
 msgid "Shard Pike"
-msgstr ""
+msgstr "파편 창"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Between the Plates"
-msgstr ""
+msgstr "갑옷 틈새"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Every [keyword]attack[/keyword] ignores {ignore}% of the target's [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "모든 [keyword=attack]공격[/keyword]이 대상 [keyword=Defence]방어력[/keyword]의 {ignore}%를 무시합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Calibration"
-msgstr ""
+msgstr "보정"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Cornerstone and each use of your zone grant 1 Calibration [keyword]charge[/keyword], up to {max_charges}.\n"
 "Each [keyword]charge[/keyword] spent adds {potency}% to the skill spending it. Raise the Frame spends up to {frame_cap}; Final Calculation spends all."
 msgstr ""
+"초석과 구역의 매 발동마다 보정 [keyword=charge]충전[/keyword]을 1 얻습니다(최대 {max_charges}).\n"
+"소모한 [keyword=charge]충전[/keyword] 하나당 소모한 스킬이 {potency}% 강해집니다. 골조 세우기는 최대 {frame_cap}, 최후의 계산은 전부 소모합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Chosen Vessel"
-msgstr ""
+msgstr "선택된 그릇"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Marks another random ally as your Vessel. Skills that drain it deal {power}% more damage, and the drain can kill.\n"
 "When the Vessel dies, gain Attune for {attune} turns and +{devotion}% damage for the rest of the fight, then mark a new Vessel."
 msgstr ""
+"무작위 다른 아군 하나를 그릇으로 지정합니다. 그릇에게서 흡수하는 스킬은 피해가 {power}% 증가하며, 흡수로 그릇이 죽을 수도 있습니다.\n"
+"그릇이 죽으면 {attune}턴 동안 조율을 얻고 전투가 끝날 때까지 피해 +{devotion}%를 얻은 뒤, 새 그릇을 지정합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Sacrificed"
-msgstr ""
+msgstr "희생됨"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Devotion"
-msgstr ""
+msgstr "헌신"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Comorbidity"
-msgstr ""
+msgstr "합병증"
 
 #: Data/Localization/trait_text_source.tres
 msgid "This character's debuffs activate again for every distinct debuff type on the target. Each activation makes later ones stronger: {growth}% at first, less each time."
-msgstr ""
+msgstr "이 캐릭터의 디버프는 대상에 걸린 서로 다른 디버프 종류마다 한 번 더 작동합니다. 작동할 때마다 이후 작동이 강해집니다. 처음에는 {growth}%, 갈수록 줄어듭니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Double the fun!"
-msgstr ""
+msgstr "재미 두 배!"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Chance to completely avoid incoming damage. The chance ramps up with each hit taken and resets on a successful avoidance."
-msgstr ""
+msgstr "받는 피해를 완전히 회피할 확률이 있습니다. 확률은 공격을 받을 때마다 오르고, 회피에 성공하면 초기화됩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Avoided!"
-msgstr ""
+msgstr "회피!"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Field of Study"
-msgstr ""
+msgstr "연구 분야"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Every attribute buff or debuff the team applies is {points} percentage points stronger. [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are unaffected."
-msgstr ""
+msgstr "팀이 거는 모든 능력치 버프와 디버프가 {points}%p 강해집니다. [keyword=Critical]치명타[/keyword] 확률과 [keyword=Critical]치명타[/keyword] 피해는 영향을 받지 않습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Foresight"
-msgstr ""
+msgstr "선견지명"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Applies Enfeeble to enemies who are close enough behind on the turn bar."
-msgstr ""
+msgstr "턴 게이지에서 충분히 가까이 뒤따르는 적에게 약화를 겁니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Fresh Batch"
-msgstr ""
+msgstr "갓 끓인 한 솥"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "At the start of combat, brews one concoction drawn at random from the Fresh Batch-exclusive brew pool.\n"
 "Whenever any ally consumes a reagent, the whole team gains a +{damage}% damage buff for {turns} turns."
 msgstr ""
+"전투 시작 시 갓 끓인 한 솥 전용 물약 중 무작위 하나를 조제합니다.\n"
+"아군이 소모품을 사용할 때마다 팀 전체가 {turns}턴 동안 피해 +{damage}% 버프를 얻습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gathered Light"
-msgstr ""
+msgstr "모인 빛"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Hemoclarity"
-msgstr ""
+msgstr "혈명"
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every 1% of max [keyword]Health[/keyword] missing (capped at 80%), gain {rate}% [keyword]Mysticism[/keyword], healing, and [keyword]Barrier[/keyword] absorption."
-msgstr ""
+msgstr "잃은 최대 [keyword=Health]체력[/keyword] 1%마다(최대 80%) [keyword=Mysticism]신비력[/keyword], 치유량, [keyword=Barrier]보호막[/keyword] 흡수량이 {rate}% 증가합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "All colour and chance falls to me."
-msgstr ""
+msgstr "모든 색과 운은 내게로 떨어진다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Couched Lance"
-msgstr ""
+msgstr "겨눈 창"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Rending [keyword]Charge[/keyword] deals {bonus}% more damage per turn-bar section between the Lancer and its target, then throws the Lancer back {recoil}% of the turn bar per section charged."
-msgstr ""
+msgstr "찢는 [keyword=Charge]돌격[/keyword]은 창기병과 대상 사이의 턴 게이지 구간 하나당 피해가 {bonus}% 증가하며, 이후 돌격한 구간 하나당 창기병을 턴 게이지의 {recoil}%만큼 뒤로 밀어냅니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "No Wasted Margin"
-msgstr ""
+msgstr "남김없이"
 
 #: Data/Localization/trait_text_source.tres
 msgid "For every point of an ally's own [keyword]Critical[/keyword] Chance above 100%, that ally gains {rate} [keyword]Critical[/keyword] Damage per % point instead."
-msgstr ""
+msgstr "아군 자신의 [keyword=Critical]치명타[/keyword] 확률이 100%를 넘으면, 넘는 1%p마다 대신 [keyword=Critical]치명타[/keyword] 피해를 {rate} 얻습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "On the House!"
-msgstr ""
+msgstr "서비스입니다!"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Whenever the Bar Brawler gains a buff, all living player characters heal {heal}% of their own max [keyword]Health[/keyword]. This can happen at most once between his turns."
-msgstr ""
+msgstr "술집 싸움꾼이 버프를 얻을 때마다 살아 있는 모든 플레이어 캐릭터가 자신의 최대 [keyword=Health]체력[/keyword] {heal}%를 회복합니다. 그의 턴 사이에 최대 한 번만 발생합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Plan ahead"
-msgstr ""
+msgstr "미리 계획"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Casts Empower on allies who are close enough behind on the turn bar."
-msgstr ""
+msgstr "턴 게이지에서 충분히 가까이 뒤따르는 아군에게 강화를 겁니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Shield Wall"
-msgstr ""
+msgstr "방패벽"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Allies within 15% on the turn bar pass {redirect}% of [keyword]attack[/keyword] damage and 1 turn of enemy debuffs to the Warlord, keeping at least 1 turn."
-msgstr ""
+msgstr "턴 게이지에서 15% 이내의 아군은 [keyword=attack]공격[/keyword] 피해의 {redirect}%와 적 디버프 1턴을 군벌에게 넘깁니다. 디버프는 최소 1턴이 남습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Arcane Instability"
-msgstr ""
+msgstr "비전 불안정"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1524,73 +1596,80 @@ msgid ""
 "Gaining Instability at {max} releases a Surge that damages everyone, then resets Instability to 0.\n"
 "Cataclysm Echoes once per Instability held. The first Echo hits at {first}%, each later one {compounding}% harder."
 msgstr ""
+"스킬을 사용할 때마다 불안정을 1 얻습니다(최대 {max}). 소모품을 사용하면 {reagent}을(를) 얻고 소모품이 {amplification}% 강해집니다.\n"
+"불안정이 {max}일 때 더 얻으면 모두에게 피해를 주는 폭발이 일어나고, 불안정이 0으로 초기화됩니다.\n"
+"대격변은 보유한 불안정 하나당 한 번 메아리칩니다. 첫 메아리는 {first}%, 이후 메아리는 매번 {compounding}% 더 강하게 칩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Standing Record"
-msgstr ""
+msgstr "현행 기록"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Every enemy keeps an Infraction tally, up to {cap}. It grows when they gain a buff, place a zone, debuff one of your allies, or lose a buff to Signed Writ.\n"
 "Each Infraction is worth {rate}% to Citation and Sanction."
 msgstr ""
+"모든 적은 위반 횟수를 최대 {cap}까지 쌓습니다. 버프를 얻거나, 구역을 설치하거나, 아군에게 디버프를 걸거나, 서명된 영장으로 버프를 잃으면 늘어납니다.\n"
+"위반 하나당 소환장과 제재가 {rate}% 강해집니다."
 
 #: Data/Localization/trait_text_source.tres
 #: Scenes/ui/Battle_UI/Graft_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:73
 #: Scripts/UI/Battle_UI/battle_ui.gd:187
 msgid "Graft"
-msgstr ""
+msgstr "접목"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Target a living enemy and graft onto it. This grants an effect, scaling with this Symbiote's own rarity. Grafting is permanent and can never be undone or replaced."
-msgstr ""
+msgstr "살아 있는 적 하나를 골라 접목합니다. 이 공생체의 희귀도에 비례한 효과를 얻습니다. 접목은 영구적이며 되돌리거나 바꿀 수 없습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Steel Stack"
-msgstr ""
+msgstr "강철 중첩"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When Corsair's Reckoning spends only Steel, +{damage}% damage per Steel [keyword]stack[/keyword]."
-msgstr ""
+msgstr "사략선장의 청산이 강철만 소모하면, 강철 [keyword=stack]중첩[/keyword]당 피해 +{damage}%."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Sea Stack"
-msgstr ""
+msgstr "바다 중첩"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Corsair's Reckoning spends it for Gilded Deck [keyword]charges[/keyword]. If no Deck stands, it is raised on the section holding the most allies."
-msgstr ""
+msgstr "사략선장의 청산이 이것을 소모해 도금된 갑판 [keyword=charges]충전[/keyword]을 얻습니다. 갑판이 없으면 아군이 가장 많은 구간에 세워집니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Empty Stack"
-msgstr ""
+msgstr "빈 중첩"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Boarding Strike and Saltwater Shot fill this slot."
-msgstr ""
+msgstr "승선 공격과 바닷물 사격이 이 칸을 채웁니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Time Tithe"
-msgstr ""
+msgstr "시간의 십일조"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Stealing turn bar from an enemy absorbs {tithe}% of it as own progress.\n"
 "Moving an ally forward, with no other ally in their turn-bar section, grants Borrowed Time: their next damaging non-Echo skill Echoes once at {strength}% strength, repeating the bonuses it spent."
 msgstr ""
+"적에게서 턴 게이지를 빼앗으면 그 {tithe}%를 자신의 진행도로 흡수합니다.\n"
+"같은 턴 게이지 구간에 다른 아군이 없는 아군을 앞으로 나아가게 하면 빌린 시간을 부여합니다. 그 아군이 다음에 쓰는 메아리가 아닌 공격 스킬이 {strength}% 위력으로 한 번 메아리치며, 소모한 보너스를 반복합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Turn claimed"
-msgstr ""
+msgstr "턴 탈취"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Time given"
-msgstr ""
+msgstr "시간 부여"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Weft and Warp"
-msgstr ""
+msgstr "씨실과 날실"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1600,26 +1679,31 @@ msgid ""
 "Black: Cut the Cloth Echoes once more.\n"
 "Your Echoes deal {bonus}% more damage."
 msgstr ""
+"실 하나를 쥡니다. 자신의 턴에 자유롭게 바꿀 수 있습니다.\n"
+"금: 자신의 턴 사이에 다른 아군이 처음 행동하면 장력을 1 얻습니다(최대 {max}).\n"
+"은: 자신의 디버프는 저항할 수 없고 1턴 더 지속됩니다.\n"
+"흑: 옷감 재단이 한 번 더 메아리칩니다.\n"
+"자신의 메아리는 피해가 {bonus}% 증가합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Bloodscent"
-msgstr ""
+msgstr "피 냄새"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Deals {penalty}% less damage to any enemy above 50% [keyword]Health[/keyword].Otherwise, deal {bonus}% more damage to the enemy with the lowest current [keyword]Health[/keyword], and heals 15% of its own max [keyword]Health[/keyword] on a killing blow."
-msgstr ""
+msgstr "[keyword=Health]체력[/keyword]이 50%를 넘는 적에게는 피해가 {penalty}% 감소합니다. 그 외에는 현재 [keyword=Health]체력[/keyword]이 가장 낮은 적에게 피해가 {bonus}% 증가하며, 처치하면 자신의 최대 [keyword=Health]체력[/keyword] 15%를 회복합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Caravan Cadence"
-msgstr ""
+msgstr "대상의 박자"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of its turn, pushes the ally furthest behind themself on the turn bar forward {push}%. Gains {knowledge}% [keyword]Knowledge[/keyword]. Can never be pushed forward on the turn bar itself."
-msgstr ""
+msgstr "자신의 턴 시작 시 턴 게이지에서 자신보다 가장 뒤처진 아군을 {push}% 앞으로 밀어 줍니다. [keyword=Knowledge]지식[/keyword]이 {knowledge}% 증가합니다. 자신은 턴 게이지에서 절대 앞으로 밀리지 않습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Carrion Bloom"
-msgstr ""
+msgstr "썩은 꽃"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1627,58 +1711,61 @@ msgid ""
 "At the start of its turn, heals the lowest-[keyword]Health[/keyword] living ally for {heal}% of that ally's max [keyword]Health[/keyword].\n"
 "Healing it receives itself is reduced by {reduction}%."
 msgstr ""
+"최대 [keyword=Health]체력[/keyword]이 {health}% 증가합니다.\n"
+"자신의 턴 시작 시 [keyword=Health]체력[/keyword]이 가장 낮은 살아 있는 아군을 그 아군의 최대 [keyword=Health]체력[/keyword] {heal}%만큼 회복합니다.\n"
+"자신이 받는 치유는 {reduction}% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Contagion Bond"
-msgstr ""
+msgstr "전염 유대"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When it gains a buff, the nearest ally within {width}% of the turn bar gains a copy for 1 turn. When a debuff lands on it, the nearest enemy within that width catches a copy, contested against the enemy's [keyword]Resistance[/keyword]. Debuffs on it last {bonus} turns longer."
-msgstr ""
+msgstr "버프를 얻으면 턴 게이지 {width}% 이내에서 가장 가까운 아군이 1턴 동안 사본을 얻습니다. 디버프가 걸리면 같은 범위에서 가장 가까운 적이 사본에 걸리며, 그 적의 [keyword=Resistance]저항[/keyword]과 겨룹니다. 자신에게 걸린 디버프는 {bonus}턴 더 지속됩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Detritivore"
-msgstr ""
+msgstr "잔해 포식자"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Whenever a reagent is consumed, a buff expires, or a zone dissipates anywhere in battle, heals {heal}% of max [keyword]Health[/keyword] and gains a permanent Scrap [keyword]stack[/keyword] worth +{scrap}% [keyword]Resistance[/keyword], uncapped. Starts each battle at {penalty}% [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "전투 중 어디서든 소모품이 사용되거나, 버프가 끝나거나, 구역이 사라질 때마다 최대 [keyword=Health]체력[/keyword]의 {heal}%를 회복하고 [keyword=Resistance]저항[/keyword] +{scrap}%의 영구 고철 [keyword=stack]중첩[/keyword]을 얻습니다(상한 없음). 매 전투를 [keyword=Resistance]저항[/keyword] {penalty}%로 시작합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Glamour"
-msgstr ""
+msgstr "매혹"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Single-target attacks have a {redirect}% chance to be redirected onto a random other character. Deals {dealt}% more damage, but takes {taken}% more damage and is targeted {targeted}% more often."
-msgstr ""
+msgstr "단일 대상 공격이 {redirect}% 확률로 무작위 다른 캐릭터에게 향합니다. 피해가 {dealt}% 증가하지만, 받는 피해가 {taken}% 증가하고 {targeted}% 더 자주 표적이 됩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Glass Refraction"
-msgstr ""
+msgstr "유리 굴절"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When hit by an [keyword]attack[/keyword], a chaotic backlash strikes the attacker for damage equal to {backlash}% of its own [keyword]Mysticism[/keyword]. Gains {mysticism}% [keyword]Mysticism[/keyword], at the cost of {resistance}% [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=attack]공격[/keyword]을 받으면 혼돈의 반동이 공격자에게 자신의 [keyword=Mysticism]신비력[/keyword] {backlash}%만큼 피해를 줍니다. [keyword=Mysticism]신비력[/keyword]이 {mysticism}% 증가하는 대신 [keyword=Resistance]저항[/keyword]이 {resistance}% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gravitic Rot"
-msgstr ""
+msgstr "중력 부패"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of its turn, every enemy within {proximity}% behind on the turn bar loses {drain}% turn bar. Losing {speed}% [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "자신의 턴 시작 시 턴 게이지에서 {proximity}% 이내로 뒤따르는 모든 적이 턴 게이지를 {drain}% 잃습니다. [keyword=Speed]속도[/keyword]가 {speed}% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Hollow Hunger"
-msgstr ""
+msgstr "공허한 굶주림"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Heals for {lifesteal}% of the damage it deals. Losing 15% max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "준 피해의 {lifesteal}%만큼 회복합니다. 최대 [keyword=Health]체력[/keyword]이 15% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Living Bloom"
-msgstr ""
+msgstr "살아있는 꽃"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -1686,1202 +1773,1255 @@ msgid ""
 "At the start of combat, plants a Spore Bloom with {charges} [keyword]charges[/keyword] that regenerates allies standing in it and blights enemies.\n"
 "The Bloom regains {regain} [keyword]charge[/keyword] at the start of each of its turns."
 msgstr ""
+"[keyword=Knowledge]지식[/keyword]이 {knowledge}% 증가합니다.\n"
+"전투 시작 시 [keyword=charges]충전[/keyword] {charges}의 포자 꽃을 심습니다. 꽃 안의 아군은 재생하고 적은 마름병에 걸립니다.\n"
+"꽃은 자신의 턴 시작마다 [keyword=charge]충전[/keyword]을 {regain} 되찾습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Overgrowth"
-msgstr ""
+msgstr "과성장"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally gains Regeneration for {duration} turn(s) and the [keyword]stacks[/keyword] reset."
-msgstr ""
+msgstr "자신의 턴 시작마다 과성장 [keyword=stack]중첩[/keyword]을 얻고, 보유한 [keyword=stack]중첩[/keyword]당 최대 [keyword=Health]체력[/keyword]의 1%를 회복합니다. 6 [keyword=stacks]중첩[/keyword]이 되면 모든 아군이 {duration}턴 동안 재생을 얻고 [keyword=stacks]중첩[/keyword]이 초기화됩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Reactive Plating"
-msgstr ""
+msgstr "반응 장갑"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gains a Hardened [keyword]stack[/keyword] each time taking [keyword]attack[/keyword] damage, raising [keyword]Defence[/keyword] by {defence}% per [keyword]stack[/keyword], up to 9 [keyword]stacks[/keyword] lasting the rest of the battle. Losing {speed}% [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=attack]공격[/keyword] 피해를 받을 때마다 경화 [keyword=stack]중첩[/keyword]을 얻습니다. [keyword=stack]중첩[/keyword]당 [keyword=Defence]방어력[/keyword]이 {defence}% 증가하며, 최대 9 [keyword=stacks]중첩[/keyword]까지 전투 끝까지 유지됩니다. [keyword=Speed]속도[/keyword]가 {speed}% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Rootfeeder"
-msgstr ""
+msgstr "뿌리 포식자"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Whenever affected by any zone, heals for {heal}% of max [keyword]Health[/keyword] on top of the zone's own effect.\n"
 "Zone effects from enemy-owned zones are {strength}% as strong."
 msgstr ""
+"어떤 구역의 영향을 받든, 구역 효과에 더해 최대 [keyword=Health]체력[/keyword]의 {heal}%를 회복합니다.\n"
+"적 구역의 효과는 {strength}% 위력으로 적용됩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Spreading Rot"
-msgstr ""
+msgstr "번지는 부패"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Attacks apply Blight to their targets for {duration} turn(s). Gaining {health}% [keyword]Health[/keyword]. At the start of each of its turns, the Symbiote takes rot damage equal to 3% of its max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "공격이 대상에게 {duration}턴 동안 마름병을 겁니다. [keyword=Health]체력[/keyword]이 {health}% 증가합니다. 자신의 턴 시작마다 공생체는 최대 [keyword=Health]체력[/keyword]의 3%만큼 부패 피해를 받습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Strength in Numbers"
-msgstr ""
+msgstr "뭉치면 산다"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Gains {bonus}% [keyword]Resistance[/keyword] and [keyword]Defence[/keyword] for each other living ally, up to two. While alone, loses {penalty}% [keyword]Resistance[/keyword] instead."
-msgstr ""
+msgstr "살아 있는 다른 아군 하나당(최대 둘) [keyword=Resistance]저항[/keyword]과 [keyword=Defence]방어력[/keyword]이 {bonus}% 증가합니다. 혼자일 때는 대신 [keyword=Resistance]저항[/keyword]이 {penalty}% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Symbiotic Anchor"
-msgstr ""
+msgstr "공생 닻"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Tethers to a random living ally, sharing {share}% of this Symbiote's [keyword]Resistance[/keyword] and [keyword]Attack[/keyword]. Re-tethers to a new ally if the tethered ally dies. Gains {resistance}% [keyword]Resistance[/keyword], but loses {defence}% [keyword]Defence[/keyword] and {critical}% Critical Damage."
-msgstr ""
+msgstr "살아 있는 무작위 아군에게 연결되어 이 공생체의 [keyword=Resistance]저항[/keyword]과 [keyword=Attack]공격력[/keyword] {share}%를 나눕니다. 연결된 아군이 죽으면 새 아군에게 연결됩니다. [keyword=Resistance]저항[/keyword]이 {resistance}% 증가하지만 [keyword=Defence]방어력[/keyword]이 {defence}%, 치명타 피해가 {critical}% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Undertow"
-msgstr ""
+msgstr "역류"
 
 #: Data/Localization/trait_text_source.tres
 msgid "When hit by an enemy, pulls that attacker back {pull}% on the turn bar, at the cost of losing {loss}% of its own. Gains {health}% [keyword]Health[/keyword]."
-msgstr ""
+msgstr "적에게 맞으면 자신의 턴 게이지 {loss}%를 대가로 공격자를 턴 게이지에서 {pull}% 뒤로 끌어당깁니다. [keyword=Health]체력[/keyword]이 {health}% 증가합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Wretched Conscript"
-msgstr ""
+msgstr "비참한 징집병"
 
 #: Data/Localization/trait_text_source.tres
 msgid "A soldier fused on and worn like a second hide. Gaining {defence}% [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "몸에 융합되어 두 번째 가죽처럼 걸친 병사. [keyword=Defence]방어력[/keyword]이 {defence}% 증가합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "When an ally lands a [keyword]critical[/keyword] hit while holding a buff the wearer applied, that ally heals for {magnitude}% of the damage dealt.\n"
 "The healing is paid out of the wearer's own [keyword]Health[/keyword], and the wearer's [keyword]Mysticism[/keyword] is reduced by 50%."
 msgstr ""
+"착용자가 부여한 버프를 가진 아군이 [keyword=critical]치명타[/keyword]를 적중시키면, 그 아군은 준 피해의 {magnitude}%만큼 회복합니다.\n"
+"치유량은 착용자의 [keyword=Health]체력[/keyword]에서 빠지며, 착용자의 [keyword=Mysticism]신비력[/keyword]이 50% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "After the wearer takes a single hit exceeding 15% of their max [keyword]Health[/keyword], their next damaging skill deals +{magnitude}% damage.\n"
 "Enemies target the wearer 50% more likely."
 msgstr ""
+"착용자가 한 번에 최대 [keyword=Health]체력[/keyword]의 15%를 넘는 피해를 받으면, 다음 공격 스킬의 피해가 +{magnitude}%.\n"
+"적이 착용자를 50% 더 자주 노립니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Skills that can go on cooldown deal +{magnitude}% damage.\n"
 "The wearer's damaging skills that can apply a debuff deal 40% less damage."
 msgstr ""
+"재사용 대기시간이 있는 스킬의 피해 +{magnitude}%.\n"
+"디버프를 걸 수 있는 착용자의 공격 스킬은 피해가 40% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Rewards from a battle the wearer fought in are increased by +{magnitude}%. Only the largest bonus among the fielded team applies.\n"
 "The wearer's [keyword]Speed[/keyword] is reduced by 30%."
 msgstr ""
+"착용자가 참여한 전투의 보상이 {magnitude}% 증가합니다. 출전한 팀 중 가장 큰 보너스만 적용됩니다.\n"
+"착용자의 [keyword=Speed]속도[/keyword]가 30% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Each zone the wearer places Echoes once for the first [keyword]charge[/keyword] spent, at {magnitude}% strength.\n"
 "Every reagent consumed by anyone on the wearer's team has 50% effect."
 msgstr ""
+"착용자가 설치한 구역은 처음 소모한 [keyword=charge]충전[/keyword]에 대해 {magnitude}% 위력으로 한 번 메아리칩니다.\n"
+"착용자 팀이 사용하는 모든 소모품은 효과가 50%입니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Once per battle, damage that would take the wearer below 25% [keyword]Health[/keyword] instead leaves them there, and heals them for {magnitude}% of max [keyword]Health[/keyword].\n"
 "While at or below 40% [keyword]Health[/keyword], the wearer's damaging skills deal 40% less damage."
 msgstr ""
+"전투당 한 번, 착용자의 [keyword=Health]체력[/keyword]을 25% 미만으로 떨어뜨릴 피해는 대신 25%에서 멈추고, 최대 [keyword=Health]체력[/keyword]의 {magnitude}%를 회복시킵니다.\n"
+"[keyword=Health]체력[/keyword]이 40% 이하인 동안 착용자의 공격 스킬은 피해가 40% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Each buff the wearer holds, up to {magnitude} of them, grants +12% points [keyword]Critical[/keyword] Chance.\n"
 "Buffs the wearer holds have half their effect."
 msgstr ""
+"착용자가 보유한 버프 하나당(최대 {magnitude}개) [keyword=Critical]치명타[/keyword] 확률 +12%p.\n"
+"착용자가 보유한 버프는 효과가 절반입니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While at least one zone stands on the turn bar, attribute buffs and debuffs the wearer applies are +{magnitude}% points stronger. [keyword]Defence[/keyword], [keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are excluded.\n"
 "Damaging skills that cannot go on cooldown deal 30% less damage, for everyone on the wearer's team."
 msgstr ""
+"턴 게이지에 구역이 하나라도 있는 동안, 착용자가 거는 능력치 버프와 디버프가 {magnitude}%p 강해집니다. [keyword=Defence]방어력[/keyword], [keyword=Critical]치명타[/keyword] 확률, [keyword=Critical]치명타[/keyword] 피해는 제외됩니다.\n"
+"착용자 팀 전원의, 재사용 대기시간이 없는 공격 스킬은 피해가 30% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "The first damaging skill cast after consuming a reagent deals +{magnitude}% damage.\n"
 "Reagents the wearer consumes have 40% less effect."
 msgstr ""
+"소모품 사용 후 처음 쓰는 공격 스킬의 피해 +{magnitude}%.\n"
+"착용자가 사용하는 소모품은 효과가 40% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "The first {magnitude} debuffs applied to each enemy in a battle cannot be resisted.\n"
 "The wearer can never resist debuffs."
 msgstr ""
+"전투에서 각 적에게 처음 거는 디버프 {magnitude}개는 저항할 수 없습니다.\n"
+"착용자는 디버프에 절대 저항할 수 없습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "The wearer's damaging skills treat the target's [keyword]Defence[/keyword] as {magnitude}% lower.\n"
 "The wearer loses 10% of their max [keyword]Health[/keyword] whenever they gain a buff."
 msgstr ""
+"착용자의 공격 스킬은 대상의 [keyword=Defence]방어력[/keyword]을 {magnitude}% 낮게 취급합니다.\n"
+"착용자는 버프를 얻을 때마다 최대 [keyword=Health]체력[/keyword]의 10%를 잃습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While the wearer holds a [keyword]Barrier[/keyword], damaging skills deal +{magnitude}% damage.\n"
 "The wearer's max [keyword]Health[/keyword] is reduced by 30%."
 msgstr ""
+"착용자에게 [keyword=Barrier]보호막[/keyword]이 있는 동안 공격 스킬의 피해 +{magnitude}%.\n"
+"착용자의 최대 [keyword=Health]체력[/keyword]이 30% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Damaging skills deal +{magnitude}% damage.\n"
 "No one on the wearer's team can be healed, by any source."
 msgstr ""
+"공격 스킬의 피해 +{magnitude}%.\n"
+"착용자 팀의 누구도 어떤 방법으로도 치유받을 수 없습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Buffs the wearer applies are +{magnitude}% stronger.\n"
 "The wearer's allies cannot critically hit."
 msgstr ""
+"착용자가 부여하는 버프가 {magnitude}% 강해집니다.\n"
+"착용자의 아군은 치명타를 낼 수 없습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Temporal Leak applied by the wearer has +{magnitude}% its effect.\n"
 "Barriers on the wearer's team have 75% less effect."
 msgstr ""
+"착용자가 거는 시간 누수의 효과가 {magnitude}% 증가합니다.\n"
+"착용자 팀의 보호막은 효과가 75% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Rending [keyword]Charge[/keyword] Echoes once if the distance to the target is at least {span} or more sections of turn-bar, at {magnitude}% strength.\n"
 "Rending [keyword]Charge[/keyword] can never critically hit."
 msgstr ""
+"대상까지의 거리가 턴 게이지 {span}구간 이상이면 찢는 [keyword=Charge]돌격[/keyword]이 {magnitude}% 위력으로 한 번 메아리칩니다.\n"
+"찢는 [keyword=Charge]돌격[/keyword]은 치명타를 낼 수 없습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Forward turn-bar bumps the wearer grants an ally gain +{magnitude}% increased effect.\n"
 "Buffs placed by the wearer's team have 30% reduced effect."
 msgstr ""
+"착용자가 아군을 턴 게이지에서 앞으로 밀어 주는 효과가 {magnitude}% 증가합니다.\n"
+"착용자 팀이 거는 버프는 효과가 30% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "When an ally dies, the wearer deals +{magnitude}% damage for the rest of the battle.\n"
 "The wearer can never gain a buff, from any source."
 msgstr ""
+"아군이 죽으면 착용자는 전투가 끝날 때까지 피해 +{magnitude}%.\n"
+"착용자는 어떤 방법으로도 버프를 얻을 수 없습니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Gain +{magnitude}% max [keyword]Health[/keyword].\n"
 "Enemies target the wearer {targeting}% less likely."
 msgstr ""
+"최대 [keyword=Health]체력[/keyword] +{magnitude}%.\n"
+"적이 착용자를 {targeting}% 덜 노립니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While the target carries four or more distinct debuff types, damaging skills deal +{magnitude}% damage.\n"
 "Echoes produced by anyone on the wearer's team resolve at half strength."
 msgstr ""
+"대상에게 서로 다른 디버프가 네 종류 이상 걸려 있는 동안 공격 스킬의 피해 +{magnitude}%.\n"
+"착용자 팀이 만드는 메아리는 절반 위력으로 적용됩니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Unravel, Expose Weakness, Blight and Blind applied by the wearer are +{magnitude}% stronger, and none of the four can be applied to the wearer.\n"
 "Debuffs affecting the wearer have double effect."
 msgstr ""
+"착용자가 거는 해체, 약점 노출, 마름병, 실명이 {magnitude}% 강해지며, 이 넷은 착용자에게 걸리지 않습니다.\n"
+"착용자에게 걸린 디버프는 효과가 두 배입니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "While the wearer holds a buff granted by an ally, [keyword]critical[/keyword] hits deal +{magnitude}% [keyword]Critical[/keyword] Damage.\n"
 "The wearer can hold at most one buff at a time; a new buff replaces the one they hold."
 msgstr ""
+"착용자에게 아군이 준 버프가 있는 동안 [keyword=critical]치명타[/keyword]의 [keyword=Critical]치명타[/keyword] 피해 +{magnitude}%.\n"
+"착용자는 버프를 한 번에 하나만 가질 수 있으며, 새 버프가 기존 버프를 대체합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Every third Echo a single action produces deals +{magnitude}% damage.\n"
 "Damage that is not an Echo is reduced by 30%."
 msgstr ""
+"한 행동이 만드는 세 번째 메아리마다 피해 +{magnitude}%.\n"
+"메아리가 아닌 피해는 30% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
 "Enemy single-target skills aimed at any other ally with the lowest current [keyword]Health[/keyword] redirect {magnitude}% of the damage to the wearer.\n"
 "The wearer's damaging skills deal 35% less damage."
 msgstr ""
+"현재 [keyword=Health]체력[/keyword]이 가장 낮은 다른 아군을 노린 적의 단일 대상 스킬은 피해의 {magnitude}%가 착용자에게 향합니다.\n"
+"착용자의 공격 스킬은 피해가 35% 감소합니다."
 
 #: Data/Localization/trait_text_source.tres
 msgid "Refracted!"
-msgstr ""
+msgstr "굴절!"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Bent back"
-msgstr ""
+msgstr "꺾여 돌아옴"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Passes through"
-msgstr ""
+msgstr "통과"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Fortune Favor Odds"
-msgstr ""
+msgstr "행운의 은총 확률"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Fortune Mercy"
-msgstr ""
+msgstr "행운의 자비"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Characters"
-msgstr ""
+msgstr "캐릭터"
 
 #: Data/Localization/trait_text_source.tres
 #: Scripts/UI/shop_slot.gd:88
 msgid "Gear"
-msgstr ""
+msgstr "장비"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Reagents"
-msgstr ""
+msgstr "소모품"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Skills"
-msgstr ""
+msgstr "스킬"
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Uncommon.tres
 msgid "Absolving Tablet"
-msgstr ""
+msgstr "사면의 석판"
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Epic.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Legendary.tres
 msgid "Removes up to 2 debuffs."
-msgstr ""
+msgstr "디버프를 최대 2개 제거합니다."
 
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Rare.tres
 #: Data/Reagents/Absolving_Tablet/Absolving_Tablet_Uncommon.tres
 msgid "Removes up to 1 debuff."
-msgstr ""
+msgstr "디버프를 1개 제거합니다."
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Barrier_Brew.tres
 msgid "Lesser Barrier Brew"
-msgstr ""
+msgstr "하급 보호막 물약"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Barrier_Brew.tres
 msgid "Grants a [keyword]Barrier[/keyword] absorbing 40% of the consumer's max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "사용자의 최대 [keyword=Health]체력[/keyword] 40%를 흡수하는 [keyword=Barrier]보호막[/keyword]을 부여합니다."
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Purging_Brew.tres
 msgid "Lesser Purging Brew"
-msgstr ""
+msgstr "하급 정화 물약"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Purging_Brew.tres
 msgid "Removes 1 debuff."
-msgstr ""
+msgstr "디버프를 1개 제거합니다."
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Restorative_Brew.tres
 msgid "Lesser Restorative Brew"
-msgstr ""
+msgstr "하급 회복 물약"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Restorative_Brew.tres
 msgid "Heals for 10% of their max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 10%를 회복합니다."
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Tincture.tres
 msgid "Lesser Tincture"
-msgstr ""
+msgstr "하급 팅크"
 
 #: Data/Reagents/Alchemist_Brews/Lesser_Tincture.tres
 msgid "+5% increase to a random attribute."
-msgstr ""
+msgstr "무작위 능력치 +5%."
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Epic.tres
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Legendary.tres
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Rare.tres
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Uncommon.tres
 msgid "Chaotic Blessing"
-msgstr ""
+msgstr "혼돈의 축복"
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Epic.tres
 msgid "Applies a random buff (+25% to one attribute) for 3 turns."
-msgstr ""
+msgstr "3턴 동안 무작위 버프(능력치 하나 +25%)를 겁니다."
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Legendary.tres
 msgid "Applies a random buff (+30% to one attribute) for 3 turns."
-msgstr ""
+msgstr "3턴 동안 무작위 버프(능력치 하나 +30%)를 겁니다."
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Rare.tres
 msgid "Applies a random buff (+20% to one attribute) for 3 turns."
-msgstr ""
+msgstr "3턴 동안 무작위 버프(능력치 하나 +20%)를 겁니다."
 
 #: Data/Reagents/Chaotic_Blessing/Chaotic_Blessing_Uncommon.tres
 msgid "Applies a random buff (+15% to one attribute) for 3 turns."
-msgstr ""
+msgstr "3턴 동안 무작위 버프(능력치 하나 +15%)를 겁니다."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
 msgid "Fractured Idol"
-msgstr ""
+msgstr "깨진 우상"
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Epic.tres
 msgid "Takes 18% max [keyword]Health[/keyword] as damage (cannot kill) and grants +16% bonus to damage dealt."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 18%를 피해로 받고(죽지는 않음) 주는 피해가 +16% 증가합니다."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Legendary.tres
 msgid "Takes 22% max [keyword]Health[/keyword] as damage (cannot kill) and grants +20% bonus to damage dealt."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 22%를 피해로 받고(죽지는 않음) 주는 피해가 +20% 증가합니다."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Rare.tres
 msgid "Takes 14% max [keyword]Health[/keyword] as damage (cannot kill) and grants +13% bonus to damage dealt."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 14%를 피해로 받고(죽지는 않음) 주는 피해가 +13% 증가합니다."
 
 #: Data/Reagents/Fractured_Idol/Fractured_Idol_Uncommon.tres
 msgid "Takes 10% max [keyword]Health[/keyword] as damage (cannot kill) and grants +10% bonus to damage dealt."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 10%를 피해로 받고(죽지는 않음) 주는 피해가 +10% 증가합니다."
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Rare.tres
 #: Data/Reagents/Mending_Icon/Mending_Icon_Uncommon.tres
 msgid "Mending Icon"
-msgstr ""
+msgstr "치유의 성상"
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Epic.tres
 msgid "Heals for 25% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 25%를 회복합니다."
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Legendary.tres
 msgid "Heals for 30% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 30%를 회복합니다."
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Rare.tres
 msgid "Heals for 20% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 20%를 회복합니다."
 
 #: Data/Reagents/Mending_Icon/Mending_Icon_Uncommon.tres
 msgid "Heals for 15% of max [keyword]Health[/keyword]."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]의 15%를 회복합니다."
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Epic.tres
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Legendary.tres
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Rare.tres
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Uncommon.tres
 msgid "Pilgrim's Waystone"
-msgstr ""
+msgstr "순례자의 이정표"
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Epic.tres
 msgid "Moves an ally forward 21% on the turn bar."
-msgstr ""
+msgstr "아군 하나를 턴 게이지에서 21% 앞으로 나아가게 합니다."
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Legendary.tres
 msgid "Moves an ally forward 24% on the turn bar."
-msgstr ""
+msgstr "아군 하나를 턴 게이지에서 24% 앞으로 나아가게 합니다."
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Rare.tres
 msgid "Moves an ally forward 18% on the turn bar."
-msgstr ""
+msgstr "아군 하나를 턴 게이지에서 18% 앞으로 나아가게 합니다."
 
 #: Data/Reagents/Pilgrims_Waystone/Pilgrims_Waystone_Uncommon.tres
 msgid "Moves an ally forward 15% on the turn bar."
-msgstr ""
+msgstr "아군 하나를 턴 게이지에서 15% 앞으로 나아가게 합니다."
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
 msgid "Rewinding Cog"
-msgstr ""
+msgstr "되감기 톱니"
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Epic.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Rare.tres
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Uncommon.tres
 msgid "Reduces an allies cooldown of all skills by 1 turn."
-msgstr ""
+msgstr "아군 하나의 모든 스킬 재사용 대기시간을 1턴 줄입니다."
 
 #: Data/Reagents/Rewinding_Cog/Rewinding_Cog_Legendary.tres
 msgid "Reduces an allies cooldown of all skills by 2 turn."
-msgstr ""
+msgstr "아군 하나의 모든 스킬 재사용 대기시간을 2턴 줄입니다."
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Legendary.tres
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Rare.tres
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Uncommon.tres
 msgid "Second Wind Chime"
-msgstr ""
+msgstr "재기의 풍경"
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Epic.tres
 msgid "Next turn starts at 25% progress on the turn bar."
-msgstr ""
+msgstr "다음 턴을 턴 게이지 25% 진행도에서 시작합니다."
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Legendary.tres
 msgid "Next turn starts at 30% progress on the turn bar."
-msgstr ""
+msgstr "다음 턴을 턴 게이지 30% 진행도에서 시작합니다."
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Rare.tres
 msgid "Next turn starts at 20% progress on the turn bar."
-msgstr ""
+msgstr "다음 턴을 턴 게이지 20% 진행도에서 시작합니다."
 
 #: Data/Reagents/Second_Wind_Chime/Second_Wind_Chime_Uncommon.tres
 msgid "Next turn starts at 15% progress on the turn bar."
-msgstr ""
+msgstr "다음 턴을 턴 게이지 15% 진행도에서 시작합니다."
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Epic.tres
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Legendary.tres
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Rare.tres
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Uncommon.tres
 msgid "Sigil of Accuracy"
-msgstr ""
+msgstr "적중의 인장"
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Epic.tres
 msgid "+12% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]적중[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Legendary.tres
 msgid "+15% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]적중[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Rare.tres
 msgid "+9% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]적중[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Accuracy/Sigil_Accuracy_Uncommon.tres
 msgid "+6% increase to [keyword]Accuracy[/keyword]."
-msgstr ""
+msgstr "[keyword=Accuracy]적중[/keyword] +6%."
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Epic.tres
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Legendary.tres
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Rare.tres
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Uncommon.tres
 msgid "Sigil of Attack"
-msgstr ""
+msgstr "공격력의 인장"
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Epic.tres
 msgid "+12% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Legendary.tres
 msgid "+15% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Rare.tres
 msgid "+9% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Attack/Sigil_Attack_Uncommon.tres
 msgid "+6% increase to [keyword]Attack[/keyword]."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword] +6%."
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Epic.tres
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Legendary.tres
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Rare.tres
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Uncommon.tres
 msgid "Sigil of Critical Chance"
-msgstr ""
+msgstr "치명타 확률의 인장"
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Epic.tres
 msgid "+12% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 확률 +12%."
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Legendary.tres
 msgid "+15% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 확률 +15%."
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Rare.tres
 msgid "+9% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 확률 +9%."
 
 #: Data/Reagents/Sigil_CritChance/Sigil_CritChance_Uncommon.tres
 msgid "+6% increase to [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 확률 +6%."
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Epic.tres
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Legendary.tres
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Rare.tres
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Uncommon.tres
 msgid "Sigil of Critical Damage"
-msgstr ""
+msgstr "치명타 피해의 인장"
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Epic.tres
 msgid "+12% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 피해 +12%."
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Legendary.tres
 msgid "+15% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 피해 +15%."
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Rare.tres
 msgid "+9% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 피해 +9%."
 
 #: Data/Reagents/Sigil_CritDamage/Sigil_CritDamage_Uncommon.tres
 msgid "+6% increase to [keyword]Critical[/keyword] Damage."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 피해 +6%."
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Epic.tres
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Legendary.tres
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Rare.tres
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Uncommon.tres
 msgid "Sigil of Defence"
-msgstr ""
+msgstr "방어력의 인장"
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Epic.tres
 msgid "+12% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Legendary.tres
 msgid "+15% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Rare.tres
 msgid "+9% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Defence/Sigil_Defence_Uncommon.tres
 msgid "+6% increase to [keyword]Defence[/keyword]."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword] +6%."
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Epic.tres
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Legendary.tres
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Rare.tres
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Uncommon.tres
 msgid "Sigil of Knowledge"
-msgstr ""
+msgstr "지식의 인장"
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Epic.tres
 msgid "+12% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]지식[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Legendary.tres
 msgid "+15% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]지식[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Rare.tres
 msgid "+9% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]지식[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Knowledge/Sigil_Knowledge_Uncommon.tres
 msgid "+6% increase to [keyword]Knowledge[/keyword]."
-msgstr ""
+msgstr "[keyword=Knowledge]지식[/keyword] +6%."
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Epic.tres
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Legendary.tres
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Rare.tres
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Uncommon.tres
 msgid "Sigil of Mysticism"
-msgstr ""
+msgstr "신비력의 인장"
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Epic.tres
 msgid "+12% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Legendary.tres
 msgid "+15% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Rare.tres
 msgid "+9% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Mysticism/Sigil_Mysticism_Uncommon.tres
 msgid "+6% increase to [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword] +6%."
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Epic.tres
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Legendary.tres
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Rare.tres
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Uncommon.tres
 msgid "Sigil of Resistance"
-msgstr ""
+msgstr "저항의 인장"
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Epic.tres
 msgid "+12% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]저항[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Legendary.tres
 msgid "+15% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]저항[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Rare.tres
 msgid "+9% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]저항[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Resistance/Sigil_Resistance_Uncommon.tres
 msgid "+6% increase to [keyword]Resistance[/keyword]."
-msgstr ""
+msgstr "[keyword=Resistance]저항[/keyword] +6%."
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Epic.tres
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Legendary.tres
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Rare.tres
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Uncommon.tres
 msgid "Sigil of Speed"
-msgstr ""
+msgstr "속도의 인장"
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Epic.tres
 msgid "+12% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword] +12%."
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Legendary.tres
 msgid "+15% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword] +15%."
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Rare.tres
 msgid "+9% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword] +9%."
 
 #: Data/Reagents/Sigil_Speed/Sigil_Speed_Uncommon.tres
 msgid "+6% increase to [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword] +6%."
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Epic.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Legendary.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
 msgid "Thief's Regret"
-msgstr ""
+msgstr "도적의 후회"
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Epic.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Legendary.tres
 msgid "Removes up to 2 random buffs on one enemy."
-msgstr ""
+msgstr "적 하나의 무작위 버프를 최대 2개 제거합니다."
 
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Rare.tres
 #: Data/Reagents/Thiefs_Regret/Thiefs_Regret_Uncommon.tres
 msgid "Removes up to 1 random buffs on one enemy."
-msgstr ""
+msgstr "적 하나의 무작위 버프를 1개 제거합니다."
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Legendary.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Rare.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Uncommon.tres
 msgid "Unbinding Shard"
-msgstr ""
+msgstr "해방의 파편"
 
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Epic.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Legendary.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Rare.tres
 #: Data/Reagents/Unbinding_Shard/Unbinding_Shard_Uncommon.tres
 msgid "Clears one targeted zone section."
-msgstr ""
+msgstr "선택한 구역 구간 하나를 비웁니다."
 
 #: Data/Status_Effects/Aegis.tres
 msgid "Aegis"
-msgstr ""
+msgstr "아이기스"
 
 #: Data/Status_Effects/Aegis.tres
 msgid "Blocks the next debuff that would land on the character, then the buff is consumed."
-msgstr ""
+msgstr "캐릭터에게 걸릴 다음 디버프를 막고, 버프가 소모됩니다."
 
 #: Data/Status_Effects/Anchor.tres
 msgid "Anchor"
-msgstr ""
+msgstr "닻"
 
 #: Data/Status_Effects/Anchor.tres
 msgid "The character cannot be pushed forward or backward on the turn bar by skills."
-msgstr ""
+msgstr "스킬로 이 캐릭터를 턴 게이지에서 앞이나 뒤로 밀 수 없습니다."
 
 #: Data/Status_Effects/Attune.tres
 msgid "Attune"
-msgstr ""
+msgstr "조율"
 
 #: Data/Status_Effects/Attune.tres
 msgid "Increases [keyword]Mysticism[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Barrier.tres
 msgid "Barrier"
-msgstr ""
+msgstr "보호막"
 
 #: Data/Status_Effects/Barrier.tres
 msgid "A shield that absorbs damage up to a set amount before [keyword]Health[/keyword] is touched. Barriers do not [keyword]stack[/keyword]; a new [keyword]Barrier[/keyword] replaces an existing one only if it is larger."
-msgstr ""
+msgstr "[keyword=Health]체력[/keyword]이 깎이기 전에 일정량의 피해를 흡수하는 방패입니다. 보호막은 [keyword=stack]중첩[/keyword]되지 않으며, 새 [keyword=Barrier]보호막[/keyword]이 더 클 때만 기존 보호막을 대체합니다."
 
 #: Data/Status_Effects/Battle_Orders.tres
 msgid "When the character takes damage from an attacker, all allies gain 5% turn bar."
-msgstr ""
+msgstr "이 캐릭터가 공격자에게 피해를 받으면 모든 아군이 턴 게이지에서 5% 앞으로 나아갑니다."
 
 #: Data/Status_Effects/Bleed.tres
 msgid "Bleed"
-msgstr ""
+msgstr "출혈"
 
 #: Data/Status_Effects/Bleed.tres
 msgid "At the start of the character's turn, they take damage equal to 40% of the caster's [keyword]Attack[/keyword], snapshotted at the moment of application."
-msgstr ""
+msgstr "캐릭터의 턴 시작 시, 걸린 순간 고정된 시전자 [keyword=Attack]공격력[/keyword]의 40%만큼 피해를 받습니다."
 
 #: Data/Status_Effects/Blight.tres
 msgid "Blight"
-msgstr ""
+msgstr "마름병"
 
 #: Data/Status_Effects/Blight.tres
 msgid "Healing received is reduced by 50%."
-msgstr ""
+msgstr "받는 치유가 50% 감소합니다."
 
 #: Data/Status_Effects/Blind.tres
 msgid "Blind"
-msgstr ""
+msgstr "실명"
 
 #: Data/Status_Effects/Blind.tres
 msgid "Reduces [keyword]Accuracy[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Accuracy]적중[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Borrowed_Time.tres
 msgid "Borrowed Time"
-msgstr ""
+msgstr "빌린 시간"
 
 #: Data/Status_Effects/Borrowed_Time.tres
 msgid "The holder's next Non-Echo damaging skill Echoes once, at reduced strength, repeating the bonuses it spent."
-msgstr ""
+msgstr "보유자가 다음에 쓰는, 메아리가 아닌 공격 스킬이 줄어든 위력으로 한 번 메아리치며, 소모한 보너스를 반복합니다."
 
 #: Data/Status_Effects/Burning.tres
 msgid "Burning"
-msgstr ""
+msgstr "화상"
 
 #: Data/Status_Effects/Burning.tres
 msgid "Deals 2-10% of max [keyword]Health[/keyword] as damage per [keyword]stack[/keyword] each turn."
-msgstr ""
+msgstr "매 턴 [keyword=stack]중첩[/keyword]당 최대 [keyword=Health]체력[/keyword]의 2~10%만큼 피해를 줍니다."
 
 #: Data/Status_Effects/Catalyst.tres
 msgid "Catalyst"
-msgstr ""
+msgstr "촉매"
 
 #: Data/Status_Effects/Catalyst.tres
 msgid "The next reagent the character consumes has +50% effect."
-msgstr ""
+msgstr "캐릭터가 다음에 사용하는 소모품의 효과 +50%."
 
 #: Data/Status_Effects/Clarity.tres
 msgid "Clarity"
-msgstr ""
+msgstr "명료"
 
 #: Data/Status_Effects/Clarity.tres
 msgid "Increases [keyword]Resistance[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Resistance]저항[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Confound.tres
 msgid "Confound"
-msgstr ""
+msgstr "혼란"
 
 #: Data/Status_Effects/Confound.tres
 msgid "Reduces [keyword]Knowledge[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Knowledge]지식[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Consigned.tres
 msgid "Consigned"
-msgstr ""
+msgstr "위탁"
 
 #: Data/Status_Effects/Consigned.tres
 msgid "[keyword]Critical[/keyword] Chance and [keyword]Critical[/keyword] Damage are zero."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 확률과 [keyword=Critical]치명타[/keyword] 피해가 0입니다."
 
 #: Data/Status_Effects/Cracked_Facet.tres
 msgid "Cracked Facet"
-msgstr ""
+msgstr "금 간 단면"
 
 #: Data/Status_Effects/Cracked_Facet.tres
 msgid "[keyword]Critical[/keyword] hits against the character deal bonus [keyword]Critical[/keyword] Damage equal to 60% of the applier's [keyword]Knowledge[/keyword] ({value}%)."
-msgstr ""
+msgstr "이 캐릭터가 받는 [keyword=Critical]치명타[/keyword]는 건 자의 [keyword=Knowledge]지식[/keyword] 60%({value}%)만큼 추가 [keyword=Critical]치명타[/keyword] 피해를 줍니다."
 
 #: Data/Status_Effects/Daunting_Strength.tres
 msgid "Daunting Strength"
-msgstr ""
+msgstr "위압적인 힘"
 
 #: Data/Status_Effects/Daunting_Strength.tres
 msgid "Doubles the damage of the next [keyword]attack[/keyword]."
-msgstr ""
+msgstr "다음 [keyword=attack]공격[/keyword]의 피해가 두 배가 됩니다."
 
 #: Data/Status_Effects/Dead_Weight.tres
 msgid "Dead Weight"
-msgstr ""
+msgstr "짐덩이"
 
 #: Data/Status_Effects/Dead_Weight.tres
 msgid "When the character takes damage from an attacker, they lose 3% turn bar."
-msgstr ""
+msgstr "이 캐릭터가 공격자에게 피해를 받으면 턴 게이지를 3% 잃습니다."
 
 #: Data/Status_Effects/Deathward.tres
 msgid "Deathward"
-msgstr ""
+msgstr "죽음 방지"
 
 #: Data/Status_Effects/Deathward.tres
 msgid "The next hit that would be fatal instead leaves the character at 1 [keyword]Health[/keyword], then the buff is consumed."
-msgstr ""
+msgstr "치명적인 다음 공격을 받으면 대신 [keyword=Health]체력[/keyword] 1로 남고, 버프가 소모됩니다."
 
 #: Data/Status_Effects/Empower.tres
 msgid "Empower"
-msgstr ""
+msgstr "강화"
 
 #: Data/Status_Effects/Empower.tres
 msgid "Increases [keyword]Attack[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Enfeeble.tres
 msgid "Enfeeble"
-msgstr ""
+msgstr "약화"
 
 #: Data/Status_Effects/Enfeeble.tres
 msgid "Reduces [keyword]Attack[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Exert.tres
 msgid "Exert"
-msgstr ""
+msgstr "혹사"
 
 #: Data/Status_Effects/Exert.tres
 msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%, but the character loses 5% of their max [keyword]Health[/keyword] every time they take a turn."
-msgstr ""
+msgstr "[keyword=Health]체력[/keyword]을 제외한 모든 주요 능력치가 {percent}% 증가하지만, 턴마다 최대 [keyword=Health]체력[/keyword]의 5%를 잃습니다."
 
 #: Data/Status_Effects/Expose_Weakness.tres
 msgid "Expose Weakness"
-msgstr ""
+msgstr "약점 노출"
 
 #: Data/Status_Effects/Expose_Weakness.tres
 msgid "Reduces [keyword]Defence[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Exposed_Facet.tres
 msgid "Exposed Facet"
-msgstr ""
+msgstr "드러난 단면"
 
 #: Data/Status_Effects/Exposed_Facet.tres
 msgid "Attacks against the character gain +15 percentage points [keyword]Critical[/keyword] Chance."
-msgstr ""
+msgstr "이 캐릭터를 향한 공격은 [keyword=Critical]치명타[/keyword] 확률 +15%p."
 
 #: Data/Status_Effects/Fatigue.tres
 msgid "Fatigue"
-msgstr ""
+msgstr "피로"
 
 #: Data/Status_Effects/Fatigue.tres
 msgid "The character's skill cooldowns do not tick down."
-msgstr ""
+msgstr "캐릭터의 스킬 재사용 대기시간이 줄지 않습니다."
 
 #: Data/Status_Effects/Fortify.tres
 msgid "Fortify"
-msgstr ""
+msgstr "견고"
 
 #: Data/Status_Effects/Fortify.tres
 msgid "Increases [keyword]Defence[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Defence]방어력[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Frenzy.tres
 msgid "Frenzy"
-msgstr ""
+msgstr "광란"
 
 #: Data/Status_Effects/Frenzy.tres
 msgid "Increases [keyword]Attack[/keyword] and [keyword]Speed[/keyword] by {percent}% but reduces [keyword]Defence[/keyword] and [keyword]Accuracy[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Attack]공격력[/keyword]과 [keyword=Speed]속도[/keyword]가 {percent}% 증가하지만 [keyword=Defence]방어력[/keyword]과 [keyword=Accuracy]적중[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Haste.tres
 msgid "Haste"
-msgstr ""
+msgstr "가속"
 
 #: Data/Status_Effects/Haste.tres
 msgid "Increases [keyword]Speed[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword]가 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Hemorrhage.tres
 msgid "Hemorrhage"
-msgstr ""
+msgstr "대출혈"
 
 #: Data/Status_Effects/Hemorrhage.tres
 msgid "Attacks against the holder deal +6% damage per 10% of the holder's own missing [keyword]Health[/keyword]."
-msgstr ""
+msgstr "보유자가 잃은 [keyword=Health]체력[/keyword] 10%마다 보유자를 향한 공격의 피해 +6%."
 
 #: Data/Status_Effects/Hexed.tres
 msgid "Hexed"
-msgstr ""
+msgstr "저주"
 
 #: Data/Status_Effects/Hexed.tres
 msgid "Roll calculations twice and take the worse result."
-msgstr ""
+msgstr "판정을 두 번 굴려 나쁜 결과를 택합니다."
 
 #: Data/Status_Effects/Insight.tres
 msgid "Insight"
-msgstr ""
+msgstr "통찰"
 
 #: Data/Status_Effects/Insight.tres
 msgid "Increases [keyword]Knowledge[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Knowledge]지식[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Keen_Edge.tres
 msgid "Keen Edge"
-msgstr ""
+msgstr "예리한 날"
 
 #: Data/Status_Effects/Keen_Edge.tres
 msgid "Increases [keyword]Critical[/keyword] Chance by the applier's own [keyword]Critical[/keyword] Chance ({value} percentage points)."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 확률이 건 자 자신의 [keyword=Critical]치명타[/keyword] 확률({value}%p)만큼 증가합니다."
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Lethal Precision"
-msgstr ""
+msgstr "치명적 정밀"
 
 #: Data/Status_Effects/Lethal_Precision.tres
 msgid "Increases [keyword]Critical[/keyword] Damage by the applier's own [keyword]Critical[/keyword] Damage ({value} percentage points)."
-msgstr ""
+msgstr "[keyword=Critical]치명타[/keyword] 피해가 건 자 자신의 [keyword=Critical]치명타[/keyword] 피해({value}%p)만큼 증가합니다."
 
 #: Data/Status_Effects/Luck.tres
 msgid "Luck"
-msgstr ""
+msgstr "행운"
 
 #: Data/Status_Effects/Luck.tres
 msgid "Roll calculations twice and take the better result."
-msgstr ""
+msgstr "판정을 두 번 굴려 좋은 결과를 택합니다."
 
 #: Data/Status_Effects/Mana_Burn.tres
 msgid "Mana Burn"
-msgstr ""
+msgstr "마나 연소"
 
 #: Data/Status_Effects/Mana_Burn.tres
 msgid "Deals damage whenever the target uses a non-basic skill, scaling with the target's [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "대상이 기본 스킬이 아닌 스킬을 쓸 때마다 대상의 [keyword=Mysticism]신비력[/keyword]에 비례한 피해를 줍니다."
 
 #: Data/Status_Effects/Mirror_Coat.tres
 msgid "Mirror Coat"
-msgstr ""
+msgstr "거울 갑옷"
 
 #: Data/Status_Effects/Mirror_Coat.tres
 msgid "When a debuff lands on the character, a copy is applied to the attacker."
-msgstr ""
+msgstr "캐릭터에게 디버프가 걸리면 공격자에게 사본이 걸립니다."
 
 #: Data/Status_Effects/Momentum.tres
 msgid "Momentum"
-msgstr ""
+msgstr "기세"
 
 #: Data/Status_Effects/Momentum.tres
 msgid "Increases damage dealt by 15% per [keyword]stack[/keyword]. [keyword]Stacks[/keyword] up to 10 times."
-msgstr ""
+msgstr "[keyword=stack]중첩[/keyword]당 주는 피해가 15% 증가합니다. 최대 10번 [keyword=Stacks]중첩[/keyword]됩니다."
 
 #: Data/Status_Effects/Opportunist.tres
 msgid "Opportunist"
-msgstr ""
+msgstr "기회주의"
 
 #: Data/Status_Effects/Opportunist.tres
 msgid "The character's attacks deal +10% damage per debuff on the target."
-msgstr ""
+msgstr "대상의 디버프 하나당 캐릭터의 공격 피해 +10%."
 
 #: Data/Status_Effects/Overflow.tres
 msgid "Overflow"
-msgstr ""
+msgstr "범람"
 
 #: Data/Status_Effects/Overflow.tres
 msgid "When this buff expires, it deals damage to all enemies, scaling with the holder's [keyword]Mysticism[/keyword]."
-msgstr ""
+msgstr "이 버프가 끝나면 보유자의 [keyword=Mysticism]신비력[/keyword]에 비례해 모든 적에게 피해를 줍니다."
 
 #: Data/Status_Effects/Phalanx_Guard.tres
 msgid "Phalanx Guard"
-msgstr ""
+msgstr "방진 수비"
 
 #: Data/Status_Effects/Phalanx_Guard.tres
 msgid "Gain bonus [keyword]Defence[/keyword] per [keyword]stack[/keyword] of momentum consumed."
-msgstr ""
+msgstr "소모한 기세 [keyword=stack]중첩[/keyword]당 추가 [keyword=Defence]방어력[/keyword]을 얻습니다."
 
 #: Data/Status_Effects/Plague.tres
 msgid "Plague"
-msgstr ""
+msgstr "역병"
 
 #: Data/Status_Effects/Plague.tres
 msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] tick independently."
-msgstr ""
+msgstr "매 턴, 걸린 순간 고정된 시전자 [keyword=Mysticism]신비력[/keyword]의 30%만큼 피해를 줍니다. 여러 [keyword=stacks]중첩[/keyword]은 각각 따로 작동합니다."
 
 #: Data/Status_Effects/Premonition.tres
 msgid "The next [keyword]attack[/keyword] against the character automatically misses, the buff is consumed, and the character immediately retaliates with their basic skill."
-msgstr ""
+msgstr "캐릭터를 향한 다음 [keyword=attack]공격[/keyword]은 자동으로 빗나가고, 버프가 소모되며, 캐릭터는 즉시 기본 스킬로 반격합니다."
 
 #: Data/Status_Effects/Refracted.tres
 msgid "Refracted"
-msgstr ""
+msgstr "굴절"
 
 #: Data/Status_Effects/Refracted.tres
 msgid "The character's single-target skills hit a random character instead, allies included."
-msgstr ""
+msgstr "캐릭터의 단일 대상 스킬이 대신 무작위 캐릭터를 맞힙니다. 아군도 포함됩니다."
 
 #: Data/Status_Effects/Regeneration.tres
 msgid "Regeneration"
-msgstr ""
+msgstr "재생"
 
 #: Data/Status_Effects/Regeneration.tres
 msgid "Heals 4% of max [keyword]Health[/keyword] at the start of each turn."
-msgstr ""
+msgstr "매 턴 시작 시 최대 [keyword=Health]체력[/keyword]의 4%를 회복합니다."
 
 #: Data/Status_Effects/Rehearsed.tres
 msgid "Rehearsed"
-msgstr ""
+msgstr "예행연습"
 
 #: Data/Status_Effects/Rehearsed.tres
 msgid "The character's next non-basic skill does not go on cooldown, then the buff is consumed."
-msgstr ""
+msgstr "캐릭터가 다음에 쓰는 기본 스킬이 아닌 스킬은 재사용 대기시간이 생기지 않고, 버프가 소모됩니다."
 
 #: Data/Status_Effects/Resonance.tres
 msgid "Resonance"
-msgstr ""
+msgstr "공명"
 
 #: Data/Status_Effects/Resonance.tres
 msgid "Ally-placed zones affect the character at double effect."
-msgstr ""
+msgstr "아군이 설치한 구역이 이 캐릭터에게 두 배의 효과를 냅니다."
 
 #: Data/Status_Effects/Rush.tres
 msgid "Rush"
-msgstr ""
+msgstr "질주"
 
 #: Data/Status_Effects/Rush.tres
 msgid "Increases all primary attributes except [keyword]Health[/keyword] by {percent}%. When the buff expires, it applies Stun to the character for 1 turn; this Stun cannot be resisted."
-msgstr ""
+msgstr "[keyword=Health]체력[/keyword]을 제외한 모든 주요 능력치가 {percent}% 증가합니다. 버프가 끝나면 캐릭터가 1턴 동안 기절하며, 이 기절은 저항할 수 없습니다."
 
 #: Data/Status_Effects/Sanction.tres
 msgid "Sanction"
-msgstr ""
+msgstr "제재"
 
 #: Data/Status_Effects/Sanction.tres
 msgid "Attacks against the holder deal {attacker_damage_percent}% more damage, and its primary attributes except [keyword]Health[/keyword] are reduced by {attribute_percent}%."
-msgstr ""
+msgstr "보유자를 향한 공격의 피해가 {attacker_damage_percent}% 증가하고, [keyword=Health]체력[/keyword]을 제외한 주요 능력치가 {attribute_percent}% 감소합니다."
 
 #: Data/Status_Effects/Sanguine_Pact.tres
 msgid "Sanguine Pact"
-msgstr ""
+msgstr "피의 계약"
 
 #: Data/Status_Effects/Sanguine_Pact.tres
 msgid "Damage rises 12% per 10% of missing [keyword]Health[/keyword], Echoes excepted. 30% of damage taken goes to whoever applied this Pact."
-msgstr ""
+msgstr "잃은 [keyword=Health]체력[/keyword] 10%마다 피해가 12% 증가합니다(메아리 제외). 받는 피해의 30%는 이 계약을 건 자에게 갑니다."
 
 #: Data/Status_Effects/Sea_Legs.tres
 msgid "Sea Legs"
-msgstr ""
+msgstr "뱃사람 걸음"
 
 #: Data/Status_Effects/Sea_Legs.tres
 msgid "+{percent_decimal}% to the holder's highest attribute other than [keyword]Health[/keyword]. Gained by stopping on The Gilded Deck Zone, up to 5 times."
-msgstr ""
+msgstr "보유자의 [keyword=Health]체력[/keyword]을 제외한 가장 높은 능력치 +{percent_decimal}%. 도금된 갑판 구역에 멈추면 얻으며, 최대 5번까지 쌓입니다."
 
 #: Data/Status_Effects/Sequence_Lock.tres
 msgid "Sequence Lock"
-msgstr ""
+msgstr "순서 고정"
 
 #: Data/Status_Effects/Sequence_Lock.tres
 msgid "[keyword]Speed[/keyword] cannot be increased or decreased."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword]를 올리거나 내릴 수 없습니다."
 
 #: Data/Status_Effects/Severance.tres
 msgid "Severance"
-msgstr ""
+msgstr "단절"
 
 #: Data/Status_Effects/Severance.tres
 msgid "The character cannot gain new buffs."
-msgstr ""
+msgstr "캐릭터가 새 버프를 얻을 수 없습니다."
 
 #: Data/Status_Effects/Signed_Writ.tres
 msgid "The character cannot resist debuffs."
-msgstr ""
+msgstr "캐릭터가 디버프에 저항할 수 없습니다."
 
 #: Data/Status_Effects/Slipstream.tres
 msgid "Slipstream"
-msgstr ""
+msgstr "후류"
 
 #: Data/Status_Effects/Slipstream.tres
 msgid "The character passes through enemy-placed zones without triggering them."
-msgstr ""
+msgstr "캐릭터가 적이 설치한 구역을 발동시키지 않고 지나갑니다."
 
 #: Data/Status_Effects/Slow.tres
 msgid "Slow"
-msgstr ""
+msgstr "감속"
 
 #: Data/Status_Effects/Slow.tres
 msgid "Reduces [keyword]Speed[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Speed]속도[/keyword]가 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Spotlight.tres
 msgid "Spotlight"
-msgstr ""
+msgstr "스포트라이트"
 
 #: Data/Status_Effects/Spotlight.tres
 msgid "The character is much more likely to be targeted by enemies and takes 20% less damage."
-msgstr ""
+msgstr "캐릭터가 적에게 훨씬 자주 노려지지만, 받는 피해가 20% 감소합니다."
 
 #: Data/Status_Effects/Spotted.tres
 msgid "Spotted"
-msgstr ""
+msgstr "포착"
 
 #: Data/Status_Effects/Spotted.tres
 msgid "Opposing single-target skills must target this character."
-msgstr ""
+msgstr "상대의 단일 대상 스킬은 반드시 이 캐릭터를 노려야 합니다."
 
 #: Data/Status_Effects/Steadfast.tres
 msgid "Steadfast"
-msgstr ""
+msgstr "불굴"
 
 #: Data/Status_Effects/Steadfast.tres
 msgid "The character cannot be moved backward on the turn bar."
-msgstr ""
+msgstr "캐릭터를 턴 게이지에서 뒤로 밀 수 없습니다."
 
 #: Data/Status_Effects/Stun.tres
 msgid "Stun"
-msgstr ""
+msgstr "기절"
 
 #: Data/Status_Effects/Stun.tres
 msgid "The character skips their next turn."
-msgstr ""
+msgstr "캐릭터가 다음 턴을 건너뜁니다."
 
 #: Data/Status_Effects/Suppress.tres
 msgid "Suppress"
-msgstr ""
+msgstr "억제"
 
 #: Data/Status_Effects/Suppress.tres
 msgid "Reduces [keyword]Mysticism[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Mysticism]신비력[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Temporal_Leak.tres
 msgid "Temporal Leak"
-msgstr ""
+msgstr "시간 누수"
 
 #: Data/Status_Effects/Temporal_Leak.tres
 msgid "Every time this character moves 10% of the turn bar, they take damage equal to 5% of their own [keyword]Speed[/keyword]."
-msgstr ""
+msgstr "이 캐릭터가 턴 게이지를 10% 이동할 때마다 자신의 [keyword=Speed]속도[/keyword] 5%만큼 피해를 받습니다."
 
 #: Data/Status_Effects/True_Aim.tres
 msgid "True Aim"
-msgstr ""
+msgstr "정조준"
 
 #: Data/Status_Effects/True_Aim.tres
 msgid "Increases [keyword]Accuracy[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Accuracy]적중[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Unravel.tres
 msgid "Unravel"
-msgstr ""
+msgstr "해체"
 
 #: Data/Status_Effects/Unravel.tres
 msgid "Reduces [keyword]Resistance[/keyword] by {percent}%."
-msgstr ""
+msgstr "[keyword=Resistance]저항[/keyword]이 {percent}% 감소합니다."
 
 #: Data/Status_Effects/Vigor.tres
 msgid "Vigor"
-msgstr ""
+msgstr "활력"
 
 #: Data/Status_Effects/Vigor.tres
 msgid "Increases max [keyword]Health[/keyword] by {percent}%."
-msgstr ""
+msgstr "최대 [keyword=Health]체력[/keyword]이 {percent}% 증가합니다."
 
 #: Data/Status_Effects/Volatile_Mixture.tres
 msgid "Volatile Mixture"
-msgstr ""
+msgstr "휘발성 혼합물"
 
 #: Data/Status_Effects/Volatile_Mixture.tres
 msgid "The team's next [keyword]attack[/keyword] deals +{percent}% damage, granted whenever any ally consumes a reagent."
-msgstr ""
+msgstr "팀의 다음 [keyword=attack]공격[/keyword] 피해 +{percent}%. 아군이 소모품을 사용할 때마다 얻습니다."
 
 #: Data/Status_Effects/Wanderlust.tres
 msgid "Wanderlust"
-msgstr ""
+msgstr "방랑벽"
 
 #: Data/Status_Effects/Wanderlust.tres
 msgid "At the start of each of the character's turns, gain +20% to one random primary stat until their next turn."
-msgstr ""
+msgstr "캐릭터의 턴 시작마다 다음 턴까지 무작위 주요 능력치 하나 +20%."
 
 #: Data/Status_Effects/Warped.tres
 msgid "Warped"
-msgstr ""
+msgstr "왜곡"
 
 #: Data/Status_Effects/Warped.tres
 msgid "The character's damage dealt scales with [keyword]Mysticism[/keyword] instead of the skill's normal attribute."
-msgstr ""
+msgstr "캐릭터가 주는 피해가 스킬의 원래 능력치 대신 [keyword=Mysticism]신비력[/keyword]에 비례합니다."
 
 #: Data/Tutorial/Battle_Tutorial_Spore_Hounds.tres
 msgid "Opponents attack the most durable champion."
-msgstr ""
+msgstr "적이 가장 튼튼한 챔피언을 공격합니다."
 
 #: Data/Tutorial/adventure_tutorial_jungle.tres
 msgid "Tutorial"
-msgstr ""
+msgstr "튜토리얼"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 #: Scripts/UI/Adventure/adventure_ui.gd:42
 #: Scripts/UI/Adventure/adventure_ui.gd:43
 msgid "Retreat"
-msgstr ""
+msgstr "후퇴"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
@@ -2895,11 +3035,11 @@ msgstr ""
 #: Scenes/ui/Settings_Menu.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Back"
-msgstr ""
+msgstr "뒤로"
 
 #: Scenes/Adventure_Scenes/Adventure.tscn
 msgid "Finish Adventure"
-msgstr ""
+msgstr "모험 마치기"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
@@ -2913,34 +3053,34 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Primary"
-msgstr ""
+msgstr "첫째"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Secondary"
-msgstr ""
+msgstr "둘째"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Tertiary"
-msgstr ""
+msgstr "셋째"
 
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 msgid "Engage"
-msgstr ""
+msgstr "진입"
 
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Close"
-msgstr ""
+msgstr "닫기"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses <"
-msgstr ""
+msgstr "상태 <"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn
 msgid "Battles left"
-msgstr ""
+msgstr "남은 전투"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Row.tscn
 msgid "3"
@@ -2948,12 +3088,12 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Attention_Waystone.tscn
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
-msgstr ""
+msgstr "요란한 행적은 멀리 퍼집니다. 소문이 퍼질수록 앞으로의 전투에 위험이 모여듭니다. 패배하면 소문이 잦아듭니다."
 
 #: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
-msgstr ""
+msgstr "전리품"
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
@@ -2963,19 +3103,19 @@ msgstr ""
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
-msgstr ""
+msgstr "아직 모은 것이 없습니다."
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Select an expedition"
-msgstr ""
+msgstr "원정을 선택하세요"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
-msgstr ""
+msgstr "시작"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "Effect"
-msgstr ""
+msgstr "효과"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "0 Supplies"
@@ -2989,17 +3129,17 @@ msgstr ""
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 msgid "Recruitment"
-msgstr ""
+msgstr "모집"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Hollow Ledger"
-msgstr ""
+msgstr "텅 빈 장부"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 msgid "Tally Board"
-msgstr ""
+msgstr "새김판"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
@@ -3007,7 +3147,7 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Town"
-msgstr ""
+msgstr "마을"
 
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 #: Scenes/ui/Shop.tscn
@@ -3019,7 +3159,7 @@ msgstr ""
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Adventurers Guild"
-msgstr ""
+msgstr "모험가 길드"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -3027,14 +3167,14 @@ msgstr ""
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Shop"
-msgstr ""
+msgstr "상점"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Armory"
-msgstr ""
+msgstr "무기고"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -3045,22 +3185,22 @@ msgstr ""
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Adventure"
-msgstr ""
+msgstr "모험"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
 #: Scenes/Hubs/Pirate_Coves/Pirate_Coves.tscn
 #: Scenes/Hubs/Reclaimed_City_Scene/Reclaimed_City.tscn
 msgid "Quit"
-msgstr ""
+msgstr "종료"
 
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Overworld"
-msgstr ""
+msgstr "월드맵"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Quest Board"
-msgstr ""
+msgstr "의뢰 게시판"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Next quest in 10 minutes"
@@ -3076,13 +3216,13 @@ msgstr ""
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Accepted: your next Adventure in this Act takes it along."
-msgstr ""
+msgstr "수락함: 이 막의 다음 모험에 함께 가져갑니다."
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:134
 #: Scripts/UI/quest_detail_panel.gd:26
 msgid "Accept"
-msgstr ""
+msgstr "수락"
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 #: Scenes/ui/General_UI/Button_With_Options.tscn
@@ -3090,82 +3230,82 @@ msgstr ""
 #: Scenes/ui/Renown_Window.tscn
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 msgid "Cancel"
-msgstr ""
+msgstr "취소"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 msgid "Clockwork Spire Region Map"
-msgstr ""
+msgstr "지역 지도: 태엽 첨탑"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Quests"
-msgstr ""
+msgstr "의뢰"
 
 #: Scenes/Hubs/Region_Map/Clockwork_Spire_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 #: Scenes/Hubs/Region_Map/Reclaimed_City_Region_Map.tscn
 msgid "Caravan"
-msgstr ""
+msgstr "대상"
 
 #: Scenes/Hubs/Region_Map/Iron_Ledger_Region_Map.tscn
 msgid "Iron Ledger Region Map"
-msgstr ""
+msgstr "지역 지도: 철의 장부"
 
 #: Scenes/Hubs/Region_Map/Pirate_Coves_Region_Map.tscn
 msgid "Pirate Coves Region Map"
-msgstr ""
+msgstr "지역 지도: 해적 만"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Victory"
-msgstr ""
+msgstr "승리"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Replay"
-msgstr ""
+msgstr "다시 하기"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Edit team"
-msgstr ""
+msgstr "팀 편집"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "End"
-msgstr ""
+msgstr "끝내기"
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Keep fighting"
-msgstr ""
+msgstr "계속 싸우기"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Battle Menu"
-msgstr ""
+msgstr "전투 메뉴"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Return to Battle"
-msgstr ""
+msgstr "전투로 돌아가기"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Status Effects"
-msgstr ""
+msgstr "상태 효과"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Leave Battle"
-msgstr ""
+msgstr "전투 떠나기"
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "No active status effects."
-msgstr ""
+msgstr "활성화된 상태 효과가 없습니다."
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 msgid "Leaving counts as a loss."
-msgstr ""
+msgstr "떠나면 패배로 처리됩니다."
 
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:110
 msgid "Leave"
-msgstr ""
+msgstr "떠나기"
 
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Type"
@@ -3194,7 +3334,7 @@ msgstr ""
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
-msgstr ""
+msgstr "실 바꾸기"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
@@ -3202,11 +3342,11 @@ msgstr ""
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
 msgid "Silver"
-msgstr ""
+msgstr "은화"
 
 #: Scenes/ui/Battle_UI/battle_ui.tscn
 msgid "Menu"
-msgstr ""
+msgstr "메뉴"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 msgid "This is my Description"
@@ -3227,7 +3367,7 @@ msgstr ""
 #: Scripts/UI/inspect_collection_menu.gd:557
 #: Scripts/UI/inspect_collection_menu.gd:719
 msgid "Upgrade"
-msgstr ""
+msgstr "강화"
 
 #: Scenes/ui/General_UI/Frames_Per_Second_Overlay.tscn
 msgid "FPS: 0"
@@ -3235,19 +3375,19 @@ msgstr ""
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "Info"
-msgstr ""
+msgstr "정보"
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "OK"
-msgstr ""
+msgstr "확인"
 
 #: Scenes/ui/General_UI/Loading_Screen.tscn
 msgid "Loading"
-msgstr ""
+msgstr "불러오는 중"
 
 #: Scenes/ui/General_UI/Notification_Box.tscn
 msgid "Notification"
-msgstr ""
+msgstr "알림"
 
 #: Scenes/ui/General_UI/ToolTip.tscn
 msgid "Description text."
@@ -3255,219 +3395,219 @@ msgstr ""
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Champion_Odds"
-msgstr ""
+msgstr "챔피언 확률"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Fortune's Favor has the following odds for the reward to be a Champion."
-msgstr ""
+msgstr "행운의 은총 보상이 챔피언일 확률은 다음과 같습니다."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Natures"
-msgstr ""
+msgstr "성향"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "A nature describes how likely an attribute is to be improved upon a level up of a character."
-msgstr ""
+msgstr "성향은 캐릭터가 레벨 업할 때 각 능력치가 오를 가능성을 나타냅니다."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Effects"
-msgstr ""
+msgstr "효과"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "A glossary of every buff and debuff that can appear in combat."
-msgstr ""
+msgstr "전투에 나올 수 있는 모든 버프와 디버프의 용어집입니다."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Pity"
-msgstr ""
+msgstr "천장"
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Each tier of Fortune's Favor tracks its own streak of duplicate Champions. Past 5 duplicates in a row, every following Favor of that tier gains a cumulative +10% chance for its Champion reward to be one you don't already own."
-msgstr ""
+msgstr "행운의 은총은 등급마다 중복 챔피언 연속 횟수를 따로 셉니다. 5번 연속 중복을 넘기면, 그 등급의 이후 은총마다 아직 보유하지 않은 챔피언이 나올 확률이 누적으로 +10%씩 오릅니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Available items"
-msgstr ""
+msgstr "사용 가능한 아이템"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:310
 msgid "Level ↓"
-msgstr ""
+msgstr "레벨 ↓"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Health: "
-msgstr ""
+msgstr "체력: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:305
 msgid "Health"
-msgstr ""
+msgstr "체력"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "How much damage a character can take before dying."
-msgstr ""
+msgstr "캐릭터가 쓰러지기 전까지 견딜 수 있는 피해량입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Attack: "
-msgstr ""
+msgstr "공격력: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:309
 msgid "Attack"
-msgstr ""
+msgstr "공격력"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "A main scaling attribute of skill damage."
-msgstr ""
+msgstr "스킬 피해에 쓰이는 주요 능력치입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Defence: "
-msgstr ""
+msgstr "방어력: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:311
 msgid "Defence"
-msgstr ""
+msgstr "방어력"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
-msgstr ""
+msgstr "받는 스킬 피해를 줄입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Speed: "
-msgstr ""
+msgstr "속도: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:307
 msgid "Speed"
-msgstr ""
+msgstr "속도"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "How fast a character moves along the turn bar."
-msgstr ""
+msgstr "캐릭터가 턴 게이지를 따라 움직이는 빠르기입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Accuracy: "
-msgstr ""
+msgstr "적중: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:313
 msgid "Accuracy"
-msgstr ""
+msgstr "적중"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "The higher the more likely to place debuffs on targets."
-msgstr ""
+msgstr "높을수록 대상에게 디버프를 걸 확률이 높아집니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mysticism: "
-msgstr ""
+msgstr "신비력: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:317
 msgid "Mysticism"
-msgstr ""
+msgstr "신비력"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Resistance: "
-msgstr ""
+msgstr "저항: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:315
 msgid "Resistance"
-msgstr ""
+msgstr "저항"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "The higher the more likely to avoid debuffs."
-msgstr ""
+msgstr "높을수록 디버프를 피할 확률이 높아집니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Knowledge: "
-msgstr ""
+msgstr "지식: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scenes/ui/Renown_Window.tscn
 #: Scripts/common_enums.gd:319
 msgid "Knowledge"
-msgstr ""
+msgstr "지식"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases effect of Zones & reduces damage received from [keyword]Critical[/keyword] Strikes."
-msgstr ""
+msgstr "구역의 효과를 높이고 받는 [keyword=Critical]치명타[/keyword] 피해를 줄입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Chance: "
-msgstr ""
+msgstr "치명타 확률: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:321
 msgid "Critical Chance"
-msgstr ""
+msgstr "치명타 확률"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases the chance to deal a [keyword]critical[/keyword] strike."
-msgstr ""
+msgstr "[keyword=critical]치명타[/keyword]를 낼 확률을 높입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Critical Damage: "
-msgstr ""
+msgstr "치명타 피해: "
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/common_enums.gd:302
 msgid "Critical Damage"
-msgstr ""
+msgstr "치명타 피해"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Increases the damage dealt with [keyword]critical[/keyword] strikes."
-msgstr ""
+msgstr "[keyword=critical]치명타[/keyword]의 피해를 높입니다."
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Nature:"
-msgstr ""
+msgstr "성향:"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Passive"
-msgstr ""
+msgstr "패시브"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:425
 #: Scripts/UI/inspect_collection_menu.gd:427
 msgid "Release"
-msgstr ""
+msgstr "방출"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
 #: Scripts/UI/inspect_collection_menu.gd:454
 #: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend"
-msgstr ""
+msgstr "승천"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Start Game"
-msgstr ""
+msgstr "게임 시작"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Save & Load"
-msgstr ""
+msgstr "저장 및 불러오기"
 
 #: Scenes/ui/MainMenu.tscn
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Settings"
-msgstr ""
+msgstr "설정"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Exit"
-msgstr ""
+msgstr "나가기"
 
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Rewards"
-msgstr ""
+msgstr "보상"
 
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Experience: 0"
@@ -3479,48 +3619,48 @@ msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Opposing force"
-msgstr ""
+msgstr "적 병력"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
-msgstr ""
+msgstr "확정 보상"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Possible rewards"
-msgstr ""
+msgstr "획득 가능 보상"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Tap anywhere to continue"
-msgstr ""
+msgstr "아무 곳이나 눌러 계속하세요"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Select champions for battle"
-msgstr ""
+msgstr "전투에 나갈 챔피언을 선택하세요"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Select reagents for battle"
-msgstr ""
+msgstr "전투에 가져갈 소모품을 선택하세요"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Next"
-msgstr ""
+msgstr "다음"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
-msgstr ""
+msgstr "전투 시작"
 
 #: Scenes/ui/Renown_Window.tscn
 msgid "Choose a Bonus"
-msgstr ""
+msgstr "보너스를 선택하세요"
 
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 msgid "Delete this profile? This cannot be undone."
-msgstr ""
+msgstr "이 프로필을 삭제할까요? 되돌릴 수 없습니다."
 
 #: Scenes/ui/Save_Load_Menu/Confirm_Delete_Dialog.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Delete"
-msgstr ""
+msgstr "삭제"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 msgid "Save slot X"
@@ -3529,121 +3669,121 @@ msgstr ""
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 #: Scripts/UI/profile_data_slot.gd:17
 msgid "Empty"
-msgstr ""
+msgstr "비어 있음"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "No save data"
-msgstr ""
+msgstr "저장 데이터 없음"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Highest difficulty"
-msgstr ""
+msgstr "최고 난이도"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "—"
-msgstr ""
+msgstr "—"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Highest champion"
-msgstr ""
+msgstr "최고 챔피언"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Champions"
-msgstr ""
+msgstr "챔피언"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Unique champions"
-msgstr ""
+msgstr "고유 챔피언"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scripts/UI/Battle_UI/drop_preview.gd:52
 #: Scripts/UI/Battle_UI/drop_preview.gd:80
 msgid "Supplies"
-msgstr ""
+msgstr "보급품"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Profiles"
-msgstr ""
+msgstr "프로필"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Save"
-msgstr ""
+msgstr "저장"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "Load"
-msgstr ""
+msgstr "불러오기"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 msgid "New Game"
-msgstr ""
+msgstr "새 게임"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Master Volume"
-msgstr ""
+msgstr "전체 음량"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Music Volume"
-msgstr ""
+msgstr "음악 음량"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Sound Effects Volume"
-msgstr ""
+msgstr "효과음 음량"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Screen Shake"
-msgstr ""
+msgstr "화면 흔들림"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Targeting Help"
-msgstr ""
+msgstr "대상 지정 도움말"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Skip Skill Effects"
-msgstr ""
+msgstr "스킬 효과 건너뛰기"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Fullscreen"
-msgstr ""
+msgstr "전체 화면"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Show FPS"
-msgstr ""
+msgstr "FPS 표시"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "V-Sync"
-msgstr ""
+msgstr "수직 동기화"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Frame Rate Limit"
-msgstr ""
+msgstr "프레임 제한"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "30"
-msgstr ""
+msgstr "30"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "60"
-msgstr ""
+msgstr "60"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "90"
-msgstr ""
+msgstr "90"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "120"
-msgstr ""
+msgstr "120"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "150"
-msgstr ""
+msgstr "150"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "180"
-msgstr ""
+msgstr "180"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Language"
-msgstr ""
+msgstr "언어"
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "English"
@@ -3651,7 +3791,7 @@ msgstr ""
 
 #: Scenes/ui/Settings_Menu.tscn
 msgid "Reset to Defaults"
-msgstr ""
+msgstr "기본값으로 초기화"
 
 #: Scenes/ui/Shop_Slot.tscn
 #: Scenes/ui/Tally_Board_Slot.tscn
@@ -3661,456 +3801,460 @@ msgstr ""
 #: Scripts/UI/tally_board_menu.gd:23
 #: Scripts/UI/tally_board_slot.gd:33
 msgid "Buy"
-msgstr ""
+msgstr "구매"
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:50
 msgid "{name} x{count}"
-msgstr ""
+msgstr "{name} ×{count}"
 
 #: Scripts/Adventure_Scripts/danger_markers.gd:51
 msgid "{name}: {description}"
-msgstr ""
+msgstr "{name}: {description}"
 
 #: Scripts/Battle/battle.gd:376
 msgid "Current bonus: +{percent}% damage."
-msgstr ""
+msgstr "현재 보너스: 피해 +{percent}%."
 
 #: Scripts/Battle/battle.gd:782
 msgid "Critical Strike!"
-msgstr ""
+msgstr "치명타!"
 
 #: Scripts/Battle/battle.gd:801
 msgid "Resisted debuff!"
-msgstr ""
+msgstr "디버프 저항!"
 
 #: Scripts/Battle/battle.gd:805
 msgid "Status Effects Full!"
-msgstr ""
+msgstr "상태 효과 가득 참!"
 
 #: Scripts/Battle/battle.gd:869
 msgid "Stunned!"
-msgstr ""
+msgstr "기절!"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/calibration_trait.gd:54
 msgid "Current [keyword]Charges[/keyword]: {count}"
-msgstr ""
+msgstr "현재 [keyword=Charges]충전[/keyword]: {count}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/chosen_vessel_trait.gd:59
 msgid "Devotion: {count} (+{percent}% damage)"
-msgstr ""
+msgstr "헌신: {count} (피해 +{percent}%)"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/double_the_fun_trait.gd:53
 msgid ""
 "Avoidance chance:\n"
 "{current}% / {maximum}%"
 msgstr ""
+"회피 확률:\n"
+"{current}% / {maximum}%"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/sorcerer_trait.gd:78
 msgid "Current Instability: {count}"
-msgstr ""
+msgstr "현재 불안정: {count}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:88
 msgid "Current Thread: {thread}"
-msgstr ""
+msgstr "현재 실: {thread}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:89
 msgid "Current Tension: {tension}"
-msgstr ""
+msgstr "현재 장력: {tension}"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:101
 msgid "Golden"
-msgstr ""
+msgstr "금"
 
 #: Scripts/Character/character_traits/CharacterSpecificTraits/weft_and_warp_trait.gd:102
 msgid "Black"
-msgstr ""
+msgstr "흑"
 
 #: Scripts/Character/character_traits/Grafts/detritivore_graft.gd:44
 msgid "Current [keyword]Resistance[/keyword] modifier: {percent}%"
-msgstr ""
+msgstr "현재 [keyword=Resistance]저항[/keyword] 보정치: {percent}%"
 
 #: Scripts/Character/character_traits/Grafts/overgrowth_graft.gd:35
 msgid "Current [keyword]Stacks[/keyword]: {count}"
-msgstr ""
+msgstr "현재 [keyword=Stacks]중첩[/keyword]: {count}"
 
 #: Scripts/Character/character_traits/Grafts/reactive_plating_graft.gd:34
 msgid "Current Hardened [keyword]Stacks[/keyword]: {count}"
-msgstr ""
+msgstr "현재 경화 [keyword=Stacks]중첩[/keyword]: {count}"
 
 #: Scripts/Character/fortune_favor_tier.gd:39
 msgid "Bone"
-msgstr ""
+msgstr "뼈"
 
 #: Scripts/Character/fortune_favor_tier.gd:41
 msgid "Brass"
-msgstr ""
+msgstr "황동"
 
 #: Scripts/Character/fortune_favor_tier.gd:42
 msgid "Parchment"
-msgstr ""
+msgstr "양피지"
 
 #: Scripts/Gear/item_text.gd:22
 msgid "Relic {slot}"
-msgstr ""
+msgstr "유물 {slot}"
 
 #: Scripts/Gear/item_text.gd:47
 msgid "{attribute} {value}"
-msgstr ""
+msgstr "{attribute} {value}"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:42
 #: Scripts/UI/Adventure/adventure_node_preview.gd:25
 msgid "Rest Stop"
-msgstr ""
+msgstr "쉼터"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:44
 msgid "Choose how long to receive {status}."
-msgstr ""
+msgstr "{status} 지속 기간을 선택하세요."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:46
 msgid "{status} for next combat ({cost} Supplies)"
-msgstr ""
+msgstr "다음 전투 동안 {status} (보급품 {cost})"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:56
 msgid "{status} for next 3 combats ({cost} Supplies)"
-msgstr ""
+msgstr "다음 3번의 전투 동안 {status} (보급품 {cost})"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:66
 msgid "{status} for rest of adventure ({cost} Supplies)"
-msgstr ""
+msgstr "남은 모험 동안 {status} (보급품 {cost})"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:86
 #: Scripts/UI/Adventure/adventure_node_preview.gd:29
 msgid "Gamble"
-msgstr ""
+msgstr "도박"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:89
 msgid "50/50: win {buff} for {buff_combats} combats, or lose with {debuff} for {debuff_combats} combats."
-msgstr ""
+msgstr "50/50: 이기면 전투 {buff_combats}번 동안 {buff}, 지면 전투 {debuff_combats}번 동안 {debuff}."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:94
 msgid "Take the gamble"
-msgstr ""
+msgstr "도박하기"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:99
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:139
 msgid "Decline"
-msgstr ""
+msgstr "거절"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:107
 msgid "You won! Gained {status} for {count} combat."
 msgid_plural "You won! Gained {status} for {count} combats."
-msgstr[0] ""
+msgstr[0] "승리! 전투 {count}번 동안 {status}을(를) 얻었습니다."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:112
 msgid "You lost! Afflicted with {status} for {count} combat."
 msgid_plural "You lost! Afflicted with {status} for {count} combats."
-msgstr[0] ""
+msgstr[0] "패배! 전투 {count}번 동안 {status}에 걸렸습니다."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:120
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:156
 #: Scripts/UI/inspect_collection_menu.gd:496
 msgid "Continue"
-msgstr ""
+msgstr "계속"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:126
 #: Scripts/UI/Adventure/adventure_node_preview.gd:31
 msgid "Escalate Challenge"
-msgstr ""
+msgstr "도전 강화"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
 msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr ""
+msgstr "은화 {silver}, 보급품 {supplies}, 소모품 하나를 얻지만, 남은 모험이 영구히 어려워집니다(난이도 +{difficulty})."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
 msgid "Quiet"
-msgstr ""
+msgstr "고요"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:168
 msgid "A sheltered hollow, well off the trail. Nothing to gain here, but lying low for a while lets the attention on you fade."
-msgstr ""
+msgstr "길에서 멀리 떨어진 아늑한 골짜기입니다. 얻을 것은 없지만, 잠시 몸을 숨기면 당신에게 쏠린 이목이 잦아듭니다."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:171
 msgid "Lie low"
-msgstr ""
+msgstr "몸을 숨기기"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:176
 msgid "Move on"
-msgstr ""
+msgstr "계속 가기"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:23
 msgid "Battle"
-msgstr ""
+msgstr "전투"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:27
 msgid "Boss"
-msgstr ""
+msgstr "보스"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:33
 msgid "Mini-boss"
-msgstr ""
+msgstr "중간 보스"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:37
 msgid "Gauntlet"
-msgstr ""
+msgstr "시련"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:42
 msgid "Consecutive fights"
-msgstr ""
+msgstr "연속 전투"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Prepare"
-msgstr ""
+msgstr "준비"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:51
 msgid "Team starts with +{percent}% turn bar"
-msgstr ""
+msgstr "팀이 턴 게이지 +{percent}%로 시작"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
 msgid "Bait"
-msgstr ""
+msgstr "미끼"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
 msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr ""
+msgstr "난이도 +{difficulty}로 싸워 더 좋은 전리품 획득"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
-msgstr ""
+msgstr "진입 (보급품 -{cost})"
 
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses >"
-msgstr ""
+msgstr "상태 >"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:38
 #: Scripts/UI/Adventure/adventure_ui.gd:39
 msgid "Skip Tutorial"
-msgstr ""
+msgstr "튜토리얼 건너뛰기"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:39
 msgid "Skip the rest of the tutorial?"
-msgstr ""
+msgstr "남은 튜토리얼을 건너뛸까요?"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:40
 msgid "Skip"
-msgstr ""
+msgstr "건너뛰기"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:42
 msgid "End this run and take your haul home?"
-msgstr ""
+msgstr "이번 모험을 끝내고 전리품을 가지고 돌아갈까요?"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:46
 #: Scripts/UI/Adventure/adventure_ui.gd:170
 #: Scripts/UI/Adventure/adventure_ui.gd:177
 msgid "Victorious"
-msgstr ""
+msgstr "승리"
 
 #: Scripts/UI/Adventure/adventure_ui.gd:92
 msgid "Danger gathers ahead."
-msgstr ""
+msgstr "앞에 위험이 모여듭니다."
 
 #: Scripts/UI/Adventure/adventure_ui.gd:177
 msgid "Retreated"
-msgstr ""
+msgstr "후퇴함"
 
 #: Scripts/UI/Adventure/haul_window.gd:41
 #: Scripts/UI/Adventure/haul_window.gd:110
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
-msgstr ""
+msgstr "은화: {amount}"
 
 #: Scripts/UI/Adventure/pre_adventure_menu.gd:59
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
 msgid "Difficulty {level}"
-msgstr ""
+msgstr "난이도 {level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"
-msgstr ""
+msgstr "보급품 {amount}"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:66
 msgid "Use"
-msgstr ""
+msgstr "사용"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:80
 msgid "Confirm"
-msgstr ""
+msgstr "확인"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:86
 msgid ""
 "A toggle to change stance in order of;\n"
 "Silver -> Gold -> Black -> Silver"
 msgstr ""
+"실을 다음 순서로 바꿉니다:\n"
+"은 -> 금 -> 흑 -> 은"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:187
 msgid "Are you sure? This is permanent."
-msgstr ""
+msgstr "정말인가요? 되돌릴 수 없습니다."
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:54
 #: Scripts/UI/Battle_UI/drop_preview.gd:78
 msgid "Fortune's Favor"
-msgstr ""
+msgstr "행운의 은총"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:61
 msgid "Earned from battles and used to purchase items and upgrades."
-msgstr ""
+msgstr "전투에서 얻으며, 아이템과 강화 구매에 씁니다."
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:63
 msgid "Spent at Rest Stops to temporarily empower your champions."
-msgstr ""
+msgstr "쉼터에서 챔피언을 일시적으로 강화하는 데 씁니다."
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:65
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:44
 #: Scripts/UI/shop_slot.gd:128
 msgid "Used to recruit new champions."
-msgstr ""
+msgstr "새 챔피언을 모집하는 데 씁니다."
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:72
 msgid "Experience"
-msgstr ""
+msgstr "경험치"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:76
 msgid "Equipment"
-msgstr ""
+msgstr "장비"
 
 #: Scripts/UI/Battle_UI/drop_preview.gd:81
 msgid "Reagent"
-msgstr ""
+msgstr "소모품"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
 msgid "Lost"
-msgstr ""
+msgstr "잃음"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109
 msgid "Won so far"
-msgstr ""
+msgstr "지금까지 얻은 것"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:224
 msgid "Choose at least one champion"
-msgstr ""
+msgstr "챔피언을 하나 이상 선택하세요"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
-msgstr ""
+msgstr "이번 전투에 손님으로 합류: {champion}"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"
-msgstr ""
+msgstr "전투마다 같은 종류의 캐릭터는 하나만 출전할 수 있습니다"
 
 #: Scripts/UI/Battle_UI/status_row.gd:15
 msgid "{count} stack"
 msgid_plural "{count} stacks"
-msgstr[0] ""
+msgstr[0] "{count}중첩"
 
 #: Scripts/UI/Battle_UI/status_row.gd:17
 msgid "{count} turn"
 msgid_plural "{count} turns"
-msgstr[0] ""
+msgstr[0] "{count}턴"
 
 #: Scripts/UI/Battle_UI/status_row.gd:20
 msgid "{stacks}, {turns}"
-msgstr ""
+msgstr "{stacks}, {turns}"
 
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:31
 msgid "{item} ({rarity})"
-msgstr ""
+msgstr "{item} ({rarity})"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
 msgid "Experience: {amount}"
-msgstr ""
+msgstr "경험치: {amount}"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
 msgid "Supplies: {amount}"
-msgstr ""
+msgstr "보급품: {amount}"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:56
 msgid "Losses"
-msgstr ""
+msgstr "손실"
 
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
 msgid "Haul Silver: {amount}"
-msgstr ""
+msgstr "전리품 은화: {amount}"
 
 #: Scripts/UI/confirm_delete_dialog.gd:9
 msgid "Delete \"{profile}\"? This cannot be undone."
-msgstr ""
+msgstr "\"{profile}\" 프로필을 삭제할까요? 되돌릴 수 없습니다."
 
 #: Scripts/UI/frames_per_second_overlay.gd:17
 msgid "FPS: {count}"
-msgstr ""
+msgstr "FPS: {count}"
 
 #: Scripts/UI/hollow_ledger_window.gd:55
 msgid "{tier} Fortune's Favor - {chance}%"
-msgstr ""
+msgstr "{tier} 행운의 은총 - {chance}%"
 
 #: Scripts/UI/hollow_ledger_window.gd:64
 msgid "{rarity}: {chance}%"
-msgstr ""
+msgstr "{rarity}: {chance}%"
 
 #: Scripts/UI/hollow_ledger_window.gd:89
 msgid "{tier} - {count} duplicates in a row (all Champions owned)"
-msgstr ""
+msgstr "{tier} - {count}회 연속 중복 (모든 챔피언 보유)"
 
 #: Scripts/UI/hollow_ledger_window.gd:91
 msgid "{tier} - {count} duplicates in a row, +{bonus}% bonus, {unowned} unowned"
-msgstr ""
+msgstr "{tier} - {count}회 연속 중복, 보너스 +{bonus}%, 미보유 {unowned}"
 
 #: Scripts/UI/hollow_ledger_window.gd:138
 msgctxt "attribute weight"
 msgid "None"
-msgstr ""
+msgstr "없음"
 
 #: Scripts/UI/hollow_ledger_window.gd:141
 #: Scripts/UI/hollow_ledger_window.gd:146
 msgctxt "attribute weight"
 msgid "Medium"
-msgstr ""
+msgstr "보통"
 
 #: Scripts/UI/hollow_ledger_window.gd:143
 msgctxt "attribute weight"
 msgid "Low"
-msgstr ""
+msgstr "낮음"
 
 #: Scripts/UI/hollow_ledger_window.gd:145
 msgctxt "attribute weight"
 msgid "High"
-msgstr ""
+msgstr "높음"
 
 #: Scripts/UI/hollow_ledger_window.gd:153
 msgid "Buffs"
-msgstr ""
+msgstr "버프"
 
 #: Scripts/UI/hollow_ledger_window.gd:161
 msgid "Debuffs"
-msgstr ""
+msgstr "디버프"
 
 #: Scripts/UI/hollow_ledger_window.gd:215
 msgid "a variable amount"
-msgstr ""
+msgstr "가변량"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
 #: Scripts/UI/inspect_collection_menu.gd:626
 #: Scripts/UI/inspect_collection_menu.gd:633
 msgid "Expand Roster"
-msgstr ""
+msgstr "명단 확장"
 
 #: Scripts/UI/inspect_collection_menu.gd:99
 msgid "Increase your roster capacity by {count} for Silver."
-msgstr ""
+msgstr "은화로 명단 수용 인원을 {count} 늘립니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:107
 #: Scripts/UI/inspect_collection_menu.gd:740
 msgid "Character Nature"
-msgstr ""
+msgstr "캐릭터 성향"
 
 #: Scripts/UI/inspect_collection_menu.gd:117
 #: Scripts/UI/inspect_collection_menu.gd:124
 #: Scripts/UI/inspect_collection_menu.gd:389
 msgid "Equip"
-msgstr ""
+msgstr "장착"
 
 #: Scripts/UI/inspect_collection_menu.gd:130
 #: Scripts/UI/inspect_collection_menu.gd:137
@@ -4119,347 +4263,347 @@ msgstr ""
 #: Scripts/UI/inspect_collection_menu.gd:403
 #: Scripts/UI/inspect_collection_menu.gd:607
 msgid "Sell"
-msgstr ""
+msgstr "판매"
 
 #: Scripts/UI/inspect_collection_menu.gd:177
 msgid "Level: {level}"
-msgstr ""
+msgstr "레벨: {level}"
 
 #: Scripts/UI/inspect_collection_menu.gd:184
 msgid "Nature: {nature}"
-msgstr ""
+msgstr "성향: {nature}"
 
 #: Scripts/UI/inspect_collection_menu.gd:185
 msgid "{nature} Nature"
-msgstr ""
+msgstr "{nature} 성향"
 
 #: Scripts/UI/inspect_collection_menu.gd:191
 msgid "experience: {current} / {required}"
-msgstr ""
+msgstr "경험치: {current} / {required}"
 
 #: Scripts/UI/inspect_collection_menu.gd:310
 msgid "Level ↑"
-msgstr ""
+msgstr "레벨 ↑"
 
 #: Scripts/UI/inspect_collection_menu.gd:401
 msgid "Are you sure you want to sell this item? You will gain {silver} silver."
-msgstr ""
+msgstr "이 아이템을 판매할까요? 은화 {silver}을(를) 얻습니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:425
 msgid "Are you sure you want to release this champion? You will gain {silver} silver, {supplies} supplies, and {tallies} tallies."
-msgstr ""
+msgstr "이 챔피언을 방출할까요? 은화 {silver}, 보급품 {supplies}, 새김표 {tallies}을(를) 얻습니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:454
 msgid "You need a duplicate of this champion to Ascend."
-msgstr ""
+msgstr "승천하려면 이 챔피언의 중복이 필요합니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:493
 msgid "Ascend using {champion} (Level {level}, {nature} Nature)? It is spent once you choose the bonus."
-msgstr ""
+msgstr "{champion}(레벨 {level}, {nature} 성향)을(를) 사용해 승천할까요? 보너스를 선택하면 소모됩니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:549
 msgid "This item is already at maximum level."
-msgstr ""
+msgstr "이 아이템은 이미 최대 레벨입니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:555
 msgid "Upgrade to level {level} for {silver} silver."
-msgstr ""
+msgstr "레벨 {level}까지 강화합니다. (은화 {silver})"
 
 #: Scripts/UI/inspect_collection_menu.gd:607
 msgid "Are you sure you want to sell this reagent? You will gain {silver} silver."
-msgstr ""
+msgstr "이 소모품을 판매할까요? 은화 {silver}을(를) 얻습니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:626
 msgid "Your roster is already at its maximum capacity."
-msgstr ""
+msgstr "명단이 이미 최대 수용 인원입니다."
 
 #: Scripts/UI/inspect_collection_menu.gd:633
 msgid "Increase your roster capacity by {count} for {silver} silver?"
-msgstr ""
+msgstr "명단 수용 인원을 {count}명 늘릴까요? (은화 {silver})"
 
 #: Scripts/UI/inspect_collection_menu.gd:717
 msgid "Unequip"
-msgstr ""
+msgstr "장착 해제"
 
 #: Scripts/UI/inspect_collection_menu.gd:739
 msgid "Nature: "
-msgstr ""
+msgstr "성향: "
 
 #: Scripts/UI/main_menu.gd:55
 #: Scripts/UI/profile_menu.gd:66
 #: Scripts/UI/profile_menu.gd:87
 #: Scripts/Worldview/save_manager.gd:137
 msgid "Could not save the game"
-msgstr ""
+msgstr "게임을 저장하지 못했습니다"
 
 #: Scripts/UI/main_menu.gd:59
 #: Scripts/UI/profile_menu.gd:77
 msgid "Could not load the game"
-msgstr ""
+msgstr "게임을 불러오지 못했습니다"
 
 #: Scripts/UI/profile_data_slot.gd:12
 msgid "Save slot {number}"
-msgstr ""
+msgstr "저장 슬롯 {number}"
 
 #: Scripts/UI/profile_data_slot.gd:15
 msgid "Last saved: {time}"
-msgstr ""
+msgstr "마지막 저장: {time}"
 
 #: Scripts/UI/profile_details_panel.gd:22
 msgid "Lv %s"
-msgstr ""
+msgstr "Lv. %s"
 
 #: Scripts/UI/profile_menu.gd:64
 msgid "Game saved"
-msgstr ""
+msgstr "게임을 저장했습니다"
 
 #: Scripts/UI/profile_menu.gd:75
 msgid "Game loaded"
-msgstr ""
+msgstr "게임을 불러왔습니다"
 
 #: Scripts/UI/profile_menu.gd:98
 msgid "Profile deleted"
-msgstr ""
+msgstr "프로필을 삭제했습니다"
 
 #: Scripts/UI/profile_menu.gd:102
 msgid "Could not delete the profile"
-msgstr ""
+msgstr "프로필을 삭제하지 못했습니다"
 
 #: Scripts/UI/quest_board_menu.gd:80
 msgid "Next quest when a spot frees up"
-msgstr ""
+msgstr "자리가 나면 다음 의뢰"
 
 #: Scripts/UI/quest_board_menu.gd:82
 msgid "Next quest in {time}"
-msgstr ""
+msgstr "다음 의뢰까지 {time}"
 
 #: Scripts/UI/quest_detail_panel.gd:26
 msgid "Withdraw"
-msgstr ""
+msgstr "철회"
 
 #: Scripts/UI/recruitment_menu.gd:26
 #: Scripts/UI/recruitment_menu.gd:70
 msgid "Recruit"
-msgstr ""
+msgstr "모집"
 
 #: Scripts/UI/recruitment_menu.gd:60
 #: Scripts/UI/tally_board_menu.gd:36
 msgid "Roster Full"
-msgstr ""
+msgstr "명단 가득 참"
 
 #: Scripts/UI/recruitment_menu.gd:60
 msgid "Your roster is full. Make room before recruiting."
-msgstr ""
+msgstr "명단이 가득 찼습니다. 모집하기 전에 자리를 비우세요."
 
 #: Scripts/UI/recruitment_menu.gd:65
 msgid "No Fortune's Favor"
-msgstr ""
+msgstr "행운의 은총 없음"
 
 #: Scripts/UI/recruitment_menu.gd:65
 msgid "You don't have any Fortune's Favors of this tier."
-msgstr ""
+msgstr "이 등급의 행운의 은총이 없습니다."
 
 #: Scripts/UI/recruitment_menu.gd:70
 msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr ""
+msgstr "행운의 은총 1개를 써서 모집할까요?"
 
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
-msgstr ""
+msgstr "아직 여기서 떠날 수 있는 모험이 없습니다."
 
 #: Scripts/UI/region_map_menu.gd:17
 msgid "Not available in demo."
-msgstr ""
+msgstr "체험판에서는 이용할 수 없습니다."
 
 #: Scripts/UI/renown_window.gd:18
 msgid "{attribute} (Rank {rank})   +{current}% -> +{next}%"
-msgstr ""
+msgstr "{attribute} ({rank}등급)   +{current}% -> +{next}%"
 
 #: Scripts/UI/resource_bar.gd:27
 msgid "Tallies"
-msgstr ""
+msgstr "새김표"
 
 #: Scripts/UI/resource_bar.gd:27
 msgid "Earned by releasing champions. Spent at the Tally Board."
-msgstr ""
+msgstr "챔피언을 방출하면 얻으며, 새김판에서 씁니다."
 
 #: Scripts/UI/resource_bar.gd:55
 msgid "{tier} Fortune's Favor"
-msgstr ""
+msgstr "{tier} 행운의 은총"
 
 #: Scripts/UI/shop_menu.gd:27
 msgid "Not Enough Silver"
-msgstr ""
+msgstr "은화 부족"
 
 #: Scripts/UI/shop_menu.gd:27
 msgid "You don't have enough Silver for this purchase."
-msgstr ""
+msgstr "이 물건을 사기에 은화가 부족합니다."
 
 #: Scripts/UI/shop_menu.gd:85
 #: Scripts/UI/tally_board_menu.gd:78
 msgid "Restocks in {time}"
-msgstr ""
+msgstr "재입고까지 {time}"
 
 #: Scripts/UI/shop_menu.gd:94
 msgid "{count} minute"
 msgid_plural "{count} minutes"
-msgstr[0] ""
+msgstr[0] "{count}분"
 
 #: Scripts/UI/shop_menu.gd:100
 #: Scripts/UI/shop_slot.gd:71
 msgid "{hours}h {minutes}m"
-msgstr ""
+msgstr "{hours}시간 {minutes}분"
 
 #: Scripts/UI/shop_menu.gd:113
 msgid "Confirm Purchase"
-msgstr ""
+msgstr "구매 확인"
 
 #: Scripts/UI/shop_menu.gd:113
 msgid "Buy this for {price} Silver?"
-msgstr ""
+msgstr "구매할까요? (은화 {price})"
 
 #: Scripts/UI/shop_menu.gd:123
 msgid "Purchase Complete"
-msgstr ""
+msgstr "구매 완료"
 
 #: Scripts/UI/shop_menu.gd:123
 msgid "The item has been added to your inventory."
-msgstr ""
+msgstr "아이템이 인벤토리에 추가되었습니다."
 
 #: Scripts/UI/shop_slot.gd:53
 #: Scripts/UI/tally_board_slot.gd:42
 msgid "Sold Out"
-msgstr ""
+msgstr "품절"
 
 #: Scripts/UI/shop_slot.gd:59
 msgid "{time} left"
-msgstr ""
+msgstr "{time} 남음"
 
 #: Scripts/UI/shop_slot.gd:66
 msgid "{count} day"
 msgid_plural "{count} days"
-msgstr[0] ""
+msgstr[0] "{count}일"
 
 #: Scripts/UI/shop_slot.gd:104
 msgid "Supplies Bundle"
-msgstr ""
+msgstr "보급품 꾸러미"
 
 #: Scripts/UI/shop_slot.gd:126
 msgid "Grants {amount} Supplies."
-msgstr ""
+msgstr "보급품 {amount}을(를) 얻습니다."
 
 #: Scripts/UI/skill_list_row.gd:29
 msgid "CD {cooldown}"
-msgstr ""
+msgstr "대기 {cooldown}"
 
 #: Scripts/UI/skill_list_row.gd:33
 msgid "Ungrafted"
-msgstr ""
+msgstr "미접목"
 
 #: Scripts/UI/tally_board_menu.gd:29
 msgid "Not Enough Tallies"
-msgstr ""
+msgstr "새김표 부족"
 
 #: Scripts/UI/tally_board_menu.gd:29
 msgid "You don't have enough Tallies for this champion."
-msgstr ""
+msgstr "이 챔피언을 모집하기에 새김표가 부족합니다."
 
 #: Scripts/UI/tally_board_menu.gd:36
 msgid "Free up a roster slot before recruiting another champion."
-msgstr ""
+msgstr "다른 챔피언을 모집하기 전에 명단 자리를 비우세요."
 
 #: Scripts/UI/tally_board_menu.gd:93
 msgid "Confirm Recruitment"
-msgstr ""
+msgstr "모집 확인"
 
 #: Scripts/UI/tally_board_menu.gd:94
 msgid "Recruit this champion for {price} Tallies?"
-msgstr ""
+msgstr "이 챔피언을 모집할까요? (새김표 {price})"
 
 #: Scripts/UI/tally_board_menu.gd:104
 msgid "Recruitment Complete"
-msgstr ""
+msgstr "모집 완료"
 
 #: Scripts/UI/tally_board_menu.gd:104
 msgid "The champion has joined your roster."
-msgstr ""
+msgstr "챔피언이 명단에 합류했습니다."
 
 #: Scripts/UI/tally_board_slot.gd:27
 msgid "Recruits with a randomly rolled Nature."
-msgstr ""
+msgstr "무작위 성향으로 모집됩니다."
 
 #: Scripts/Worldview/act_pack_loader.gd:114
 msgid "Could not download {act}, trying again"
-msgstr ""
+msgstr "{act}을(를) 내려받지 못해 다시 시도합니다"
 
 #: Scripts/Worldview/save_manager.gd:160
 msgid "Your save was damaged, so its previous version was restored"
-msgstr ""
+msgstr "저장 파일이 손상되어 이전 버전으로 복구했습니다"
 
 #: Scripts/common_enums.gd:278
 msgctxt "decimal separator"
 msgid "."
-msgstr ""
+msgstr "."
 
 #: Scripts/common_enums.gd:281
 msgid "Legendary"
-msgstr ""
+msgstr "전설"
 
 #: Scripts/common_enums.gd:284
 msgid "Common"
-msgstr ""
+msgstr "일반"
 
 #: Scripts/common_enums.gd:286
 msgid "Uncommon"
-msgstr ""
+msgstr "고급"
 
 #: Scripts/common_enums.gd:288
 msgid "Rare"
-msgstr ""
+msgstr "희귀"
 
 #: Scripts/common_enums.gd:290
 msgid "Epic"
-msgstr ""
+msgstr "영웅"
 
 #: Scripts/common_enums.gd:331
 msgid "Trinket"
-msgstr ""
+msgstr "장신구"
 
 #: Scripts/common_enums.gd:334
 msgid "Helmet"
-msgstr ""
+msgstr "투구"
 
 #: Scripts/common_enums.gd:336
 msgid "Weapon"
-msgstr ""
+msgstr "무기"
 
 #: Scripts/common_enums.gd:338
 msgid "Off-Hand"
-msgstr ""
+msgstr "보조 장비"
 
 #: Scripts/common_enums.gd:340
 msgid "Chest"
-msgstr ""
+msgstr "갑옷"
 
 #: Scripts/common_enums.gd:342
 msgid "Pants"
-msgstr ""
+msgstr "바지"
 
 #: Scripts/common_enums.gd:344
 msgid "Boots"
-msgstr ""
+msgstr "장화"
 
 #: Scripts/common_enums.gd:346
 msgid "Gloves"
-msgstr ""
+msgstr "장갑"
 
 #: Scripts/common_enums.gd:348
 msgid "Ring"
-msgstr ""
+msgstr "반지"
 
 #: Scripts/common_enums.gd:350
 msgid "Amulet"
-msgstr ""
+msgstr "목걸이"
 
 msgid "Writborn Uprising"
-msgstr ""
+msgstr "Writborn Uprising"
