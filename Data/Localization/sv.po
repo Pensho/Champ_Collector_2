@@ -3333,7 +3333,7 @@ msgstr ""
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
-msgstr "Byt hållning"
+msgstr "Byt tråd"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
@@ -4086,7 +4086,7 @@ msgid ""
 "A toggle to change stance in this order:\n"
 "Silver -> Golden -> Black -> Silver"
 msgstr ""
-"Byter hållning i ordningen:\n"
+"Byter tråd i ordningen:\n"
 "Silver -> Guld -> Svart -> Silver"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:187

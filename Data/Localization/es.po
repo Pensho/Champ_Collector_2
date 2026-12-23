@@ -26,7 +26,7 @@ msgstr "Calas Piratas"
 #: Data/Adventure_Data/Acts/act_reclaimed_city.tres
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Reclaimed City"
-msgstr "Ciudad Reconquistada"
+msgstr "Ciudad Asilvestrada"
 
 #: Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres
 msgid "Jungle"
@@ -3333,7 +3333,7 @@ msgstr ""
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
-msgstr "Cambiar postura"
+msgstr "Cambiar de hilo"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
@@ -4086,7 +4086,7 @@ msgid ""
 "A toggle to change stance in this order:\n"
 "Silver -> Golden -> Black -> Silver"
 msgstr ""
-"Cambia de postura en este orden:\n"
+"Cambia de hilo en este orden:\n"
 "Plateado -> Dorado -> Negro -> Plateado"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:187

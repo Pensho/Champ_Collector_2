@@ -1703,7 +1703,7 @@ msgstr "자신의 턴 시작 시 턴 게이지에서 자신보다 가장 뒤처�
 
 #: Data/Localization/trait_text_source.tres
 msgid "Carrion Bloom"
-msgstr "썩은 꽃"
+msgstr "시체꽃"
 
 #: Data/Localization/trait_text_source.tres
 msgid ""
@@ -4596,7 +4596,7 @@ msgstr "바지"
 
 #: Scripts/common_enums.gd:344
 msgid "Boots"
-msgstr "장화"
+msgstr "부츠"
 
 #: Scripts/common_enums.gd:346
 msgid "Gloves"

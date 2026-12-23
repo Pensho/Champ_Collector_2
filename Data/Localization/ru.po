@@ -1013,7 +1013,7 @@ msgstr ""
 
 #: Data/Character_Skill_Variants/Bash.tres
 msgid "Bash"
-msgstr "Тычок"
+msgstr "Мощный удар"
 
 #: Data/Character_Skill_Variants/Bash.tres
 msgid ""

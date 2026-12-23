@@ -73,7 +73,7 @@ translated as listed, everywhere it appears. English is the source text.
 | difficulty | Schwierigkeit | dificultad | difficulté | svårighetsgrad | 难度 | 난이도 | сложность | |
 | roster | Kader | plantilla | effectif | trupp | 名册 | 명단 | коллекция | The champions a player owns |
 | rank | Rang | rango | rang | rang | 阶 | 등급 | ранг | |
-| stance | Haltung | postura | posture | hållning | 丝线 | 실 | нить | The Herald of the Loom's held thread |
+| stance | Faden | hilo | fil | tråd | 丝线 | 실 | нить | The Herald of the Loom's held thread |
 | Release | Freilassen | Liberar | Libérer | Släpp | 遣散 | 방출 | Отпустить | Giving up a champion for currency |
 | Ascend | Aufsteigen | Ascender | Élever | Upphöj | 升华 | 승천 | Возвысить | Spending a champion on another's bonus |
 | Engage | Angehen | Afrontar | Engager | Engagera | 进发 | 진입 | Выступить | Entering a map node; not every node is a fight, so avoid *attack* |
@@ -96,7 +96,7 @@ translated as listed, everywhere it appears. English is the source text.
 |---|---|---|---|---|---|---|---|
 | Weapon | Waffe | Arma | Arme | Vapen | 武器 | 무기 | Оружие |
 | Off-Hand | Nebenhand | Mano secundaria | Main secondaire | Sköldhand | 副手 | 보조 장비 | Вторая рука |
-| Boots | Stiefel | Botas | Bottes | Stövlar | 靴子 | 장화 | Сапоги |
+| Boots | Stiefel | Botas | Bottes | Stövlar | 靴子 | 부츠 | Сапоги |
 | Primary (relic slot) | Primär | Primario | Primaire | Primär | 主位 | 첫째 | Основной |
 | Secondary (relic slot) | Sekundär | Secundario | Secondaire | Sekundär | 次位 | 둘째 | Второй |
 | Tertiary (relic slot) | Tertiär | Terciario | Tertiaire | Tertiär | 三位 | 셋째 | Третий |
@@ -143,7 +143,7 @@ The Herald of the Loom's thread colours; Spanish and French agree with *hilo* an
 
 | English | German | Spanish | French | Swedish | Chinese | Korean | Russian | Context |
 |---|---|---|---|---|---|---|---|---|
-| Reclaimed City | Zurückeroberte Stadt | Ciudad Reconquistada | Cité reconquise | Den återtagna staden | 野化之城 | 잠식된 도시 | Одичавший город | Reclaimed by nature and by scavengers |
+| Reclaimed City | Verwilderte Stadt | Ciudad Asilvestrada | Cité ensauvagée | Den återtagna staden | 野化之城 | 잠식된 도시 | Одичавший город | Reclaimed by nature and by scavengers |
 | Iron Ledger | Eisernes Hauptbuch | Libro Mayor de Hierro | Grand Livre de fer | Järnbandet | 铁账簿 | 철의 장부 | Железный гроссбух | *Ledger* is an account book; Swedish names the bound volume |
 | Clockwork Spire | Uhrwerkturm | Torre de Relojería | Flèche d'horlogerie | Urverksspiran | 发条尖塔 | 태엽 첨탑 | Часовой шпиль | |
 | Pirate Coves | Piratenbuchten | Calas Piratas | Criques des pirates | Piratvikarna | 海盗湾 | 해적 만 | Пиратские бухты | |
@@ -272,7 +272,7 @@ Same form rule as statuses.
 | English | Gender | German | Spanish | French | Swedish | Chinese | Korean | Russian |
 |---|---|---|---|---|---|---|---|---|
 | Alchemist | Female | Alchemistin | Alquimista | Alchimiste | Alkemist | 炼金术士 | 연금술사 | Алхимик |
-| Appraiser | Male | Gutachter | Tasador | Commissaire-priseur | Värderingsman | 鉴定师 | 감정사 | Оценщик |
+| Appraiser | Male | Gutachter | Tasador | Expert | Värderingsman | 鉴定师 | 감정사 | Оценщик |
 | Architect | Female | Architektin | Arquitecta | Architecte | Arkitekt | 建筑师 | 건축가 | Архитектор |
 | Bar Brawler | Male | Kneipenschläger | Camorrista de taberna | Bagarreur de comptoir | Krogbråkare | 酒馆斗士 | 술집 싸움꾼 | Кабацкий драчун |
 | Bloodmage | Male | Blutmagier | Mago de sangre | Mage de sang | Blodmagiker | 血法师 | 혈마법사 | Маг крови |
@@ -324,7 +324,7 @@ Status and resource names inside skill names follow their own tables.
 | Aimed Shot | Gezielter Schuss | Disparo certero | Tir ajusté | Riktat skott | 瞄准射击 | 조준 사격 | Прицельный выстрел | |
 | Arc Lash | Lichtbogenhieb | Latigazo de arco | Fouet d'arc | Ljusbågsslag | 电弧鞭 | 전호 채찍 | Дуговой хлыст | An electric arc |
 | Bar Fight | Kneipenschlägerei | Pelea de taberna | Bagarre de comptoir | Krogslagsmål | 酒馆斗殴 | 술집 난투 | Кабацкая драка | |
-| Bash | Wuchthieb | Porrazo | Cogne | Smäll | 猛击 | 강타 | Тычок | |
+| Bash | Wuchthieb | Porrazo | Cogne | Smäll | 猛击 | 강타 | Мощный удар | |
 | Blood Bolt | Blutgeschoss | Proyectil de sangre | Trait de sang | Blodspil | 血箭 | 피의 화살 | Кровавая стрела | |
 | Boarding Strike | Enterangriff | Golpe de abordaje | Frappe d'abordage | Äntringshugg | 接舷攻击 | 승선 공격 | Абордажный удар | |
 | Brace for Impact | Aufprall abfangen | Prepararse para el impacto | Parer au choc | Stålsättning | 严阵以待 | 충격 대비 | Держись крепче | |
@@ -356,7 +356,7 @@ Status and resource names inside skill names follow their own tables.
 | Flank Cut | Flankenschnitt | Corte de flanco | Taille de flanc | Flankhugg | 侧翼斩 | 측면 베기 | Удар во фланг | |
 | Flaw Analysis | Schwächenanalyse | Análisis de defectos | Analyse des failles | Bristanalys | 缺陷分析 | 결함 분석 | Анализ изъянов | |
 | Flicker Zone | Flimmerzone | Zona parpadeante | Zone vacillante | Flimmerzon | 闪烁区域 | 명멸 구역 | Мерцающая зона | |
-| Foreclosure | Pfändung | Embargo | Forclusion | Utmätning | 查封 | 압류 | Взыскание | |
+| Foreclosure | Pfändung | Embargo | Saisie | Utmätning | 查封 | 압류 | Взыскание | |
 | Full Appraisal | Vollständiges Gutachten | Tasación completa | Expertise complète | Fullständig värdering | 全面鉴定 | 정밀 감정 | Полная оценка | |
 | Grafted Flesh | Gepfropftes Fleisch | Carne injertada | Chair greffée | Ympat kött | 嫁接血肉 | 접목된 살점 | Привитая плоть | |
 | Heap On | Draufpacken | Echar más leña | En rajouter | Ösa på | 变本加厉 | 설상가상 | Поддать жару | Idiom for piling more on |
@@ -417,7 +417,7 @@ Status and resource names inside skill names follow their own tables.
 | Bloodscent | Blutwitterung | Rastro de sangre | Flair du sang | Blodvittring | 嗅血 | 피 냄새 | Запах крови | |
 | Calibration | Kalibrierung | Calibración | Calibrage | Kalibrering | 校准 | 보정 | Калибровка | |
 | Caravan Cadence | Karawanentakt | Cadencia de caravana | Cadence de caravane | Karavantakt | 商队节拍 | 캐러밴의 박자 | Ритм каравана | |
-| Carrion Bloom | Aasblüte | Flor de carroña | Floraison charognarde | Asblomning | 腐尸之花 | 썩은 꽃 | Падальный цвет | |
+| Carrion Bloom | Aasblüte | Flor de carroña | Floraison charognarde | Asblomning | 腐尸之花 | 시체꽃 | Падальный цвет | |
 | Chosen Vessel | Auserwähltes Gefäß | Receptáculo elegido | Réceptacle élu | Utvalt kärl | 天选容器 | 선택된 그릇 | Избранный сосуд | |
 | Comorbidity | Komorbidität | Comorbilidad | Comorbidité | Komorbiditet | 并发症 | 합병증 | Коморбидность | |
 | Contagion Bond | Ansteckungsband | Vínculo de contagio | Lien de contagion | Smittoband | 传染纽带 | 전염 유대 | Заразная связь | |

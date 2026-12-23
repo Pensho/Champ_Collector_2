@@ -26,7 +26,7 @@ msgstr "Criques des pirates"
 #: Data/Adventure_Data/Acts/act_reclaimed_city.tres
 #: Scenes/Hubs/Overworld/Overworld.tscn
 msgid "Reclaimed City"
-msgstr "Cité reconquise"
+msgstr "Cité ensauvagée"
 
 #: Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres
 msgid "Jungle"
@@ -395,7 +395,7 @@ msgstr "Alchimiste"
 
 #: Data/Character_Player_Variants/Appraiser.tres
 msgid "Appraiser"
-msgstr "Commissaire-priseur"
+msgstr "Expert"
 
 #: Data/Character_Player_Variants/Architect.tres
 msgid "Architect"
@@ -745,7 +745,7 @@ msgstr "Inflige des dégâts à l'ennemi le plus à droite, selon l'[keyword=Att
 
 #: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
 msgid "Foreclosure"
-msgstr "Forclusion"
+msgstr "Saisie"
 
 #: Data/Character_Skill_Variants/Attack_Skills/Foreclosure.tres
 msgid "Deals damage to a single enemy, scaling with [keyword]Attack[/keyword], increased by 20% per buff the user holds."
@@ -3333,7 +3333,7 @@ msgstr ""
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
 msgid "Switch Stance"
-msgstr "Changer de posture"
+msgstr "Changer de fil"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
@@ -4086,7 +4086,7 @@ msgid ""
 "A toggle to change stance in this order:\n"
 "Silver -> Golden -> Black -> Silver"
 msgstr ""
-"Change de posture dans cet ordre :\n"
+"Change de fil dans cet ordre :\n"
 "Argenté -> Doré -> Noir -> Argenté"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:187
