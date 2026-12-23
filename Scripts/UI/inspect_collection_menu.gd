@@ -165,14 +165,13 @@ func ShowSelectedCharacter(p_instance_ID: int) -> void:
 		var total_attribute: int = character.GetBaseAttributes()[attr] + character.GetEquipmentBonus(attr)
 		if(Types.Attribute.Health == attr):
 			_attribute_labels[attr].text = str(total_attribute * Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER)
-		elif(Types.Attribute.CritChance == attr):
-			_attribute_labels[attr].text = str(total_attribute) + "%"
-		elif(Types.Attribute.CritDamage == attr):
-			_attribute_labels[attr].text = str(total_attribute) + "%"
+		elif(Types.Attribute.CritChance == attr or Types.Attribute.CritDamage == attr):
+			_attribute_labels[attr].text = tr("{value}%").format({"value": total_attribute})
 		else:
 			_attribute_labels[attr].text = str(total_attribute)
 		var renown_percent: int = character.GetRenownPercentBonus(attr)
-		_attribute_renown_labels[attr].text = "+" + str(renown_percent) + "%" if renown_percent > 0 else ""
+		_attribute_renown_labels[attr].text = tr("{value}%").format(
+				{"value": "+" + str(renown_percent)}) if renown_percent > 0 else ""
 	_selected_char_label.text = _character_collection[p_instance_ID]._name
 	_selected_char_level.text = tr("Level: {level}").format({"level": _character_collection[p_instance_ID]._level})
 	UpdateSelectedCharacterRenownPips(_character_collection[p_instance_ID].GetRenownRank())

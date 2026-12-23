@@ -44,3 +44,9 @@ func test_glossary_description_without_default_reads_variable_amount() -> void:
 			"Deals {attacker_damage_percent}% more, reduced by {attribute_percent}%.")
 	assert_eq(HollowLedgerWindow.GlossaryDescription(other_tokens),
 			"Deals a variable amount more, reduced by a variable amount.")
+
+func test_glossary_description_drops_a_spaced_percent_sign_with_its_token() -> void:
+	var data: StatusEffectData = _StatusData(StatusEffectData.MagnitudeKind.AttributePercent, 0.0,
+			"Deals {attacker_damage_percent} % more, reduced by {attribute_percent}\u00a0%.")
+	assert_eq(HollowLedgerWindow.GlossaryDescription(data),
+			"Deals a variable amount more, reduced by a variable amount.")

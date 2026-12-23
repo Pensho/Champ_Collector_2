@@ -96,7 +96,7 @@ func GetCurrentThread() -> Thread_Type:
 static func ThreadName(p_thread: Thread_Type) -> String:
 	match p_thread:
 		Thread_Type.Silver:
-			return Types.tr("Silver")
+			return Types.tr("Silver", "thread")
 		Thread_Type.Golden:
 			return Types.tr("Golden")
 	return Types.tr("Black")

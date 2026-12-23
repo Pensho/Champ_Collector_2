@@ -68,7 +68,7 @@ func ShowPayout(p_contents: LootTable.DropResult, p_title: String, p_close_text:
 			slots.append(child as Control)
 			(child as Control).modulate.a = 0.0
 	var silver: int = p_contents._silver
-	_label_silver.text = "Silver: 0"
+	_label_silver.text = tr("Silver: {amount}").format({"amount": 0})
 	_payout_tween = create_tween()
 	var interval: float = HaulPayoutPacing.ItemInterval(slots.size(), _reveal_seconds, _maximum_item_interval)
 	for index: int in slots.size():

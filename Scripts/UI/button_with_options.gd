@@ -82,14 +82,14 @@ func _apply_keyword_colors(original_text: String) -> String:
 	var regex: RegEx = RegEx.new()
 	var processed_text: String = KEYWORD_COLORS.Resolve(original_text)
 
-	regex.compile("\\+(\\d+\\.?\\d*)")
+	regex.compile("\\+(\\d+(?:[.,]\\d+)?)")
 	processed_text = regex.sub(processed_text, "+[color=#44FF44]$1[/color]", true)
 
-	regex.compile("-(\\d+\\.?\\d*)")
+	regex.compile("-(\\d+(?:[.,]\\d+)?)")
 	processed_text = regex.sub(processed_text, "-[color=#FF4444]$1[/color]", true)
 
-	# Negative lookbehind (?<!\]) skips numbers already inside a color tag
-	regex.compile("(?<!\\])\\b(\\d+\\.?\\d*)\\b")
+	# The lookbehind skips numbers already inside a color tag, and the decimals of those numbers
+	regex.compile("(?<![\\]\\d.,])\\b(\\d+(?:[.,]\\d+)?)\\b")
 	processed_text = regex.sub(processed_text, "[color=#FFD700]$1[/color]", true)
 
 	return processed_text

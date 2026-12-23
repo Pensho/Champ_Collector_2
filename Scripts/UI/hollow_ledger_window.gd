@@ -211,7 +211,8 @@ static func GlossaryDescription(p_data: StatusEffectData) -> String:
 			"\\s*\\([^()]*\\{(value|percent|percent_decimal|attribute_percent|attacker_damage_percent)\\}[^()]*\\)")
 	description = parenthetical_token.sub(description, "", true)
 	var bare_token: RegEx = RegEx.create_from_string(
-			"\\+?\\{(value|percent|percent_decimal|attribute_percent|attacker_damage_percent)\\}%?")
+			"\\+?\\{(value|percent|percent_decimal|attribute_percent|attacker_damage_percent)\\}"
+			+ "(?:[ \\x{00A0}\\x{202F}]?%)?")
 	return bare_token.sub(description, Types.tr("a variable amount"), true)
 
 func _on_nature_selected(p_index: int) -> void:

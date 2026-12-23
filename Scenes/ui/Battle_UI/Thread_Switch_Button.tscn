@@ -66,6 +66,7 @@ theme_override_constants/outline_size = 2
 text = "Switch Stance"
 
 [node name="Stance_Label" type="Label" parent="." unique_id=1783588420]
+auto_translate_mode = 2
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
