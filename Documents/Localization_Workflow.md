@@ -9,7 +9,8 @@ The steps for keeping the game's translations current. How the pipeline works is
 1. **Scenes:** type the text into the node's `text` or tab title. A label that only shows numbers
    sets `auto_translate_mode` to disabled.
 2. **Scripts:** pass the text to `tr()` as a literal. A sentence with variable parts is one
-   template with `{name}` placeholders, filled with `String.format`; counts use `tr_n()`.
+   template with `{name}` placeholders, filled with `String.format`; counts use `tr_n()`. A word
+   the game uses in two senses takes a context for the rarer one: `tr("Silver", "thread")`.
 3. **Data resources:** write the text into a field listed in `TranslatableText.RESOURCE_FIELDS`.
 4. **Keywords:** mark them as `[keyword]Attack[/keyword]`.
 5. **Debug menus:** keep their text in `Scenes/debug/` and `Scripts/Debug/`, out of the template.

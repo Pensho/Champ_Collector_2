@@ -71,7 +71,7 @@ translated as listed, everywhere it appears. English is the source text.
 | level | Stufe | nivel | niveau | nivå | 等级 | 레벨 | уровень | |
 | experience | Erfahrung | experiencia | expérience | erfarenhet | 经验 | 경험치 | опыт | |
 | difficulty | Schwierigkeit | dificultad | difficulté | svårighetsgrad | 难度 | 난이도 | сложность | |
-| roster | Kader | plantilla | effectif | trupp | 名册 | 명단 | отряд | The champions a player owns |
+| roster | Kader | plantilla | effectif | trupp | 名册 | 명단 | коллекция | The champions a player owns |
 | rank | Rang | rango | rang | rang | 阶 | 등급 | ранг | |
 | stance | Haltung | postura | posture | hållning | 丝线 | 실 | нить | The Herald of the Loom's held thread |
 | Release | Freilassen | Liberar | Libérer | Släpp | 遣散 | 방출 | Отпустить | Giving up a champion for currency |
@@ -158,7 +158,7 @@ The Herald of the Loom's thread colours; Spanish and French agree with *hilo* an
 | Quest Board | Auftragsbrett | Tablón de misiones | Tableau des quêtes | Uppdragstavlan | 任务板 | 의뢰 게시판 | Доска заданий | |
 | Armory | Waffenkammer | Armería | Armurerie | Vapenförråd | 军械库 | 무기고 | Арсенал | |
 | Shop | Laden | Tienda | Boutique | Butik | 商店 | 상점 | Лавка | |
-| Caravan | Karawane | Caravana | Caravane | Karavan | 商队 | 대상 | Караван | |
+| Caravan | Karawane | Caravana | Caravane | Karavan | 商队 | 캐러밴 | Караван | |
 | Rest Stop | Rastplatz | Lugar de descanso | Halte | Viloplats | 休憩地 | 쉼터 | Привал | A place to recover, not a short break |
 | Gamble | Glücksspiel | Apuesta | Pari | Chansning | 赌局 | 도박 | Пари | |
 | Gauntlet | Feuerprobe | Prueba de fuego | Épreuve du feu | Eldprov | 试炼 | 시련 | Испытание | Up to 3 fights in a row with no healing between; name the ordeal, not the running-the-gauntlet punishment |
@@ -175,7 +175,7 @@ Same form rule as statuses.
 | English | German | Spanish | French | Swedish | Chinese | Korean | Russian |
 |---|---|---|---|---|---|---|---|
 | Ambush | Hinterhalt | Emboscada | Embuscade | Överrumplad | 伏击 | 매복 | Засада |
-| Hardened | Abhärtung | Endurecimiento | Endurcissement | Härdad | 硬化 | 단련됨 | Закалка |
+| Hardened | Abhärtung | Endurecimiento | Endurcissement | Härdad | 硬化 | 단련 | Закалка |
 | Harried | Bedrängnis | Acoso | Harcèlement | Ansatt | 袭扰 | 시달림 | Изматывание |
 | Watched | Beobachtung | Vigilancia | Surveillance | Bevakad | 监视 | 감시당함 | Слежка |
 
@@ -228,7 +228,7 @@ Same form rule as statuses.
 | Regeneration | Regeneration | Regeneración | Régénération | Regenerering | 再生 | 재생 | Регенерация | |
 | Rehearsed | Probe | Ensayo | Répétition | Repetition | 排练 | 예행연습 | Репетиция | A theatre rehearsal |
 | Resonance | Resonanz | Resonancia | Résonance | Resonans | 共鸣 | 공명 | Резонанс | |
-| Rush | Ansturm | Arrebato | Ruée | Rusning | 亢奋 | 질주 | Порыв | |
+| Rush | Rausch | Arrebato | Ruée | Rusning | 亢奋 | 질주 | Порыв | |
 | Sanction | Sanktion | Sanción | Sanction | Sanktion | 制裁 | 제재 | Санкция | |
 | Sanguine Pact | Blutpakt | Pacto sanguíneo | Pacte sanguin | Blodspakt | 血契 | 피의 계약 | Кровавый договор | |
 | Sea Legs | Seefestigkeit | Pie marinero | Pied marin | Sjöben | 稳如船老大 | 뱃사람 걸음 | Морская походка | Each language's own idiom |
@@ -264,7 +264,7 @@ Same form rule as statuses.
 | Vessel | Gefäß | Receptáculo | Réceptacle | Kärl | 容器 | 그릇 | Сосуд | |
 | Scrap | Schrott | Chatarra | Ferraille | Skrot | 废料 | 고철 | Лом | |
 | Overgrowth | Wucherung | Proliferación | Prolifération | Igenväxning | 疯长 | 과성장 | Разрастание | |
-| Hardened | Abhärtung | Endurecimiento | Endurcissement | Härdad | 硬化 | 경화 | Закалка | Same term as the danger marker |
+| Hardened | Abhärtung | Endurecimiento | Endurcissement | Härdad | 硬化 | 단련 | Закалка | Same term as the danger marker |
 | Wild Glyph | Wilde Glyphe | Glifo salvaje | Glyphe sauvage | Vild glyf | 狂野符文 | 야생 문양 | Дикий глиф | |
 
 ## Champions
@@ -301,7 +301,7 @@ Personal names (*Bor*, *Ulfrac*, *Vael*, *Vesper*) stay unchanged.
 | Almsbearer | Almosenträger | Portador de limosnas | Porteur d'aumônes | Allmosebärare | 施舍者 | 구호품 운반자 | Податель милостыни | |
 | Bor Bulwark | Bor-Bollwerk | Baluarte Bor | Rempart Bor | Bor-bålverket | 博尔壁垒 | 보르 방벽 | Бастион Бор | |
 | Hold the Line | Die Linie halten | Mantener la línea | Tenir la ligne | Håll ställningarna | 坚守阵线 | 전선 사수 | Держать строй | Same as the skill |
-| Hue-Eater | Farbfresser | Devoracolores | Mange-teintes | Färgätaren | 噬色者 | 색 포식자 | Пожирательница красок | Coinage on *hue* |
+| Hue-Eater | Farbfresserin | Devoracolores | Mange-teintes | Färgätaren | 噬色者 | 색 포식자 | Пожирательница красок | Coinage on *hue* |
 | Lotling | Lotling | Lotling | Lotling | Lotling | Lotling | Lotling | Lotling | Kept as a name |
 | Militia | Miliz | Milicia | Milice | Milis | 民兵 | 민병 | Ополченец | |
 | Molten Glass Hound | Schmelzglashund | Sabueso de vidrio fundido | Molosse de verre fondu | Smältglashund | 熔玻猎犬 | 녹은 유리 사냥개 | Пёс из жидкого стекла | |
@@ -416,7 +416,7 @@ Status and resource names inside skill names follow their own tables.
 | Between the Plates | Zwischen den Platten | Entre las placas | Entre les plaques | Mellan plåtarna | 甲缝之间 | 갑옷 틈새 | Между пластин | |
 | Bloodscent | Blutwitterung | Rastro de sangre | Flair du sang | Blodvittring | 嗅血 | 피 냄새 | Запах крови | |
 | Calibration | Kalibrierung | Calibración | Calibrage | Kalibrering | 校准 | 보정 | Калибровка | |
-| Caravan Cadence | Karawanentakt | Cadencia de caravana | Cadence de caravane | Karavantakt | 商队节拍 | 대상의 박자 | Ритм каравана | |
+| Caravan Cadence | Karawanentakt | Cadencia de caravana | Cadence de caravane | Karavantakt | 商队节拍 | 캐러밴의 박자 | Ритм каравана | |
 | Carrion Bloom | Aasblüte | Flor de carroña | Floraison charognarde | Asblomning | 腐尸之花 | 썩은 꽃 | Падальный цвет | |
 | Chosen Vessel | Auserwähltes Gefäß | Receptáculo elegido | Réceptacle élu | Utvalt kärl | 天选容器 | 선택된 그릇 | Избранный сосуд | |
 | Comorbidity | Komorbidität | Comorbilidad | Comorbidité | Komorbiditet | 并发症 | 합병증 | Коморбидность | |

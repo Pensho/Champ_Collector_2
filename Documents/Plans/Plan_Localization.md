@@ -9,7 +9,7 @@ translation of the static text in `.tscn` files.
 
 ## Status
 
-Steps 1 to 6 are done; step 7 is next. Each step below gets its own detailed plan, written
+Steps 1 to 6 are done; step 7 is in progress. Each step below gets its own detailed plan, written
 when the step before it completes, so it builds on what that step shipped. Step 7's plan is
 `Plan_Localization_Tier_2_Languages.md`.
 
