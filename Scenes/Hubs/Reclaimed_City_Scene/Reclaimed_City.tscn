@@ -97,6 +97,7 @@ offset_left = -132.0
 offset_top = 131.0
 offset_right = 138.0
 offset_bottom = 173.0
+grow_horizontal = 2
 theme = ExtResource("2_sbf57")
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
 theme_override_constants/shadow_offset_x = 4

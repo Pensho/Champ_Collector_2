@@ -116,9 +116,9 @@ vertical_alignment = 1
 [node name="Button_Buy" type="Button" parent="Content" unique_id=1873686719]
 layout_mode = 0
 offset_left = 257.0
-offset_top = 128.0
+offset_top = 124.0
 offset_right = 379.0
-offset_bottom = 170.0
+offset_bottom = 166.0
 theme = ExtResource("2_theme")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3

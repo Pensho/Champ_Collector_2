@@ -3594,7 +3594,7 @@ msgstr "Commencer la partie"
 
 #: Scenes/ui/MainMenu.tscn
 msgid "Save & Load"
-msgstr "Sauvegarder et charger"
+msgstr "Sauvegardes"
 
 #: Scenes/ui/MainMenu.tscn
 #: Scenes/ui/Settings_Menu.tscn
