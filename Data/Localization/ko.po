@@ -4123,7 +4123,7 @@ msgid "Reagent"
 msgstr "소모품"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
-msgid "Lost"
+msgid "Defeat"
 msgstr "패배"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109

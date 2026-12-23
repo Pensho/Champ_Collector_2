@@ -4932,7 +4932,7 @@ msgid "Reagent"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
-msgid "Lost"
+msgid "Defeat"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109

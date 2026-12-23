@@ -4125,7 +4125,7 @@ msgid "Reagent"
 msgstr "Reagens"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:31
-msgid "Lost"
+msgid "Defeat"
 msgstr "Förlust"
 
 #: Scripts/UI/Battle_UI/post_battle_menu.gd:109

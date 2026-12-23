@@ -28,7 +28,7 @@ func Init(p_context_container: ContextContainer) -> void:
 	if(p_context_container._arguments["Battle_Result"] == "Loss"):
 		_texture_rect_background.hide()
 		_texture_rect_loss_background.show()
-		_heading.text = "Lost"
+		_heading.text = "Defeat"
 		Audio_Handler.Play(_loss_sting_cue)
 		if(null != _reward_summary):
 			_reward_summary.hide()
