@@ -3097,7 +3097,6 @@ msgstr "Botín"
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 #: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-#: Scripts/UI/Adventure/haul_window.gd:71
 msgid "Silver: 0"
 msgstr ""
 
@@ -3336,6 +3335,7 @@ msgstr ""
 msgid "Switch Stance"
 msgstr "Cambiar postura"
 
+#: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scripts/UI/Battle_UI/drop_preview.gd:50
 #: Scripts/UI/Battle_UI/drop_preview.gd:74
@@ -3784,10 +3784,6 @@ msgid "Language"
 msgstr "Idioma"
 
 #: Scenes/ui/Settings_Menu.tscn
-msgid "English"
-msgstr ""
-
-#: Scenes/ui/Settings_Menu.tscn
 msgid "Reset to Defaults"
 msgstr "Restablecer valores"
 
@@ -4061,6 +4057,7 @@ msgid "Retreated"
 msgstr "Retirada"
 
 #: Scripts/UI/Adventure/haul_window.gd:41
+#: Scripts/UI/Adventure/haul_window.gd:71
 #: Scripts/UI/Adventure/haul_window.gd:110
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
