@@ -867,7 +867,7 @@ the fix belongs in the data or the document.
 * Miasma
     * Type: Turn Bar (Zone)
     * Cooldown: 3 turns
-    * Effect: [Channel 3] Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain the Blight debuff for 2 turns. Holds 4 charges.
+    * Effect: [Channel 3] Enemies caught by the trigger have all their active debuffs trigger again immediately, without losing a turn of duration, and gain the Blight debuff for 2 turns. Holds 4 charges.
 * Outbreak
     * Type: Damage, Debuff
     * Cooldown: 4 turns

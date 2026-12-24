@@ -2806,7 +2806,7 @@ msgid "Plague"
 msgstr "瘟疫"
 
 #: Data/Status_Effects/Plague.tres
-msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] tick independently."
+msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] trigger independently."
 msgstr "每回合造成等同于施加者30%[keyword=Mysticism]秘法[/keyword]的伤害，数值在施加时确定。多[keyword=stacks]层[/keyword]各自独立生效。"
 
 #: Data/Status_Effects/Premonition.tres

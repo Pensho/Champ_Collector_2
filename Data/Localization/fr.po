@@ -2806,7 +2806,7 @@ msgid "Plague"
 msgstr "Peste"
 
 #: Data/Status_Effects/Plague.tres
-msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] tick independently."
+msgid "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] trigger independently."
 msgstr "Inflige chaque tour des dégâts égaux à 30 % du [keyword=Mysticism]Mysticisme[/keyword] du lanceur, figé au moment de l'application. Plusieurs [keyword=stacks]cumuls[/keyword] agissent séparément."
 
 #: Data/Status_Effects/Premonition.tres

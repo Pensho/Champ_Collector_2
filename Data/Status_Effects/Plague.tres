@@ -14,4 +14,4 @@ magnitude = 0.3
 stackable = true
 icon = ExtResource("1_4bm6i")
 effect_moment = 1
-description = "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] tick independently."
+description = "Deals damage each turn equal to 30% of the caster's [keyword]Mysticism[/keyword], snapshotted at the moment of application. Multiple [keyword]stacks[/keyword] trigger independently."
