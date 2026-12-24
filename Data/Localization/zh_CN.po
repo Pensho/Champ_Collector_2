@@ -1275,7 +1275,7 @@ msgstr "瘴气"
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid ""
 "Creates a zone on the turn bar.\n"
-"Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
+"Enemies caught by the trigger have all their active debuffs trigger again immediately, without losing a turn of duration, and gain Blight for 2 turns."
 msgstr ""
 "在行动条上创造一个区域。\n"
 "被触发波及的敌人身上所有生效的减益立即再生效一次，且不减少持续时间，并获得枯萎2回合。"

@@ -1275,7 +1275,7 @@ msgstr "Miasma"
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid ""
 "Creates a zone on the turn bar.\n"
-"Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
+"Enemies caught by the trigger have all their active debuffs trigger again immediately, without losing a turn of duration, and gain Blight for 2 turns."
 msgstr ""
 "Skapar en zon på turmätaren.\n"
 "Fiender som fångas när den utlöses får alla sina aktiva debuffar att verka igen direkt, utan att förlora en tur av varaktigheten, och får Förtvining i 2 turer."

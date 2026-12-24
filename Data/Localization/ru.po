@@ -1275,7 +1275,7 @@ msgstr "Миазмы"
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid ""
 "Creates a zone on the turn bar.\n"
-"Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
+"Enemies caught by the trigger have all their active debuffs trigger again immediately, without losing a turn of duration, and gain Blight for 2 turns."
 msgstr ""
 "Создаёт зону на шкале ходов.\n"
 "У задетых срабатыванием врагов все действующие дебаффы тут же срабатывают снова, не теряя длительности, а сами враги получают Порчу на 2 хода."

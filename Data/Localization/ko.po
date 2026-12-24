@@ -1275,7 +1275,7 @@ msgstr "독기"
 #: Data/Character_Skill_Variants/Zone_Skills/Miasma.tres
 msgid ""
 "Creates a zone on the turn bar.\n"
-"Enemies caught by the trigger have all their active debuffs tick again immediately, without losing a turn of duration, and gain Blight for 2 turns."
+"Enemies caught by the trigger have all their active debuffs trigger again immediately, without losing a turn of duration, and gain Blight for 2 turns."
 msgstr ""
 "턴 게이지에 구역을 만듭니다.\n"
 "발동에 휘말린 적은 걸린 모든 디버프가 지속시간 감소 없이 즉시 한 번 더 작동하고, 2턴 동안 마름병을 얻습니다."
