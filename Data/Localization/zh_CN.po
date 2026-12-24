@@ -1105,7 +1105,7 @@ msgid ""
 "The caster loses 10% of its max [keyword]Health[/keyword]; one ally gains the Regeneration buff for 4 turns and moves forward 12% on the turn bar.\n"
 "The caster gains Slow for 1 turn."
 msgstr ""
-"施放者失去最大[keyword=Health]生命[/keyword]的10%；一名友方获得再生增益4回合，并在行动条上前进12%。\n"
+"施放者失去最大[keyword=Health]生命[/keyword]的10%；一名友方获得持续恢复增益4回合，并在行动条上前进12%。\n"
 "施放者获得减速1回合。"
 
 #: Data/Character_Skill_Variants/Support_Skills/Hold_the_Line.tres
@@ -1774,7 +1774,7 @@ msgid ""
 "The Bloom regains {regain} [keyword]charge[/keyword] at the start of each of its turns."
 msgstr ""
 "获得{knowledge}%[keyword=Knowledge]学识[/keyword]。\n"
-"战斗开始时，种下一朵拥有{charges}点[keyword=charges]充能[/keyword]的孢子花，使其中的友方再生、敌人枯萎。\n"
+"战斗开始时，种下一朵拥有{charges}点[keyword=charges]充能[/keyword]的孢子花，使其中的友方持续恢复、敌人枯萎。\n"
 "其每回合开始时，孢子花恢复{regain}点[keyword=charge]充能[/keyword]。"
 
 #: Data/Localization/trait_text_source.tres
@@ -1783,7 +1783,7 @@ msgstr "疯长"
 
 #: Data/Localization/trait_text_source.tres
 msgid "At the start of each of its turns, gains an Overgrowth [keyword]stack[/keyword] and heals 1% of its max [keyword]Health[/keyword] per [keyword]stack[/keyword] held. At 6 [keyword]stacks[/keyword], every ally gains Regeneration for {duration} turn(s) and the [keyword]stacks[/keyword] reset."
-msgstr "每回合开始时获得1[keyword=stack]层[/keyword]疯长，每有1[keyword=stack]层[/keyword]恢复最大[keyword=Health]生命[/keyword]的1%。达到6[keyword=stacks]层[/keyword]时，所有友方获得再生{duration}回合，[keyword=stacks]层数[/keyword]重置。"
+msgstr "每回合开始时获得1[keyword=stack]层[/keyword]疯长，每有1[keyword=stack]层[/keyword]恢复最大[keyword=Health]生命[/keyword]的1%。达到6[keyword=stacks]层[/keyword]时，所有友方获得持续恢复{duration}回合，[keyword=stacks]层数[/keyword]重置。"
 
 #: Data/Localization/trait_text_source.tres
 msgid "Reactive Plating"
@@ -2823,7 +2823,7 @@ msgstr "角色的单体技能改为命中随机一名角色，包括友方。"
 
 #: Data/Status_Effects/Regeneration.tres
 msgid "Regeneration"
-msgstr "再生"
+msgstr "持续恢复"
 
 #: Data/Status_Effects/Regeneration.tres
 msgid "Heals 4% of max [keyword]Health[/keyword] at the start of each turn."
@@ -3133,7 +3133,7 @@ msgstr "招募"
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Hollow Ledger"
-msgstr "空洞账簿"
+msgstr "空账簿"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn

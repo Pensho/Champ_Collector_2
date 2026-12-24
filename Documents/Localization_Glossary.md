@@ -152,7 +152,7 @@ The Herald of the Loom's thread colours; Spanish and French agree with *hilo* an
 | Town | Stadt | Ciudad | Ville | Stad | 城镇 | 마을 | Город | |
 | Adventurers Guild | Abenteurergilde | Gremio de Aventureros | Guilde des aventuriers | Äventyrargillet | 冒险者公会 | 모험가 길드 | Гильдия искателей приключений | |
 | Recruitment | Rekrutierung | Reclutamiento | Recrutement | Rekrytering | 招募 | 모집 | Вербовка | |
-| Hollow Ledger | Hohles Hauptbuch | Libro Mayor Hueco | Grand Livre creux | Ihåliga bandet | 空洞账簿 | 텅 빈 장부 | Пустой гроссбух | Keeps the *Ledger* word of Iron Ledger |
+| Hollow Ledger | Hohles Hauptbuch | Libro Mayor Hueco | Grand Livre creux | Ihåliga bandet | 空账簿 | 텅 빈 장부 | Пустой гроссбух | Keeps the *Ledger* word of Iron Ledger |
 | Pity | Garantie | Garantía | Garantie | Garanti | 保底 | 천장 | Гарант | The guaranteed-drop counter |
 | Tally Board | Kerbtafel | Tablón de muescas | Tableau des encoches | Skårtavlan | 刻痕榜 | 새김판 | Доска зарубок | |
 | Quest Board | Auftragsbrett | Tablón de misiones | Tableau des quêtes | Uppdragstavlan | 任务板 | 의뢰 게시판 | Доска заданий | |
@@ -225,7 +225,7 @@ Same form rule as statuses.
 | Plague | Seuche | Peste | Peste | Pest | 瘟疫 | 역병 | Чума | |
 | Premonition | Vorahnung | Premonición | Prémonition | Föraning | 预兆 | 예감 | Предчувствие | |
 | Refracted | Brechung | Refracción | Réfraction | Brytning | 折射 | 굴절 | Преломление | |
-| Regeneration | Regeneration | Regeneración | Régénération | Regenerering | 再生 | 재생 | Регенерация | |
+| Regeneration | Regeneration | Regeneración | Régénération | Regenerering | 持续恢复 | 재생 | Регенерация | Healing every turn, not rebirth |
 | Rehearsed | Probe | Ensayo | Répétition | Repetition | 排练 | 예행연습 | Репетиция | A theatre rehearsal |
 | Resonance | Resonanz | Resonancia | Résonance | Resonans | 共鸣 | 공명 | Резонанс | |
 | Rush | Rausch | Arrebato | Ruée | Rusning | 亢奋 | 질주 | Порыв | |
