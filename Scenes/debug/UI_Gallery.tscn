@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Reagents/pilgrims_waystone.png" id="14_waystone"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Reagents/second_wind_chime.png" id="15_chime"]
 [ext_resource type="Resource" path="res://Data/Character_Player_Variants/Warlord.tres" id="16_champion"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="UIGallery" type="Control" node_paths=PackedStringArray("_tab_bar", "_pages", "_hover_samples", "_pressed_samples", "_item_slots", "_reward_slots", "_shop_slots")]
 auto_translate_mode = 2
@@ -150,6 +151,44 @@ text = "Отступить"
 layout_mode = 2
 theme_type_variation = &"PlaqueButton"
 text = "撤退"
+
+[node name="Plaque_Sizes" type="HBoxContainer" parent="Buttons"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 420.0
+offset_right = 824.0
+offset_bottom = 485.0
+theme_override_constants/separation = 16
+
+[node name="Small_Buy" parent="Buttons/Plaque_Sizes" instance=ExtResource("plaque_button")]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PlaqueButtonSmall"
+text = "Buy"
+
+[node name="Small_Sort" parent="Buttons/Plaque_Sizes" instance=ExtResource("plaque_button")]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PlaqueButtonSmall"
+text = "Level ↓"
+
+[node name="Small_Disabled" parent="Buttons/Plaque_Sizes" instance=ExtResource("plaque_button")]
+layout_mode = 2
+size_flags_vertical = 4
+disabled = true
+theme_type_variation = &"PlaqueButtonSmall"
+text = "Buy"
+
+[node name="Standard" parent="Buttons/Plaque_Sizes" instance=ExtResource("plaque_button")]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Accept"
+
+[node name="Large" parent="Buttons/Plaque_Sizes" instance=ExtResource("plaque_button")]
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PlaqueButtonLarge"
+text = "Start Battle"
 
 [node name="Window" type="PanelContainer" parent="Buttons"]
 layout_mode = 0

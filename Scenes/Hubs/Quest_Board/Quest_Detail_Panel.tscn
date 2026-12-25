@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="4_sound_profile"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="5_button_standard"]
 [ext_resource type="Shortcut" uid="uid://o4dnvex7lacs" path="res://Data/Cancel_Shortcut.tres" id="6_cancel_shortcut"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="QuestDetailPanel" type="Control" node_paths=PackedStringArray("_label_kind", "_label_title", "_label_description", "_label_status", "_button_confirm")]
 visible = false
@@ -88,12 +89,12 @@ layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1
 
-[node name="Button_Confirm" type="Button" parent="Panel/Margin/Content/Buttons"]
+[node name="Button_Confirm" parent="Panel/Margin/Content/Buttons" instance=ExtResource("plaque_button")]
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
 text = "Accept"
 
-[node name="Button_Cancel" type="Button" parent="Panel/Margin/Content/Buttons"]
+[node name="Button_Cancel" parent="Panel/Margin/Content/Buttons" instance=ExtResource("plaque_button")]
 custom_minimum_size = Vector2(140, 44)
 layout_mode = 2
 shortcut = ExtResource("6_cancel_shortcut")

@@ -38,8 +38,10 @@ when it is converted.
 | Variation | Purpose | First used on |
 |---|---|---|
 | `NavigationSign` (a `Label`) | Names a place in a scene's art; part of `Scenes/Hubs/Navigation_Place.tscn` | Reclaimed City |
-| `PlaqueButton` | Every button in a structured layout, and every Back or Quit; placed as `Scenes/ui/General_UI/Plaque_Button.tscn` | Adventure: Back, Retreat; Haul window: Close |
-| `CompactButton` | Small, repeated or icon-only | Phase 4 |
+| `PlaqueButton` | Every button whose label names an action; placed as `Plaque_Button.tscn`, or `Hung_Plaque_Button.tscn` at the top of the screen | Adventure: Back, Retreat; Haul window: Close |
+| `PlaqueButtonSmall` | Small spots: Buy, sorting, item popups | Gallery |
+| `PlaqueButtonLarge` | The main action of a screen, such as Start | Gallery |
+| List row | A choice in a list: no frame, a highlight on hover | Phase 4 |
 
 Places:
 
@@ -58,7 +60,6 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Action button plaque | 128 × 47 | Nine-slice | 2 | draft `plaque_1.png`, cut from the Haul button and Waystone art |
 | Navigation parchment strip | 232 × 47 | Ripped ends fixed, middle stretches | 2 | `parchment_1.png` |
 | Quiet inset panel | 64 × 64 | Nine-slice | 4 | needed |
-| Compact button | 48 × 48 | Nine-slice | 4 | needed |
 | Header strip | 1280 × 48 | Horizontal tile | 4 | needed |
 | Divider | 256 × 8 | Horizontal stretch | 4 | needed |
 | Item slot frame, tinted by rarity | 100 × 120 | None | 4 | replaces `character_frame_3.png` |
@@ -124,7 +125,9 @@ One screen group at a time, each reviewed and committed separately:
 2. Pre-battle, post-battle and Collection
 3. Hub windows; Clockwork Spire, Iron Ledger, their region maps, the Pirate Coves region map
    and the Overworld once they have background art
-4. Main menu, Save & Load, Settings
+4. Save & Load, Settings
+
+The main menu gets its own overhaul and plan.
 
 While converting a screen, move its repeated font outline and shadow overrides into the
 theme. Debug pages are left alone.
