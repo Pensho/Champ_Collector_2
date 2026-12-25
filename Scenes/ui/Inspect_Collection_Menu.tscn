@@ -16,6 +16,7 @@
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="14_7ugud"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u3wy6"]
 shader = ExtResource("5_lsdxp")
@@ -291,21 +292,17 @@ layout_mode = 2
 size_flags_vertical = 4
 alignment = 2
 
-[node name="Button_Sort_Level" type="Button" parent="MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort" unique_id=900000202]
+[node name="Button_Sort_Level" parent="MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort" unique_id=900000202 instance=ExtResource("plaque_button")]
 layout_mode = 2
-theme = ExtResource("1_riq8p")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
+theme_type_variation = &"PlaqueButtonSmall"
 text = "Level ↓"
 
-[node name="Button_Cancel_Sacrifice" type="Button" parent="MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort" unique_id=900000014]
+[node name="Button_Cancel_Sacrifice" parent="MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort" unique_id=900000014 instance=ExtResource("plaque_button")]
 shortcut = ExtResource("cancel_shortcut")
 shortcut_in_tooltip = false
 visible = false
 layout_mode = 2
-theme = ExtResource("1_riq8p")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
+theme_type_variation = &"PlaqueButtonSmall"
 text = "Cancel"
 
 [node name="ScrollContainer_Characters" type="ScrollContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer_Collection" unique_id=2084637322]
@@ -1419,20 +1416,14 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 20
 
-[node name="Button_Release" type="Button" parent="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions" unique_id=900000012]
+[node name="Button_Release" parent="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions" unique_id=900000012 instance=ExtResource("plaque_button")]
 visible = false
 layout_mode = 2
-theme = ExtResource("1_riq8p")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
 text = "Release"
 
-[node name="Button_Ascend" type="Button" parent="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions" unique_id=900000015]
+[node name="Button_Ascend" parent="MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions" unique_id=900000015 instance=ExtResource("plaque_button")]
 visible = false
 layout_mode = 2
-theme = ExtResource("1_riq8p")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
 text = "Ascend"
 
 [node name="RenownWindow" parent="." unique_id=900000016 node_paths=PackedStringArray("_attribute_buttons") instance=ExtResource("11_renown")]

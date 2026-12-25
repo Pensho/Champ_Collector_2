@@ -3,6 +3,7 @@
 [ext_resource type="FontVariation" uid="uid://c3opol6m72kbm" path="res://Assets/Champ_Collector/Fonts/Default_Font.tres" id="1_sbo1l"]
 [ext_resource type="Texture2D" uid="uid://dskgghvk8aqmx" path="res://Assets/Champ_Collector/UI/Frames/plaque_1.png" id="2_plaque"]
 [ext_resource type="Texture2D" uid="uid://b3a751r7svkeo" path="res://Assets/Champ_Collector/UI/Frames/parchment_1.png" id="3_parchment"]
+[ext_resource type="Texture2D" uid="uid://cu5p6vsh87w8i" path="res://Assets/Champ_Collector/UI/Frames/plaque_large_1.png" id="4_plaque_large"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnldn"]
 
@@ -14,11 +15,26 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7nfkc"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_navigation_sign_shadow"]
-texture = ExtResource("3_parchment")
-texture_margin_left = 36.0
-texture_margin_right = 36.0
-modulate_color = Color(0, 0, 0, 0.8)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_row_hover"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.69, 0.73, 0.77, 0.16)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_row_normal"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.69, 0.73, 0.77, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_row_pressed"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+bg_color = Color(0.69, 0.73, 0.77, 0.08)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_navigation_sign"]
 content_margin_left = 36.0
@@ -28,6 +44,12 @@ content_margin_bottom = 0.0
 texture = ExtResource("3_parchment")
 texture_margin_left = 36.0
 texture_margin_right = 36.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_navigation_sign_shadow"]
+texture = ExtResource("3_parchment")
+texture_margin_left = 36.0
+texture_margin_right = 36.0
+modulate_color = Color(0, 0, 0, 0.8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sbo1l"]
 bg_color = Color(0, 0, 0, 0.5019608)
@@ -71,6 +93,100 @@ texture_margin_bottom = 14.0
 content_margin_left = 16.0
 content_margin_top = 0.0
 content_margin_right = 16.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_large_disabled"]
+content_margin_left = 28.0
+content_margin_top = 0.0
+content_margin_right = 28.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_plaque_large")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_large_hover"]
+content_margin_left = 28.0
+content_margin_top = 0.0
+content_margin_right = 28.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_plaque_large")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(1.25, 1.25, 1.25, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_large_normal"]
+content_margin_left = 28.0
+content_margin_top = 0.0
+content_margin_right = 28.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_plaque_large")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_large_pressed"]
+content_margin_left = 28.0
+content_margin_top = 0.0
+content_margin_right = 28.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_plaque_large")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_disabled"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_hover"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(1.25, 1.25, 1.25, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_normal"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_pressed"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
 content_margin_bottom = 0.0
 texture = ExtResource("2_plaque")
 texture_margin_left = 14.0
@@ -164,6 +280,16 @@ Button/styles/focus = SubResource("StyleBoxEmpty_tm3gc")
 Button/styles/hover = SubResource("StyleBoxEmpty_ur2ak")
 Button/styles/normal = SubResource("StyleBoxEmpty_4h83a")
 Button/styles/pressed = SubResource("StyleBoxEmpty_7nfkc")
+ListRowButton/base_type = &"Button"
+ListRowButton/colors/font_color = Color(0.69, 0.73, 0.77, 1)
+ListRowButton/colors/font_disabled_color = Color(0.69, 0.73, 0.77, 0.4)
+ListRowButton/colors/font_focus_color = Color(0.84, 0.7, 0.42, 1)
+ListRowButton/colors/font_hover_color = Color(0.84, 0.7, 0.42, 1)
+ListRowButton/colors/font_pressed_color = Color(0.67, 0.56, 0.34, 1)
+ListRowButton/font_sizes/font_size = 28
+ListRowButton/styles/hover = SubResource("StyleBoxFlat_list_row_hover")
+ListRowButton/styles/normal = SubResource("StyleBoxFlat_list_row_normal")
+ListRowButton/styles/pressed = SubResource("StyleBoxFlat_list_row_pressed")
 NavigationSign/base_type = &"Label"
 NavigationSign/colors/font_color = Color(0.08, 0.07, 0.1, 1)
 NavigationSign/styles/normal = SubResource("StyleBoxTexture_navigation_sign")
@@ -174,7 +300,7 @@ OptionButton/styles/normal = SubResource("StyleBoxFlat_sbo1l")
 PlaqueButton/base_type = &"Button"
 PlaqueButton/colors/font_color = Color(0.69, 0.73, 0.77, 1)
 PlaqueButton/colors/font_disabled_color = Color(0.69, 0.73, 0.77, 0.4)
-PlaqueButton/colors/font_focus_color = Color(0.69, 0.73, 0.77, 1)
+PlaqueButton/colors/font_focus_color = Color(0.84, 0.7, 0.42, 1)
 PlaqueButton/colors/font_hover_color = Color(0.84, 0.7, 0.42, 1)
 PlaqueButton/colors/font_outline_color = Color(0.06, 0.07, 0.09, 1)
 PlaqueButton/colors/font_pressed_color = Color(0.67, 0.56, 0.34, 1)
@@ -185,8 +311,16 @@ PlaqueButton/styles/normal = SubResource("StyleBoxTexture_plaque_normal")
 PlaqueButton/styles/pressed = SubResource("StyleBoxTexture_plaque_pressed")
 PlaqueButtonLarge/base_type = &"PlaqueButton"
 PlaqueButtonLarge/font_sizes/font_size = 44
+PlaqueButtonLarge/styles/disabled = SubResource("StyleBoxTexture_plaque_large_disabled")
+PlaqueButtonLarge/styles/hover = SubResource("StyleBoxTexture_plaque_large_hover")
+PlaqueButtonLarge/styles/normal = SubResource("StyleBoxTexture_plaque_large_normal")
+PlaqueButtonLarge/styles/pressed = SubResource("StyleBoxTexture_plaque_large_pressed")
 PlaqueButtonSmall/base_type = &"PlaqueButton"
 PlaqueButtonSmall/font_sizes/font_size = 24
+PlaqueButtonSmall/styles/disabled = SubResource("StyleBoxTexture_plaque_small_disabled")
+PlaqueButtonSmall/styles/hover = SubResource("StyleBoxTexture_plaque_small_hover")
+PlaqueButtonSmall/styles/normal = SubResource("StyleBoxTexture_plaque_small_normal")
+PlaqueButtonSmall/styles/pressed = SubResource("StyleBoxTexture_plaque_small_pressed")
 PopupMenu/font_sizes/font_separator_size = 20
 PopupMenu/font_sizes/font_size = 20
 PopupMenu/font_sizes/title_font_size = 22

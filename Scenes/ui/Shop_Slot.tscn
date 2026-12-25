@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="5_l6bis"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_dxdtf"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_4j311"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shop_slot"]
 resource_local_to_scene = true
@@ -113,15 +114,14 @@ theme_override_constants/outline_size = 2
 theme_override_font_sizes/font_size = 16
 vertical_alignment = 1
 
-[node name="Button_Buy" type="Button" parent="Content" unique_id=1873686719]
+[node name="Button_Buy" parent="Content" unique_id=1873686719 instance=ExtResource("plaque_button")]
 layout_mode = 0
-offset_left = 257.0
-offset_top = 124.0
-offset_right = 379.0
-offset_bottom = 166.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
+offset_left = 278.0
+offset_top = 128.0
+offset_right = 358.0
+offset_bottom = 163.0
+theme_type_variation = &"PlaqueButtonSmall"
+grow_horizontal = 2
 text = "Buy"
 
 [node name="ToolTipArea" type="Control" parent="." unique_id=546885536]

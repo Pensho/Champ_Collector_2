@@ -190,6 +190,23 @@ size_flags_vertical = 4
 theme_type_variation = &"PlaqueButtonLarge"
 text = "Start Battle"
 
+[node name="List_Rows" type="VBoxContainer" parent="Buttons"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 500.0
+offset_right = 364.0
+offset_bottom = 592.0
+
+[node name="Row_1" type="Button" parent="Buttons/List_Rows"]
+layout_mode = 2
+theme_type_variation = &"ListRowButton"
+text = "Return to Battle"
+
+[node name="Row_2" type="Button" parent="Buttons/List_Rows"]
+layout_mode = 2
+theme_type_variation = &"ListRowButton"
+text = "Status Effects"
+
 [node name="Window" type="PanelContainer" parent="Buttons"]
 layout_mode = 0
 offset_left = 856.0

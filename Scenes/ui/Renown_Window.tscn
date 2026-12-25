@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dokdwbp7vysw4" path="res://Scripts/UI/renown_window.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="RenownWindow" type="Control" unique_id=184608766 node_paths=PackedStringArray("_attribute_buttons")]
 visible = false
@@ -75,48 +76,56 @@ theme_override_constants/separation = 6
 [node name="Button_Health" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=1675968948]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Health"
 
 [node name="Button_Speed" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=366112975]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Speed"
 
 [node name="Button_Attack" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=1817924037]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Attack"
 
 [node name="Button_Defence" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=1020750687]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Defence"
 
 [node name="Button_Accuracy" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=1424686865]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Accuracy"
 
 [node name="Button_Resistance" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=1165849630]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Resistance"
 
 [node name="Button_Mysticism" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=1790211310]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Mysticism"
 
 [node name="Button_Knowledge" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer/VBoxContainer_Attributes" unique_id=321558175]
 layout_mode = 2
 theme = ExtResource("2_theme")
+theme_type_variation = &"ListRowButton"
 text = "Knowledge"
 
-[node name="Button_Cancel" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer" unique_id=1735055052]
+[node name="Button_Cancel" parent="ColorRect_Card/MarginContainer/VBoxContainer" unique_id=1735055052 instance=ExtResource("plaque_button")]
 shortcut = ExtResource("cancel_shortcut")
 shortcut_in_tooltip = false
 layout_mode = 2
-theme = ExtResource("2_theme")
+size_flags_horizontal = 4
 text = "Cancel"
 
 [connection signal="pressed" from="ColorRect_Card/MarginContainer/VBoxContainer/Button_Cancel" to="." method="_on_button_cancel_pressed"]

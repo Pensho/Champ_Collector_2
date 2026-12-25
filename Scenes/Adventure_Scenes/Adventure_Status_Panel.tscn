@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Status_Icon.tscn" id="2_icon"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Adventure_Status_Row.tscn" id="3_row"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_theme"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_open"]
 content_margin_left = 10.0
@@ -29,18 +30,17 @@ _open_holder = NodePath("Clip_Open")
 _panel_open = NodePath("Clip_Open/Panel_Open")
 _rows = [NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow1"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow2"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow3"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow4"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow5"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow6"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow7"), NodePath("Clip_Open/Panel_Open/VBoxContainer/VBoxContainer_Rows/AdventureStatusRow8")]
 
-[node name="Button_Statuses" type="Button" parent="." unique_id=1309584222]
+[node name="Button_Statuses" parent="." unique_id=1309584222 instance=ExtResource("plaque_button")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -128.0
-offset_top = 20.0
+offset_top = 30.0
 offset_right = -8.0
-offset_bottom = 76.0
+offset_bottom = 65.0
 grow_horizontal = 0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
+theme_type_variation = &"PlaqueButtonSmall"
 text = "Statuses <"
 
 [node name="VBoxContainer_Collapsed" type="VBoxContainer" parent="." unique_id=1309584223]

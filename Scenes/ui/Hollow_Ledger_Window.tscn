@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="4_845im"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="5_rhwkw"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_close"]
 
@@ -241,11 +242,9 @@ layout_mode = 2
 theme = ExtResource("1_theme")
 theme_override_font_sizes/font_size = 22
 
-[node name="Button_Close_Bottom" type="Button" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=533184899]
+[node name="Button_Close_Bottom" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=533184899 instance=ExtResource("plaque_button")]
 layout_mode = 2
-theme = ExtResource("1_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
+size_flags_horizontal = 4
 text = "Close"
 
 [node name="UISounds" type="Node" parent="." unique_id=1109441571]

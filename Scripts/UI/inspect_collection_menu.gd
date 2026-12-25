@@ -134,7 +134,7 @@ func Init(_p_context_container: ContextContainer) -> void:
 
 	_reagent_confirm_option = BUTTON_WITH_OPTIONS_SCENE.instantiate()
 	add_child(_reagent_confirm_option)
-	_reagent_confirm_option.SetLeftButton(tr("Sell"), SellReagent, Color(0.863, 0.0, 0.0, 1.0))
+	_reagent_confirm_option.SetLeftButton(tr("Sell"), SellReagent, ButtonWithOptions.DESTRUCTIVE_COLOR)
 	_reagent_confirm_option.position = (
 			Vector2i((get_viewport_rect().size * 0.5) - (_reagent_confirm_option.GetSize() * 0.5)))
 	_reagent_confirm_option.hide()
@@ -399,7 +399,7 @@ func TrySell() -> void:
 	_confirm_option.SetText(
 			tr("Sell"), tr("Are you sure you want to sell this item? You will gain {silver} silver.").format(
 					{"silver": sell_value}))
-	_confirm_option.SetLeftButton(tr("Sell"), SellItem, Color(0.863, 0.0, 0.0, 1.0))
+	_confirm_option.SetLeftButton(tr("Sell"), SellItem, ButtonWithOptions.DESTRUCTIVE_COLOR)
 	_confirm_option.show()
 
 func SellItem() -> void:
@@ -423,7 +423,7 @@ func TryRelease() -> void:
 	_confirm_option.SetText(
 			tr("Release"), tr("Are you sure you want to release this champion? You will gain {silver} silver,"
 					+ " {supplies} supplies, and {tallies} tallies.").format(payout))
-	_confirm_option.SetLeftButton(tr("Release"), ReleaseCharacter, Color(0.863, 0.0, 0.0, 1.0))
+	_confirm_option.SetLeftButton(tr("Release"), ReleaseCharacter, ButtonWithOptions.DESTRUCTIVE_COLOR)
 	_confirm_option.show()
 
 func ReleaseCharacter() -> void:

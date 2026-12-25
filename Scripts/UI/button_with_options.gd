@@ -1,6 +1,7 @@
 class_name ButtonWithOptions extends Control
 
 const KEYWORD_COLORS = preload("uid://bgywi0cu4mkig")
+const DESTRUCTIVE_COLOR: Color = Color(1.0, 0.4, 0.4)
 
 ## Shown only for an item: its type line, and its implicit between two separators.
 @export var _label_subtitle: Label
@@ -32,29 +33,36 @@ func SetItemText(p_title: String, p_item_text: ItemText) -> void:
 	_separator_implicit.visible = _rich_text_label_implicit.visible
 	rich_text_label_info.text = "[center]" + _apply_keyword_colors(p_item_text.body) + "[/center]"
 
-func SetLeftButton(p_name: String, p_func_ptr: Callable, p_color: Color = Color.WHITE) -> void:
+func SetLeftButton(p_name: String, p_func_ptr: Callable, p_color: Color = Color.TRANSPARENT) -> void:
 	_disconnect_all(button_left, "pressed")
 	button_left.text = p_name
 	if(!p_func_ptr.is_null()):
 		button_left.connect("pressed", p_func_ptr)
-	button_left.add_theme_color_override("font_color", p_color)
+	_ApplyFontColor(button_left, p_color)
 	button_left.show()
 
-func SetMiddleButton(p_name: String, p_func_ptr: Callable, p_color: Color = Color.WHITE) -> void:
+func SetMiddleButton(p_name: String, p_func_ptr: Callable, p_color: Color = Color.TRANSPARENT) -> void:
 	_disconnect_all(button_middle, "pressed")
 	button_middle.text = p_name
 	if(!p_func_ptr.is_null()):
 		button_middle.connect("pressed", p_func_ptr)
-	button_middle.add_theme_color_override("font_color", p_color)
+	_ApplyFontColor(button_middle, p_color)
 	button_middle.show()
 
-func SetUpgradeButton(p_name: String, p_func_ptr: Callable, p_color: Color = Color.WHITE) -> void:
+func SetUpgradeButton(p_name: String, p_func_ptr: Callable, p_color: Color = Color.TRANSPARENT) -> void:
 	_disconnect_all(button_upgrade, "pressed")
 	button_upgrade.text = p_name
 	if(!p_func_ptr.is_null()):
 		button_upgrade.connect("pressed", p_func_ptr)
-	button_upgrade.add_theme_color_override("font_color", p_color)
+	_ApplyFontColor(button_upgrade, p_color)
 	button_upgrade.show()
+
+## Transparent keeps the theme's color.
+func _ApplyFontColor(p_button: Button, p_color: Color) -> void:
+	if p_color == Color.TRANSPARENT:
+		p_button.remove_theme_color_override("font_color")
+	else:
+		p_button.add_theme_color_override("font_color", p_color)
 
 func HideLeftButton() -> void:
 	_disconnect_all(button_left, "pressed")

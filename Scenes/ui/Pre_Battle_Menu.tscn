@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="7_4lwp5"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="8_atwry"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/battle_start_cue.tres" id="9_battle_start"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="PreBattleMenu" type="Control" unique_id=1325280994 node_paths=PackedStringArray("_difficulty_option", "_chosen_character_slots", "_chosen_reagent_slots", "_grid_container_characters", "_grid_container_reagents", "_opponent_slots", "_guaranteed_drops_group", "_guaranteed_drops_row", "_possible_drops_group", "_possible_drops_row", "_part_briefing", "_part_team", "_part_reagents", "_footer", "_button_next", "_button_start")]
 layout_mode = 3
@@ -281,26 +282,21 @@ offset_bottom = 688.0
 theme_override_constants/separation = 32
 alignment = 2
 
-[node name="Exit" type="Button" parent="Footer" unique_id=1791402004]
+[node name="Exit" parent="Footer" unique_id=1791402004 instance=ExtResource("plaque_button")]
 layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_constants/outline_size = 5
+size_flags_vertical = 4
 text = "Back"
 
-[node name="Next" type="Button" parent="Footer" unique_id=1183982505]
+[node name="Next" parent="Footer" unique_id=1183982505 instance=ExtResource("plaque_button")]
 visible = false
 layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
+size_flags_vertical = 4
 text = "Next"
 
-[node name="Start" type="Button" parent="Footer" unique_id=1226735069]
+[node name="Start" parent="Footer" unique_id=1226735069 instance=ExtResource("plaque_button")]
 visible = false
 layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
+size_flags_vertical = 4
 text = "Start Battle"
 
 [node name="UISounds" type="Node" parent="." unique_id=1205510804]
