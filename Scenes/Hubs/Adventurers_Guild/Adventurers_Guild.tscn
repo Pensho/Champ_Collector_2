@@ -2,15 +2,85 @@
 
 [ext_resource type="Script" uid="uid://4ve02sd2rom6" path="res://Scripts/UI/adventurers_guild_menu.gd" id="1_8g887"]
 [ext_resource type="Texture2D" uid="uid://3jg4vb8gvdfu" path="res://Assets/Champ_Collector/Scenery/Reclaimed_City_Art/reclaimed_city_adventurers_guild.jpg" id="2_mglws"]
+[ext_resource type="Shader" uid="uid://bc1v0865fqaet" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/ink_surround.gdshader" id="4_q811v"]
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="6_14bt2"]
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="7_mglws"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="8_w4dpd"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="9_jmeda"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
+[ext_resource type="PackedScene" uid="uid://obhiyxfr2ts5" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="PackedScene" uid="uid://dcoox5k4y8t48" path="res://Scenes/ui/Hollow_Ledger_Window.tscn" id="hollow_ledger_window"]
+[ext_resource type="PackedScene" uid="uid://c453h3ciqkm87" path="res://Scenes/Hubs/Navigation_Place.tscn" id="navigation_place"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
-[ext_resource type="PackedScene" path="res://Scenes/Hubs/Navigation_Place.tscn" id="navigation_place"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q811v"]
+resource_local_to_scene = true
+shader = ExtResource("4_q811v")
+shader_parameter/rect_size = Vector2(100, 100)
+shader_parameter/outline = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/outline_count = 0
+shader_parameter/progress = 0.0
+shader_parameter/reach = 58.0
+shader_parameter/noise_size = 30.0
+shader_parameter/swirl = 0.9
+shader_parameter/ink_color = Color(0.03, 0.03, 0.038, 1)
+shader_parameter/light_kept = 0.4
+shader_parameter/contrast = 1.25
+shader_parameter/pooling = 0.5
+shader_parameter/greying = 0.75
+shader_parameter/line_width = 1.5
+shader_parameter/line_darkness = 0.75
+shader_parameter/edge_fade_width = 10.0
+shader_parameter/edge_fade_darkness = 0.5
+shader_parameter/softness = 5.0
+shader_parameter/ink_start = -5.0
+shader_parameter/brightness = 1.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uxs7y"]
+resource_local_to_scene = true
+shader = ExtResource("4_q811v")
+shader_parameter/rect_size = Vector2(100, 100)
+shader_parameter/outline = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/outline_count = 0
+shader_parameter/progress = 0.0
+shader_parameter/reach = 58.0
+shader_parameter/noise_size = 30.0
+shader_parameter/swirl = 0.9
+shader_parameter/ink_color = Color(0.03, 0.03, 0.038, 1)
+shader_parameter/light_kept = 0.4
+shader_parameter/contrast = 1.25
+shader_parameter/pooling = 0.5
+shader_parameter/greying = 0.75
+shader_parameter/line_width = 1.5
+shader_parameter/line_darkness = 0.75
+shader_parameter/edge_fade_width = 10.0
+shader_parameter/edge_fade_darkness = 0.5
+shader_parameter/softness = 5.0
+shader_parameter/ink_start = -5.0
+shader_parameter/brightness = 1.3
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tc0uu"]
+resource_local_to_scene = true
+shader = ExtResource("4_q811v")
+shader_parameter/rect_size = Vector2(100, 100)
+shader_parameter/outline = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/outline_count = 0
+shader_parameter/progress = 0.0
+shader_parameter/reach = 58.0
+shader_parameter/noise_size = 30.0
+shader_parameter/swirl = 0.9
+shader_parameter/ink_color = Color(0.03, 0.03, 0.038, 1)
+shader_parameter/light_kept = 0.4
+shader_parameter/contrast = 1.25
+shader_parameter/pooling = 0.5
+shader_parameter/greying = 0.75
+shader_parameter/line_width = 1.5
+shader_parameter/line_darkness = 0.75
+shader_parameter/edge_fade_width = 10.0
+shader_parameter/edge_fade_darkness = 0.5
+shader_parameter/softness = 5.0
+shader_parameter/ink_start = -5.0
+shader_parameter/brightness = 1.3
 
 [node name="AdventurersGuild" type="Control" unique_id=560039847 node_paths=PackedStringArray("_hollow_ledger_window")]
 layout_mode = 3
@@ -42,10 +112,13 @@ offset_right = 1202.0
 offset_bottom = 711.0
 _entrance_delay = 0.16
 
-[node name="Outline" parent="Navigation_Buttons/Button_Recuitment" index="1"]
-polygon = PackedVector2Array(208.2, -0.4, 217.5, 20, 215.7, 75.8, 222.2, 122.3, 329.2, 192.1, 479.9, 254.4, 479.9, 299.1, 476.1, 522.3, 394.3, 583.7, 299.4, 613.5, 282.7, 578.2, 113.3, 594.9, 96.6, 592.1, 87.3, 531.7, 20.3, 555.8, 1.7, 552.1, 3.6, 299.1, -0.1, 229.3, 96.6, 182.8, 194.3, 124.2, 198.9, 75.8, 202.7, 20)
+[node name="Ink" parent="Navigation_Buttons/Button_Recuitment" index="0" unique_id=1038570491]
+material = SubResource("ShaderMaterial_q811v")
 
-[node name="Sign" parent="Navigation_Buttons/Button_Recuitment" index="2"]
+[node name="Outline" parent="Navigation_Buttons/Button_Recuitment" index="1" unique_id=504929997]
+polygon = PackedVector2Array(208.2, -0.4, 216, 19, 247, 24, 277, 36, 314, 33, 342, 38, 358, 45, 379, 49, 405, 60, 438, 57, 451, 53, 474, 57, 454, 58, 416, 69, 397, 68, 373.03198, 54.012966, 351, 53, 321, 49, 292, 52, 252, 60, 214, 59, 222.2, 122.3, 341, 196, 479.9, 254.4, 476.1, 522.3, 392, 590, 104, 603, 1.7, 552.1, -0.1, 229.3, 102, 187, 194.3, 124.2, 202.7, 20)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Recuitment" index="2" unique_id=1395129929]
 offset_top = 591.0
 offset_bottom = 638.0
 text = "Recruitment"
@@ -58,10 +131,13 @@ offset_right = 750.0
 offset_bottom = 370.0
 _entrance_delay = 0.08
 
-[node name="Outline" parent="Navigation_Buttons/Button_Drop_Rates" index="1"]
-polygon = PackedVector2Array(0.4, 0.4, 11.6, 15.3, 84.1, 22.8, 160.4, 37.7, 270.2, 59, 275.8, 65.6, 251.6, 76.7, 247.9, 195.8, 177.2, 197.7, 121.3, 203.2, 46.9, 199.5, 19, 192.1, 33, 140, 39.5, 76.7, 9.7, 23.7)
+[node name="Ink" parent="Navigation_Buttons/Button_Drop_Rates" index="0" unique_id=1038570491]
+material = SubResource("ShaderMaterial_uxs7y")
 
-[node name="Sign" parent="Navigation_Buttons/Button_Drop_Rates" index="2"]
+[node name="Outline" parent="Navigation_Buttons/Button_Drop_Rates" index="1" unique_id=504929997]
+polygon = PackedVector2Array(0, 1, 6, 0, 13, 13, 16, 18, 37, 21, 73, 21, 91, 18, 86, 9, 98, 2, 103, 3, 103, 19, 135, 33, 197, 47, 270.2, 59, 275.8, 65.6, 240, 68, 253, 123, 243, 146, 235, 187, 221, 180, 211, 180, 204, 195, 161, 204, 117, 206, 62, 206, 22, 197, 7, 180, 21, 141, 14, 90, 5, 27)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Drop_Rates" index="2" unique_id=1395129929]
 offset_top = -50.0
 offset_bottom = -3.0
 text = "Hollow Ledger"
@@ -73,10 +149,13 @@ offset_top = 112.0
 offset_right = 435.0
 offset_bottom = 473.0
 
-[node name="Outline" parent="Navigation_Buttons/Button_Tally_Board" index="1"]
-polygon = PackedVector2Array(185.3, -0.4, 191.8, 44.3, 197.3, 59.2, 229, 77.8, 294.1, 111.3, 351.8, 131.7, 355.5, 167.1, 357.3, 312.2, 296, 321.5, 290.4, 336.4, 201.1, 349.4, 145.3, 360.6, 98.7, 345.7, 78.3, 252.7, 76.4, 180.1, 3.9, 165.2, 0.1, 137.3, 89.4, 107.5, 165.7, 61, 179.7, 44.3)
+[node name="Ink" parent="Navigation_Buttons/Button_Tally_Board" index="0" unique_id=1038570491]
+material = SubResource("ShaderMaterial_tc0uu")
 
-[node name="Sign" parent="Navigation_Buttons/Button_Tally_Board" index="2"]
+[node name="Outline" parent="Navigation_Buttons/Button_Tally_Board" index="1" unique_id=504929997]
+polygon = PackedVector2Array(185.3, -0.4, 191.8, 44.3, 200, 57, 232, 76, 294.1, 111.3, 351.8, 131.7, 355.5, 167.1, 357.3, 312.2, 296, 321.5, 290.4, 336.4, 201.1, 349.4, 145.3, 360.6, 98.7, 345.7, 78.3, 252.7, 76.4, 180.1, 3.9, 165.2, 0.1, 137.3, 87, 102, 165.7, 61, 179.7, 44.3)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Tally_Board" index="2" unique_id=1395129929]
 offset_top = 366.0
 offset_bottom = 413.0
 text = "Tally Board"
@@ -102,8 +181,9 @@ offset_right = 193.0
 offset_bottom = 60.0
 grow_horizontal = 2
 
-[node name="HollowLedgerWindow" parent="." instance=ExtResource("hollow_ledger_window")]
+[node name="HollowLedgerWindow" parent="." unique_id=1092348432 instance=ExtResource("hollow_ledger_window")]
 visible = false
+layout_mode = 0
 
 [node name="UISounds" type="Node" parent="." unique_id=1409717734]
 script = ExtResource("7_mglws")
@@ -115,12 +195,12 @@ NodePath("../Navigation_Buttons/Button_Tally_Board"): ExtResource("9_jmeda")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"
 
-[node name="Guide_Layer" type="CanvasLayer" parent="."]
+[node name="Guide_Layer" type="CanvasLayer" parent="." unique_id=513174493]
 layer = 10
 
-[node name="Spotlight_Overlay" parent="Guide_Layer" instance=ExtResource("guide_spotlight")]
+[node name="Spotlight_Overlay" parent="Guide_Layer" unique_id=536281430 instance=ExtResource("guide_spotlight")]
 
-[node name="Recruitment_Guide" type="Node" parent="Guide_Layer" node_paths=PackedStringArray("_overlay", "_first_target")]
+[node name="Recruitment_Guide" type="Node" parent="Guide_Layer" unique_id=615857723 node_paths=PackedStringArray("_overlay", "_first_target")]
 script = ExtResource("guide_script")
 _overlay = NodePath("../Spotlight_Overlay")
 _first_target = NodePath("../../Navigation_Buttons/Button_Recuitment")

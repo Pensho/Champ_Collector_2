@@ -34,8 +34,10 @@ uniform float line_width = 1.5;
 uniform float line_darkness : hint_range(0.0, 1.0) = 0.75;
 uniform float edge_fade_width = 10.0;
 uniform float edge_fade_darkness : hint_range(0.0, 1.0) = 0.5;
-// Pixels over which the ink and the brightening fade towards the shape's outline.
-uniform float softness = 7.0;
+// Pixels over which the ink fades in outward from ink_start, and the brightening inward from it.
+uniform float softness = 5.0;
+// Where the ink's fade begins, in pixels from the shape's outline. Negative is inside it.
+uniform float ink_start = -7.0;
 uniform float brightness : hint_range(1.0, 2.0) = 1.3;
 
 float hash(vec2 p) {
@@ -81,7 +83,7 @@ float outline_distance(vec2 p) {
 void fragment() {
 	vec2 p = UV * rect_size;
 	vec3 art = texture(screen_texture, SCREEN_UV).rgb;
-	float distance_out = outline_distance(p);
+	float distance_out = outline_distance(p) - ink_start;
 
 	float shift = (1.0 - progress) * swirl;
 	vec2 warp = vec2(
