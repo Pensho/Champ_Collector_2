@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://bx1wl65s4cu0j"]
 
 [ext_resource type="Script" uid="uid://4ve02sd2rom6" path="res://Scripts/UI/adventurers_guild_menu.gd" id="1_8g887"]
-[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_75jl7"]
 [ext_resource type="Texture2D" uid="uid://3jg4vb8gvdfu" path="res://Assets/Champ_Collector/Scenery/Reclaimed_City_Art/reclaimed_city_adventurers_guild.jpg" id="2_mglws"]
-[ext_resource type="Texture2D" uid="uid://be4d7es1t3q0k" path="res://Data/Texture_Data/Button_hover_highligt.tres" id="3_8g887"]
-[ext_resource type="Theme" uid="uid://bcg5pku1fyhst" path="res://Assets/Champ_Collector/Themes/hub_theme.tres" id="4_75jl7"]
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="6_14bt2"]
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="7_mglws"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="8_w4dpd"]
@@ -12,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
 [ext_resource type="PackedScene" uid="uid://dcoox5k4y8t48" path="res://Scenes/ui/Hollow_Ledger_Window.tscn" id="hollow_ledger_window"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/Hubs/Navigation_Place.tscn" id="navigation_place"]
 
 [node name="AdventurersGuild" type="Control" unique_id=560039847 node_paths=PackedStringArray("_hollow_ledger_window")]
 layout_mode = 3
@@ -35,78 +34,54 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Button_Recuitment" type="TextureButton" parent="Navigation_Buttons" unique_id=826988593]
+[node name="Button_Recuitment" parent="Navigation_Buttons" unique_id=826988593 instance=ExtResource("navigation_place")]
 layout_mode = 0
-offset_left = 768.0
-offset_top = 337.0
-offset_right = 1082.0
-offset_bottom = 651.0
-theme = ExtResource("4_75jl7")
-texture_hover = ExtResource("3_8g887")
-stretch_mode = 0
+offset_left = 722.0
+offset_top = 73.0
+offset_right = 1202.0
+offset_bottom = 711.0
+_entrance_delay = 0.16
 
-[node name="Label_Recuitment" type="Label" parent="Navigation_Buttons" unique_id=313374422]
-layout_mode = 0
-offset_left = 798.0
-offset_top = 595.0
-offset_right = 1036.0
-offset_bottom = 637.0
-theme = ExtResource("2_75jl7")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_Recuitment" index="1"]
+polygon = PackedVector2Array(208.2, -0.4, 217.5, 20, 215.7, 75.8, 222.2, 122.3, 329.2, 192.1, 479.9, 254.4, 479.9, 299.1, 476.1, 522.3, 394.3, 583.7, 299.4, 613.5, 282.7, 578.2, 113.3, 594.9, 96.6, 592.1, 87.3, 531.7, 20.3, 555.8, 1.7, 552.1, 3.6, 299.1, -0.1, 229.3, 96.6, 182.8, 194.3, 124.2, 198.9, 75.8, 202.7, 20)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Recuitment" index="2"]
+offset_top = 591.0
+offset_bottom = 638.0
 text = "Recruitment"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Button_Drop_Rates" type="TextureButton" parent="Navigation_Buttons" unique_id=584273779]
+[node name="Button_Drop_Rates" parent="Navigation_Buttons" unique_id=584273779 instance=ExtResource("navigation_place")]
 layout_mode = 0
-offset_left = 492.0
-offset_top = 181.0
-offset_right = 692.0
-offset_bottom = 381.0
-theme = ExtResource("4_75jl7")
-texture_hover = ExtResource("3_8g887")
+offset_left = 474.0
+offset_top = 167.0
+offset_right = 750.0
+offset_bottom = 370.0
+_entrance_delay = 0.08
 
-[node name="Label_Drop_Rates" type="Label" parent="Navigation_Buttons" unique_id=1724104083]
-layout_mode = 0
-offset_left = 499.0
-offset_top = 187.0
-offset_right = 691.0
-offset_bottom = 229.0
-theme = ExtResource("2_75jl7")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_Drop_Rates" index="1"]
+polygon = PackedVector2Array(0.4, 0.4, 11.6, 15.3, 84.1, 22.8, 160.4, 37.7, 270.2, 59, 275.8, 65.6, 251.6, 76.7, 247.9, 195.8, 177.2, 197.7, 121.3, 203.2, 46.9, 199.5, 19, 192.1, 33, 140, 39.5, 76.7, 9.7, 23.7)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Drop_Rates" index="2"]
+offset_top = -50.0
+offset_bottom = -3.0
 text = "Hollow Ledger"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Button_Tally_Board" type="TextureButton" parent="Navigation_Buttons" unique_id=826988594]
+[node name="Button_Tally_Board" parent="Navigation_Buttons" unique_id=826988594 instance=ExtResource("navigation_place")]
 layout_mode = 0
-offset_left = 152.0
-offset_top = 228.0
-offset_right = 397.0
+offset_left = 78.0
+offset_top = 112.0
+offset_right = 435.0
 offset_bottom = 473.0
-theme = ExtResource("4_75jl7")
-texture_hover = ExtResource("3_8g887")
-stretch_mode = 0
 
-[node name="Label_Tally_Board" type="Label" parent="Navigation_Buttons" unique_id=313374423]
-layout_mode = 0
-offset_left = 159.0
-offset_top = 229.0
-offset_right = 397.0
-offset_bottom = 271.0
-theme = ExtResource("2_75jl7")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_Tally_Board" index="1"]
+polygon = PackedVector2Array(185.3, -0.4, 191.8, 44.3, 197.3, 59.2, 229, 77.8, 294.1, 111.3, 351.8, 131.7, 355.5, 167.1, 357.3, 312.2, 296, 321.5, 290.4, 336.4, 201.1, 349.4, 145.3, 360.6, 98.7, 345.7, 78.3, 252.7, 76.4, 180.1, 3.9, 165.2, 0.1, 137.3, 89.4, 107.5, 165.7, 61, 179.7, 44.3)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Tally_Board" index="2"]
+offset_top = 366.0
+offset_bottom = 413.0
 text = "Tally Board"
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Button_Town" type="Button" parent="Navigation_Buttons" unique_id=1360259894]
+[node name="Button_Back" parent="Navigation_Buttons" unique_id=1360259894 instance=ExtResource("plaque_button")]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -115,10 +90,7 @@ offset_top = 20.0
 offset_right = 1160.0
 offset_bottom = 60.0
 grow_horizontal = 0
-theme = ExtResource("2_75jl7")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-text = "Town"
+text = "Back"
 
 [node name="ResourceBar" parent="." unique_id=925153020 instance=ExtResource("6_14bt2")]
 layout_mode = 0
@@ -136,7 +108,7 @@ visible = false
 [node name="UISounds" type="Node" parent="." unique_id=1409717734]
 script = ExtResource("7_mglws")
 buttons = Dictionary[NodePath, ExtResource("8_w4dpd")]({
-NodePath("../Navigation_Buttons/Button_Town"): ExtResource("9_jmeda"),
+NodePath("../Navigation_Buttons/Button_Back"): ExtResource("9_jmeda"),
 NodePath("../Navigation_Buttons/Button_Recuitment"): ExtResource("9_jmeda"),
 NodePath("../Navigation_Buttons/Button_Drop_Rates"): ExtResource("9_jmeda"),
 NodePath("../Navigation_Buttons/Button_Tally_Board"): ExtResource("9_jmeda")
@@ -156,4 +128,8 @@ _first_target = NodePath("../../Navigation_Buttons/Button_Recuitment")
 [connection signal="pressed" from="Navigation_Buttons/Button_Recuitment" to="." method="_on_fortunes_favor_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Drop_Rates" to="." method="_on_drop_rates_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Tally_Board" to="." method="_on_tally_board_pressed"]
-[connection signal="pressed" from="Navigation_Buttons/Button_Town" to="." method="_on_town_pressed"]
+[connection signal="pressed" from="Navigation_Buttons/Button_Back" to="." method="_on_town_pressed"]
+
+[editable path="Navigation_Buttons/Button_Recuitment"]
+[editable path="Navigation_Buttons/Button_Drop_Rates"]
+[editable path="Navigation_Buttons/Button_Tally_Board"]
