@@ -1,0 +1,509 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_theme"]
+[ext_resource type="Script" uid="uid://c5mxtx00ehkhf" path="res://Scripts/Debug/ui_gallery.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://cyj5inxouwcoh" path="res://Assets/Champ_Collector/Hubs/Reclaimed_City/reclaimed_city_2.jpg" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://ctb0disjmmegi" path="res://Assets/Adventure/adventure_border_1.png" id="4_border"]
+[ext_resource type="Texture2D" uid="uid://dyswj2ajb8l71" path="res://Assets/Adventure/haul_button_2.png" id="5_haul"]
+[ext_resource type="Texture2D" uid="uid://bsjio1032fpom" path="res://Assets/Adventure/attention_waystone_2.png" id="6_waystone"]
+[ext_resource type="PackedScene" uid="uid://di0y70sbai3yw" path="res://Scenes/ui/Menu_Item_Slot.tscn" id="7_item_slot"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/Post_Battle_Menu/Reward_Item_Slot.tscn" id="8_reward_slot"]
+[ext_resource type="PackedScene" uid="uid://befbxkp7nk7jg" path="res://Scenes/ui/Shop_Slot.tscn" id="9_shop_slot"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Items/briar_staff.png" id="11_staff"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Items/pew_shield.png" id="12_shield"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Items/scaled_greaves.png" id="13_greaves"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Reagents/pilgrims_waystone.png" id="14_waystone"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Reagents/second_wind_chime.png" id="15_chime"]
+[ext_resource type="Resource" path="res://Data/Character_Player_Variants/Warlord.tres" id="16_champion"]
+
+[node name="UIGallery" type="Control" node_paths=PackedStringArray("_tab_bar", "_pages", "_hover_samples", "_pressed_samples", "_item_slots", "_reward_slots", "_shop_slots")]
+auto_translate_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+script = ExtResource("2_script")
+_tab_bar = NodePath("TabBar_Pages")
+_pages = [NodePath("Buttons"), NodePath("Slots"), NodePath("Shop"), NodePath("Controls")]
+_hover_samples = [NodePath("Buttons/States/Plaque_Hover")]
+_pressed_samples = [NodePath("Buttons/States/Plaque_Pressed")]
+_item_slots = [NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_0"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_1"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_2"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_3"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_4"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_5"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_6"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_7"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_8"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_9"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_10"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_11"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_12"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_13"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_14"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_15"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_16"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_17"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_18"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_19"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_20"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_21"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_22"), NodePath("Slots/ScrollContainer/GridContainer/ItemSlot_23")]
+_reward_slots = [NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_0"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_1"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_2"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_3"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_4"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_5"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_6"), NodePath("Slots/RewardWindow/VBoxContainer/GridContainer/RewardSlot_7")]
+_shop_slots = [NodePath("Shop/GridContainer/ShopSlot_0"), NodePath("Shop/GridContainer/ShopSlot_1"), NodePath("Shop/GridContainer/ShopSlot_2"), NodePath("Shop/GridContainer/ShopSlot_3")]
+_item_textures = [ExtResource("11_staff"), ExtResource("12_shield"), ExtResource("13_greaves"), ExtResource("14_waystone"), ExtResource("15_chime")]
+_champion = ExtResource("16_champion")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_background")
+expand_mode = 1
+
+[node name="Buttons" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="States" type="GridContainer" parent="Buttons"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 76.0
+offset_right = 824.0
+offset_bottom = 131.0
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="Plaque_Normal" type="Button" parent="Buttons/States"]
+layout_mode = 2
+theme_type_variation = &"PlaqueButton"
+text = "Normal"
+
+[node name="Plaque_Hover" type="Button" parent="Buttons/States"]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"PlaqueButton"
+text = "Hover"
+
+[node name="Plaque_Pressed" type="Button" parent="Buttons/States"]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+theme_type_variation = &"PlaqueButton"
+text = "Pressed"
+
+[node name="Plaque_Disabled" type="Button" parent="Buttons/States"]
+layout_mode = 2
+focus_mode = 0
+mouse_filter = 2
+disabled = true
+theme_type_variation = &"PlaqueButton"
+text = "Disabled"
+
+[node name="Navigation_Languages" type="HFlowContainer" parent="Buttons"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 170.0
+offset_right = 824.0
+offset_bottom = 292.0
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+
+[node name="English" type="Label" parent="Buttons/Navigation_Languages"]
+layout_mode = 2
+theme_type_variation = &"NavigationSign"
+text = "Adventurers Guild"
+
+[node name="German" type="Label" parent="Buttons/Navigation_Languages"]
+layout_mode = 2
+theme_type_variation = &"NavigationSign"
+text = "Abenteurergilde"
+
+[node name="Russian" type="Label" parent="Buttons/Navigation_Languages"]
+layout_mode = 2
+theme_type_variation = &"NavigationSign"
+text = "Гильдия искателей приключений"
+
+[node name="Chinese" type="Label" parent="Buttons/Navigation_Languages"]
+layout_mode = 2
+theme_type_variation = &"NavigationSign"
+text = "冒险者公会"
+
+[node name="Plaque_Languages" type="HFlowContainer" parent="Buttons"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 330.0
+offset_right = 824.0
+offset_bottom = 385.0
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 12
+
+[node name="English" type="Button" parent="Buttons/Plaque_Languages"]
+layout_mode = 2
+theme_type_variation = &"PlaqueButton"
+text = "Back"
+
+[node name="German" type="Button" parent="Buttons/Plaque_Languages"]
+layout_mode = 2
+theme_type_variation = &"PlaqueButton"
+text = "Rückzug"
+
+[node name="Russian" type="Button" parent="Buttons/Plaque_Languages"]
+layout_mode = 2
+theme_type_variation = &"PlaqueButton"
+text = "Отступить"
+
+[node name="Chinese" type="Button" parent="Buttons/Plaque_Languages"]
+layout_mode = 2
+theme_type_variation = &"PlaqueButton"
+text = "撤退"
+
+[node name="Window" type="PanelContainer" parent="Buttons"]
+layout_mode = 0
+offset_left = 856.0
+offset_top = 76.0
+offset_right = 1256.0
+offset_bottom = 520.0
+theme_type_variation = &"WindowPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Buttons/Window"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label_Title" type="Label" parent="Buttons/Window/VBoxContainer"]
+layout_mode = 2
+text = "Window Title"
+horizontal_alignment = 1
+
+[node name="Label_Body" type="Label" parent="Buttons/Window/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 20
+text = "Body text at the size most windows use, long enough to wrap over several lines and show how it reads against the panel."
+autowrap_mode = 3
+
+[node name="Button_Close" type="Button" parent="Buttons/Window/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PlaqueButton"
+text = "Close"
+
+[node name="Slots" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Slots"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 76.0
+offset_right = 470.0
+offset_bottom = 520.0
+scroll_deadzone = 12
+
+[node name="GridContainer" type="GridContainer" parent="Slots/ScrollContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="ItemSlot_0" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_1" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_2" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_3" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_4" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_5" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_6" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_7" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_8" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_9" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_10" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_11" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_12" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_13" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_14" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_15" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_16" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_17" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_18" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_19" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_20" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_21" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_22" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="ItemSlot_23" parent="Slots/ScrollContainer/GridContainer" instance=ExtResource("7_item_slot")]
+layout_mode = 2
+
+[node name="RewardWindow" type="PanelContainer" parent="Slots"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 76.0
+offset_right = 960.0
+offset_bottom = 520.0
+theme_type_variation = &"WindowPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Slots/RewardWindow"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label_Title" type="Label" parent="Slots/RewardWindow/VBoxContainer"]
+layout_mode = 2
+text = "Haul"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="Slots/RewardWindow/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="RewardSlot_0" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_1" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_2" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_3" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_4" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_5" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_6" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="RewardSlot_7" parent="Slots/RewardWindow/VBoxContainer/GridContainer" instance=ExtResource("8_reward_slot")]
+layout_mode = 2
+
+[node name="Button_Close" type="Button" parent="Slots/RewardWindow/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"PlaqueButton"
+text = "Close"
+
+[node name="Shop" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GridContainer" type="GridContainer" parent="Shop"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 76.0
+offset_right = 804.0
+offset_bottom = 436.0
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 2
+
+[node name="ShopSlot_0" parent="Shop/GridContainer" instance=ExtResource("9_shop_slot")]
+layout_mode = 2
+
+[node name="ShopSlot_1" parent="Shop/GridContainer" instance=ExtResource("9_shop_slot")]
+layout_mode = 2
+
+[node name="ShopSlot_2" parent="Shop/GridContainer" instance=ExtResource("9_shop_slot")]
+layout_mode = 2
+
+[node name="ShopSlot_3" parent="Shop/GridContainer" instance=ExtResource("9_shop_slot")]
+layout_mode = 2
+
+[node name="Controls" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Options" type="PanelContainer" parent="Controls"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 76.0
+offset_right = 474.0
+offset_bottom = 520.0
+theme_type_variation = &"WindowPanel"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Controls/Options"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HSlider" type="HSlider" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.6
+
+[node name="HSeparator" type="HSeparator" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+
+[node name="CheckBox_On" type="CheckBox" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+button_pressed = true
+text = "Checked"
+
+[node name="CheckBox_Off" type="CheckBox" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Unchecked"
+
+[node name="CheckBox_Disabled" type="CheckBox" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+disabled = true
+text = "Disabled"
+
+[node name="OptionButton" type="OptionButton" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Dropdown"
+popup/item_0/id = 0
+popup/item_1/text = "Second option"
+popup/item_1/id = 1
+popup/item_2/text = "Third option"
+popup/item_2/id = 2
+
+[node name="LineEdit" type="LineEdit" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+placeholder_text = "Text field"
+
+[node name="ProgressBar" type="ProgressBar" parent="Controls/Options/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+value = 60.0
+
+[node name="Tabs" type="TabContainer" parent="Controls"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 76.0
+offset_right = 920.0
+offset_bottom = 280.0
+theme_override_font_sizes/font_size = 20
+current_tab = 0
+
+[node name="First" type="Label" parent="Controls/Tabs"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tab content"
+metadata/_tab_index = 0
+
+[node name="Second" type="Label" parent="Controls/Tabs"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Tab content"
+metadata/_tab_index = 1
+
+[node name="Panel_Default" type="PanelContainer" parent="Controls"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 310.0
+offset_right = 920.0
+offset_bottom = 520.0
+
+[node name="Label" type="Label" parent="Controls/Panel_Default"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Panel without a variation"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TabBar_Pages" type="TabBar" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 824.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 24
+current_tab = 0
+tab_count = 4
+tab_0/title = "Buttons"
+tab_1/title = "Slots"
+tab_2/title = "Shop"
+tab_3/title = "Controls"
+
+[node name="MapBorder" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 540.0
+offset_right = 1280.0
+offset_bottom = 565.0
+mouse_filter = 2
+texture = ExtResource("4_border")
+
+[node name="HaulButton" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 590.0
+offset_right = 104.0
+offset_bottom = 672.0
+mouse_filter = 2
+texture = ExtResource("5_haul")
+
+[node name="AttentionWaystone" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 380.0
+offset_top = 590.0
+offset_right = 900.0
+offset_bottom = 654.0
+mouse_filter = 2
+texture = ExtResource("6_waystone")
