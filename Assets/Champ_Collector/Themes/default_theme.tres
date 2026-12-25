@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://dskgghvk8aqmx" path="res://Assets/Champ_Collector/UI/Frames/plaque_1.png" id="2_plaque"]
 [ext_resource type="Texture2D" uid="uid://b3a751r7svkeo" path="res://Assets/Champ_Collector/UI/Frames/parchment_1.png" id="3_parchment"]
 [ext_resource type="Texture2D" uid="uid://cu5p6vsh87w8i" path="res://Assets/Champ_Collector/UI/Frames/plaque_large_1.png" id="4_plaque_large"]
+[ext_resource type="Texture2D" uid="uid://bihw36cb3nyxn" path="res://Assets/Champ_Collector/UI/Frames/ink_button_1.png" id="5_ink_button"]
+[ext_resource type="Texture2D" uid="uid://bx27y1mth66vx" path="res://Assets/Champ_Collector/UI/Frames/ink_button_filled_1.png" id="6_ink_filled"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnldn"]
 
@@ -14,6 +16,52 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4h83a"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7nfkc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ink_button_disabled"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_ink_button")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 1, 1, 0.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ink_button_hover"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("6_ink_filled")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ink_button_normal"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("5_ink_button")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ink_button_pressed"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("6_ink_filled")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 1, 1, 0.8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_row_hover"]
 content_margin_left = 12.0
@@ -283,6 +331,23 @@ Button/styles/focus = SubResource("StyleBoxEmpty_tm3gc")
 Button/styles/hover = SubResource("StyleBoxEmpty_ur2ak")
 Button/styles/normal = SubResource("StyleBoxEmpty_4h83a")
 Button/styles/pressed = SubResource("StyleBoxEmpty_7nfkc")
+InkButton/base_type = &"Button"
+InkButton/colors/font_color = Color(0.08, 0.07, 0.1, 1)
+InkButton/colors/font_disabled_color = Color(0.08, 0.07, 0.1, 0.5)
+InkButton/colors/font_focus_color = Color(0.08, 0.07, 0.1, 1)
+InkButton/colors/font_hover_color = Color(0.87, 0.7, 0.4, 1)
+InkButton/colors/font_hover_pressed_color = Color(0.87, 0.7, 0.4, 1)
+InkButton/colors/font_pressed_color = Color(0.87, 0.7, 0.4, 1)
+InkButton/font_sizes/font_size = 28
+InkButton/styles/disabled = SubResource("StyleBoxTexture_ink_button_disabled")
+InkButton/styles/hover = SubResource("StyleBoxTexture_ink_button_hover")
+InkButton/styles/normal = SubResource("StyleBoxTexture_ink_button_normal")
+InkButton/styles/pressed = SubResource("StyleBoxTexture_ink_button_pressed")
+InkFrame/base_type = &"Panel"
+InkFrame/styles/panel = SubResource("StyleBoxTexture_ink_button_normal")
+InkLabel/base_type = &"Label"
+InkLabel/colors/font_color = Color(0.08, 0.07, 0.1, 1)
+InkLabel/constants/outline_size = 0
 ListRowButton/base_type = &"Button"
 ListRowButton/colors/font_color = Color(0.69, 0.73, 0.77, 1)
 ListRowButton/colors/font_disabled_color = Color(0.69, 0.73, 0.77, 0.4)

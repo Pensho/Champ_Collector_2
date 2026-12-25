@@ -2,20 +2,22 @@
 
 [ext_resource type="Script" uid="uid://o5lry2xtu66o" path="res://Scripts/UI/tally_board_slot.gd" id="1_tally_board_slot"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
-[ext_resource type="Shader" uid="uid://pqr1x86j3fq5" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/outline.gdshader" id="3_outline"]
+[ext_resource type="Shader" uid="uid://cosinsr3gqpqc" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/ink_portrait.gdshader" id="3_ink_portrait"]
 [ext_resource type="Script" uid="uid://bumae467d28vx" path="res://Scripts/UI/tooltip.gd" id="4_tooltip"]
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="5_1rdrv"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_h11hf"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_4mg85"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_tally_board_slot"]
-resource_local_to_scene = true
-shader = ExtResource("3_outline")
-shader_parameter/color = Color(0, 0, 0, 0)
-shader_parameter/width = 3.0000001425
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ink_portrait"]
+shader = ExtResource("3_ink_portrait")
+shader_parameter/ink_color = Color(0.08, 0.07, 0.1, 1)
+shader_parameter/line_threshold = 0.08
+shader_parameter/black_level = 0.17
+shader_parameter/light_wash_level = 0.54
+shader_parameter/dark_wash_level = 0.34
+shader_parameter/light_wash = 0.22
+shader_parameter/dark_wash = 0.25
+shader_parameter/silhouette = 1.0
 
 [node name="TallyBoardSlot" type="Control" unique_id=1655328538 node_paths=PackedStringArray("_tooltip")]
 custom_minimum_size = Vector2(300, 400)
@@ -33,82 +35,74 @@ offset_right = 300.0
 offset_bottom = 400.0
 color = Color(0, 0, 0, 0.6666667)
 
-[node name="Label_Ribbon" type="Label" parent="." unique_id=85327010]
-layout_mode = 0
-offset_left = 104.0
-offset_top = 4.0
-offset_right = 296.0
-offset_bottom = 25.0
-grow_horizontal = 0
-theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 16
-horizontal_alignment = 2
-
-[node name="TextureRect_Icon" type="TextureRect" parent="." unique_id=897666339]
-material = SubResource("ShaderMaterial_tally_board_slot")
-custom_minimum_size = Vector2(100, 120)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -58.0
-offset_top = -108.0
-offset_right = 52.0
-offset_bottom = 12.0
-grow_horizontal = 2
-grow_vertical = 2
-expand_mode = 1
-
-[node name="TextureRect_IconDarken" type="TextureRect" parent="." unique_id=643747641]
-modulate = Color(0, 0, 0, 0.65)
-layout_mode = 0
-offset_left = 92.0
-offset_top = 92.0
-offset_right = 202.0
-offset_bottom = 212.0
-mouse_filter = 2
-expand_mode = 1
-
 [node name="Content" type="Control" parent="." unique_id=1771583036]
 anchors_preset = 0
 offset_right = 300.0
 offset_bottom = 400.0
 mouse_filter = 2
 
-[node name="Label_Name" type="Label" parent="Content" unique_id=1072460084]
+[node name="VBoxContainer_Heading" type="VBoxContainer" parent="Content" unique_id=1992030070]
 layout_mode = 0
 offset_left = 27.0
-offset_top = 22.0
+offset_top = -16.0
 offset_right = 273.0
-offset_bottom = 120.0
+offset_bottom = 100.0
+theme_override_constants/separation = -6
+alignment = 1
+
+[node name="Label_Rarity" type="Label" parent="Content/VBoxContainer_Heading" unique_id=85327010]
+layout_mode = 2
 theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_type_variation = &"InkLabel"
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Label_Name" type="Label" parent="Content/VBoxContainer_Heading" unique_id=1072460084]
+layout_mode = 2
+theme = ExtResource("2_theme")
+theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
-vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="TextureRect_Portrait" type="TextureRect" parent="Content" unique_id=897666339]
+material = SubResource("ShaderMaterial_ink_portrait")
+layout_mode = 0
+offset_left = 87.0
+offset_top = 110.0
+offset_right = 213.0
+offset_bottom = 248.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Panel_Frame" type="Panel" parent="Content" unique_id=1747922124]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 104.0
+offset_right = 219.0
+offset_bottom = 254.0
+mouse_filter = 2
+theme = ExtResource("2_theme")
+theme_type_variation = &"InkFrame"
 
 [node name="TextureRect_Tally" type="TextureRect" parent="Content" unique_id=234701008]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 0
 offset_left = 27.0
-offset_top = 274.0
+offset_top = 298.0
 offset_right = 67.0
-offset_bottom = 314.0
+offset_bottom = 338.0
 expand_mode = 1
 
 [node name="Label_Price" type="Label" parent="Content" unique_id=752698782]
 layout_mode = 0
 offset_left = 66.0
-offset_top = 269.0
+offset_top = 293.0
 offset_right = 279.0
-offset_bottom = 311.0
+offset_bottom = 346.0
 theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_type_variation = &"InkLabel"
 theme_override_font_sizes/font_size = 36
 vertical_alignment = 1
 
@@ -119,14 +113,14 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -160.0
-offset_top = -124.0
-offset_right = -38.0
-offset_bottom = -82.0
+offset_left = -139.5
+offset_top = -99.0
+offset_right = -58.5
+offset_bottom = -57.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_type_variation = &"InkButton"
 text = "Buy"
 
 [node name="ToolTipArea" type="Control" parent="." unique_id=614863237]
