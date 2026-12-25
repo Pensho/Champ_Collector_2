@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="5_ui_sounds"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_sound_profile"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_button_standard"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
 bg_color = Color(0.46, 0.33, 0.2, 1)
@@ -74,7 +75,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
 text = "Next quest in 10 minutes"
 
-[node name="Button_Back" type="Button" parent="."]
+[node name="Button_Back" parent="." instance=ExtResource("hung_plaque_button")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -84,9 +85,6 @@ offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 60.0
 grow_horizontal = 0
-theme = ExtResource("4_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
 text = "Back"
 
 [node name="Notes" type="Control" parent="."]

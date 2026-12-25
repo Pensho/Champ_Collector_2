@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="4_0duul"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="5_27xsx"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="6_au5p8"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
 
 [node name="PreAdventure" type="Control" unique_id=470668109 node_paths=PackedStringArray("_difficulty_option", "_panel_left", "_panel_right")]
 layout_mode = 3
@@ -102,13 +103,10 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 text = "Start"
 
-[node name="Button_Exit" type="Button" parent="MarginContainer" unique_id=635165248]
+[node name="Button_Exit" parent="MarginContainer" unique_id=635165248 instance=ExtResource("hung_plaque_button")]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-theme = ExtResource("1_w410e")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
 text = "Back"
 
 [node name="UISounds" type="Node" parent="." unique_id=1129828351]

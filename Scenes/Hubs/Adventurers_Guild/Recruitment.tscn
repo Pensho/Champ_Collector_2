@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cyim3fnbx3k8a" path="res://Scenes/Hubs/Adventurers_Guild/Fortunes_Favor_Reveal.tscn" id="8_reveal"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
 
 [node name="RecruitmentMenu" type="Control" unique_id=259832161 node_paths=PackedStringArray("_bone_favor_count_label", "_brass_favor_count_label", "_parchment_favor_count_label", "_reveal", "_guide")]
 layout_mode = 3
@@ -154,7 +155,7 @@ offset_right = 193.0
 offset_bottom = 60.0
 grow_horizontal = 2
 
-[node name="Button_Back" type="Button" parent="." unique_id=385339907]
+[node name="Button_Back" parent="." unique_id=385339907 instance=ExtResource("hung_plaque_button")]
 layout_mode = 0
 anchor_left = 1.0
 anchor_right = 1.0
@@ -163,9 +164,6 @@ offset_top = 20.0
 offset_right = -20.0
 offset_bottom = 60.0
 grow_horizontal = 0
-theme = ExtResource("3_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
 text = "Back"
 
 [node name="FortunesFavorReveal" parent="." unique_id=926866936 instance=ExtResource("8_reveal")]
