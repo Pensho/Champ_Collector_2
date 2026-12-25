@@ -234,7 +234,7 @@ autowrap_mode = 3
 [node name="Button_Close" type="Button" parent="Buttons/Window/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_type_variation = &"PlaqueButton"
+theme_type_variation = &"ThreadButton"
 text = "Close"
 
 [node name="Slots" type="Control" parent="."]

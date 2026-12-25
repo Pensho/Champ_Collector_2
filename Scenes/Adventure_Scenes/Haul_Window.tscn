@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" path="res://Scenes/Hubs/Adventurers_Guild/Silver_Reward_Particles.tscn" id="4_particles"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/haul_item_tick_cue.tres" id="5_tick"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/haul_payout_chime_cue.tres" id="6_chime"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="HaulWindow" type="Control" node_paths=PackedStringArray("_label_title", "_label_silver", "_label_empty", "_grid", "_button_close", "_scroll", "_silver_particles")]
 visible = false
@@ -220,9 +219,10 @@ layout_mode = 2
 visible = false
 layout_mode = 2
 
-[node name="Button_Close" parent="PanelContainer/VBoxContainer" instance=ExtResource("plaque_button")]
+[node name="Button_Close" type="Button" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+theme_type_variation = &"ThreadButton"
 text = "Close"
 
 [connection signal="gui_input" from="Backdrop" to="." method="_on_backdrop_gui_input"]

@@ -38,10 +38,13 @@ when it is converted.
 | Variation | Purpose | First used on |
 |---|---|---|
 | `NavigationSign` (a `Label`) | Names a place in a scene's art; part of `Scenes/Hubs/Navigation_Place.tscn` | Reclaimed City |
-| `PlaqueButton` | Every button whose label names an action; placed as `Plaque_Button.tscn`, `Hung_Plaque_Button.tscn` at the top of the screen, or `Laid_Plaque_Button.tscn` (drop shadow) on top of a map | Every converted screen and window |
-| `PlaqueButtonSmall` | Small spots: Buy, sorting, item popups | Shop, collection |
+| `PlaqueButton` | An action in a scene, outside any window; placed as `Plaque_Button.tscn`, `Hung_Plaque_Button.tscn` at the top of the screen, or `Laid_Plaque_Button.tscn` (drop shadow) on top of a map | Every converted screen |
+| `PlaqueButtonSmall` | Small spots: Buy, sorting | Shop, collection |
 | `PlaqueButtonLarge` | The main action of a screen, unless it shares a row with other buttons | Pre-Adventure, Finish Adventure |
-| `InkButton` | An action printed on paper: ink frame, filled with ink on hover | Tally Board |
+| `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Haul window, item popup |
+| `ThreadButton`, `ThreadButtonSmall` | An action in a cloth window: gold thread frame, filled with gold on hover | Haul window, item popup |
+| `PaperPanel` | A window that is a document: a sheet of paper, with ink text and buttons | Quest details |
+| `InkButton` | An action printed on paper: ink frame, filled with ink on hover | Tally Board, quest details |
 | `InkLabel` (a `Label`), `InkFrame` (a `Panel`) | Text and picture frames printed on paper; `ink_portrait.gdshader` draws the picture in ink | Tally Board |
 | `ListRowButton` | A choice in a list: no frame, a highlight on hover | Battle menu, Renown window |
 
@@ -58,7 +61,9 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 
 | Asset | Size | Slicing | Phase | Status |
 |---|---|---|---|---|
-| Window frame | 128 × 128 | Nine-slice | 2 | needs design |
+| Window frame with cloth | 176 × 176 | Nine-slice, middle tiles | 2 | draft `window_frame_1.png` |
+| Paper sheet | 384 × 288 | Nine-slice | 2 | draft `paper_1.png` |
+| Thread button, plain and filled | 96 × 41 | Nine-slice | 2 | draft `thread_button_1.png`, `thread_button_filled_1.png` |
 | Action button plaque | 128 × 47 | Nine-slice | 2 | draft `plaque_1.png`, cut from the Haul button and Waystone art |
 | Large action button plaque | 128 × 64 | Nine-slice | 2 | draft `plaque_large_1.png`, same source |
 | Ink button, plain and filled | 96 × 41 | Nine-slice | 2 | draft `ink_button_1.png`, `ink_button_filled_1.png` |

@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://cu5p6vsh87w8i" path="res://Assets/Champ_Collector/UI/Frames/plaque_large_1.png" id="4_plaque_large"]
 [ext_resource type="Texture2D" uid="uid://bihw36cb3nyxn" path="res://Assets/Champ_Collector/UI/Frames/ink_button_1.png" id="5_ink_button"]
 [ext_resource type="Texture2D" uid="uid://bx27y1mth66vx" path="res://Assets/Champ_Collector/UI/Frames/ink_button_filled_1.png" id="6_ink_filled"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_1.png" id="7_window"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/paper_1.png" id="8_paper"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/thread_button_1.png" id="9_thread"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/thread_button_filled_1.png" id="10_thread_filled"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnldn"]
 
@@ -307,17 +311,121 @@ border_width_left = 1
 border_width_right = 1
 border_color = Color(0.175, 0.175, 0.175, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_window_panel"]
-content_margin_left = 20.0
-content_margin_top = 16.0
-content_margin_right = 20.0
-content_margin_bottom = 16.0
-bg_color = Color(0.08, 0.09, 0.12, 0.97)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.6, 0.46, 0.24, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+texture = ExtResource("7_window")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper"]
+content_margin_left = 24.0
+content_margin_top = 20.0
+content_margin_right = 24.0
+content_margin_bottom = 20.0
+texture = ExtResource("8_paper")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_disabled"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("9_thread")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_hover"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("10_thread_filled")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_normal"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("9_thread")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_pressed"]
+content_margin_left = 18.0
+content_margin_top = 0.0
+content_margin_right = 18.0
+content_margin_bottom = 0.0
+texture = ExtResource("10_thread_filled")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.8, 0.8, 0.8, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_small_disabled"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("9_thread")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+modulate_color = Color(1, 1, 1, 0.4)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_small_hover"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("10_thread_filled")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_small_normal"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("9_thread")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_thread_button_small_pressed"]
+content_margin_left = 10.0
+content_margin_top = 0.0
+content_margin_right = 10.0
+content_margin_bottom = 0.0
+texture = ExtResource("10_thread_filled")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+modulate_color = Color(0.8, 0.8, 0.8, 1)
 
 [resource]
 default_font = ExtResource("1_sbo1l")
@@ -365,6 +473,8 @@ NavigationSignShadow/base_type = &"Panel"
 NavigationSignShadow/styles/panel = SubResource("StyleBoxTexture_navigation_sign_shadow")
 OptionButton/font_sizes/font_size = 20
 OptionButton/styles/normal = SubResource("StyleBoxFlat_sbo1l")
+PaperPanel/base_type = &"PanelContainer"
+PaperPanel/styles/panel = SubResource("StyleBoxTexture_paper")
 PlaqueButton/base_type = &"Button"
 PlaqueButton/colors/font_color = Color(0.69, 0.73, 0.77, 1)
 PlaqueButton/colors/font_disabled_color = Color(0.69, 0.73, 0.77, 0.4)
@@ -400,5 +510,23 @@ TabBar/styles/tab_disabled = SubResource("StyleBoxFlat_tab_disabled")
 TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_tab_hovered")
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_tab_selected")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_tab_unselected")
+ThreadButton/base_type = &"Button"
+ThreadButton/colors/font_color = Color(0.89, 0.77, 0.53, 1)
+ThreadButton/colors/font_disabled_color = Color(0.89, 0.77, 0.53, 0.4)
+ThreadButton/colors/font_focus_color = Color(1, 0.9, 0.68, 1)
+ThreadButton/colors/font_hover_color = Color(0.09, 0.16, 0.16, 1)
+ThreadButton/colors/font_hover_pressed_color = Color(0.09, 0.16, 0.16, 1)
+ThreadButton/colors/font_pressed_color = Color(0.09, 0.16, 0.16, 1)
+ThreadButton/font_sizes/font_size = 28
+ThreadButton/styles/disabled = SubResource("StyleBoxTexture_thread_button_disabled")
+ThreadButton/styles/hover = SubResource("StyleBoxTexture_thread_button_hover")
+ThreadButton/styles/normal = SubResource("StyleBoxTexture_thread_button_normal")
+ThreadButton/styles/pressed = SubResource("StyleBoxTexture_thread_button_pressed")
+ThreadButtonSmall/base_type = &"ThreadButton"
+ThreadButtonSmall/font_sizes/font_size = 20
+ThreadButtonSmall/styles/disabled = SubResource("StyleBoxTexture_thread_button_small_disabled")
+ThreadButtonSmall/styles/hover = SubResource("StyleBoxTexture_thread_button_small_hover")
+ThreadButtonSmall/styles/normal = SubResource("StyleBoxTexture_thread_button_small_normal")
+ThreadButtonSmall/styles/pressed = SubResource("StyleBoxTexture_thread_button_small_pressed")
 WindowPanel/base_type = &"PanelContainer"
-WindowPanel/styles/panel = SubResource("StyleBoxFlat_window_panel")
+WindowPanel/styles/panel = SubResource("StyleBoxTexture_window_frame")
