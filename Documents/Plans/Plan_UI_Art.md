@@ -1,0 +1,153 @@
+# Plan: UI Art
+
+Replaces the default-looking UI with one coherent set of frames, panels and buttons,
+starting from the look of the Haul button, `MapBorder` and Attention Waystone on the
+Adventure screen. Phases 1–3 are a test on the branch `feature/UI_Art`; the later phases
+start only if the test is approved.
+
+## Working on the branch
+
+- Only UI art work goes on the branch. Other work goes to `master`, which is merged into
+  the branch often, since both sides edit the same scenes.
+- Competing versions of an asset sit side by side as numbered files (`window_frame_1.png`,
+  `window_frame_2.png`) and are compared by swapping the texture in the theme.
+- Raw generations stay outside the repository. Unused versions are deleted before merging.
+- Commit when a version is worth returning to.
+
+## Decisions
+
+| Decision | Proposal | Settled in |
+|---|---|---|
+| Material | Dark slate for structure, dull gold for rims, iron for hanging parts, parchment for navigation; prompt reference in `Art_Style_Guide.md` 13.1.1 | Phase 2 |
+| Plaque text | Pale slate with a dark edge, gold on hover | Phase 3 |
+| Building hover | Grey ink flows out around the building's outline (`ink_surround.gdshader`) | Phase 3 |
+| Saturated color | Only where it carries meaning, as the Waystone's fill does | Phase 2 |
+| Hierarchy | Three levels: quiet (rows, tooltips), framed (windows, buttons), signature (one or two per screen) | Phase 2 |
+| Style rules | **Decided:** UI art follows Lit Woodcut (`Art_Style_Guide.md` 1) wherever possible; any exception joins the exemption registry (1.1) | — |
+| Asset resolution | Native 1280×720 size, unless the sharpness test fails | Phase 2 |
+| Navigation sign | **Decided:** dark text on a strip of parchment, ripped at the left and right ends, cut clean along the top and bottom | — |
+| Navigation click area | The building is the button and the sign belongs to it; both are clickable. Pointing at either lifts the sign and brings out the building. Signs drop into place one after another when the scene opens | Phase 3 |
+| Buttons that leave a scene | `PlaqueButton`: Quit in the hubs, Back in the Adventurers Guild | Phase 3 |
+| Town on the region maps | **Open:** a place with a sign, or Back | Phase 5 |
+
+## Button types
+
+Each type is a named variation in `default_theme.tres`, chosen per node through
+`theme_type_variation`. The base `Button` keeps its current look, so a screen changes only
+when it is converted.
+
+| Variation | Purpose | First used on |
+|---|---|---|
+| `NavigationSign` (a `Label`) | Names a place in a scene's art; part of `Scenes/Hubs/Navigation_Place.tscn` | Reclaimed City |
+| `PlaqueButton` | Every button in a structured layout, and every Back or Quit; placed as `Scenes/ui/General_UI/Plaque_Button.tscn` | Adventure: Back, Retreat; Haul window: Close |
+| `CompactButton` | Small, repeated or icon-only | Phase 4 |
+
+Places:
+
+- **Hubs:** Adventurers Guild, Shop, Armory, Adventure
+- **Adventurers Guild:** Recruitment, Hollow Ledger, Tally Board
+- **Region maps:** Quests, Caravan, Adventure
+- **Overworld:** the four cities
+
+## Asset list
+
+Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 1280×720.
+
+| Asset | Size | Slicing | Phase | Status |
+|---|---|---|---|---|
+| Window frame | 128 × 128 | Nine-slice | 2 | needs design |
+| Action button plaque | 128 × 47 | Nine-slice | 2 | draft `plaque_1.png`, cut from the Haul button and Waystone art |
+| Navigation parchment strip | 192 × 48 | Ripped ends fixed, middle stretches | 2 | needed |
+| Quiet inset panel | 64 × 64 | Nine-slice | 4 | needed |
+| Compact button | 48 × 48 | Nine-slice | 4 | needed |
+| Header strip | 1280 × 48 | Horizontal tile | 4 | needed |
+| Divider | 256 × 8 | Horizontal stretch | 4 | needed |
+| Item slot frame, tinted by rarity | 100 × 120 | None | 4 | replaces `character_frame_3.png` |
+| Reward slot background | 88 × 88 | None | 4 | needed |
+| Scrollbar track and grabber | 16 × 48 | Vertical stretch | 4 | needed |
+| Tooltip frame | 64 × 64 | Nine-slice | 4 | needed |
+| Shop card, with available and sold-out looks | 380 × 170 | None | 5 | needs design |
+| Save slot card | 400 × 150 | None | 5 | needed |
+| Tab | 96 × 40 | Nine-slice | 5 | needed |
+| Bar frame | 128 × 24 | Nine-slice | 5 | needed |
+| Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
+
+Requirements for every sliced asset:
+
+- Ornament stays inside the corners; edges carry only even grain that can stretch or tile.
+- The center is calm: dark enough for white text, or for the parchment, light enough for
+  dark text.
+- One texture serves every button state.
+
+The Tally Board's cards are part of its background, so only its Buy button changes.
+
+## Phases
+
+### Phase 1 — Theme and gallery with placeholders (done)
+
+1. Add `NavigationSign`, `PlaqueButton` and a `WindowPanel` variation of
+   `PanelContainer` to `default_theme.tres`, with flat placeholder styles.
+2. Build `Scenes/debug/UI_Gallery.tscn` with four pages, the Haul button, `MapBorder` and
+   Waystone art staying in view for comparison:
+   - **Buttons:** every state, a window, and labels in English, German, Russian and Chinese
+   - **Slots:** the item slots in a scrolling grid, and reward slots in a window
+   - **Shop:** shop slots, one sold out
+   - **Controls:** slider, checkbox, dropdown, text field, progress bar, tabs, plain panel
+
+Done when changing a style in the theme changes every sample in the gallery.
+
+### Phase 2 — Three test assets
+
+1. Make the window frame, action plaque and parchment strip.
+2. Replace the placeholders with `StyleBoxTexture` styles. Hover, pressed and disabled
+   reuse the texture with a different `modulate_color`.
+3. Compare them in the gallery at 1280×720, 1920×1080 and 2560×1440.
+
+### Phase 3 — Test in three scenes and verdict
+
+1. Adventure (done): Back, Retreat and the Haul window's Close as `Plaque_Button.tscn`,
+   which adds press movement; the Haul window's frame as `WindowPanel`.
+2. Reclaimed City (done): a `Navigation_Place.tscn` for each place, Quit as a plaque.
+3. Adventurers Guild (done): the same for its three places, Back as a plaque.
+4. The user judges the three scenes: **continue**, **revise** (return to Phase 2) or
+   **stop**.
+
+### Phase 4 — Finish Adventure
+
+Record the approved rules (see Documentation updates), then convert the header, Finish
+button, retreat dialog, node preview, interaction panel and status panel.
+
+### Phase 5 — Remaining screens
+
+One screen group at a time, each reviewed and committed separately:
+
+1. Battle UI
+2. Pre-battle, post-battle and Collection
+3. Remaining hubs, hub windows, region maps and Overworld
+4. Main menu, Save & Load, Settings
+
+While converting a screen, move its repeated font outline and shadow overrides into the
+theme. Debug pages are left alone.
+
+## Documentation updates
+
+| Document | Update | When |
+|---|---|---|
+| `Art_Style_Guide.md` 13.1 | Materials, hierarchy, frame rules, button types; replaces the "Not yet written" note | Phase 4 |
+| `Art_Style_Guide.md` 1.1, 6, 7.7 | Any exemption, the post-processing pass, the acceptance checklist | Phase 4 |
+| `Technical_Design_Document.md` | Theme variations and the gallery scene | Phase 4 |
+
+## Watch for
+
+- **Layout shifts.** Current buttons have no padding, so a framed button is larger. Check
+  neighbours and long translations on every converted screen.
+- **Slice size.** Nine-slice corners draw at texture size: double-resolution art gives
+  double-size corners.
+- **References to the hub buttons.** `UISounds`, `RecruitmentGuide` and signal connections
+  find them by path, so a converted place keeps its node name.
+- **Tutorial spotlight.** It lets clicks through only inside the button's own rectangle, so
+  the Adventurers Guild and Recruitment signs must lie within theirs.
+- **Missing theme.** A variation works only where `default_theme.tres` is assigned to the
+  node or an ancestor.
+- **Styles set in code.** `button_with_options.gd` and others override colors from script.
+- **Touch.** Nothing may depend on hover to be understood.

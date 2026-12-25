@@ -3541,11 +3541,20 @@ class, specified in 11.3.
 **Button states are motion and tint, made in the engine.** No state art. Touch has
 no hover, so press and release carry the feedback and hover is a desktop extra.
 Feedback is tint and movement, never glow or outline (14.1, 14.2). Worked example:
-the hung Haul button, spec in `Haul_Button_States.md`.
+the hung Haul button, `Scripts/UI/Adventure/haul_button.gd`.
 
 > **Not yet written.** Outline weight at UI scale, corner treatment, panel fill
 > values, button states (idle, pressed, disabled), and whether UI chrome sits
 > inside the four-band ramp or is exempt.
+
+#### 13.1.1 Approved prompts
+
+**Haul button** — the reference for slate and gold UI pieces. For a piece without the
+satchel, drop its clauses and keep the opening block, the plaque and its colors.
+
+```
+woodcut print, printed in ink from hand-carved woodblocks onto cream paper, every form built from carved strokes, the dark areas cut through with rows of fine parallel pale gouge lines where the block was carved away, flat color fields with visible wood grain running through them, hard-edged shadows, no gradients, four values, slight registration offset between the colors, orthographic, seen straight on from the front with no perspective, light from the upper left, one single small square plaque of polished dark slate shown whole with clear empty space on all sides, its top edge one straight unbroken horizontal line with both top corners square, its two lower corners each finishing in a small carved scroll curling inward, a thin raised gold rim running around its face just inside the edge, engraved with small repeated notches, in front of the plaque and filling most of its face a worn leather travel satchel, squared and boxy with a stiff body and rounded lower corners, stuffed so full it bulges, its front flap pushed partly open by what is inside, one leather carrying loop on top, two leather straps running down over the flap each fastened with a square iron buckle, the left strap buckled and the right strap undone and hanging loose, out of the gap under the flap peeking two eight-sided octagonal silver coins with straight flat edges, the rolled end of a parchment scroll and the hilt of a short blade, the satchel and the loot carrying the heaviest carving through the coin rims, the curl of the scroll, the wrapped grip of the hilt and a stitched seam around the flap edge, the plaque carrying moderate carving through its gold rim and the curls of its scrolls, the slate in deep blue-grey carved through with pale parallel cut lines along its lit upper faces, its lower edge and the inside of each scroll falling into solid near-black, the satchel in warm tan leather with a darker umber shadow side, the buckles in dark iron, the coins in cool pale silver grey, the scroll in pale parchment, the gold in warm dull gold, isolated on a plain flat solid white background
+```
 
 ### 13.2 Typography
 

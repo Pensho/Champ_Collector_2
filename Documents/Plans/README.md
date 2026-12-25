@@ -30,6 +30,9 @@ Design-only plans (no code; can run at any time):
 
 Code plans:
 
+- `Plan_UI_Art.md` — a coherent set of UI frames, panels and button types, tested on
+  three scenes before rolling out to the rest of the game.
+
 - `Plan_Character_Data_Structure.md` — splits `CharacterPreset` and `Character` so champion-,
   opponent-, and boss-only fields live only on their own type.
 
