@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ur0rwmktmlxc" path="res://Scenes/Adventure_Scenes/Adventure_Status_Panel.tscn" id="11_statuses"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Haul_Button.tscn" id="12_haulbutton"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Laid_Plaque_Button.tscn" id="laid_plaque_button"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
 content_margin_left = 8.0
@@ -36,7 +37,7 @@ _interaction_panel = NodePath("AdventureInteractionPanel")
 _status_panel = NodePath("MarginContainer/VBoxContainer/MapArea/AdventureStatusPanel")
 _waystone = NodePath("MarginContainer/VBoxContainer/MapArea/AttentionWaystone")
 _stake_layer = NodePath("MarginContainer/VBoxContainer/MapArea/StakeFlightLayer")
-_button_finish = NodePath("MarginContainer/VBoxContainer/Button_Finish")
+_button_finish = NodePath("MarginContainer/VBoxContainer/MapArea/Button_Finish")
 _button_retreat = NodePath("MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/Button_Retreat")
 _retreat_confirm = NodePath("RetreatConfirm")
 _haul_window = NodePath("HaulWindow")
@@ -134,12 +135,20 @@ layout_mode = 1
 [node name="AdventureStatusPanel" parent="MarginContainer/VBoxContainer/MapArea" unique_id=1309584231 instance=ExtResource("11_statuses")]
 layout_mode = 1
 
-[node name="Button_Finish" type="Button" parent="MarginContainer/VBoxContainer" unique_id=200000010]
+[node name="Button_Finish" parent="MarginContainer/VBoxContainer/MapArea" unique_id=200000010 instance=ExtResource("laid_plaque_button")]
 visible = false
-layout_mode = 2
-theme = ExtResource("1_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -193.0
+offset_top = -112.0
+offset_right = 193.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Finish Adventure"
 
 [node name="ResourceBar" parent="." unique_id=200000012 instance=ExtResource("6_resourcebar")]
@@ -177,4 +186,4 @@ layout_mode = 1
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/Button_Retreat" to="." method="_on_retreat_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/PanelContainer_Header/VBoxContainer_Header/HBoxContainer_Header/HBoxContainer_Back/Button_Hub" to="." method="_on_hub_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/MapArea/HaulButton" to="." method="_on_haul_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Button_Finish" to="." method="_on_finish_adventure_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MapArea/Button_Finish" to="." method="_on_finish_adventure_pressed"]
