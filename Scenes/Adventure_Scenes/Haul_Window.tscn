@@ -6,18 +6,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Hubs/Adventurers_Guild/Silver_Reward_Particles.tscn" id="4_particles"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/haul_item_tick_cue.tres" id="5_tick"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/haul_payout_chime_cue.tres" id="6_chime"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.08, 0.07, 0.06, 0.95)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.45, 0.3, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="HaulWindow" type="Control" node_paths=PackedStringArray("_label_title", "_label_silver", "_label_empty", "_grid", "_button_close", "_scroll", "_silver_particles")]
 visible = false
@@ -30,13 +19,13 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("1_theme")
 script = ExtResource("2_script")
-_label_title = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Title")
-_label_silver = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Silver")
-_label_empty = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Empty")
-_grid = NodePath("PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer")
-_button_close = NodePath("PanelContainer/MarginContainer/VBoxContainer/Button_Close")
-_scroll = NodePath("PanelContainer/MarginContainer/VBoxContainer/ScrollContainer")
-_silver_particles = NodePath("PanelContainer/MarginContainer/VBoxContainer/Label_Silver/SilverRewardParticles")
+_label_title = NodePath("PanelContainer/VBoxContainer/Label_Title")
+_label_silver = NodePath("PanelContainer/VBoxContainer/Label_Silver")
+_label_empty = NodePath("PanelContainer/VBoxContainer/Label_Empty")
+_grid = NodePath("PanelContainer/VBoxContainer/ScrollContainer/GridContainer")
+_button_close = NodePath("PanelContainer/VBoxContainer/Button_Close")
+_scroll = NodePath("PanelContainer/VBoxContainer/ScrollContainer")
+_silver_particles = NodePath("PanelContainer/VBoxContainer/Label_Silver/SilverRewardParticles")
 _reveal_seconds = 2.0
 _maximum_item_interval = 0.25
 _pop_seconds = 0.2
@@ -70,20 +59,13 @@ offset_right = 230.0
 offset_bottom = 300.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+theme_type_variation = &"WindowPanel"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Label_Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Label_Title" type="Label" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -91,158 +73,156 @@ theme_override_font_sizes/font_size = 28
 text = "Haul"
 horizontal_alignment = 1
 
-[node name="Label_Silver" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Label_Silver" type="Label" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 text = "Silver: 0"
 horizontal_alignment = 1
 
-[node name="SilverRewardParticles" parent="PanelContainer/MarginContainer/VBoxContainer/Label_Silver" instance=ExtResource("4_particles")]
+[node name="SilverRewardParticles" parent="PanelContainer/VBoxContainer/Label_Silver" instance=ExtResource("4_particles")]
 
-[node name="Label_Empty" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Label_Empty" type="Label" parent="PanelContainer/VBoxContainer"]
 visible = false
 layout_mode = 2
 text = "Nothing collected yet."
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="GridContainer" type="GridContainer" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/VBoxContainer/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 6
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="RewardItemSlot1" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot1" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot2" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot2" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot3" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot3" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot4" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot4" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot5" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot5" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot6" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot6" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot7" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot7" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot8" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot8" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot9" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot9" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot10" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot10" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot11" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot11" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot12" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot12" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot13" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot13" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot14" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot14" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot15" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot15" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot16" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot16" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot17" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot17" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot18" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot18" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot19" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot19" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot20" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot20" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot21" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot21" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot22" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot22" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot23" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot23" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot24" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot24" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot25" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot25" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot26" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot26" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot27" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot27" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot28" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot28" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot29" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot29" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="RewardItemSlot30" parent="PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
+[node name="RewardItemSlot30" parent="PanelContainer/VBoxContainer/ScrollContainer/GridContainer" instance=ExtResource("3_slot")]
 visible = false
 layout_mode = 2
 
-[node name="Button_Close" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Button_Close" parent="PanelContainer/VBoxContainer" instance=ExtResource("plaque_button")]
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
 text = "Close"
 
 [connection signal="gui_input" from="Backdrop" to="." method="_on_backdrop_gui_input"]
