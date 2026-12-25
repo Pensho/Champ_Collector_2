@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://boj1cc05a2lil"]
 
 [ext_resource type="Script" uid="uid://u58ywhc4xsod" path="res://Scripts/UI/hub_menu.gd" id="1_hub_menu"]
-[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
-[ext_resource type="Theme" uid="uid://bcg5pku1fyhst" path="res://Assets/Champ_Collector/Themes/hub_theme.tres" id="3_hub_theme"]
-[ext_resource type="Texture2D" uid="uid://be4d7es1t3q0k" path="res://Data/Texture_Data/Button_hover_highligt.tres" id="4_hover"]
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="5_resource_bar"]
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="6_ui_sounds"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="7_sound_profile"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="8_button_standard"]
 [ext_resource type="Texture2D" uid="uid://d0oinmuiexv" path="res://Assets/Champ_Collector/Hubs/Pirate_Coves/pirate_coves_1.jpg" id="9_background"]
+[ext_resource type="PackedScene" uid="uid://c453h3ciqkm87" path="res://Scenes/Hubs/Navigation_Place.tscn" id="place"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="plaque_button"]
 
 [node name="PirateCoves" type="Control" unique_id=444492192]
 layout_mode = 3
@@ -29,104 +28,79 @@ offset_top = 361.0
 offset_right = 638.0
 offset_bottom = 401.0
 
-[node name="Button_Adventure_guild" type="TextureButton" parent="Navigation_Buttons" unique_id=421228422]
+[node name="Button_Adventure_guild" parent="Navigation_Buttons" unique_id=421228422 instance=ExtResource("place")]
 layout_mode = 0
-offset_left = -504.0
-offset_top = 29.0
-offset_right = -282.0
-offset_bottom = 229.0
-scale = Vector2(1.2, 1.2)
-theme = ExtResource("2_theme")
-texture_hover = ExtResource("4_hover")
+offset_left = -544.0
+offset_top = -5.0
+offset_right = -227.0
+offset_bottom = 251.0
 
-[node name="Label_Adventureres_guild" type="Label" parent="Navigation_Buttons" unique_id=1777016978]
-layout_mode = 0
-offset_left = -507.0
-offset_top = 55.0
-offset_right = -237.0
-offset_bottom = 97.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_Adventure_guild" index="1"]
+polygon = PackedVector2Array(2, 118, 46, 88, 81, 46, 85, 22, 100, 22, 102, 36, 167, 37, 168, 2, 201, 0, 202, 37, 236, 34, 266, 68, 282, 82, 317, 107, 302, 116, 298, 160, 309, 173, 292, 180, 298, 214, 298, 234, 266, 246, 226, 256, 186, 256, 146, 250, 111, 250, 20, 244, 19, 196, 0, 174, 0, 165, 30, 156, 23, 122)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Adventure_guild" index="2"]
+offset_left = 67.5
+offset_right = 67.5
+offset_top = 262.0
+offset_bottom = 309.0
 text = "Adventurers Guild"
 
-[node name="Button_Shop" type="TextureButton" parent="Navigation_Buttons" unique_id=991657221]
+[node name="Button_Shop" parent="Navigation_Buttons" unique_id=991657221 instance=ExtResource("place")]
 layout_mode = 0
-offset_left = -282.0
-offset_top = -205.0
-offset_right = -82.0
-offset_bottom = -5.0
-theme = ExtResource("3_hub_theme")
-texture_hover = ExtResource("4_hover")
+offset_left = -300.0
+offset_top = -215.0
+offset_right = -72.0
+offset_bottom = -41.0
+_entrance_delay = 0.08
 
-[node name="Label_Shop" type="Label" parent="Navigation_Buttons" unique_id=1555014563]
-layout_mode = 1
-offset_left = -248.0
-offset_top = -208.0
-offset_right = -154.0
-offset_bottom = -166.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_Shop" index="1"]
+polygon = PackedVector2Array(1, 76, 20, 50, 33, 34, 49, 14, 82, 4, 102, 0, 122, 6, 160, 30, 182, 54, 180, 76, 228, 100, 225, 114, 210, 116, 210, 172, 157, 174, 102, 170, 37, 164, 0, 158, 0, 104)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Shop" index="2"]
+offset_top = 180.0
+offset_bottom = 227.0
 text = "Shop"
-horizontal_alignment = 1
 
-[node name="Button_Armory" type="TextureButton" parent="Navigation_Buttons" unique_id=799537472]
+[node name="Button_Armory" parent="Navigation_Buttons" unique_id=799537472 instance=ExtResource("place")]
 layout_mode = 0
-offset_left = 343.99997
-offset_top = -200.0
-offset_right = 544.0
-scale = Vector2(0.8, 0.8)
-theme = ExtResource("2_theme")
-texture_hover = ExtResource("4_hover")
+offset_left = 264.0
+offset_top = -323.0
+offset_right = 588.0
+offset_bottom = -65.0
+_entrance_delay = 0.24
 
-[node name="Label_Armory" type="Label" parent="Navigation_Buttons" unique_id=1579123615]
-layout_mode = 1
-offset_left = 342.0
-offset_top = -76.0
-offset_right = 450.0
-offset_bottom = -34.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_Armory" index="1"]
+polygon = PackedVector2Array(113, 9, 137, 0, 156, 5, 160, 114, 272, 88, 276, 95, 266, 102, 284, 142, 304, 154, 293, 162, 293, 194, 324, 210, 324, 258, 243, 258, 198, 252, 123, 258, 4, 258, 0, 228, 23, 218, 43, 200, 63, 202, 61, 162, 88, 152, 100, 142, 110, 120)
+
+[node name="Sign" parent="Navigation_Buttons/Button_Armory" index="2"]
+offset_left = 2.0
+offset_right = 2.0
+offset_top = 266.0
+offset_bottom = 313.0
 text = "Armory"
-horizontal_alignment = 1
 
-[node name="Button_War_Room" type="TextureButton" parent="Navigation_Buttons" unique_id=822740682]
+[node name="Button_War_Room" parent="Navigation_Buttons" unique_id=822740682 instance=ExtResource("place")]
 layout_mode = 0
-offset_left = 59.0
-offset_top = 68.0
-offset_right = 259.0
-offset_bottom = 268.0
-scale = Vector2(0.7, 0.8)
-theme = ExtResource("2_theme")
-texture_hover = ExtResource("4_hover")
+offset_left = -1.0
+offset_top = 23.0
+offset_right = 265.0
+offset_bottom = 271.0
+_entrance_delay = 0.16
 
-[node name="Label_Adventure" type="Label" parent="Navigation_Buttons" unique_id=1595108983]
-layout_mode = 1
-offset_left = 47.0
-offset_top = 65.0
-offset_right = 201.0
-offset_bottom = 107.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.64705884)
-theme_override_constants/shadow_offset_x = 4
-theme_override_constants/shadow_offset_y = 3
+[node name="Outline" parent="Navigation_Buttons/Button_War_Room" index="1"]
+polygon = PackedVector2Array(1, 32, 15, 22, 25, 0, 37, 22, 52, 32, 49, 60, 55, 64, 57, 128, 147, 128, 153, 117, 161, 128, 203, 126, 203, 62, 209, 58, 209, 32, 221, 22, 232, 0, 245, 22, 262, 32, 260, 58, 266, 64, 265, 152, 203, 202, 130, 206, 131, 222, 117, 248, 58, 242, 46, 222, 48, 186, 3, 146, 0, 66)
+
+[node name="Sign" parent="Navigation_Buttons/Button_War_Room" index="2"]
+offset_top = 254.0
+offset_bottom = 301.0
 text = "Adventure"
-horizontal_alignment = 1
 
-[node name="Button_Quit" type="Button" parent="Navigation_Buttons" unique_id=1024938760]
+[node name="Button_Quit" parent="Navigation_Buttons" unique_id=1024938760 instance=ExtResource("plaque_button")]
 layout_mode = 0
-offset_left = -570.0
-offset_top = -334.0
-offset_right = -492.0
-offset_bottom = -274.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
+offset_left = -570
+offset_top = -334
+offset_right = -476
+offset_bottom = -287
 text = "Quit"
 
 [node name="ResourceBar" parent="." unique_id=1971039858 instance=ExtResource("5_resource_bar")]
@@ -152,3 +126,8 @@ metadata/_custom_type_script = "uid://brborf0wdvmjy"
 [connection signal="pressed" from="Navigation_Buttons/Button_Armory" to="." method="_on_button_view_collection_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_War_Room" to="." method="_on_war_room_button_pressed"]
 [connection signal="pressed" from="Navigation_Buttons/Button_Quit" to="." method="_on_button_quit_pressed"]
+
+[editable path="Navigation_Buttons/Button_Adventure_guild"]
+[editable path="Navigation_Buttons/Button_Shop"]
+[editable path="Navigation_Buttons/Button_Armory"]
+[editable path="Navigation_Buttons/Button_War_Room"]

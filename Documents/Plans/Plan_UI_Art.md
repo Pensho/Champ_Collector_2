@@ -27,8 +27,7 @@ start only if the test is approved.
 | Asset resolution | Native 1280×720 size, unless the sharpness test fails | Phase 2 |
 | Navigation sign | **Decided:** dark text on a strip of parchment, ripped at the left and right ends, cut clean along the top and bottom | — |
 | Navigation click area | The building is the button and the sign belongs to it; both are clickable. Pointing at either lifts the sign and brings out the building. Signs drop into place one after another when the scene opens | Phase 3 |
-| Buttons that leave a scene | `PlaqueButton`: Quit in the hubs, Back in the Adventurers Guild | Phase 3 |
-| Town on the region maps | **Open:** a place with a sign, or Back | Phase 5 |
+| Buttons that leave a scene | `PlaqueButton`: Quit in the hubs, Back in the Adventurers Guild and on the region maps; hung from chains (`Hung_Plaque_Button.tscn`) at the top of the screen | Phase 3 |
 
 ## Button types
 
@@ -57,7 +56,7 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 |---|---|---|---|---|
 | Window frame | 128 × 128 | Nine-slice | 2 | needs design |
 | Action button plaque | 128 × 47 | Nine-slice | 2 | draft `plaque_1.png`, cut from the Haul button and Waystone art |
-| Navigation parchment strip | 192 × 48 | Ripped ends fixed, middle stretches | 2 | needed |
+| Navigation parchment strip | 232 × 47 | Ripped ends fixed, middle stretches | 2 | `parchment_1.png` |
 | Quiet inset panel | 64 × 64 | Nine-slice | 4 | needed |
 | Compact button | 48 × 48 | Nine-slice | 4 | needed |
 | Header strip | 1280 × 48 | Horizontal tile | 4 | needed |
@@ -123,7 +122,8 @@ One screen group at a time, each reviewed and committed separately:
 
 1. Battle UI
 2. Pre-battle, post-battle and Collection
-3. Remaining hubs, hub windows, region maps and Overworld
+3. Hub windows; Clockwork Spire, Iron Ledger, their region maps, the Pirate Coves region map
+   and the Overworld once they have background art
 4. Main menu, Save & Load, Settings
 
 While converting a screen, move its repeated font outline and shadow overrides into the

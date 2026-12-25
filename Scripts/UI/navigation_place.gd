@@ -42,7 +42,7 @@ func _ready() -> void:
 	_PlayEntrance()
 
 func _on_hover_changed(p_hovered: bool) -> void:
-	_hovered = p_hovered
+	_hovered = p_hovered and not disabled
 	if not button_pressed:
 		_ShowReleased()
 
