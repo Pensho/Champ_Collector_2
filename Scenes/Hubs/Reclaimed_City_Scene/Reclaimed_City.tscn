@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://c453h3ciqkm87" path="res://Scenes/Hubs/Navigation_Place.tscn" id="12_place"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
 [ext_resource type="PackedScene" uid="uid://obhiyxfr2ts5" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vvjq3"]
 particles_animation = true

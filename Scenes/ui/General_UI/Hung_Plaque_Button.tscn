@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="1_plaque"]
+[ext_resource type="Texture2D" uid="uid://vaw5y65cop1t" path="res://Assets/Adventure/chains.png" id="2_chains"]
+
+[node name="HungPlaqueButton" instance=ExtResource("1_plaque")]
+
+[node name="Chain_Left" type="TextureRect" parent="."]
+self_modulate = Color(0.75, 0.75, 0.75, 1)
+show_behind_parent = true
+layout_mode = 1
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 10.0
+offset_top = -56.0
+offset_right = 29.0
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_chains")
+
+[node name="Chain_Right" type="TextureRect" parent="."]
+self_modulate = Color(0.75, 0.75, 0.75, 1)
+show_behind_parent = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -19.5
+offset_top = -56.0
+offset_right = -0.5
+offset_bottom = 72.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_chains")

@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://obhiyxfr2ts5" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="PackedScene" uid="uid://dcoox5k4y8t48" path="res://Scenes/ui/Hollow_Ledger_Window.tscn" id="hollow_ledger_window"]
 [ext_resource type="PackedScene" uid="uid://c453h3ciqkm87" path="res://Scenes/Hubs/Navigation_Place.tscn" id="navigation_place"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q811v"]
 resource_local_to_scene = true
