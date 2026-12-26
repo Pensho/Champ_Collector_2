@@ -2,162 +2,145 @@
 
 [ext_resource type="Script" uid="uid://cna3isrsgfjsv" path="res://Scripts/UI/shop_slot.gd" id="1_shop_slot"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
-[ext_resource type="Shader" uid="uid://pqr1x86j3fq5" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/outline.gdshader" id="3_outline"]
 [ext_resource type="Script" uid="uid://bumae467d28vx" path="res://Scripts/UI/tooltip.gd" id="4_tooltip"]
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="5_l6bis"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_dxdtf"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_4j311"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Rarity_Frame.tscn" id="rarity_frame"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_shop_slot"]
-resource_local_to_scene = true
-shader = ExtResource("3_outline")
-shader_parameter/color = Color(0, 0, 0, 0)
-shader_parameter/width = 3.0000001425
-shader_parameter/pattern = 0
-shader_parameter/inside = false
-shader_parameter/add_margins = true
-
-[node name="ShopSlot" type="Control" unique_id=979228855 node_paths=PackedStringArray("_tooltip")]
-custom_minimum_size = Vector2(380, 170)
+[node name="ShopSlot" type="Control" unique_id=979228855 node_paths=PackedStringArray("_tooltip", "_rarity_frame", "_label_name", "_label_rarity", "_price", "_texture_rect_silver", "_label_price", "_button_buy", "_label_sold_out")]
+custom_minimum_size = Vector2(380, 160)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 380.0
+offset_bottom = 160.0
 script = ExtResource("1_shop_slot")
 _tooltip = NodePath("ToolTipArea")
+_rarity_frame = NodePath("RarityFrame")
+_label_name = NodePath("VBoxContainer_Text/Label_Name")
+_label_rarity = NodePath("VBoxContainer_Text/Label_Rarity")
+_price = NodePath("HBoxContainer_Price")
+_texture_rect_silver = NodePath("HBoxContainer_Price/TextureRect_Silver")
+_label_price = NodePath("HBoxContainer_Price/Label_Price")
+_button_buy = NodePath("Button_Buy")
+_label_sold_out = NodePath("Label_Sold_Out")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1313282045]
-layout_mode = 0
-offset_right = 380.0
-offset_bottom = 170.0
-color = Color(0, 0, 0, 0.6666667)
-
-[node name="Label_Category" type="Label" parent="." unique_id=2086837785]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 4.0
-offset_right = 160.0
-offset_bottom = 20.0
-theme = ExtResource("2_theme")
-theme_override_font_sizes/font_size = 14
-
-[node name="Label_Ribbon" type="Label" parent="." unique_id=1826720748]
-visible = false
-layout_mode = 0
-offset_left = 240.0
-offset_top = 4.0
-offset_right = 372.0
-offset_bottom = 20.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 14
-horizontal_alignment = 2
-
-[node name="TextureRect_Icon" type="TextureRect" parent="." unique_id=1771423758]
-material = SubResource("ShaderMaterial_shop_slot")
-custom_minimum_size = Vector2(100, 120)
-layout_mode = 0
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 108.0
-offset_bottom = 144.0
-expand_mode = 1
-
-[node name="TextureRect_IconDarken" type="TextureRect" parent="." unique_id=88361027]
-visible = false
-modulate = Color(0, 0, 0, 0.65)
-layout_mode = 0
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 108.0
-offset_bottom = 144.0
-mouse_filter = 2
-expand_mode = 1
-
-[node name="Content" type="Control" parent="." unique_id=519742794]
-anchors_preset = 0
-offset_right = 380.0
-offset_bottom = 170.0
-mouse_filter = 2
-
-[node name="Label_Name" type="Label" parent="Content" unique_id=1678829635]
-layout_mode = 0
-offset_left = 116.0
-offset_top = 24.0
-offset_right = 372.0
-offset_bottom = 122.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 18
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="TextureRect_Silver" type="TextureRect" parent="Content" unique_id=978043755]
-custom_minimum_size = Vector2(20, 20)
-layout_mode = 0
-offset_left = 116.0
-offset_top = 138.0
-offset_right = 136.0
-offset_bottom = 158.0
-expand_mode = 1
-
-[node name="Label_Price" type="Label" parent="Content" unique_id=708988405]
-layout_mode = 0
-offset_left = 140.0
-offset_top = 136.0
-offset_right = 249.0
-offset_bottom = 160.0
-theme = ExtResource("2_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 16
-vertical_alignment = 1
-
-[node name="Button_Buy" parent="Content" unique_id=1873686719 instance=ExtResource("plaque_button")]
-layout_mode = 0
-offset_left = 278.0
-offset_top = 128.0
-offset_right = 358.0
-offset_bottom = 163.0
-theme_type_variation = &"PlaqueButtonSmall"
+[node name="Shadow" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 7.0
+offset_top = 9.0
+offset_right = 7.0
+offset_bottom = 9.0
 grow_horizontal = 2
-text = "Buy"
-
-[node name="ToolTipArea" type="Control" parent="." unique_id=546885536]
-custom_minimum_size = Vector2(1, 1)
-anchors_preset = 0
-offset_left = 8.0
-offset_top = 24.0
-offset_right = 108.0
-offset_bottom = 144.0
+grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("4_tooltip")
+theme = ExtResource("2_theme")
+theme_type_variation = &"PlaqueShadow"
 
-[node name="Label_Cooldown" type="Label" parent="." unique_id=1547839022]
-visible = false
+[node name="Cloth" type="PanelContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("2_theme")
-theme_override_colors/font_color = Color(0.9019608, 0.8235294, 0.61960787, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.44313726)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/outline_size = 5
-theme_override_constants/shadow_outline_size = 12
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 1
-vertical_alignment = 1
+theme_type_variation = &"WindowPanelDark"
+
+[node name="RarityFrame" parent="." instance=ExtResource("rarity_frame")]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 140.0
+
+[node name="VBoxContainer_Text" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 14.0
+offset_right = 360.0
+offset_bottom = 106.0
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="Label_Name" type="Label" parent="VBoxContainer_Text" unique_id=1678829635]
+layout_mode = 2
+theme = ExtResource("2_theme")
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
+text_overrun_behavior = 3
+max_lines_visible = 2
+
+[node name="Label_Rarity" type="Label" parent="VBoxContainer_Text"]
+layout_mode = 2
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 18
+
+[node name="HBoxContainer_Price" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 106.0
+offset_right = 250.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TextureRect_Silver" type="TextureRect" parent="HBoxContainer_Price" unique_id=978043755]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label_Price" type="Label" parent="HBoxContainer_Price" unique_id=708988405]
+layout_mode = 2
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 24
+vertical_alignment = 1
+
+[node name="Button_Buy" type="Button" parent="."]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 104.0
+offset_right = 360.0
+offset_bottom = 142.0
+grow_horizontal = 0
+theme = ExtResource("2_theme")
+theme_type_variation = &"ThreadButtonSmall"
+text = "Buy"
+
+[node name="Label_Sold_Out" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 136.0
+offset_top = 104.0
+offset_right = 358.0
+offset_bottom = 142.0
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 22
+text = "Sold Out"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ToolTipArea" type="Control" parent="." unique_id=546885536]
+custom_minimum_size = Vector2(1, 1)
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 140.0
+mouse_filter = 2
+script = ExtResource("4_tooltip")
 
 [node name="UISounds" type="Node" parent="." unique_id=1503708340]
 script = ExtResource("5_l6bis")
 buttons = Dictionary[NodePath, ExtResource("6_dxdtf")]({
-NodePath("../Content/Button_Buy"): ExtResource("7_4j311")
+NodePath("../Button_Buy"): ExtResource("7_4j311")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"

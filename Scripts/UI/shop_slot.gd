@@ -3,41 +3,34 @@ class_name ShopSlot extends Control
 const SECONDS_PER_DAY: int = 86400
 const SECONDS_PER_HOUR: int = 3600
 const SECONDS_PER_MINUTE: int = 60
+const SOLD_OUT_PICTURE: Color = Color(0.4, 0.4, 0.4, 1.0)
+const SOLD_OUT_TEXT: Color = Color(1.0, 1.0, 1.0, 0.5)
+const RARITY_TEXT_LIGHTENING: float = 0.35
 
 @export var _ID: int = -1
 @export var _tooltip: ToolTip
+@export var _rarity_frame: RarityFrame
+@export var _label_name: Label
+@export var _label_rarity: Label
+@export var _price: Control
+@export var _texture_rect_silver: TextureRect
+@export var _label_price: Label
+@export var _button_buy: Button
+@export var _label_sold_out: Label
 
 var _entry: Dictionary
 
-@onready var _label_category: Label = $Label_Category
-@onready var _label_ribbon: Label = $Label_Ribbon
-@onready var _texture_rect_icon: TextureRect = $TextureRect_Icon
-@onready var _texture_rect_icon_darken: TextureRect = $TextureRect_IconDarken
-@onready var _label_cooldown: Label = $Label_Cooldown
-@onready var _content: Control = $Content
-@onready var _label_name: Label = $Content/Label_Name
-@onready var _texture_rect_silver: TextureRect = $Content/TextureRect_Silver
-@onready var _label_price: Label = $Content/Label_Price
-@onready var _button_buy: Button = $Content/Button_Buy
-
 func Setup(p_entry: Dictionary) -> void:
 	_entry = p_entry
-	_label_category.text = _CategoryName(p_entry["category"])
-	_texture_rect_icon.texture = _IconFor(p_entry)
-	_texture_rect_icon_darken.texture = _texture_rect_icon.texture
+	_rarity_frame.SetPicture(_IconFor(p_entry))
 	_label_name.text = _NameFor(p_entry)
 	_texture_rect_silver.texture = ResourceHandler.SILVER_COIN_TEXTURE
-	_texture_rect_icon.material.set("shader_parameter/color", RarityColors.GetFill(p_entry["rarity"]))
-	_SetRarityLabel(p_entry)
+	_ShowRarity(p_entry)
 	_tooltip.title_text = _label_name.text
 	ClearSoldOut()
 
 func ClearSoldOut() -> void:
-	_content.modulate.a = 1.0
-	_texture_rect_icon_darken.visible = false
-	_label_cooldown.visible = false
-	_button_buy.text = "Buy"
-	_button_buy.disabled = false
+	_ShowSoldOut(false)
 	_label_price.text = str(_entry["price"])
 	if(Types.Category.Gear == _entry["category"]):
 		_tooltip.SetItemText(_label_name.text, GearItemText(_entry))
@@ -48,16 +41,20 @@ func ClearSoldOut() -> void:
 func SetSoldOut(p_sold_out: bool) -> void:
 	if(not p_sold_out):
 		return
-	_content.modulate.a = 0.4
-	_texture_rect_icon_darken.visible = true
-	_button_buy.text = "Sold Out"
-	_button_buy.disabled = true
+	_ShowSoldOut(true)
+	_label_sold_out.text = "Sold Out"
 
 func SetFavorCooldownDisplay(p_seconds_left: int) -> void:
-	SetSoldOut(true)
-	_label_price.text = ""
-	_label_cooldown.text = tr("{time} left").format({"time": _FormatCooldown(p_seconds_left)})
-	_label_cooldown.visible = true
+	_ShowSoldOut(true)
+	_label_sold_out.text = tr("{time} left").format({"time": _FormatCooldown(p_seconds_left)})
+
+func _ShowSoldOut(p_sold_out: bool) -> void:
+	_price.visible = not p_sold_out
+	_button_buy.visible = not p_sold_out
+	_label_sold_out.visible = p_sold_out
+	_rarity_frame.modulate = SOLD_OUT_PICTURE if p_sold_out else Color.WHITE
+	_label_name.modulate = SOLD_OUT_TEXT if p_sold_out else Color.WHITE
+	_label_rarity.modulate = SOLD_OUT_TEXT if p_sold_out else Color.WHITE
 
 func _FormatCooldown(p_seconds_left: int) -> String:
 	if(p_seconds_left >= SECONDS_PER_DAY):
@@ -73,26 +70,19 @@ func _FormatCooldown(p_seconds_left: int) -> String:
 func ConnectButton(p_callback: Callable) -> void:
 	_button_buy.connect("pressed", p_callback.bind(_ID))
 
-func _SetRarityLabel(p_entry: Dictionary) -> void:
+func _ShowRarity(p_entry: Dictionary) -> void:
 	var has_rarity: bool = (
 			p_entry["category"] == Types.Category.Gear
 			or p_entry["category"] == Types.Category.Reagent)
-	_label_ribbon.visible = has_rarity
+	_label_rarity.visible = has_rarity
 	if(not has_rarity):
+		_rarity_frame.ClearRarity()
 		return
-	_label_ribbon.text = Types.RarityName(p_entry["rarity"])
-
-func _CategoryName(p_category: Types.Category) -> String:
-	match p_category:
-		Types.Category.Gear:
-			return tr("Gear")
-		Types.Category.Reagent:
-			return "Reagent"
-		Types.Category.Supplies:
-			return "Supplies"
-		Types.Category.FortunesFavor:
-			return "Fortune's Favor"
-	return ""
+	var rarity: Types.Rarity = p_entry["rarity"] as Types.Rarity
+	_rarity_frame.SetRarity(rarity)
+	_label_rarity.text = Types.RarityName(rarity)
+	_label_rarity.add_theme_color_override(
+			"font_color", RarityColors.TEXT[rarity].lightened(RARITY_TEXT_LIGHTENING))
 
 func _NameFor(p_entry: Dictionary) -> String:
 	match p_entry["category"]:

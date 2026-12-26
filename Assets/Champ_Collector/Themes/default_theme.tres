@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dxexouese026n" path="res://Assets/Champ_Collector/UI/Frames/tooltip_frame_1.png" id="11_tooltip"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_red_1.png" id="12_window_red"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_sheer_1.png" id="13_window_sheer"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_dark_1.png" id="14_window_dark"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnldn"]
 
@@ -441,6 +442,19 @@ texture_margin_bottom = 24.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame_dark"]
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+texture = ExtResource("14_window_dark")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame_red"]
 content_margin_left = 22.0
 content_margin_top = 18.0
@@ -593,5 +607,7 @@ WindowPanel/base_type = &"PanelContainer"
 WindowPanel/styles/panel = SubResource("StyleBoxTexture_window_frame")
 WindowPanelDanger/base_type = &"PanelContainer"
 WindowPanelDanger/styles/panel = SubResource("StyleBoxTexture_window_frame_red")
+WindowPanelDark/base_type = &"PanelContainer"
+WindowPanelDark/styles/panel = SubResource("StyleBoxTexture_window_frame_dark")
 WindowPanelSheer/base_type = &"PanelContainer"
 WindowPanelSheer/styles/panel = SubResource("StyleBoxTexture_window_frame_sheer")

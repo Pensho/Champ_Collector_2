@@ -43,6 +43,7 @@ lists get their look on every screen from `controls_theme.tres`, the project the
 | `PlaqueButtonSmall` | Small spots: Buy, sorting | Shop, collection |
 | `PlaqueButtonLarge` | The main action of a screen, unless it shares a row with other buttons | Pre-Adventure, Finish Adventure |
 | `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Every window that is not a document |
+| `WindowPanelDark` | The same window in darker cloth, where the scene behind it is teal | Shop cards |
 | `WindowPanelSheer` | The same window in see-through cloth, where a panel is part of the scene | Armory |
 | `WindowPanelDanger` | The same window in dark red cloth, before a fight | Node preview |
 | `ThreadButton`, `ThreadButtonSmall`, `ThreadOptionButton` | An action or dropdown in a cloth window: gold thread frame, filled with gold on hover | Every cloth window |
@@ -82,7 +83,8 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Item slot frame, tinted by rarity | 100 × 120 | None | 4 | done, `character_frame_3.png`; dimmed when empty |
 | Reward and drop slots | 90 × 108, 60 × 72 | None | 4 | done, `Rarity_Frame.tscn` behind gear and reagents only |
 | Checkbox, slider, scrollbar, dropdown and separator parts | Various | Various | 4 | draft, in `UI/Controls/` |
-| Shop card, with available and sold-out looks | 380 × 170 | None | 5 | needs design |
+| Shop card, hung on ropes from the top of the screen | 380 × 160 | Nine-slice | 5 | done, `Shop_Slot.tscn` |
+| Rope | 12 × 60 | Vertical tile | 5 | draft |
 | Save slot card | 400 × 150 | None | 5 | needed |
 | Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
 | Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
