@@ -1,7 +1,7 @@
 class_name QuestBoardLayout extends RefCounted
 
 ## The area notes are pinned within, in quest board scene coordinates.
-const BOARD_RECT: Rect2 = Rect2(20.0, 90.0, 1240.0, 620.0)
+const BOARD_RECT: Rect2 = Rect2(56.0, 126.0, 1168.0, 548.0)
 const NOTE_SIZES: Dictionary[QuestData.Kind, Vector2] = {
 	QuestData.Kind.SIDE: Vector2(120.0, 150.0),
 	QuestData.Kind.CHALLENGE: Vector2(160.0, 200.0),
@@ -9,6 +9,7 @@ const NOTE_SIZES: Dictionary[QuestData.Kind, Vector2] = {
 }
 const NOTE_SPACING: float = 16.0
 const PLACEMENT_ATTEMPTS: int = 60
+const WEDGED_PLACEMENT_ATTEMPTS: int = 1000
 const PUSH_STEP: float = 4.0
 const MAX_PUSH_STEPS: int = 400
 const SEPARATION_PASSES: int = 32
@@ -26,20 +27,7 @@ static func Gap(p_a: Rect2, p_b: Rect2) -> float:
 
 static func RollPosition(
 		p_kind: QuestData.Kind, p_placed: Array[Rect2], p_rng: RandomNumberGenerator) -> Vector2:
-	var size: Vector2 = NOTE_SIZES[p_kind]
-	var best_position: Vector2 = BOARD_RECT.position
-	var best_gap: float = -INF
-	for _attempt in PLACEMENT_ATTEMPTS:
-		var candidate: Vector2 = Vector2(
-				p_rng.randf_range(BOARD_RECT.position.x, BOARD_RECT.end.x - size.x),
-				p_rng.randf_range(BOARD_RECT.position.y, BOARD_RECT.end.y - size.y)).round()
-		var gap: float = _SmallestGap(Rect2(candidate, size), p_placed)
-		if gap >= NOTE_SPACING:
-			return candidate
-		if gap > best_gap:
-			best_gap = gap
-			best_position = candidate
-	return best_position
+	return _FreePosition(NOTE_SIZES[p_kind], p_placed, p_rng, PLACEMENT_ATTEMPTS)
 
 static func ResolveLayout(p_rects: Array[Rect2], p_main_index: int, p_seeds: Array[int]) -> Array[Rect2]:
 	var rects: Array[Rect2] = p_rects.duplicate()
@@ -68,8 +56,37 @@ static func ResolveLayout(p_rects: Array[Rect2], p_main_index: int, p_seeds: Arr
 			if p_main_index >= 0 and index != p_main_index:
 				rects[index] = _PushClear(rects[index], rects[p_main_index], p_seeds[index])
 		if not has_moved:
-			break
+			return rects
+	_RerollWedgedNotes(rects, p_main_index, p_seeds)
 	return rects
+
+static func _FreePosition(
+		p_size: Vector2, p_placed: Array[Rect2],
+		p_rng: RandomNumberGenerator, p_attempts: int) -> Vector2:
+	var best_position: Vector2 = BOARD_RECT.position
+	var best_gap: float = -INF
+	for _attempt in p_attempts:
+		var candidate: Vector2 = Vector2(
+				p_rng.randf_range(BOARD_RECT.position.x, BOARD_RECT.end.x - p_size.x),
+				p_rng.randf_range(BOARD_RECT.position.y, BOARD_RECT.end.y - p_size.y)).round()
+		var gap: float = _SmallestGap(Rect2(candidate, p_size), p_placed)
+		if gap >= NOTE_SPACING:
+			return candidate
+		if gap > best_gap:
+			best_gap = gap
+			best_position = candidate
+	return best_position
+
+static func _RerollWedgedNotes(p_rects: Array[Rect2], p_main_index: int, p_seeds: Array[int]) -> void:
+	for index in p_rects.size():
+		var others: Array[Rect2] = p_rects.duplicate()
+		others.remove_at(index)
+		if index == p_main_index or _SmallestGap(p_rects[index], others) >= NOTE_SPACING:
+			continue
+		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.seed = p_seeds[index]
+		p_rects[index].position = _FreePosition(
+				p_rects[index].size, others, rng, WEDGED_PLACEMENT_ATTEMPTS)
 
 static func _SmallestGap(p_rect: Rect2, p_placed: Array[Rect2]) -> float:
 	var smallest: float = INF

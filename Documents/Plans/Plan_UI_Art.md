@@ -89,6 +89,11 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Profile screen background | 1280 × 720 | None | 5 | done, `wagon_camp.jpg` with `wooden_pole.png` |
 | Turn bar path, dressed by the battle stage | 1160 × 108 | None | 5 | done, `turn_bar_path.gdshader` |
 | Thread spool, Graft roots | 80 × 120, 75 × 75 | None | 5 | done, `thread_spool.png`, `graft_button.png` |
+| Resource bar | 547 × 46 | None | 5 | done, `Resource_Bar.tscn` |
+| Quest board background | 1280 × 720 | None | 5 | draft, in `UI/Quest_Board/` with the parts below |
+| Quest notes: side, challenge, main on a banner | 120 × 150, 160 × 200, 220 × 270 | None | 5 | draft |
+| Quest nail, dagger, wax seal | 18 × 18, 36 × 75, 58 × 90 | None | 5 | draft |
+| Accepted stamp: sigil of the God of Adventure | 176 × 176 | None | 5 | draft |
 | Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
 | Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
 

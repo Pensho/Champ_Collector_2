@@ -8,14 +8,7 @@
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_sound_profile"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_button_standard"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_board"]
-bg_color = Color(0.46, 0.33, 0.2, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.24, 0.16, 0.09, 1)
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_board_background_1.jpg" id="board_background"]
 
 [node name="QuestBoardMenu" type="Control" node_paths=PackedStringArray("_main_note", "_challenge_note", "_side_notes", "_detail_panel", "_label_restock", "_countdown_timer")]
 layout_mode = 3
@@ -32,7 +25,7 @@ _detail_panel = NodePath("QuestDetailPanel")
 _label_restock = NodePath("Label_Restock")
 _countdown_timer = NodePath("Timer_Countdown")
 
-[node name="ColorRect_Background" type="ColorRect" parent="."]
+[node name="TextureRect_Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,16 +33,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.2, 0.14, 0.09, 1)
-
-[node name="Panel_Board" type="Panel" parent="."]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 90.0
-offset_right = 1260.0
-offset_bottom = 710.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_board")
+texture = ExtResource("board_background")
+expand_mode = 1
 
 [node name="Label_Title" type="Label" parent="."]
 layout_mode = 0
