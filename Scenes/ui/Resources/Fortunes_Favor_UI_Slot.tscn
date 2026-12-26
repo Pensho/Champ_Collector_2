@@ -1,9 +1,11 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" uid="uid://cxq26hwryxtsy" path="res://Scenes/ui/Resources/Resource_UI_Slot.tscn" id="1_slot"]
 [ext_resource type="Script" path="res://Scripts/UI/fortunes_favor_ui_slot.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/dropdown_arrow_1.png" id="3_arrow"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_theme"]
 
-[node name="FortunesFavorUISlot" type="Control" node_paths=PackedStringArray("_main_slot", "_toggle_button", "_dropdown", "_tier_slots")]
+[node name="FortunesFavorUISlot" type="Control" node_paths=PackedStringArray("_main_slot", "_toggle_button", "_dropdown", "_arrow", "_tier_slots")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 120.0
@@ -12,10 +14,21 @@ script = ExtResource("2_script")
 _main_slot = NodePath("MainSlot")
 _toggle_button = NodePath("ToggleButton")
 _dropdown = NodePath("Dropdown")
+_arrow = NodePath("Arrow")
 _tier_slots = [NodePath("Dropdown/VBoxContainer/ResourceUISlot_Bone"), NodePath("Dropdown/VBoxContainer/ResourceUISlot_Brass"), NodePath("Dropdown/VBoxContainer/ResourceUISlot_Parchment")]
 
 [node name="MainSlot" parent="." instance=ExtResource("1_slot")]
 layout_mode = 0
+
+[node name="Arrow" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 17.0
+offset_right = 55.0
+offset_bottom = 24.0
+mouse_filter = 2
+texture = ExtResource("3_arrow")
+expand_mode = 1
 
 [node name="ToggleButton" type="Button" parent="."]
 layout_mode = 0
@@ -27,12 +40,16 @@ text = ""
 [node name="Dropdown" type="PanelContainer" parent="."]
 visible = false
 layout_mode = 0
-offset_top = 40.0
-offset_right = 120.0
-offset_bottom = 160.0
+offset_left = -14.0
+offset_top = 48.0
+offset_right = 134.0
+offset_bottom = 190.0
+theme = ExtResource("4_theme")
+theme_type_variation = &"QuietPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Dropdown"]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="ResourceUISlot_Bone" parent="Dropdown/VBoxContainer" instance=ExtResource("1_slot")]
 layout_mode = 2

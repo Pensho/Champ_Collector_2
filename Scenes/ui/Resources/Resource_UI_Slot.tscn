@@ -8,35 +8,29 @@
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_4uax3")
-_texture = NodePath("ColorRect/MarginContainer/TextureRect")
-_label = NodePath("ColorRect/MarginContainer/Label")
+_texture = NodePath("MarginContainer/TextureRect")
+_label = NodePath("MarginContainer/Label")
 _tooltip = NodePath("ToolTipArea")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1856832039]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1579021972]
 layout_mode = 0
 offset_right = 120.0
 offset_bottom = 40.0
-color = Color(0, 0, 0, 0.6666667)
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 5
 
-[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=1579021972]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_left = 3
-theme_override_constants/margin_top = 3
-theme_override_constants/margin_right = 3
-theme_override_constants/margin_bottom = 3
-
-[node name="TextureRect" type="TextureRect" parent="ColorRect/MarginContainer" unique_id=999911714]
-custom_minimum_size = Vector2(35, 35)
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=999911714]
+custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 size_flags_horizontal = 0
+mouse_filter = 2
 expand_mode = 1
+stretch_mode = 5
 
-[node name="Label" type="Label" parent="ColorRect/MarginContainer" unique_id=1569848239]
+[node name="Label" type="Label" parent="MarginContainer" unique_id=1569848239]
 layout_mode = 2
 size_flags_horizontal = 8
 theme = ExtResource("2_4uax3")
@@ -45,17 +39,6 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 2
 vertical_alignment = 1
-
-[node name="ReferenceRect" type="ReferenceRect" parent="ColorRect" unique_id=1204058880]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-border_color = Color(1, 1, 1, 1)
-editor_only = false
 
 [node name="ToolTipArea" type="Control" parent="." unique_id=1540260669]
 custom_minimum_size = Vector2(120, 40)

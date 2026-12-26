@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://cxq26hwryxtsy" path="res://Scenes/ui/Resources/Resource_UI_Slot.tscn" id="1_slot"]
 [ext_resource type="Script" uid="uid://dqu4j3lmhd24t" path="res://Scripts/UI/resource_bar.gd" id="2_bar"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/Resources/Fortunes_Favor_UI_Slot.tscn" id="3_fortunes_favor"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_theme"]
+[ext_resource type="Texture2D" uid="uid://vaw5y65cop1t" path="res://Assets/Adventure/chains.png" id="5_chains"]
 
 [node name="ResourceBar" type="Control" unique_id=422635081 node_paths=PackedStringArray("_fortunes_favor_UI", "_silver_UI", "_supplies_UI", "_tallies_UI")]
 layout_mode = 3
@@ -14,6 +16,65 @@ _fortunes_favor_UI = NodePath("ResourceUISlot_Fortunes_Favor")
 _silver_UI = NodePath("ResourceUISlot_Silver")
 _supplies_UI = NodePath("ResourceUISlot_Supplies")
 _tallies_UI = NodePath("ResourceUISlot_Tallies")
+
+[node name="Chain_Left" type="TextureRect" parent="."]
+self_modulate = Color(0.75, 0.75, 0.75, 1)
+layout_mode = 0
+offset_left = 40.0
+offset_top = -58.0
+offset_right = 59.0
+offset_bottom = 70.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("5_chains")
+
+[node name="Chain_Right" type="TextureRect" parent="."]
+self_modulate = Color(0.75, 0.75, 0.75, 1)
+layout_mode = 0
+offset_left = 469.5
+offset_top = -58.0
+offset_right = 488.5
+offset_bottom = 70.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("5_chains")
+
+[node name="Frame" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = -14.0
+offset_top = -3.0
+offset_right = 533.0
+offset_bottom = 43.0
+mouse_filter = 2
+theme = ExtResource("4_theme")
+theme_type_variation = &"QuietPanel"
+
+[node name="Divider_1" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 9.0
+offset_right = 127.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.56, 0.44, 0.22, 0.7)
+
+[node name="Divider_2" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 9.0
+offset_right = 260.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.56, 0.44, 0.22, 0.7)
+
+[node name="Divider_3" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 392.0
+offset_top = 9.0
+offset_right = 393.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.56, 0.44, 0.22, 0.7)
 
 [node name="ResourceUISlot_Fortunes_Favor" parent="." unique_id=1683955983 instance=ExtResource("3_fortunes_favor")]
 layout_mode = 0

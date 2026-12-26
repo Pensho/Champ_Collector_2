@@ -3,6 +3,7 @@ class_name FortunesFavorUISlot extends Control
 @export var _main_slot: ResourceUISlot
 @export var _toggle_button: Button
 @export var _dropdown: Control
+@export var _arrow: TextureRect
 @export var _tier_slots: Array[ResourceUISlot]
 
 func _ready() -> void:
@@ -11,6 +12,7 @@ func _ready() -> void:
 
 func _OnTogglePressed() -> void:
 	_dropdown.visible = not _dropdown.visible
+	_arrow.flip_v = _dropdown.visible
 
 func SetMainSlot(p_text: String, p_texture: Texture, p_tooltip_title: String, p_tooltip_description: String) -> void:
 	_main_slot.SetText(p_text)
