@@ -3795,6 +3795,17 @@ bold woodcut illustration with engraved structural linework and visible gouge ma
 bold woodcut illustration with engraved structural linework and visible gouge marks, thick black contour outline on every mass, flat color fields, hard-edged shadows, no gradients, seven value bands, the floor, walls and rafters held in low-saturation warm browns falling into deep plum shadow, the curtain and the light as the only saturated or bright shapes, a small raised wooden stage at the end of the hall seen close up, filling most of the frame, closed by a heavy pair of drawn curtains in deep crimson velvet with a gold fringe along the hem and gold tasselled tiebacks hanging loose, the curtains falling in tall straight folds carved as flat hard-edged bands, one broad hard-edged beam of warm saffron light falling on the curtains from the upper left as a flat cut shape, a bright sliver of bone white light glowing through the narrow gap where the two curtains meet and spilling out beneath the hem across the stage boards, the faint outline of an unclear shape pressing against the cloth from behind, the hall around the stage held dark and quiet as large flat fields with a few broad lines, the heaviest carving on the curtain folds and the fringe, the stage boards catching the spilled light as flat hard-edged lit shapes
 ```
 
+### 13.6 Emblems of the gods
+
+One flat color, the symbol cut out of an octagon with a thin cut-out ring, the shape
+of the silver coin. The images in `Assets/Champ_Collector/Icons/God_Emblems/` are
+white and take their color in the engine.
+
+| God | Symbol | Color |
+|---|---|---|
+| Adventure | A road winding between two mountains to a four-pointed star | Green `#1A5836` |
+| Rules | Scales balanced on a pen nib | Blue `#243A7A` |
+
 ---
 
 ## 14. Effects and VFX
