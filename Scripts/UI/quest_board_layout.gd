@@ -1,11 +1,11 @@
 class_name QuestBoardLayout extends RefCounted
 
 ## The area notes are pinned within, in quest board scene coordinates.
-const BOARD_RECT: Rect2 = Rect2(56.0, 126.0, 1168.0, 548.0)
+const BOARD_RECT: Rect2 = Rect2(76.0, 142.0, 1128.0, 518.0)
 const NOTE_SIZES: Dictionary[QuestData.Kind, Vector2] = {
 	QuestData.Kind.SIDE: Vector2(120.0, 150.0),
 	QuestData.Kind.CHALLENGE: Vector2(160.0, 200.0),
-	QuestData.Kind.MAIN: Vector2(220.0, 270.0),
+	QuestData.Kind.MAIN: Vector2(196.0, 270.0),
 }
 const NOTE_SPACING: float = 16.0
 const PLACEMENT_ATTEMPTS: int = 60

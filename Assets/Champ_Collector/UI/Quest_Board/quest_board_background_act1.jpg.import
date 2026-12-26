@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c1gc3dmnyape6"
-path="res://.godot/imported/quest_board_background_1.jpg-4f34f6f1774fcf5b57d03b6d0a76c153.ctex"
+uid="uid://dykl7c2dunrjd"
+path="res://.godot/imported/quest_board_background_act1.jpg-642b74866883ccac6bab13ddd45c66a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Champ_Collector/UI/Quest_Board/quest_board_background_1.jpg"
-dest_files=["res://.godot/imported/quest_board_background_1.jpg-4f34f6f1774fcf5b57d03b6d0a76c153.ctex"]
+source_file="res://Assets/Champ_Collector/UI/Quest_Board/quest_board_background_act1.jpg"
+dest_files=["res://.godot/imported/quest_board_background_act1.jpg-642b74866883ccac6bab13ddd45c66a9.ctex"]
 
 [params]
 

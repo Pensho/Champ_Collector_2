@@ -8,7 +8,25 @@
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="6_sound_profile"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="7_button_standard"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_board_background_1.jpg" id="board_background"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_board_background_act1.jpg" id="wall"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_board_1.png" id="board"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_sign_1.png" id="sign"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_shade"]
+blend_mode = 3
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sign"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 6.0
+texture = ExtResource("sign")
+texture_margin_left = 32.0
+texture_margin_top = 10.0
+texture_margin_right = 40.0
+texture_margin_bottom = 44.0
+expand_margin_right = 8.0
+expand_margin_bottom = 34.0
 
 [node name="QuestBoardMenu" type="Control" node_paths=PackedStringArray("_main_note", "_challenge_note", "_side_notes", "_detail_panel", "_label_restock", "_countdown_timer")]
 layout_mode = 3
@@ -22,10 +40,10 @@ _main_note = NodePath("Notes/QuestNote_Main")
 _challenge_note = NodePath("Notes/QuestNote_Challenge")
 _side_notes = [NodePath("Notes/QuestNote_Side_1"), NodePath("Notes/QuestNote_Side_2"), NodePath("Notes/QuestNote_Side_3"), NodePath("Notes/QuestNote_Side_4"), NodePath("Notes/QuestNote_Side_5"), NodePath("Notes/QuestNote_Side_6")]
 _detail_panel = NodePath("QuestDetailPanel")
-_label_restock = NodePath("Label_Restock")
+_label_restock = NodePath("Signs/Label_Restock")
 _countdown_timer = NodePath("Timer_Countdown")
 
-[node name="TextureRect_Background" type="TextureRect" parent="."]
+[node name="TextureRect_Wall" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,32 +51,62 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("board_background")
+texture = ExtResource("wall")
 expand_mode = 1
 
-[node name="Label_Title" type="Label" parent="."]
+[node name="TextureRect_Board_Shadow" type="TextureRect" parent="."]
+modulate = Color(0, 0, 0, 0.6)
+layout_mode = 0
+offset_left = 28.0
+offset_top = 100.0
+offset_right = 1268.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("board")
+expand_mode = 1
+
+[node name="TextureRect_Board" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 1260.0
+offset_bottom = 710.0
+mouse_filter = 2
+texture = ExtResource("board")
+expand_mode = 1
+
+[node name="Signs" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 14.0
-offset_right = 330.0
-offset_bottom = 54.0
-theme = ExtResource("4_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
-text = "Quest Board"
+offset_right = 1140.0
+offset_bottom = 72.0
+mouse_filter = 2
+theme_override_constants/separation = 16
 
-[node name="Label_Restock" type="Label" parent="."]
-layout_mode = 0
-offset_left = 30.0
-offset_top = 56.0
-offset_right = 630.0
-offset_bottom = 82.0
+[node name="Label_Title" type="Label" parent="Signs"]
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("4_theme")
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_sign")
+text = "Quest Board"
+vertical_alignment = 1
+
+[node name="Label_Restock" type="Label" parent="Signs"]
+layout_mode = 2
+size_flags_vertical = 8
 theme = ExtResource("4_theme")
 theme_override_colors/font_color = Color(0.9019608, 0.8235294, 0.6196079, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_sign")
 text = "Next quest in 10 minutes"
+vertical_alignment = 1
 
 [node name="Button_Back" parent="." instance=ExtResource("hung_plaque_button")]
 layout_mode = 1
@@ -78,9 +126,9 @@ mouse_filter = 2
 
 [node name="QuestNote_Main" parent="Notes" instance=ExtResource("2_quest_note")]
 layout_mode = 0
-offset_left = 530.0
+offset_left = 542.0
 offset_top = 265.0
-offset_right = 750.0
+offset_right = 738.0
 offset_bottom = 535.0
 
 [node name="QuestNote_Challenge" parent="Notes" instance=ExtResource("2_quest_note")]
@@ -131,6 +179,11 @@ offset_left = 1080.0
 offset_top = 300.0
 offset_right = 1200.0
 offset_bottom = 450.0
+
+[node name="Polygon2D_Wall_Shadow" type="Polygon2D" parent="."]
+material = SubResource("CanvasItemMaterial_shade")
+color = Color(0.55, 0.6, 0.72, 1)
+polygon = PackedVector2Array(884, 94, 1257, 94, 1257, 387)
 
 [node name="QuestDetailPanel" parent="." instance=ExtResource("3_detail_panel")]
 layout_mode = 1
