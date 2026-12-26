@@ -944,6 +944,9 @@ questions only it can answer. The resolver reaches them through the **`TurnPosit
 `TurnBarPositions` (`Scripts/UI/Battle_UI/turn_bar_positions.gd`) adapting the live node and the
 base class doubling as the headless default for tests. Long term the positions belong in the core.
 
+`TurnBarPath` draws the bar as ground: zones and targeting highlights color its sections through
+one shader, and `Battle.BuildStage()` dresses it with the stage's path color and clutter textures.
+
 ### 7.3. Taking a turn (`StartTurn` and the state machine)
 
 - Positions the turn indicator over the active character and calls `resolver.BeginTurn(ID)`,

@@ -94,6 +94,7 @@ metadata/_custom_type_script = "uid://bt8h4n6yxx4ih"
 [node name="Battle_Stage_Default" type="Node2D" unique_id=1947786225 node_paths=PackedStringArray("_floor_clutter")]
 script = ExtResource("1_k5pxh")
 _floor_clutter = NodePath("Band_Floor/Clutter")
+_path_color = Color(0.41, 0.4, 0.37, 1)
 
 [node name="Band_Background" type="Node2D" parent="." unique_id=622762292]
 

@@ -7,6 +7,17 @@ class_name BattleStage extends Node2D
 ## the stage cannot know on its own.
 
 @export var _floor_clutter: StageClutterView
+## The turn bar's path through this stage. Keep it mid-toned: zones spawn both light and
+## dark effects on it.
+@export var _path_color: Color = Color.GRAY
+
+func GetPathColor() -> Color:
+	return _path_color
+
+func GetClutterEntries() -> Array[StageClutterEntry]:
+	if _floor_clutter == null:
+		return []
+	return _floor_clutter.entries
 
 ## Scatters this stage's floor clutter clear of where the characters stand. Positions are
 ## global; the clutter view scatters in its own local space.

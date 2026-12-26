@@ -87,6 +87,7 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Rope | 12 × 60 | Vertical tile | 5 | draft |
 | Save slot card | 400 × 136 | Nine-slice | 5 | done, `Profile_Data_Slot.tscn` |
 | Profile screen background | 1280 × 720 | None | 5 | done, `wagon_camp.jpg` with `wooden_pole.png` |
+| Turn bar path, dressed by the battle stage | 1160 × 108 | None | 5 | done, `turn_bar_path.gdshader` |
 | Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
 | Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
 

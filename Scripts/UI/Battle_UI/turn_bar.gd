@@ -2,20 +2,17 @@ class_name TurnBar extends Panel
 
 const DEFAULT_THEME = preload("uid://c8irweh6md2jy")
 const GRAYSCALE = preload("uid://ia57lns0336p")
-const TARGETING_HELP_PULSE = preload(
-		"res://Assets/Champ_Collector/Shaders/Character_Shaders/targeting_help_pulse.gdshader")
 const NO_CHARACTERS_TURN: int = -1
 
 @export var _character_turn_markers: Array[TextureRect]
+@export var _path: TurnBarPath
 
 var _base_velocity: float = self.size.x / Game_Balance.TURN_DURATION_SECONDS
 var _grayscale_material: ShaderMaterial
 var _characters_normalized_speed: Dictionary[int, float]
 var _characters_turn_id = -1
-var _zone_dividers: Array[ColorRect]
 var _zone_buttons: Array[Button]
 var _zone_effects: Array[Node2D]
-var _section_highlights: Array[ColorRect]
 
 func Init(p_characters: Dictionary[int, Character], p_zone_callable: Callable, p_player_team: CombatTeam):
 	var speeds: Dictionary[int, int] = {}
@@ -30,7 +27,6 @@ func Init(p_characters: Dictionary[int, Character], p_zone_callable: Callable, p
 	_grayscale_material = ShaderMaterial.new()
 	_grayscale_material.shader = GRAYSCALE
 	
-	var stylebox: StyleBoxFlat
 	_zone_buttons.resize(Game_Balance.NUMBER_OF_TURN_BAR_ZONES)
 	_zone_effects.resize(Game_Balance.NUMBER_OF_TURN_BAR_ZONES)
 	for i in _zone_buttons.size():
@@ -39,32 +35,10 @@ func Init(p_characters: Dictionary[int, Character], p_zone_callable: Callable, p
 		_zone_buttons[i].size = Vector2(self.size.x / Game_Balance.NUMBER_OF_TURN_BAR_ZONES, self.size.y)
 		_zone_buttons[i].theme = DEFAULT_THEME
 		_zone_buttons[i].connect("pressed", p_zone_callable.bind(i))
-		stylebox = _zone_buttons[i].get_theme_stylebox("normal")
-		stylebox.bg_color = Color(0.0, 0.0, 0.0, 0.196)
-		_zone_buttons[i].add_theme_stylebox_override("normal", stylebox)
+		_zone_buttons[i].mouse_entered.connect(_on_zone_button_mouse_entered.bind(i))
+		_zone_buttons[i].mouse_exited.connect(_path.SetHoveredSection.bind(TurnBarPath.NO_SECTION))
 		self.add_child(_zone_buttons[i])
 
-	var pulse_material: ShaderMaterial = ShaderMaterial.new()
-	pulse_material.shader = TARGETING_HELP_PULSE
-	_section_highlights.resize(Game_Balance.NUMBER_OF_TURN_BAR_ZONES)
-	for i in _section_highlights.size():
-		_section_highlights[i] = ColorRect.new()
-		_section_highlights[i].position = _zone_buttons[i].position
-		_section_highlights[i].size = _zone_buttons[i].size
-		_section_highlights[i].color = Color.WHITE
-		_section_highlights[i].material = pulse_material
-		_section_highlights[i].mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_section_highlights[i].hide()
-		self.add_child(_section_highlights[i])
-	
-	_zone_dividers.resize(Game_Balance.NUMBER_OF_TURN_BAR_ZONES - 1)
-	for i in range(_zone_dividers.size()):
-		_zone_dividers[i] = ColorRect.new()
-		_zone_dividers[i].color = Color(0.0, 0.0, 0.0, 0.49)
-		_zone_dividers[i].size = Vector2(3.0, self.size.y)
-		_zone_dividers[i].position = Vector2((self.size.x / Game_Balance.NUMBER_OF_TURN_BAR_ZONES) * (i + 1), 0.0)
-		self.add_child(_zone_dividers[i])
-	
 	DisableZones(true)
 	SetupTraitReachOverlays(p_characters, p_player_team)
 
@@ -123,8 +97,8 @@ func SpawnZoneEffect(p_zone_ID: int, p_charges: int, p_allySide: bool, p_visual_
 	var effect: TurnBarContainer = p_visual_scene.instantiate()
 	var zone_size: Vector2 = _zone_buttons[p_zone_ID].size
 	if(null != effect.background):
-		effect.background.position = Vector2(-(zone_size.x * 0.5), -zone_size.y)
-		effect.background.size = zone_size
+		_path.SetZoneColor(p_zone_ID, effect.background.color)
+		effect.background.hide()
 	for emitter in effect.particles:
 		if(null != emitter):
 			emitter.emission_rect_extents.x = zone_size.x * 0.5
@@ -160,6 +134,7 @@ func RemoveZoneEffect(p_zone_ID: int):
 	_zone_effects[p_zone_ID].hide()
 	_zone_effects[p_zone_ID].queue_free()
 	_zone_effects[p_zone_ID] = null
+	_path.ClearZoneColor(p_zone_ID)
 
 func ZoneTriggered(p_zone_ID: int, p_charges: int):
 	if(0 == p_charges):
@@ -173,17 +148,24 @@ func GetActiveTurnID() -> int:
 func DisableZones(p_disable: bool):
 	for button in _zone_buttons:
 		button.disabled = p_disable
+	if (p_disable):
+		_path.SetHoveredSection(TurnBarPath.NO_SECTION)
+
+func _on_zone_button_mouse_entered(p_section_ID: int) -> void:
+	if (not _zone_buttons[p_section_ID].disabled):
+		_path.SetHoveredSection(p_section_ID)
+
+func DressPath(p_stage: BattleStage, p_generation_seed: int) -> void:
+	_path.Dress(p_stage, p_generation_seed)
 
 func GetSectionButton(p_section_ID: int) -> Control:
 	return _zone_buttons[p_section_ID]
 
 func ShowSectionHighlights(p_section_IDs: Array[int]) -> void:
-	for i in _section_highlights.size():
-		_section_highlights[i].visible = p_section_IDs.has(i)
+	_path.SetHighlightedSections(p_section_IDs)
 
 func HideSectionHighlights() -> void:
-	for highlight in _section_highlights:
-		highlight.hide()
+	_path.SetHighlightedSections([])
 
 func TurnCompleteForCharacter(p_character_ID, p_reset_percent: float = 0.0) -> void:
 	_character_turn_markers[p_character_ID].position.x = self.size.x * p_reset_percent

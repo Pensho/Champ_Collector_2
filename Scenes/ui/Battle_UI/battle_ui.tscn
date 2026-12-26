@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dy5q1foc8kon5"]
 
 [ext_resource type="Script" uid="uid://che4nfxkv8ukc" path="res://Scripts/UI/Battle_UI/battle_ui.gd" id="1_gfldn"]
-[ext_resource type="Texture2D" uid="uid://cj6uxwt730ish" path="res://Assets/Champ_Collector/Icons/Turn_Bar/walking-boot.svg" id="2_6sbxc"]
 [ext_resource type="Material" uid="uid://2tvv2h51laxc" path="res://Assets/Champ_Collector/Material/Unshaded.tres" id="2_d07u5"]
 [ext_resource type="Script" uid="uid://bdj0g5fc8d26k" path="res://Scripts/UI/Battle_UI/turn_bar.gd" id="3_6lbqc"]
 [ext_resource type="PackedScene" uid="uid://bte7ljry64t3x" path="res://Scenes/ui/Battle_UI/Skill_Button.tscn" id="5_nm010"]
@@ -19,22 +18,40 @@
 [ext_resource type="Shader" uid="uid://pqr1x86j3fq5" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/outline.gdshader" id="18_outline"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="19_6ipoj"]
 [ext_resource type="PackedScene" uid="uid://bsxklbdcc8n20" path="res://Scenes/ui/Battle_UI/Battle_Menu.tscn" id="19_battle_menu"]
+[ext_resource type="Texture2D" uid="uid://cj6uxwt730ish" path="res://Assets/Champ_Collector/Icons/Turn_Bar/walking-boot.svg" id="boot_marker"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
+[ext_resource type="Script" uid="uid://18n25r6kmhqh" path="res://Scripts/UI/Battle_UI/turn_bar_path.gd" id="turn_bar_path"]
+[ext_resource type="Shader" uid="uid://bfb6psah5ymdh" path="res://Assets/Champ_Collector/Shaders/Battle_Shaders/turn_bar_path.gdshader" id="turn_bar_path_shader"]
+[ext_resource type="Shader" uid="uid://k64i36s8jpky" path="res://Assets/Champ_Collector/Shaders/Battle_Shaders/turn_bar_prop.gdshader" id="turn_bar_prop_shader"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4blpl"]
-bg_color = Color(0.635797, 0.5513, 0.269355, 0.482353)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-shadow_color = Color(0, 0, 0, 0.294118)
-shadow_size = 13
-shadow_offset = Vector2(0, 4)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_turn_bar"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_prop"]
+shader = ExtResource("turn_bar_prop_shader")
+shader_parameter/ground_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/stage_tint = Color(1, 1, 1, 1)
+shader_parameter/stage_color_share = 0.4
+shader_parameter/brightness = 1.75
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_path"]
+shader = ExtResource("turn_bar_path_shader")
+shader_parameter/ground_color = Color(0.5, 0.5, 0.5, 1)
+shader_parameter/zone_colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/highlights = PackedFloat32Array(0, 0, 0, 0, 0)
+shader_parameter/hovered_section = -1
+shader_parameter/path_size = Vector2(1280, 108)
+shader_parameter/sections_span = Vector2(20, 1260)
+shader_parameter/top_edge = 16.0
+shader_parameter/bottom_edge = 96.0
+shader_parameter/edge_winding = 4.5
+shader_parameter/border_winding = 12.0
+shader_parameter/border_width = 2.8
+shader_parameter/end_inset = 8.0
+shader_parameter/end_raggedness = 4.0
+shader_parameter/corner_radius = 26.0
+shader_parameter/outline_width = 2.5
+shader_parameter/gouge_strength = 0.22
+shader_parameter/gouge_reach = 13.0
 
 [sub_resource type="Gradient" id="Gradient_d07u5"]
 offsets = PackedFloat32Array(0.65126, 0.945378)
@@ -77,16 +94,141 @@ _battle_duration_label = NodePath("Label_Battle_Duration")
 _menu_button = NodePath("Menu_Button")
 _battle_menu = NodePath("Battle_Menu")
 
-[node name="PlayerInfoBox" type="Panel" parent="." unique_id=1195450184 node_paths=PackedStringArray("_character_turn_markers")]
+[node name="PlayerInfoBox" type="Panel" parent="." unique_id=1195450184 node_paths=PackedStringArray("_character_turn_markers", "_path")]
 material = ExtResource("2_d07u5")
 layout_mode = 0
-offset_left = 20.0
+offset_left = 90.0
 offset_top = 630.0
-offset_right = 1260.0
+offset_right = 1190.0
 offset_bottom = 710.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_4blpl")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_turn_bar")
 script = ExtResource("3_6lbqc")
 _character_turn_markers = [NodePath("Char_1"), NodePath("Char_2"), NodePath("Char_3"), NodePath("Char_4"), NodePath("Char_5"), NodePath("Char_6")]
+_path = NodePath("Path")
+
+[node name="Far_Border_1" type="Control" parent="PlayerInfoBox" unique_id=149836489]
+layout_mode = 1
+anchor_left = 0.2
+anchor_right = 0.2
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Far_Border_1" unique_id=1292023775]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(-24, 10)
+centered = false
+
+[node name="Prop_2" type="Sprite2D" parent="PlayerInfoBox/Far_Border_1" unique_id=1789888124]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(20, 10)
+centered = false
+
+[node name="Far_Border_2" type="Control" parent="PlayerInfoBox" unique_id=199259862]
+layout_mode = 1
+anchor_left = 0.4
+anchor_right = 0.4
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Far_Border_2" unique_id=328284664]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(-24, 10)
+centered = false
+
+[node name="Prop_2" type="Sprite2D" parent="PlayerInfoBox/Far_Border_2" unique_id=863767634]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(20, 10)
+centered = false
+
+[node name="Far_Border_3" type="Control" parent="PlayerInfoBox" unique_id=819554037]
+layout_mode = 1
+anchor_left = 0.6
+anchor_right = 0.6
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Far_Border_3" unique_id=1139475734]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(-24, 10)
+centered = false
+
+[node name="Prop_2" type="Sprite2D" parent="PlayerInfoBox/Far_Border_3" unique_id=1380531461]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(20, 10)
+centered = false
+
+[node name="Far_Border_4" type="Control" parent="PlayerInfoBox" unique_id=383739265]
+layout_mode = 1
+anchor_left = 0.8
+anchor_right = 0.8
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Far_Border_4" unique_id=645033733]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(-24, 10)
+centered = false
+
+[node name="Prop_2" type="Sprite2D" parent="PlayerInfoBox/Far_Border_4" unique_id=515425107]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(20, 10)
+centered = false
+
+[node name="Path" type="ColorRect" parent="PlayerInfoBox" unique_id=485550699 node_paths=PackedStringArray("_far_props", "_near_props")]
+material = SubResource("ShaderMaterial_path")
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -30.0
+offset_top = -16.0
+offset_right = 30.0
+offset_bottom = 92.0
+mouse_filter = 2
+script = ExtResource("turn_bar_path")
+_far_props = [NodePath("../Far_Border_1/Prop_1"), NodePath("../Far_Border_1/Prop_2"), NodePath("../Far_Border_2/Prop_1"), NodePath("../Far_Border_2/Prop_2"), NodePath("../Far_Border_3/Prop_1"), NodePath("../Far_Border_3/Prop_2"), NodePath("../Far_Border_4/Prop_1"), NodePath("../Far_Border_4/Prop_2")]
+_near_props = [NodePath("../Near_Border_1/Prop_1"), NodePath("../Near_Border_2/Prop_1"), NodePath("../Near_Border_3/Prop_1"), NodePath("../Near_Border_4/Prop_1")]
+_far_prop_max_height = 34.0
+_near_prop_max_height = 26.0
+
+[node name="Near_Border_1" type="Control" parent="PlayerInfoBox" unique_id=1483693199]
+layout_mode = 1
+anchor_left = 0.2
+anchor_right = 0.2
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Near_Border_1" unique_id=1207577043]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(-28, 89)
+centered = false
+
+[node name="Near_Border_2" type="Control" parent="PlayerInfoBox" unique_id=372971554]
+layout_mode = 1
+anchor_left = 0.4
+anchor_right = 0.4
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Near_Border_2" unique_id=1774320640]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(28, 89)
+centered = false
+
+[node name="Near_Border_3" type="Control" parent="PlayerInfoBox" unique_id=229000400]
+layout_mode = 1
+anchor_left = 0.6
+anchor_right = 0.6
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Near_Border_3" unique_id=2082352560]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(-28, 89)
+centered = false
+
+[node name="Near_Border_4" type="Control" parent="PlayerInfoBox" unique_id=386722016]
+layout_mode = 1
+anchor_left = 0.8
+anchor_right = 0.8
+mouse_filter = 2
+
+[node name="Prop_1" type="Sprite2D" parent="PlayerInfoBox/Near_Border_4" unique_id=560827574]
+material = SubResource("ShaderMaterial_prop")
+position = Vector2(28, 89)
+centered = false
 
 [node name="Turn_meter_icon" type="TextureRect" parent="PlayerInfoBox" unique_id=861724968]
 material = ExtResource("2_d07u5")
@@ -94,12 +236,12 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = -23.0
+offset_left = -66.0
 offset_top = -33.0
-offset_right = 42.0
+offset_right = -1.0
 offset_bottom = 32.0
 grow_vertical = 2
-texture = ExtResource("2_6sbxc")
+texture = ExtResource("boot_marker")
 expand_mode = 1
 
 [node name="Char_1" type="TextureRect" parent="PlayerInfoBox" unique_id=1713691633]

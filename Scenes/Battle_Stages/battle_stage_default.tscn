@@ -20,6 +20,7 @@ character_avoidance_radius = 90.0
 [node name="Battle_Stage_Default" type="Node2D" unique_id=1947786225 node_paths=PackedStringArray("_floor_clutter")]
 script = ExtResource("1_stage")
 _floor_clutter = NodePath("Band_Floor/Clutter")
+_path_color = Color(0.42, 0.37, 0.29, 1)
 
 [node name="Band_Background" type="Node2D" parent="." unique_id=622762292]
 

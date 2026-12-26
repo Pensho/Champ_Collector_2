@@ -161,6 +161,7 @@ func BuildStage() -> void:
 	else:
 		_stage_anchor.add_child(stage)
 		stage.GenerateClutter(_CharacterFootPositions(), BattleSeed())
+		_battle_ui._turn_bar.DressPath(stage, BattleSeed())
 
 	for effect_path: String in _battlecontext._environment_effect_paths:
 		var effect: PackedScene = asset_cache.Get(effect_path) as PackedScene
