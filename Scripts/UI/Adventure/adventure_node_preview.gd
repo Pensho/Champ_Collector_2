@@ -3,6 +3,7 @@ class_name AdventureNodePreview extends Control
 signal engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Choice)
 signal cancelled
 
+@export var _panel: PanelContainer
 @export var _label_type: Label
 @export var _label_desc: Label
 @export var _preparation_row: Control
@@ -37,6 +38,8 @@ func Show(p_node: NodeData, p_markers: Array[DangerEffect] = []) -> void:
 			_label_type.text = "Gauntlet"
 		NodeData.Node_Type.UNIQUE:
 			_label_type.text = (p_node.scene_context as ContextUnique).display_name
+	var is_fight: bool = p_node.IsCombat() or p_node.node_type == NodeData.Node_Type.GAUNTLET
+	_panel.theme_type_variation = &"WindowPanelDanger" if is_fight else &"WindowPanel"
 	_label_desc.text = DangerMarkers.Describe(p_markers)
 	if p_node.node_type == NodeData.Node_Type.GAUNTLET:
 		_label_desc.text = "\n".join([tr("Consecutive fights"), _label_desc.text]).strip_edges()

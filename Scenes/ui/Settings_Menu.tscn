@@ -5,24 +5,6 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_close"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_groove"]
-bg_color = Color(0.39675, 0.493838, 0.33239, 0.521569)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
-bg_color = Color(0.294118, 0.701961, 0.27451, 1)
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-
 [node name="SettingsMenu" type="Control" unique_id=1938529509 node_paths=PackedStringArray("_background", "_master_volume_slider", "_music_volume_slider", "_sound_effects_volume_slider", "_screen_shake_check_box", "_targeting_help_check_box", "_skip_skill_effects_check_box", "_fullscreen_check_box", "_frames_per_second_overlay_check_box", "_vertical_sync_check_box", "_maximum_frame_rate_option_button", "_language_option_button")]
 layout_mode = 3
 anchors_preset = 0
@@ -135,6 +117,8 @@ text = "Language"
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_theme")
+theme_type_variation = &"ThreadOptionButton"
+theme_override_font_sizes/font_size = 20
 auto_translate_mode = 2
 item_count = 8
 selected = 0
@@ -168,9 +152,6 @@ text = "Master Volume"
 [node name="HSlider_Master_Volume" type="HSlider" parent="ColorRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer_Settings/Row_Master_Volume" unique_id=100000023]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/slider = SubResource("StyleBoxFlat_groove")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill")
 max_value = 1.0
 step = 0.01
 scrollable = false
@@ -189,9 +170,6 @@ text = "Music Volume"
 [node name="HSlider_Music_Volume" type="HSlider" parent="ColorRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer_Settings/Row_Music_Volume" unique_id=100000026]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/slider = SubResource("StyleBoxFlat_groove")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill")
 max_value = 1.0
 step = 0.01
 scrollable = false
@@ -210,9 +188,6 @@ text = "Sound Effects Volume"
 [node name="HSlider_Sound_Effects_Volume" type="HSlider" parent="ColorRect/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainer_Settings/Row_Sound_Effects_Volume" unique_id=100000029]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/slider = SubResource("StyleBoxFlat_groove")
-theme_override_styles/grabber_area = SubResource("StyleBoxFlat_fill")
-theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_fill")
 max_value = 1.0
 step = 0.01
 scrollable = false
@@ -271,6 +246,8 @@ text = "Frame Rate Limit"
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("1_theme")
+theme_type_variation = &"ThreadOptionButton"
+theme_override_font_sizes/font_size = 20
 item_count = 6
 selected = 1
 popup/item_0/text = "30"

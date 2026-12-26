@@ -157,12 +157,6 @@ offset_bottom = 229.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_fbx8u")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(0.3854925, 0.38549247, 0.38549247, 1)
-theme_override_colors/font_hover_color = Color(0.66656864, 0.6665687, 0.6665685, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
 
 [node name="Part_Team" type="Control" parent="." unique_id=55862237]
 visible = false

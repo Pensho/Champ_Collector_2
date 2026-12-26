@@ -64,6 +64,7 @@ folder_colors={
 
 [gui]
 
+theme/custom="res://Assets/Champ_Collector/Themes/controls_theme.tres"
 theme/custom_font="res://Assets/Champ_Collector/Fonts/Default_Font.tres"
 
 [input]

@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Preparation_Card.tscn" id="3_card"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
 
-[node name="AdventureNodePreview" type="Control" unique_id=100000001 node_paths=PackedStringArray("_label_type", "_label_desc", "_preparation_row", "_card_prepare", "_card_bait", "_button_engage")]
+[node name="AdventureNodePreview" type="Control" unique_id=100000001 node_paths=PackedStringArray("_panel", "_label_type", "_label_desc", "_preparation_row", "_card_prepare", "_card_bait", "_button_engage")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -14,6 +14,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_preview")
+_panel = NodePath("ColorRect/PanelContainer")
 _label_type = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/Label_Type")
 _label_desc = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/Label_Description")
 _preparation_row = NodePath("ColorRect/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer_Preparation")

@@ -271,7 +271,7 @@ mouse_filter = 2
 theme_override_constants/separation = 50
 
 [node name="VBoxContainer_Collection" type="VBoxContainer" parent="MarginContainer/HBoxContainer2" unique_id=900000300]
-custom_minimum_size = Vector2(420, 0)
+custom_minimum_size = Vector2(428, 0)
 layout_mode = 2
 
 [node name="HBoxContainer_Collection_Header" type="HBoxContainer" parent="MarginContainer/HBoxContainer2/VBoxContainer_Collection" unique_id=900000304]
