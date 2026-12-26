@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://caviahtf8gtm4"]
 
 [ext_resource type="Script" uid="uid://d14mqmbe6ib4x" path="res://Scripts/UI/profile_menu.gd" id="1_7ldts"]
-[ext_resource type="Texture2D" uid="uid://bsmrvv2vuny5" path="res://Assets/Champ_Collector/Scenery/Start_Screen/Grasslands_Night.jpg" id="2_etxva"]
+[ext_resource type="Texture2D" uid="uid://twkp81sv744" path="res://Assets/Champ_Collector/Scenery/Start_Screen/wagon_camp.jpg" id="2_etxva"]
 [ext_resource type="PackedScene" uid="uid://cr3osdcoith57" path="res://Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn" id="3_0tvep"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_xt7wm"]
 [ext_resource type="Script" uid="uid://cutvrlxfx0lql" path="res://Scripts/UI/profile_details_panel.gd" id="5_details"]
@@ -9,6 +9,13 @@
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="7_di3o6"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="8_1bkgv"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="9_qdh4v"]
+[ext_resource type="Texture2D" uid="uid://b0a0ckp5yjum1" path="res://Assets/Champ_Collector/Scenery/Start_Screen/wooden_pole.png" id="pole"]
+[ext_resource type="Texture2D" uid="uid://cdtrj66ehdppw" path="res://Assets/Champ_Collector/UI/Frames/rope_1.png" id="rope"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/Save_Load_Menu/Campfire.tscn" id="campfire"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_camp"]
+atlas = ExtResource("2_etxva")
+region = Rect2(83.5, 47, 1113, 626)
 
 [node name="ProfileMenu" type="Control" unique_id=1842347494 node_paths=PackedStringArray("_profiles", "_details_panel", "_button_save", "_button_load", "_button_delete", "_button_new_game")]
 layout_mode = 3
@@ -29,10 +36,245 @@ _button_new_game = NodePath("HBoxContainer_Actions/Button_NewGame")
 layout_mode = 0
 offset_right = 1280.0
 offset_bottom = 720.0
-texture = ExtResource("2_etxva")
+texture = SubResource("AtlasTexture_camp")
 expand_mode = 1
 
-[node name="Panel_Window" type="Panel" parent="TextureRect"]
+[node name="Campfire" parent="TextureRect" instance=ExtResource("campfire")]
+position = Vector2(137, 648)
+
+[node name="Rope_Left_0" type="TextureRect" parent="TextureRect" unique_id=1901427908]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 171.44072
+offset_top = 92.0
+offset_right = 176.91183
+offset_bottom = 118.72467
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_1" type="TextureRect" parent="TextureRect" unique_id=266090141]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 170.0
+offset_top = 98.0
+offset_right = 175.47112
+offset_bottom = 124.72467
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_4" type="TextureRect" parent="TextureRect" unique_id=1784795586]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 170.0
+offset_top = 104.0
+offset_right = 175.47112
+offset_bottom = 130.72467
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_5" type="TextureRect" parent="TextureRect" unique_id=269799322]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 170.0
+offset_top = 109.0
+offset_right = 175.47112
+offset_bottom = 135.72467
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_2" type="TextureRect" parent="TextureRect" unique_id=572070814]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 170.44073
+offset_top = 672.4712
+offset_right = 175.91185
+offset_bottom = 699.19586
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_3" type="TextureRect" parent="TextureRect" unique_id=1211898288]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 169.0
+offset_top = 678.4712
+offset_right = 174.47112
+offset_bottom = 705.19586
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_10" type="TextureRect" parent="TextureRect" unique_id=1032018306]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 169.0
+offset_top = 684.4712
+offset_right = 174.47112
+offset_bottom = 711.19586
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_11" type="TextureRect" parent="TextureRect" unique_id=215303836]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 169.0
+offset_top = 689.4712
+offset_right = 174.47112
+offset_bottom = 716.19586
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_12" type="TextureRect" parent="TextureRect" unique_id=2108009294]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1107.4407
+offset_top = 671.47107
+offset_right = 1112.9117
+offset_bottom = 698.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_13" type="TextureRect" parent="TextureRect" unique_id=1735643581]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 677.47107
+offset_right = 1111.4711
+offset_bottom = 704.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_14" type="TextureRect" parent="TextureRect" unique_id=164261117]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 683.47107
+offset_right = 1111.4711
+offset_bottom = 710.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_15" type="TextureRect" parent="TextureRect" unique_id=163423578]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 688.47107
+offset_right = 1111.4711
+offset_bottom = 715.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_6" type="TextureRect" parent="TextureRect" unique_id=1194381808]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1107.4407
+offset_top = 91.47107
+offset_right = 1112.9117
+offset_bottom = 118.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_7" type="TextureRect" parent="TextureRect" unique_id=2043491173]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 97.47107
+offset_right = 1111.4711
+offset_bottom = 124.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_8" type="TextureRect" parent="TextureRect" unique_id=770762501]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 103.47107
+offset_right = 1111.4711
+offset_bottom = 130.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Rope_Left_9" type="TextureRect" parent="TextureRect" unique_id=279368897]
+self_modulate = Color(0.74, 0.8, 1.2, 1)
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 108.47107
+offset_right = 1111.4711
+offset_bottom = 135.19574
+rotation = -1.5707964
+mouse_filter = 2
+texture = ExtResource("rope")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Pole_Left" type="NinePatchRect" parent="TextureRect" unique_id=1763129829]
+self_modulate = Color(0.74, 0.7, 0.8, 1)
+layout_mode = 0
+offset_left = 127.0
+offset_top = 36.0
+offset_right = 194.0
+offset_bottom = 1047.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("pole")
+patch_margin_top = 170
+patch_margin_bottom = 130
+
+[node name="Pole_Right" type="NinePatchRect" parent="TextureRect" unique_id=1589803617]
+self_modulate = Color(0.74, 0.7, 0.8, 1)
+layout_mode = 0
+offset_left = 1131.0
+offset_top = 36.0
+offset_right = 1198.0
+offset_bottom = 1047.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("pole")
+patch_margin_top = 170
+patch_margin_bottom = 130
+
+[node name="Panel_Window" type="Panel" parent="TextureRect" unique_id=1173629360]
 layout_mode = 0
 offset_left = 195.0
 offset_top = 76.0
@@ -259,13 +501,13 @@ text = "New Game"
 
 [node name="Button_Back" type="Button" parent="." unique_id=379839095]
 layout_mode = 0
-theme = ExtResource("4_xt7wm")
-theme_type_variation = &"ThreadButton"
 offset_left = 1007.0
 offset_top = 612.0
 offset_right = 1077.0
 offset_bottom = 657.0
 grow_horizontal = 0
+theme = ExtResource("4_xt7wm")
+theme_type_variation = &"ThreadButton"
 text = "Back"
 
 [node name="ConfirmDeleteDialog" parent="." unique_id=1440139865 instance=ExtResource("6_confirm")]

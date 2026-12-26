@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://twkp81sv744" path="res://Assets/Champ_Collector/Scenery/Start_Screen/wagon_camp.jpg" id="1_camp"]
+[ext_resource type="Shader" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/painted_fire_sway.gdshader" id="2_sway"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Particles/Spark_Fleck.png" id="3_spark"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire"]
+atlas = ExtResource("1_camp")
+region = Rect2(151, 486, 111, 125)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sway"]
+shader = ExtResource("2_sway")
+
+[sub_resource type="Curve" id="Curve_spark"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 0.89, 0.55, 1, 0.94, 0.55, 0.2, 1, 0.59, 0.2, 0.1, 1, 0.24, 0.08, 0.1, 0)
+
+[node name="Campfire" type="Node2D"]
+
+[node name="Sprite2D_Flames" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_sway")
+position = Vector2(-59.4, -143.1)
+scale = Vector2(1.15, 1.15)
+texture = SubResource("AtlasTexture_fire")
+centered = false
+
+[node name="CPUParticles2D_Sparks" type="CPUParticles2D" parent="."]
+position = Vector2(2, -70)
+amount = 14
+texture = ExtResource("3_spark")
+lifetime = 2.4
+preprocess = 2.4
+randomness = 0.6
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(30, 12)
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(3, -14)
+initial_velocity_min = 22.0
+initial_velocity_max = 46.0
+scale_amount_min = 0.4
+scale_amount_max = 0.75
+scale_amount_curve = SubResource("Curve_spark")
+color_ramp = SubResource("Gradient_spark")
