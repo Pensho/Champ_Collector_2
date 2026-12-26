@@ -3471,6 +3471,14 @@ msgid "Defence"
 msgstr "Försvar"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Gear Bonus"
+msgstr "Utrustningsbonus"
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The part of the total that comes from equipped gear."
+msgstr "Den del av totalen som kommer från buren utrustning."
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
 msgstr "Minskar skadan från förmågor som träffar."
 

@@ -10,7 +10,7 @@ const COLLECTION_TAB_GEAR: int = 1
 const COLLECTION_TAB_REAGENTS: int = 2
 
 @export var _attribute_labels: Dictionary[Types.Attribute, Label]
-@export var _attribute_renown_labels: Dictionary[Types.Attribute, Label]
+@export var _attribute_gear_labels: Dictionary[Types.Attribute, Label]
 @export var _selected_char_label: Label
 @export var _selected_char_level: Label
 @export var _selected_char_nature: Label
@@ -30,6 +30,7 @@ const COLLECTION_TAB_REAGENTS: int = 2
 @export var _grid_container_items: GridContainer
 @export var _selected_character_texture: TextureRect
 @export var _deselect_button: Button
+@export var _name_plate: PanelContainer
 @export var _release_button: Button
 @export var _ascend_button: Button
 @export var _renown_window: RenownWindow
@@ -150,6 +151,11 @@ func RefreshDisplayedItems() -> void:
 		if main.GetInstance()._item_collection.UNEQUIPPED == _item_collection[item_id]._held_by:
 			_displayed_item_ids.append(item_id)
 
+## A portrait smaller than the preview keeps its own size; enlarging it would blur it.
+static func PreviewStretchMode(p_texture: Texture2D, p_area: Vector2) -> TextureRect.StretchMode:
+	var fits: bool = p_texture.get_width() <= p_area.x and p_texture.get_height() <= p_area.y
+	return TextureRect.STRETCH_KEEP_CENTERED if fits else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+
 func GetMenuItemSlotChildren(p_start_node: Node) -> Array[MenuItemSlot]:
 	var result: Array[MenuItemSlot] = []
 	for child in p_start_node.get_children():
@@ -161,19 +167,15 @@ func GetMenuItemSlotChildren(p_start_node: Node) -> Array[MenuItemSlot]:
 func ShowSelectedCharacter(p_instance_ID: int) -> void:
 	_selected_character_texture.texture = main.GetInstance()._character_collection.GetCharacterTexture(
 			_character_collection[p_instance_ID]._name)
+	_selected_character_texture.stretch_mode = PreviewStretchMode(
+			_selected_character_texture.texture, _selected_character_texture.size)
 	_deselect_button.show()
+	_name_plate.show()
 	var character: Character = _character_collection[p_instance_ID]
 	for attr in _attribute_labels.keys():
-		var total_attribute: int = character.GetBaseAttributes()[attr] + character.GetEquipmentBonus(attr)
-		if(Types.Attribute.Health == attr):
-			_attribute_labels[attr].text = str(total_attribute * Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER)
-		elif(Types.Attribute.CritChance == attr or Types.Attribute.CritDamage == attr):
-			_attribute_labels[attr].text = tr("{value}%").format({"value": total_attribute})
-		else:
-			_attribute_labels[attr].text = str(total_attribute)
-		var renown_percent: int = character.GetRenownPercentBonus(attr)
-		_attribute_renown_labels[attr].text = tr("{value}%").format(
-				{"value": "+" + str(renown_percent)}) if renown_percent > 0 else ""
+		var gear_bonus: int = character.GetEquipmentBonus(attr)
+		_attribute_labels[attr].text = AttributeText(attr, character.GetBaseAttributes()[attr] + gear_bonus)
+		_attribute_gear_labels[attr].text = GearBonusText(attr, gear_bonus)
 	_selected_char_label.text = _character_collection[p_instance_ID]._name
 	_selected_char_level.text = tr("Level: {level}").format({"level": _character_collection[p_instance_ID]._level})
 	UpdateSelectedCharacterRenownPips(_character_collection[p_instance_ID].GetRenownRank())
@@ -226,6 +228,21 @@ func ShowSelectedCharacter(p_instance_ID: int) -> void:
 	if(1 == _tab_bar_gear_skills.tab_count):
 		_tab_bar_gear_skills.add_tab(_skills_tab_title)
 	RefreshSkillsTab(p_instance_ID)
+
+static func AttributeText(p_attribute: Types.Attribute, p_amount: int) -> String:
+	match p_attribute:
+		Types.Attribute.Health:
+			return str(p_amount * Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER)
+		Types.Attribute.CritChance, Types.Attribute.CritDamage:
+			return Types.tr("{value}%").format({"value": p_amount})
+		_:
+			return str(p_amount)
+
+## Empty for an attribute the gear leaves alone.
+static func GearBonusText(p_attribute: Types.Attribute, p_bonus: int) -> String:
+	if(0 == p_bonus):
+		return ""
+	return ("+" if p_bonus > 0 else "") + AttributeText(p_attribute, p_bonus)
 
 func UpdateSelectedCharacterRenownPips(p_rank: int) -> void:
 	for i in _selected_char_renown_pips.size():
@@ -732,9 +749,10 @@ func _on_button_deselect_char_pressed() -> void:
 		ExitSacrificePicker()
 	_selected_character_texture.texture = null
 	_deselect_button.hide()
+	_name_plate.hide()
 	for attr in _attribute_labels.keys():
 		_attribute_labels[attr].text = "0"
-		_attribute_renown_labels[attr].text = ""
+		_attribute_gear_labels[attr].text = ""
 	_selected_char_label.text = ""
 	_selected_char_level.text = ""
 	UpdateSelectedCharacterRenownPips(0)

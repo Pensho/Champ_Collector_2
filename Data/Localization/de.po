@@ -3471,6 +3471,14 @@ msgid "Defence"
 msgstr "Verteidigung"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Gear Bonus"
+msgstr "Ausrüstungsbonus"
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The part of the total that comes from equipped gear."
+msgstr "Der Teil des Gesamtwerts, der von angelegter Ausrüstung stammt."
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
 msgstr "Verringert erlittenen Fertigkeitsschaden."
 

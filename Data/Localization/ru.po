@@ -3471,6 +3471,14 @@ msgid "Defence"
 msgstr "Защита"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Gear Bonus"
+msgstr "Бонус снаряжения"
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The part of the total that comes from equipped gear."
+msgstr "Часть общего значения, которую даёт надетое снаряжение."
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
 msgstr "Снижает получаемый урон от умений."
 

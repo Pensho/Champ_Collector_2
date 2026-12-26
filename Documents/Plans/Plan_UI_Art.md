@@ -43,9 +43,11 @@ lists get their look on every screen from `controls_theme.tres`, the project the
 | `PlaqueButtonSmall` | Small spots: Buy, sorting | Shop, collection |
 | `PlaqueButtonLarge` | The main action of a screen, unless it shares a row with other buttons | Pre-Adventure, Finish Adventure |
 | `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Every window that is not a document |
+| `WindowPanelSheer` | The same window in see-through cloth, where a panel is part of the scene | Armory |
 | `WindowPanelDanger` | The same window in dark red cloth, before a fight | Node preview |
 | `ThreadButton`, `ThreadButtonSmall`, `ThreadOptionButton` | An action or dropdown in a cloth window: gold thread frame, filled with gold on hover | Every cloth window |
 | `QuietPanel` | Small or frequent panels: near-black cloth, a narrow slate edge, gold rim and drop shadow | Tooltip, notification, status list |
+| `InsetPanel` | Plain dark area without a rim, behind text that is only read | Armory attributes, skills and name plate |
 | `PaperPanel` | A window that is a document: a sheet of paper, with ink text and buttons; short texts without keyword colors | Quest details |
 | `InkButton` | An action printed on paper: ink frame, filled with ink on hover | Tally Board, quest details |
 | `InkLabel` (a `Label`), `InkFrame` (a `Panel`) | Text and picture frames printed on paper; `ink_portrait.gdshader` draws the picture in ink | Tally Board |
@@ -77,8 +79,8 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Quiet inset panel | 64 × 64 | Nine-slice | 4 | needed |
 | Header strip | 1280 × 48 | Horizontal tile | 4 | needed |
 | Divider | 256 × 8 | Horizontal stretch | 4 | needed |
-| Item slot frame, tinted by rarity | 100 × 120 | None | 4 | replaces `character_frame_3.png` |
-| Reward slot background | 88 × 88 | None | 4 | needed |
+| Item slot frame, tinted by rarity | 100 × 120 | None | 4 | done, `character_frame_3.png`; dimmed when empty |
+| Reward and drop slots | 90 × 108, 60 × 72 | None | 4 | done, `Rarity_Frame.tscn` behind gear and reagents only |
 | Checkbox, slider, scrollbar, dropdown and separator parts | Various | Various | 4 | draft, in `UI/Controls/` |
 | Shop card, with available and sold-out looks | 380 × 170 | None | 5 | needs design |
 | Save slot card | 400 × 150 | None | 5 | needed |

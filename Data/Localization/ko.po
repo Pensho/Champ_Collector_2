@@ -3471,6 +3471,14 @@ msgid "Defence"
 msgstr "방어력"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Gear Bonus"
+msgstr "장비 보너스"
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The part of the total that comes from equipped gear."
+msgstr "총합 중 착용한 장비로 얻는 수치입니다."
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
 msgstr "받는 스킬 피해를 줄입니다."
 

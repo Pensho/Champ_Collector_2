@@ -3471,6 +3471,14 @@ msgid "Defence"
 msgstr "防御"
 
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "Gear Bonus"
+msgstr "装备加成"
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
+msgid "The part of the total that comes from equipped gear."
+msgstr "总值中来自已装备物品的部分。"
+
+#: Scenes/ui/Inspect_Collection_Menu.tscn
 msgid "Mitigates received skill damage."
 msgstr "减轻受到的技能伤害。"
 
