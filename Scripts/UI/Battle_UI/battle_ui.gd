@@ -46,7 +46,6 @@ var _pending_graft_target_ID: int = -1
 
 @warning_ignore_start("unused_private_class_variable")
 @onready var skill_focus: TextureRect = $Skill_Focus
-@onready var _graft_focus: TextureRect = $Graft_Focus
 @onready var _turn_bar: TurnBar = $PlayerInfoBox
 @warning_ignore_restore("unused_private_class_variable")
 
@@ -209,7 +208,7 @@ func _on_battle_menu_leave_confirmed() -> void:
 
 func HideGraftUI() -> void:
 	_graft_button.hide()
-	_graft_focus.hide()
+	_graft_button.SetChoosingTarget(false)
 
 func HideThreadSwitchUI() -> void:
 	_thread_switch_button.hide()
@@ -217,11 +216,16 @@ func HideThreadSwitchUI() -> void:
 func _on_thread_switch_button_pressed() -> void:
 	thread_switch_selected.emit()
 
-func ShowGraftHighlight() -> void:
-	_graft_focus.show()
-
-func HideGraftHighlight() -> void:
-	_graft_focus.hide()
+## A click on a character or on the graft button is answered by that button itself.
+func IsClickAwayFromGraft(p_event: InputEvent) -> bool:
+	var click := p_event as InputEventMouseButton
+	if(null == click or not click.pressed or MOUSE_BUTTON_LEFT != click.button_index):
+		return false
+	var hovered: Control = get_viewport().gui_get_hovered_control()
+	if(null == hovered):
+		return true
+	var is_on_character: bool = hovered is Button and hovered.get_parent() is CharacterRepresentation
+	return not is_on_character and hovered != _graft_button and not _graft_button.is_ancestor_of(hovered)
 
 func HideSkillFocus() -> void:
 	skill_focus.position = SKILL_GLOW_POS_HIDDEN

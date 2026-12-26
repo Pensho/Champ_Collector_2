@@ -276,12 +276,10 @@ func _process(p_delta: float) -> void:
 		_:
 			pass
 
-func _unhandled_input(p_event: InputEvent) -> void:
-	if(BattleState.Selecting_Graft_Target != _state):
-		return
-	if(p_event is InputEventMouseButton and p_event.pressed and
-			MOUSE_BUTTON_LEFT == p_event.button_index):
-		_LeaveGraftTargeting()
+func _input(p_event: InputEvent) -> void:
+	if(BattleState.Selecting_Graft_Target == _state and _battle_ui.IsClickAwayFromGraft(p_event)):
+		# Deferred, so the skill buttons coming back do not receive this same click.
+		_LeaveGraftTargeting.call_deferred()
 
 func AdvanceTurnBar(p_delta: float) -> void:
 	for character_ID in _characters.keys():
@@ -1037,20 +1035,16 @@ func _OnReagentTargetSelected(p_target_ID: int) -> void:
 	_ResolveReagentConsumption(_selected_reagent_index, p_target_ID)
 
 func _OnGraftTargetSelected(p_target_ID: int) -> void:
-	if(_characters[p_target_ID]._current_health <= 0):
-		print("Invalid target for graft, target is dead.")
-		return
-	if(null == _characters[p_target_ID]._graft_effect):
-		print("Invalid target for graft, target offers no graft effect.")
-		return
 	_LeaveGraftTargeting()
+	if(_characters[p_target_ID]._current_health <= 0 or null == _characters[p_target_ID]._graft_effect):
+		return
 	var preview: GraftEffect = _characters[p_target_ID]._graft_effect.duplicate(true)
 	preview.Init(_characters[_turn_character_ID]._rarity)
 	_battle_ui.ShowGraftDescription(p_target_ID, preview._title, preview.Body())
 
 func _LeaveGraftTargeting() -> void:
 	_state = BattleState.Awaiting_Player_Input
-	_battle_ui.HideGraftHighlight()
+	_battle_ui._graft_button.SetChoosingTarget(false)
 	_battle_ui.ShowSkillButtons()
 	_battle_ui.ActiveSkillGlow(_selected_skill_ID)
 	_RefreshTargetingHelp()
@@ -1113,13 +1107,16 @@ func _on_battle_ui_reagent_confirmed(p_reagent_index: int) -> void:
 	_RefreshTargetingHelp()
 
 func _on_battle_ui_battle_graft_selected() -> void:
+	if(BattleState.Selecting_Graft_Target == _state):
+		_LeaveGraftTargeting()
+		return
 	if(BattleState.Awaiting_Player_Input != _state):
 		return
 	if(Types.Role.Symbiote != _characters[_turn_character_ID]._role or
 			null != _characters[_turn_character_ID]._graft):
 		return
 	_state = BattleState.Selecting_Graft_Target
-	_battle_ui.ShowGraftHighlight()
+	_battle_ui._graft_button.SetChoosingTarget(true)
 	_battle_ui.HideSkillFocus()
 	_battle_ui.HideSkillButtons()
 	_RefreshTargetingHelp()
