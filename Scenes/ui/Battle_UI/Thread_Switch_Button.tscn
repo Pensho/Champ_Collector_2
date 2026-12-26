@@ -2,68 +2,210 @@
 
 [ext_resource type="Script" uid="uid://yerbrotoluq8" path="res://Scripts/UI/Battle_UI/thread_switch_button.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://bumae467d28vx" path="res://Scripts/UI/tooltip.gd" id="2_tooltip"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/thread_spool.png" id="3_spool"]
+[ext_resource type="Shader" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/thread_spool.gdshader" id="4_shader"]
+[ext_resource type="Material" uid="uid://2tvv2h51laxc" path="res://Assets/Champ_Collector/Material/Unshaded.tres" id="5_unshaded"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Particles/Thread_Star.png" id="Star"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Particles/Thread_Streak.png" id="Streak"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Particles/Thread_Ring.png" id="Ring"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
-bg_color = Color(0.39215687, 0.39215687, 0.39215687, 0.78431374)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_button"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
-bg_color = Color(0, 0, 0, 0.54901963)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Silver"]
+shader = ExtResource("4_shader")
+shader_parameter/thread_color = Color(0.7, 0.77, 0.87, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
-bg_color = Color(0, 0, 0, 0.54901963)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Golden"]
+shader = ExtResource("4_shader")
+shader_parameter/thread_color = Color(0.84, 0.59, 0.12, 1)
 
-[node name="Thread_Switch_Button" type="Button" unique_id=832825450]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_Black"]
+shader = ExtResource("4_shader")
+shader_parameter/thread_color = Color(0.29, 0.26, 0.36, 1)
+
+[sub_resource type="Curve" id="Curve_Star"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_Streak"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_Ring"]
+_data = [Vector2(0, 0.15), 0.0, 1.4, 0, 0, Vector2(1, 1), 0.2, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Thread_Switch_Button" type="Button" unique_id=832825450 node_paths=PackedStringArray("_spools", "_thread_particles", "_switch_bursts")]
 offset_right = 120.0
-offset_bottom = 100.0
-theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
-theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
-theme_override_styles/focus = SubResource("StyleBoxFlat_normal")
+offset_bottom = 124.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_button")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_button")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_button")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_button")
 script = ExtResource("1_script")
+_spools = [NodePath("Spools/Silver"), NodePath("Spools/Golden"), NodePath("Spools/Black")]
+_thread_particles = [NodePath("Particles_Silver"), NodePath("Particles_Golden"), NodePath("Particles_Black")]
+_switch_bursts = [NodePath("Burst_Silver"), NodePath("Burst_Golden"), NodePath("Burst_Black")]
+_front_position = Vector2(60, 53)
+_ring_half_width = 42.0
+_back_rise = 13.0
+_front_scale = 0.78
+_back_scale = 0.58
+_back_light = 0.62
+_turn_seconds = 0.45
+_hover_lift = 4.0
+_hover_seconds = 0.12
 
-[node name="Static_Label" type="Label" parent="." unique_id=1883130881]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -53.5
-offset_top = -11.5
-offset_right = 53.5
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
-text = "Switch Stance"
+[node name="Spools" type="Node2D" parent="."]
+
+[node name="Golden" type="Sprite2D" parent="Spools"]
+material = SubResource("ShaderMaterial_Golden")
+position = Vector2(96, 40)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("3_spool")
+
+[node name="Black" type="Sprite2D" parent="Spools"]
+material = SubResource("ShaderMaterial_Black")
+position = Vector2(24, 40)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("3_spool")
+
+[node name="Silver" type="Sprite2D" parent="Spools"]
+material = SubResource("ShaderMaterial_Silver")
+position = Vector2(60, 53)
+scale = Vector2(0.78, 0.78)
+texture = ExtResource("3_spool")
+
+[node name="Particles_Silver" type="CPUParticles2D" parent="."]
+material = ExtResource("5_unshaded")
+position = Vector2(60, 50)
+emitting = false
+amount = 5
+texture = ExtResource("Star")
+lifetime = 1.6
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(44, 42)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_amount_min = 0.55
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_Star")
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Particles_Golden" type="CPUParticles2D" parent="."]
+material = ExtResource("5_unshaded")
+position = Vector2(60, 66)
+emitting = false
+amount = 7
+texture = ExtResource("Streak")
+lifetime = 1.7
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(44, 32)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 22.0
+initial_velocity_max = 34.0
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_Streak")
+color = Color(1, 0.78, 0.3, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Particles_Black" type="CPUParticles2D" parent="."]
+material = ExtResource("5_unshaded")
+position = Vector2(60, 50)
+emitting = false
+amount = 4
+texture = ExtResource("Ring")
+lifetime = 2.0
+randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(42, 40)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 0.0
+initial_velocity_max = 0.0
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_Ring")
+color = Color(0.72, 0.62, 0.9, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Burst_Silver" type="CPUParticles2D" parent="."]
+material = ExtResource("5_unshaded")
+position = Vector2(60, 50)
+emitting = false
+amount = 12
+texture = ExtResource("Star")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+emission_shape = 3
+emission_rect_extents = Vector2(24, 34)
+spread = 180.0
+gravity = Vector2(0, 0)
+radial_accel_min = 90.0
+radial_accel_max = 150.0
+scale_amount_min = 0.55
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_Star")
+color = Color(1, 1, 1, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Burst_Golden" type="CPUParticles2D" parent="."]
+material = ExtResource("5_unshaded")
+position = Vector2(60, 50)
+emitting = false
+amount = 12
+texture = ExtResource("Streak")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+emission_shape = 3
+emission_rect_extents = Vector2(24, 34)
+direction = Vector2(0, -1)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 60.0
+initial_velocity_max = 110.0
+scale_amount_min = 0.6
+scale_amount_max = 1.0
+scale_amount_curve = SubResource("Curve_Streak")
+color = Color(1, 0.78, 0.3, 1)
+color_ramp = SubResource("Gradient_fade")
+
+[node name="Burst_Black" type="CPUParticles2D" parent="."]
+material = ExtResource("5_unshaded")
+position = Vector2(60, 50)
+emitting = false
+amount = 12
+texture = ExtResource("Ring")
+lifetime = 0.7
+one_shot = true
+explosiveness = 0.95
+emission_shape = 3
+emission_rect_extents = Vector2(24, 34)
+spread = 180.0
+gravity = Vector2(0, 0)
+radial_accel_min = 90.0
+radial_accel_max = 150.0
+scale_amount_min = 0.8
+scale_amount_max = 1.2
+scale_amount_curve = SubResource("Curve_Ring")
+color = Color(0.72, 0.62, 0.9, 1)
+color_ramp = SubResource("Gradient_fade")
 
 [node name="Stance_Label" type="Label" parent="." unique_id=1783588420]
 auto_translate_mode = 2
@@ -72,19 +214,19 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -36.0
-offset_bottom = -13.0
+offset_top = -24.0
 grow_horizontal = 2
 grow_vertical = 0
+mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 2
+theme_override_constants/outline_size = 5
 text = "Silver"
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="." unique_id=2048951786]
-custom_minimum_size = Vector2(100, 100)
-anchors_preset = 0
-offset_right = 120.0
-offset_bottom = 100.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 mouse_filter = 1
 script = ExtResource("2_tooltip")

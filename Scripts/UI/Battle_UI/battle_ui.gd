@@ -81,8 +81,8 @@ func Init() -> void:
 			(get_viewport_rect().size * 0.5) - (_graft_permanence_confirm.GetSize() * 0.5))
 	_graft_permanence_confirm.hide()
 
-	_thread_switch_button.SetToolTip(tr("Switch Stance"),
-			tr("A toggle to change stance in this order:\nSilver -> Golden -> Black -> Silver"))
+	_thread_switch_button.SetToolTip(tr("Switch Thread"),
+			tr("Changes the thread in this order:\nSilver -> Golden -> Black -> Silver"))
 
 	# The confirm windows above are added after the scene's nodes; keep the menu last so it
 	# takes input before them.

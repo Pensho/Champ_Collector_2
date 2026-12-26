@@ -367,7 +367,7 @@ layout_mode = 0
 offset_left = 766.0
 offset_top = 15.0
 offset_right = 886.0
-offset_bottom = 115.0
+offset_bottom = 139.0
 
 [node name="Reagent_Pouch" type="Control" parent="." unique_id=1530772410 node_paths=PackedStringArray("_pouch_button", "_reagent_list", "_reagent_buttons", "_backdrop")]
 anchors_preset = 0

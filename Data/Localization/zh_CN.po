@@ -3332,7 +3332,7 @@ msgstr ""
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
-msgid "Switch Stance"
+msgid "Switch Thread"
 msgstr "切换丝线"
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
@@ -4089,7 +4089,7 @@ msgstr "确认"
 
 #: Scripts/UI/Battle_UI/battle_ui.gd:86
 msgid ""
-"A toggle to change stance in this order:\n"
+"Changes the thread in this order:\n"
 "Silver -> Golden -> Black -> Silver"
 msgstr ""
 "按以下顺序切换丝线：\n"
