@@ -53,6 +53,14 @@ func test_dead_characters_are_never_highlighted() -> void:
 	assert_eq(_sorted(_highlighted(Types.Skill_Target.All_Enemies)), [3, 5] as Array[int])
 	assert_eq(_sorted(_highlighted(Types.Skill_Target.All)), [0, 2, 3, 5] as Array[int])
 
+func test_graft_targets_are_alive_and_have_a_graft_to_give() -> void:
+	for character: Character in _roster.values():
+		character._graft_effect = null
+	_roster[3]._graft_effect = GraftEffect.new()
+	_roster[4]._graft_effect = GraftEffect.new()
+	_roster[4]._current_health = 0
+	assert_eq(TargetingHelp.GraftTargets(_roster), [3] as Array[int])
+
 func test_most_injured_ally_highlights_the_lowest_health_ratio() -> void:
 	_roster[2]._current_health = 1
 	assert_eq(_highlighted(Types.Skill_Target.Most_Injured_Ally), [2] as Array[int])

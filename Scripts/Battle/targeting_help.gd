@@ -42,6 +42,15 @@ static func HighlightedCharacters(
 			return Skills.SingleTargetArray(Skills.EdgeMostAlive(enemies, false))
 	return []
 
+## The living characters that have a graft to give.
+static func GraftTargets(p_characters: Dictionary[int, Character]) -> Array[int]:
+	var targets: Array[int] = []
+	for character_ID: int in p_characters:
+		var character: Character = p_characters[character_ID]
+		if(character._current_health > 0 and null != character._graft_effect):
+			targets.append(character_ID)
+	return targets
+
 static func HighlightedSections(p_clearing: bool, p_zone_resolver: ZoneResolver) -> Array[int]:
 	if(not p_clearing):
 		return p_zone_resolver.AvailableZoneIDs()

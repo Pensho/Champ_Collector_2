@@ -1036,7 +1036,7 @@ func _OnReagentTargetSelected(p_target_ID: int) -> void:
 
 func _OnGraftTargetSelected(p_target_ID: int) -> void:
 	_LeaveGraftTargeting()
-	if(_characters[p_target_ID]._current_health <= 0 or null == _characters[p_target_ID]._graft_effect):
+	if(not TargetingHelp.GraftTargets(_characters).has(p_target_ID)):
 		return
 	var preview: GraftEffect = _characters[p_target_ID]._graft_effect.duplicate(true)
 	preview.Init(_characters[_turn_character_ID]._rarity)
@@ -1224,6 +1224,8 @@ func _RefreshTargetingHelp() -> void:
 		BattleState.Selecting_Reagent_Target:
 			var reagent: ReagentData = ReagentRegistry.Get(_reagent_loadout.KeyAt(_selected_reagent_index))
 			_ShowTargetOutlines(TargetingHelp.ReagentTargetType(reagent.target_kind))
+		BattleState.Selecting_Graft_Target:
+			_OutlineCharacters(TargetingHelp.GraftTargets(_characters))
 		BattleState.Selecting_Zone:
 			_battle_ui._turn_bar.ShowSectionHighlights(
 					TargetingHelp.HighlightedSections(_clearing_zone_mode, _resolver.GetZoneResolver()))
@@ -1232,8 +1234,11 @@ func _RefreshTargetingHelp() -> void:
 					TargetingHelp.HighlightedSections(true, _resolver.GetZoneResolver()))
 
 func _ShowTargetOutlines(p_target_type: Types.Skill_Target) -> void:
-	for character_ID in TargetingHelp.HighlightedCharacters(
-			p_target_type, _turn_character_ID, _characters, _sides, _resolver.GetMaxHealth):
+	_OutlineCharacters(TargetingHelp.HighlightedCharacters(
+			p_target_type, _turn_character_ID, _characters, _sides, _resolver.GetMaxHealth))
+
+func _OutlineCharacters(p_character_IDs: Array[int]) -> void:
+	for character_ID: int in p_character_IDs:
 		_character_representations[character_ID].GetSpriteAnimator().SetTargetOutline(true)
 
 func _GetSettings() -> Settings:
