@@ -1308,14 +1308,20 @@ The God of Adventure is the divine personification of curiosity, risk, and the t
 
 The god is indifferent to the survival of their followers; a spectacular, high-stakes failure is considered just as entertaining as a victory. This is reflected in mechanics like the "Frenzy" buff, which grants great power at the cost of "Defense" and "Accuracy," embodying the god's preference for glass-cannon heroics.
 
+Emblem: a winding road to a star, for setting out toward something without knowing what lies on the way. Quests fall under this god, so an accepted quest carries the emblem as its stamp of approval. How the three gods' emblems look and where they appear is in Art_Style_Guide.md 13.6.
+
 #### God 2, the god of Rules (Structure, Regulation & Logic)
 
 Created order and systems in the world, letters and numbers.
 The God of Rules is the divine architect of reality, responsible for the creation of order, systems, letters, and numbers. This deity views the world as a complex machine that functions best when every gear turns with mathematical precision. While the God of Adventure thrives on the chaos of the unknown, the God of Rules demands predictability and strategic foresight.
 
+Emblem: scales balanced on a pen nib, for judgement by the written word.
+
 #### God 3, the god of magic
 
 The God of Magic holds immense knowledge of the arcane arts and the mysteries of the universe. This deity is a master of transformation, capable of bending reality to their will through spells and enchantments. However, their power is a double-edged sword; while they can create wonders, they can also unleash chaos if not properly controlled. Holding that much knowledge but in trade naive to the ways of interaction, with only interest in exploring their possibilities of creation.
+
+Emblem: a solid triangle that could not exist, for bending reality into any shape that can be imagined.
 
 ### 4.2. Factions
 The factions below are developed in detail in World_Building.md; the section references point there.

@@ -9,9 +9,9 @@ Each Act has a quest board of posted quests, pinned as notes scattered at random
 between them. The main quest has the largest note, at the centre, pushing other notes radially
 outward to make room; then the challenge quest, then side quests. A note cannot be read from
 the board; its tooltip names the quest type in a few words. Clicking a note shows the full
-quest and asks the player to accept it. Accepted quests stay on the board, tinted and stamped
-with a symbol as active, and any number can be active at once. An active quest can be withdrawn
-until the next run starts.
+quest and asks the player to accept it. Accepted quests stay on the board as active,
+stamped with the emblem of the God of Adventure, and any number can be active at once. An
+active quest can be withdrawn until the next run starts.
 
 The next Adventure run started in an Act uses up every quest accepted there before it started,
 whichever of the Act's Adventures it is. A side or challenge quest left incomplete in that run

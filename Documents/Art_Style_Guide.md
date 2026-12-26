@@ -3805,6 +3805,13 @@ white and take their color in the engine.
 |---|---|---|
 | Adventure | A road winding between two mountains to a four-pointed star | Green `#1A5836` |
 | Rules | Scales balanced on a pen nib | Blue `#243A7A` |
+| Magic | A solid triangle that could not exist | Violet `#582870` |
+
+An emblem shows what its owner stands for; events in their history stay out of it. What
+each one means is in `Concept_Document.md` 4.1.
+
+- **Accepted quests:** a worn green print of Adventure's emblem.
+- **Attention Waystone:** all three symbols without the octagon, carved in gold.
 
 ---
 
