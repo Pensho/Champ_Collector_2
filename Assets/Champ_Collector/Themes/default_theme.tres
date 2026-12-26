@@ -11,9 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://busanmbdxa4v1" path="res://Assets/Champ_Collector/UI/Frames/thread_button_1.png" id="9_thread"]
 [ext_resource type="Texture2D" uid="uid://b80a4me24bx3s" path="res://Assets/Champ_Collector/UI/Frames/thread_button_filled_1.png" id="10_thread_filled"]
 [ext_resource type="Texture2D" uid="uid://dxexouese026n" path="res://Assets/Champ_Collector/UI/Frames/tooltip_frame_1.png" id="11_tooltip"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_red_1.png" id="12_window_red"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_sheer_1.png" id="13_window_sheer"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_dark_1.png" id="14_window_dark"]
+[ext_resource type="Texture2D" uid="uid://cc8bvv2btta1a" path="res://Assets/Champ_Collector/UI/Frames/window_frame_red_1.png" id="12_window_red"]
+[ext_resource type="Texture2D" uid="uid://b86ug5udd7wwq" path="res://Assets/Champ_Collector/UI/Frames/window_frame_sheer_1.png" id="13_window_sheer"]
+[ext_resource type="Texture2D" uid="uid://cvujq0bdo0re7" path="res://Assets/Champ_Collector/UI/Frames/window_frame_dark_1.png" id="14_window_dark"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dnldn"]
 
@@ -71,6 +71,17 @@ texture_margin_right = 16.0
 texture_margin_bottom = 10.0
 modulate_color = Color(1, 1, 1, 0.8)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inset_panel"]
+bg_color = Color(0.035, 0.063, 0.071, 0.73)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 10.0
+expand_margin_top = 4.0
+expand_margin_right = 10.0
+expand_margin_bottom = 4.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list_row_hover"]
 content_margin_left = 12.0
 content_margin_top = 0.0
@@ -106,6 +117,53 @@ texture = ExtResource("3_parchment")
 texture_margin_left = 36.0
 texture_margin_right = 36.0
 modulate_color = Color(0, 0, 0, 0.8)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_disabled"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_hover"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(1.25, 1.25, 1.25, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_normal"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_pressed"]
+content_margin_left = 12.0
+content_margin_top = 0.0
+content_margin_right = 12.0
+content_margin_bottom = 0.0
+texture = ExtResource("2_plaque")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+modulate_color = Color(0.75, 0.75, 0.75, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_paper"]
 content_margin_left = 24.0
@@ -206,53 +264,6 @@ content_margin_top = 0.0
 content_margin_right = 28.0
 content_margin_bottom = 0.0
 texture = ExtResource("4_plaque_large")
-texture_margin_left = 14.0
-texture_margin_top = 12.0
-texture_margin_right = 14.0
-texture_margin_bottom = 14.0
-modulate_color = Color(0.75, 0.75, 0.75, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_disabled"]
-content_margin_left = 12.0
-content_margin_top = 0.0
-content_margin_right = 12.0
-content_margin_bottom = 0.0
-texture = ExtResource("2_plaque")
-texture_margin_left = 14.0
-texture_margin_top = 12.0
-texture_margin_right = 14.0
-texture_margin_bottom = 14.0
-modulate_color = Color(0.5, 0.5, 0.5, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_hover"]
-content_margin_left = 12.0
-content_margin_top = 0.0
-content_margin_right = 12.0
-content_margin_bottom = 0.0
-texture = ExtResource("2_plaque")
-texture_margin_left = 14.0
-texture_margin_top = 12.0
-texture_margin_right = 14.0
-texture_margin_bottom = 14.0
-modulate_color = Color(1.25, 1.25, 1.25, 1)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_normal"]
-content_margin_left = 12.0
-content_margin_top = 0.0
-content_margin_right = 12.0
-content_margin_bottom = 0.0
-texture = ExtResource("2_plaque")
-texture_margin_left = 14.0
-texture_margin_top = 12.0
-texture_margin_right = 14.0
-texture_margin_bottom = 14.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_small_pressed"]
-content_margin_left = 12.0
-content_margin_top = 0.0
-content_margin_right = 12.0
-content_margin_bottom = 0.0
-texture = ExtResource("2_plaque")
 texture_margin_left = 14.0
 texture_margin_top = 12.0
 texture_margin_right = 14.0
@@ -418,23 +429,12 @@ texture_margin_bottom = 24.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_inset_panel"]
-bg_color = Color(0.035, 0.063, 0.071, 0.73)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-expand_margin_left = 10.0
-expand_margin_top = 4.0
-expand_margin_right = 10.0
-expand_margin_bottom = 4.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame_sheer"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame_red"]
 content_margin_left = 22.0
 content_margin_top = 18.0
 content_margin_right = 22.0
 content_margin_bottom = 18.0
-texture = ExtResource("13_window_sheer")
+texture = ExtResource("12_window_red")
 texture_margin_left = 24.0
 texture_margin_top = 24.0
 texture_margin_right = 24.0
@@ -455,12 +455,12 @@ texture_margin_bottom = 24.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame_red"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_window_frame_sheer"]
 content_margin_left = 22.0
 content_margin_top = 18.0
 content_margin_right = 22.0
 content_margin_bottom = 18.0
-texture = ExtResource("12_window_red")
+texture = ExtResource("13_window_sheer")
 texture_margin_left = 24.0
 texture_margin_top = 24.0
 texture_margin_right = 24.0

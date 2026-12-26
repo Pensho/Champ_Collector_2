@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://c3g0linnewkxy"]
 
 [ext_resource type="Shader" uid="uid://bfxy8p1d7jnyy" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/rarity_noise_backdrop.gdshader" id="1_shader"]
 
