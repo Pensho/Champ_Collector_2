@@ -1,6 +1,8 @@
 class_name RarityColors
 
 const UNKNOWN: Color = Color(0.0, 0.0, 0.0, 0.0)
+const EMPTY_FRAME: Color = Color(0.45, 0.4, 0.3, 1.0)
+const FRAME_BRIGHTNESS: float = 1.8
 
 # Backdrops and icon tints.
 const FILL: Dictionary[Types.Rarity, Color] = {
@@ -22,3 +24,7 @@ const TEXT: Dictionary[Types.Rarity, Color] = {
 
 static func GetFill(p_rarity: int) -> Color:
 	return FILL.get(p_rarity, UNKNOWN)
+
+static func GetFrame(p_rarity: int) -> Color:
+	var fill: Color = GetFill(p_rarity)
+	return Color(fill.r * FRAME_BRIGHTNESS, fill.g * FRAME_BRIGHTNESS, fill.b * FRAME_BRIGHTNESS, fill.a)

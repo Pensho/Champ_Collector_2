@@ -1,0 +1,42 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" uid="uid://bfxy8p1d7jnyy" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/rarity_noise_backdrop.gdshader" id="1_shader"]
+
+[sub_resource type="Curve" id="Curve_noise_remap"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_noise_remap"]
+curve = SubResource("Curve_noise_remap")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rarity"]
+frequency = 0.03
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6mhvk"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_rarity")
+seamless = true
+
+[sub_resource type="Curve" id="Curve_vertical_shade"]
+_data = [Vector2(0, 0.05084753), 0.0, 0.0, 0, 0, Vector2(0.96428573, 0.28813565), 0.57097405, 0.57097405, 0, 0, Vector2(1, 0.95), 1.5, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vertical_shade"]
+curve = SubResource("Curve_vertical_shade")
+
+[resource]
+resource_local_to_scene = true
+shader = ExtResource("1_shader")
+shader_parameter/rarity_color = Color(0, 0, 0, 0)
+shader_parameter/alpha = 1.0
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_6mhvk")
+shader_parameter/noise_scale = Vector2(2, 2)
+shader_parameter/noise_offset = Vector2(0, 0)
+shader_parameter/noise_contrast = 2.018000095855
+shader_parameter/noise_curve = SubResource("CurveTexture_noise_remap")
+shader_parameter/use_noise_curve = true
+shader_parameter/noise_darkening = 0.4850000230375
+shader_parameter/shade_curve = SubResource("CurveTexture_vertical_shade")
+shader_parameter/shade_strength = 1.0

@@ -53,9 +53,8 @@ func SetHeldObjectModulate(p_color: Color) -> void:
 
 func ClearRarityBackdrop() -> void:
 	_rarity_backdrop.material.set_shader_parameter("rarity_color", RarityColors.UNKNOWN)
-	_frame.self_modulate = Color.WHITE
+	_frame.self_modulate = RarityColors.EMPTY_FRAME
 
 func SetRarityBackdrop(p_rarity: Types.Rarity) -> void:
 	_rarity_backdrop.material.set_shader_parameter("rarity_color", RarityColors.GetFill(p_rarity))
-	var fill: Color = RarityColors.GetFill(p_rarity)
-	_frame.self_modulate = Color(fill.r * 1.8, fill.g * 1.8, fill.b * 1.8, fill.a)
+	_frame.self_modulate = RarityColors.GetFrame(p_rarity)

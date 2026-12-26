@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/rarity_frame.gd" id="1_script"]
+[ext_resource type="Material" path="res://Assets/Champ_Collector/Material/rarity_backdrop.tres" id="2_backdrop"]
+[ext_resource type="Texture2D" uid="uid://bxywwu2a6q5ev" path="res://Assets/Champ_Collector/Icons/Character_Frames/character_frame_3.png" id="3_frame"]
+
+[node name="RarityFrame" type="Control" node_paths=PackedStringArray("_background", "_backdrop", "_picture", "_frame")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 90.0
+offset_bottom = 108.0
+mouse_filter = 2
+script = ExtResource("1_script")
+_background = NodePath("Background")
+_backdrop = NodePath("Backdrop")
+_picture = NodePath("Picture")
+_frame = NodePath("Frame")
+
+[node name="Background" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.92)
+
+[node name="Backdrop" type="ColorRect" parent="."]
+visible = false
+material = ExtResource("2_backdrop")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Picture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Frame" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_frame")
+expand_mode = 1

@@ -51,6 +51,7 @@ func _FillItemSlots() -> void:
 func _FillRewardSlots() -> void:
 	for index: int in _reward_slots.size():
 		_reward_slots[index].SetTexture(_item_textures[index % _item_textures.size()])
+		_reward_slots[index].SetRarity(_SampleRarity(index))
 		_reward_slots[index].SetCount(str(index + 1))
 		_reward_slots[index].SetToolTip("Sample", "Hovering a slot shows the tooltip.")
 
