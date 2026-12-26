@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://dq3fohqivkweb" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Brass/Fortunes_Favor_Brass_1.png" id="6_brass_icon"]
 [ext_resource type="Texture2D" uid="uid://d1le2k5exvc1b" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Parchment/Fortunes_Favor_Parchment_1.png" id="7_parchment_icon"]
 [ext_resource type="PackedScene" uid="uid://cyim3fnbx3k8a" path="res://Scenes/Hubs/Adventurers_Guild/Fortunes_Favor_Reveal.tscn" id="8_reveal"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
+[ext_resource type="PackedScene" uid="uid://obhiyxfr2ts5" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
 
 [node name="RecruitmentMenu" type="Control" unique_id=259832161 node_paths=PackedStringArray("_bone_favor_count_label", "_brass_favor_count_label", "_parchment_favor_count_label", "_reveal", "_guide")]
@@ -170,17 +170,12 @@ text = "Back"
 visible = false
 layout_mode = 1
 
-[node name="Panel" type="Panel" parent="." unique_id=1102054682]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Guide_Layer" type="CanvasLayer" parent="."]
+[node name="Guide_Layer" type="CanvasLayer" parent="." unique_id=1126738280]
 layer = 10
 
-[node name="Spotlight_Overlay" parent="Guide_Layer" instance=ExtResource("guide_spotlight")]
+[node name="Spotlight_Overlay" parent="Guide_Layer" unique_id=2065105919 instance=ExtResource("guide_spotlight")]
 
-[node name="Recruitment_Guide" type="Node" parent="Guide_Layer" node_paths=PackedStringArray("_overlay", "_first_target")]
+[node name="Recruitment_Guide" type="Node" parent="Guide_Layer" unique_id=1730846811 node_paths=PackedStringArray("_overlay", "_first_target")]
 script = ExtResource("guide_script")
 _overlay = NodePath("../Spotlight_Overlay")
 _first_target = NodePath("../../ColorRect/Button_Bone_Favor")
