@@ -6,9 +6,36 @@
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="4_845im"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="5_rhwkw"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_close"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_panel"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.067, 0.11, 0.122, 1)
+border_width_top = 2
+border_color = Color(0.89, 0.77, 0.53, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_selected"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.067, 0.11, 0.122, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_color = Color(0.89, 0.77, 0.53, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tab_unselected"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+draw_center = false
+border_color = Color(0.89, 0.77, 0.53, 1)
 
 [node name="HollowLedgerWindow" type="Control" unique_id=1838529508 node_paths=PackedStringArray("_tier_list", "_background", "_nature_option_button", "_nature_attribute_list", "_glossary_list", "_pity_row_bone", "_pity_row_brass", "_pity_row_parchment")]
 layout_mode = 3
@@ -58,7 +85,17 @@ custom_minimum_size = Vector2(720, 600)
 layout_mode = 0
 offset_right = 720.0
 offset_bottom = 600.0
-color = Color(0, 0, 0, 0.9607843)
+color = Color(0, 0, 0, 0)
+
+[node name="Panel_Frame" type="PanelContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+theme_type_variation = &"WindowPanel"
 
 [node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=577386575]
 layout_mode = 1
@@ -67,10 +104,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer" unique_id=468567754]
 layout_mode = 2
@@ -86,6 +123,13 @@ horizontal_alignment = 1
 [node name="TabContainer" type="TabContainer" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=100000001]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_selected_color = Color(0.89, 0.77, 0.53, 1)
+theme_override_colors/font_hovered_color = Color(0.89, 0.77, 0.53, 1)
+theme_override_colors/font_unselected_color = Color(0.89, 0.77, 0.53, 0.65)
+theme_override_styles/tab_selected = SubResource("StyleBoxFlat_tab_selected")
+theme_override_styles/tab_hovered = SubResource("StyleBoxFlat_tab_unselected")
+theme_override_styles/tab_unselected = SubResource("StyleBoxFlat_tab_unselected")
+theme_override_styles/panel = SubResource("StyleBoxFlat_tab_panel")
 current_tab = 0
 tab_0/title = "Fortune Favor Odds"
 tab_3/title = "Fortune Mercy"
@@ -150,6 +194,7 @@ layout_mode = 2
 [node name="Nature_Option_Button" type="OptionButton" parent="ColorRect/MarginContainer/VBoxContainer/TabContainer/Natures/Natures_Content" unique_id=100000003]
 layout_mode = 2
 theme = ExtResource("1_theme")
+theme_type_variation = &"ThreadOptionButton"
 
 [node name="Nature_Scroll" type="ScrollContainer" parent="ColorRect/MarginContainer/VBoxContainer/TabContainer/Natures/Natures_Content" unique_id=100000004]
 layout_mode = 2
@@ -242,9 +287,11 @@ layout_mode = 2
 theme = ExtResource("1_theme")
 theme_override_font_sizes/font_size = 22
 
-[node name="Button_Close_Bottom" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=533184899 instance=ExtResource("plaque_button")]
+[node name="Button_Close_Bottom" type="Button" parent="ColorRect/MarginContainer/VBoxContainer" unique_id=533184899]
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("1_theme")
+theme_type_variation = &"ThreadButton"
 text = "Close"
 
 [node name="UISounds" type="Node" parent="." unique_id=1109441571]

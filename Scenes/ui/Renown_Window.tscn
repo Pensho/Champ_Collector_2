@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://dokdwbp7vysw4" path="res://Scripts/UI/renown_window.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="RenownWindow" type="Control" unique_id=184608766 node_paths=PackedStringArray("_attribute_buttons")]
 visible = false
@@ -43,7 +42,17 @@ offset_left = 380.0
 offset_top = 80.0
 offset_right = 900.0
 offset_bottom = 640.0
-color = Color(0, 0, 0, 0.9607843)
+color = Color(0, 0, 0, 0)
+
+[node name="Panel_Frame" type="PanelContainer" parent="ColorRect_Card"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_type_variation = &"WindowPanel"
 
 [node name="MarginContainer" type="MarginContainer" parent="ColorRect_Card" unique_id=1429294567]
 layout_mode = 1
@@ -121,11 +130,13 @@ theme = ExtResource("2_theme")
 theme_type_variation = &"ListRowButton"
 text = "Knowledge"
 
-[node name="Button_Cancel" parent="ColorRect_Card/MarginContainer/VBoxContainer" unique_id=1735055052 instance=ExtResource("plaque_button")]
+[node name="Button_Cancel" type="Button" parent="ColorRect_Card/MarginContainer/VBoxContainer" unique_id=1735055052]
 shortcut = ExtResource("cancel_shortcut")
 shortcut_in_tooltip = false
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("2_theme")
+theme_type_variation = &"ThreadButton"
 text = "Cancel"
 
 [connection signal="pressed" from="ColorRect_Card/MarginContainer/VBoxContainer/Button_Cancel" to="." method="_on_button_cancel_pressed"]

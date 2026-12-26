@@ -6,13 +6,6 @@
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="4_theme"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_open"]
-content_margin_left = 10.0
-content_margin_top = 8.0
-content_margin_right = 10.0
-content_margin_bottom = 8.0
-bg_color = Color(0, 0, 0, 0.8784314)
-
 [node name="AdventureStatusPanel" type="Control" unique_id=1309584221 node_paths=PackedStringArray("_button_statuses", "_collapsed_column", "_collapsed_icons", "_open_holder", "_panel_open", "_rows")]
 layout_mode = 3
 anchors_preset = 15
@@ -96,7 +89,7 @@ visible = false
 layout_mode = 0
 offset_left = 300.0
 offset_right = 300.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_open")
+theme_type_variation = &"QuietPanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Clip_Open/Panel_Open" unique_id=1309584226]
 layout_mode = 2

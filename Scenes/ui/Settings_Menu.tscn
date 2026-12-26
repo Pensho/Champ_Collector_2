@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" path="res://Scripts/UI/settings_menu.gd" id="1_script"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_theme"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_close"]
 
@@ -74,7 +73,17 @@ custom_minimum_size = Vector2(640, 560)
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 560.0
-color = Color(0, 0, 0, 0.9607843)
+color = Color(0, 0, 0, 0)
+
+[node name="Panel_Frame" type="PanelContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+theme_type_variation = &"WindowPanel"
 
 [node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=577386576]
 layout_mode = 1
@@ -284,14 +293,18 @@ layout_mode = 2
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Button_Reset" parent="ColorRect/MarginContainer/VBoxContainer/Column_Bottom_Buttons" unique_id=100000037 instance=ExtResource("plaque_button")]
+[node name="Button_Reset" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/Column_Bottom_Buttons" unique_id=100000037]
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("1_theme")
+theme_type_variation = &"ThreadButton"
 text = "Reset to Defaults"
 
-[node name="Button_Back" parent="ColorRect/MarginContainer/VBoxContainer/Column_Bottom_Buttons" unique_id=100000038 instance=ExtResource("plaque_button")]
+[node name="Button_Back" type="Button" parent="ColorRect/MarginContainer/VBoxContainer/Column_Bottom_Buttons" unique_id=100000038]
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("1_theme")
+theme_type_variation = &"ThreadButton"
 text = "Back"
 
 [connection signal="pressed" from="Button_Close" to="." method="_on_back_pressed"]

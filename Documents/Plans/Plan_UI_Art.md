@@ -41,9 +41,10 @@ when it is converted.
 | `PlaqueButton` | An action in a scene, outside any window; placed as `Plaque_Button.tscn`, `Hung_Plaque_Button.tscn` at the top of the screen, or `Laid_Plaque_Button.tscn` (drop shadow) on top of a map | Every converted screen |
 | `PlaqueButtonSmall` | Small spots: Buy, sorting | Shop, collection |
 | `PlaqueButtonLarge` | The main action of a screen, unless it shares a row with other buttons | Pre-Adventure, Finish Adventure |
-| `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Haul window, item popup |
-| `ThreadButton`, `ThreadButtonSmall` | An action in a cloth window: gold thread frame, filled with gold on hover | Haul window, item popup |
-| `PaperPanel` | A window that is a document: a sheet of paper, with ink text and buttons | Quest details |
+| `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Every window that is not a document |
+| `ThreadButton`, `ThreadButtonSmall`, `ThreadOptionButton` | An action or dropdown in a cloth window: gold thread frame, filled with gold on hover | Every cloth window |
+| `QuietPanel` | Small or frequent panels: near-black cloth, a narrow slate edge, gold rim and drop shadow | Tooltip, notification, status list |
+| `PaperPanel` | A window that is a document: a sheet of paper, with ink text and buttons; short texts without keyword colors | Quest details |
 | `InkButton` | An action printed on paper: ink frame, filled with ink on hover | Tally Board, quest details |
 | `InkLabel` (a `Label`), `InkFrame` (a `Panel`) | Text and picture frames printed on paper; `ink_portrait.gdshader` draws the picture in ink | Tally Board |
 | `ListRowButton` | A choice in a list: no frame, a highlight on hover | Battle menu, Renown window |
@@ -62,6 +63,7 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Asset | Size | Slicing | Phase | Status |
 |---|---|---|---|---|
 | Window frame with cloth | 176 × 176 | Nine-slice, middle tiles | 2 | draft `window_frame_1.png` |
+| Tooltip frame | 116 × 116 | Nine-slice | 2 | draft `tooltip_frame_1.png` |
 | Paper sheet | 384 × 288 | Nine-slice | 2 | draft `paper_1.png` |
 | Thread button, plain and filled | 96 × 41 | Nine-slice | 2 | draft `thread_button_1.png`, `thread_button_filled_1.png` |
 | Action button plaque | 128 × 47 | Nine-slice | 2 | draft `plaque_1.png`, cut from the Haul button and Waystone art |
@@ -74,7 +76,6 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Item slot frame, tinted by rarity | 100 × 120 | None | 4 | replaces `character_frame_3.png` |
 | Reward slot background | 88 × 88 | None | 4 | needed |
 | Scrollbar track and grabber | 16 × 48 | Vertical stretch | 4 | needed |
-| Tooltip frame | 64 × 64 | Nine-slice | 4 | needed |
 | Shop card, with available and sold-out looks | 380 × 170 | None | 5 | needs design |
 | Save slot card | 400 × 150 | None | 5 | needed |
 | Tab | 96 × 40 | Nine-slice | 5 | needed |

@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://ckre4eoeabpnu" path="res://Scripts/UI/Adventure/adventure_node_preview.gd" id="2_preview"]
 [ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Preparation_Card.tscn" id="3_card"]
 [ext_resource type="Shortcut" path="res://Data/Cancel_Shortcut.tres" id="cancel_shortcut"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
 [node name="AdventureNodePreview" type="Control" unique_id=100000001 node_paths=PackedStringArray("_label_type", "_label_desc", "_preparation_row", "_card_prepare", "_card_bait", "_button_engage")]
 visible = false
@@ -38,13 +37,11 @@ offset_left = 340.0
 offset_top = 200.0
 offset_right = 940.0
 offset_bottom = 520.0
+theme = ExtResource("1_theme")
+theme_type_variation = &"WindowPanel"
 
 [node name="MarginContainer" type="MarginContainer" parent="ColorRect/PanelContainer" unique_id=100000004]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/PanelContainer/MarginContainer" unique_id=100000005]
 layout_mode = 2
@@ -83,18 +80,20 @@ size_flags_vertical = 10
 theme = ExtResource("1_theme")
 alignment = 1
 
-[node name="Button_Engage" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=100000011 instance=ExtResource("plaque_button")]
+[node name="Button_Engage" type="Button" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=100000011]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
 size_flags_vertical = 8
+theme_type_variation = &"ThreadButton"
 text = "Engage"
 
-[node name="Button_Close" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=909910804 instance=ExtResource("plaque_button")]
+[node name="Button_Close" type="Button" parent="ColorRect/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=909910804]
 shortcut = ExtResource("cancel_shortcut")
 shortcut_in_tooltip = false
 layout_mode = 2
-size_flags_horizontal = 8
+size_flags_horizontal = 6
 size_flags_vertical = 8
+theme_type_variation = &"ThreadButton"
 text = "Close"
 
 [connection signal="pressed" from="ColorRect/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer_Preparation/Card_Prepare" to="." method="_on_prepare_pressed"]
