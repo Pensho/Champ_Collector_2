@@ -55,7 +55,7 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[node name="InspectCollection" type="Control" unique_id=226476496 node_paths=PackedStringArray("_attribute_labels", "_attribute_renown_labels", "_selected_char_label", "_selected_char_level", "_selected_char_nature", "_selected_char_nature_tooltip", "_experience_bar", "_experience_bar_text", "_skill_rows", "_passive_row", "v_box_container_equipped_items", "_tab_bar_collection", "_characters_panel", "_scroll_container_items", "_scroll_container_reagents", "_grid_container_characters", "_button_sort_level", "_cancel_sacrifice_button", "_grid_container_items", "_selected_character_texture", "_release_button", "_ascend_button", "_renown_window", "_buy_roster_slot", "_selected_char_renown_pips", "_grid_container_reagents", "_tab_bar_gear_skills", "_gear_tab_nodes", "_skills_panel")]
+[node name="InspectCollection" type="Control" unique_id=226476496 node_paths=PackedStringArray("_attribute_labels", "_attribute_renown_labels", "_selected_char_label", "_selected_char_level", "_selected_char_nature", "_selected_char_nature_tooltip", "_experience_bar", "_experience_bar_text", "_skill_rows", "_passive_row", "v_box_container_equipped_items", "_tab_bar_collection", "_characters_panel", "_scroll_container_items", "_scroll_container_reagents", "_grid_container_characters", "_button_sort_level", "_cancel_sacrifice_button", "_grid_container_items", "_selected_character_texture", "_deselect_button", "_release_button", "_ascend_button", "_renown_window", "_buy_roster_slot", "_selected_char_renown_pips", "_grid_container_reagents", "_tab_bar_gear_skills", "_gear_tab_nodes", "_skills_panel")]
 custom_minimum_size = Vector2(1280, 720)
 layout_mode = 3
 anchors_preset = 0
@@ -102,6 +102,7 @@ _button_sort_level = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Coll
 _cancel_sacrifice_button = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Collection/HBoxContainer_Collection_Header/HBoxContainer_Sort/Button_Cancel_Sacrifice")
 _grid_container_items = NodePath("MarginContainer/HBoxContainer2/VBoxContainer_Collection/ScrollContainer_Items/GridContainer")
 _selected_character_texture = NodePath("MarginContainer/ColorRect2/TextureRect")
+_deselect_button = NodePath("MarginContainer/ColorRect2/Button_Deselect_Char")
 _release_button = NodePath("MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Release")
 _ascend_button = NodePath("MarginContainer/Bottom_Actions_Area/HBoxContainer_Bottom_Actions/Button_Ascend")
 _renown_window = NodePath("RenownWindow")
@@ -164,6 +165,7 @@ mouse_filter = 2
 expand_mode = 1
 
 [node name="Button_Deselect_Char" type="Button" parent="MarginContainer/ColorRect2" unique_id=388726007]
+visible = false
 layout_mode = 0
 offset_left = -29.0
 offset_top = 62.0

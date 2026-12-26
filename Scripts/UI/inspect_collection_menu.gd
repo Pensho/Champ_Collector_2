@@ -29,6 +29,7 @@ const COLLECTION_TAB_REAGENTS: int = 2
 @export var _cancel_sacrifice_button: Button
 @export var _grid_container_items: GridContainer
 @export var _selected_character_texture: TextureRect
+@export var _deselect_button: Button
 @export var _release_button: Button
 @export var _ascend_button: Button
 @export var _renown_window: RenownWindow
@@ -160,6 +161,7 @@ func GetMenuItemSlotChildren(p_start_node: Node) -> Array[MenuItemSlot]:
 func ShowSelectedCharacter(p_instance_ID: int) -> void:
 	_selected_character_texture.texture = main.GetInstance()._character_collection.GetCharacterTexture(
 			_character_collection[p_instance_ID]._name)
+	_deselect_button.show()
 	var character: Character = _character_collection[p_instance_ID]
 	for attr in _attribute_labels.keys():
 		var total_attribute: int = character.GetBaseAttributes()[attr] + character.GetEquipmentBonus(attr)
@@ -729,6 +731,7 @@ func _on_button_deselect_char_pressed() -> void:
 	if(_in_sacrifice_picker):
 		ExitSacrificePicker()
 	_selected_character_texture.texture = null
+	_deselect_button.hide()
 	for attr in _attribute_labels.keys():
 		_attribute_labels[attr].text = "0"
 		_attribute_renown_labels[attr].text = ""
