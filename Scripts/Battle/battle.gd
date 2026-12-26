@@ -931,14 +931,6 @@ func ShowStatusApplied(p_result: CombatResult) -> void:
 func _MaxHealthDisplay(p_characterID: int) -> int:
 	return _resolver.GetMaxHealth(p_characterID)
 
-# Reads the bars rather than live state, so it shows what has been presented so far.
-func _RefreshHealthLabel(p_characterID: int) -> void:
-	var repr: CharacterRepresentation = _character_representations[p_characterID]
-	if(repr._barrier_bar.visible and repr._barrier_bar.value > 0):
-		repr._lifebar_text.text = str(int(repr._barrier_bar.value))
-	else:
-		repr._lifebar_text.text = str(int(repr._lifebar.value)) + "/" + str(int(repr._lifebar.max_value))
-
 # Display-only: combat mutation (clamping, death handling) happens in the resolver. Shows
 # p_result's own Health snapshot when it carries one, otherwise live state.
 func UpdateLifeBar(p_characterID: int, p_result: CombatResult = null) -> void:
@@ -951,12 +943,12 @@ func UpdateLifeBar(p_characterID: int, p_result: CombatResult = null) -> void:
 	_character_representations[p_characterID]._lifebar.value = current_health
 	_character_representations[p_characterID]._damage_trail_bar.max_value = max_health
 	_character_representations[p_characterID]._damage_trail_bar.Follow(current_health)
-	_RefreshHealthLabel(p_characterID)
+	_character_representations[p_characterID].RefreshHealthText()
 
 func SetBarrierBar(p_characterID: int, p_barrier: int) -> void:
 	_character_representations[p_characterID]._barrier_bar.value = p_barrier
 	_character_representations[p_characterID]._barrier_bar.visible = p_barrier > 0
-	_RefreshHealthLabel(p_characterID)
+	_character_representations[p_characterID].RefreshHealthText()
 
 func VisualizeCharacter(p_characterID: int) -> void:
 	_character_representations[p_characterID]._level.text = str(_characters[p_characterID]._level)

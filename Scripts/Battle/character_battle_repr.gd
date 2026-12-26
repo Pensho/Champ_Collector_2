@@ -136,6 +136,12 @@ func GetVisualEffects() -> CharacterVisualEffects:
 func GetSpriteAnimator() -> CharacterSpriteAnimator:
 	return _sprite_animator
 
+# Reads the bars rather than live state, so it shows what has been presented so far.
+func RefreshHealthText() -> void:
+	var has_barrier: bool = _barrier_bar.visible and _barrier_bar.value > 0
+	var shown_bar: ProgressBar = _barrier_bar if has_barrier else _lifebar
+	_lifebar_text.text = str(int(shown_bar.value))
+
 func ScaleArt(p_scale: Vector2) -> void:
 	_sprite_animator.SetBaseScale(p_scale)
 	_visual_effects.SetEchoScale(p_scale)
