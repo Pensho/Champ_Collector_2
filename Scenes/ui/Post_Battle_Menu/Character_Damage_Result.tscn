@@ -3,11 +3,6 @@
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_fu18n"]
 [ext_resource type="Script" uid="uid://30ag8l24uc1l" path="res://Scripts/UI/Post_Battle_UI/character_damage_result.gd" id="1_ptaac"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu18n"]
-bg_color = Color(0.24705882, 0.24705882, 0.24705882, 0.54509807)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptaac"]
-
 [node name="CharacterDamageResult" type="Control" unique_id=459099040 node_paths=PackedStringArray("_name", "_texture", "_damage_bar", "_damage_label")]
 layout_mode = 3
 anchors_preset = 15
@@ -45,8 +40,6 @@ expand_mode = 1
 custom_minimum_size = Vector2(100, 10)
 layout_mode = 2
 size_flags_horizontal = 0
-theme_override_styles/background = SubResource("StyleBoxFlat_fu18n")
-theme_override_styles/fill = SubResource("StyleBoxFlat_ptaac")
 show_percentage = false
 
 [node name="Label" type="Label" parent="VBoxContainer/ProgressBar" unique_id=1952738908]

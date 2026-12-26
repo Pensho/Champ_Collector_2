@@ -33,7 +33,7 @@ start only if the test is approved.
 
 Each type is a named variation in `default_theme.tres`, chosen per node through
 `theme_type_variation`. The base `Button` keeps its current look, so a screen changes only
-when it is converted. Checkboxes, sliders, scrollbars, separators, text fields and dropdown
+when it is converted. Checkboxes, sliders, scrollbars, progress bars, separators, text fields and dropdown
 lists get their look on every screen from `controls_theme.tres`, the project theme.
 
 | Variation | Purpose | First used on |
@@ -84,7 +84,7 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Checkbox, slider, scrollbar, dropdown and separator parts | Various | Various | 4 | draft, in `UI/Controls/` |
 | Shop card, with available and sold-out looks | 380 × 170 | None | 5 | needs design |
 | Save slot card | 400 × 150 | None | 5 | needed |
-| Bar frame | 128 × 24 | Nine-slice | 5 | needed |
+| Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
 | Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
 
 Requirements for every sliced asset:

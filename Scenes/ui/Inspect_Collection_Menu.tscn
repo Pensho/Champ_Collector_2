@@ -18,6 +18,16 @@
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/window_frame_sheer_1.png" id="window_sheer"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/bar_fill_1.png" id="bar_fill"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_experience_fill"]
+texture = ExtResource("bar_fill")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+modulate_color = Color(0.68, 0.35, 0.7, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_collection"]
 content_margin_left = 22.0
@@ -46,28 +56,6 @@ shader_parameter/silhouette_color = Color(0.66, 0.57, 0.4, 0.55)
 shader = ExtResource("5_lsdxp")
 shader_parameter/texture_albedo = ExtResource("6_35r4v")
 shader_parameter/silhouette_color = Color(0.66, 0.57, 0.4, 0.55)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lgjj3"]
-bg_color = Color(0.5529412, 0.3529412, 0.5254902, 0.21960784)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
-expand_margin_right = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u3wy6"]
-bg_color = Color(0.75081414, 0.17742631, 0.72142476, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_bottom = 2
-corner_radius_top_left = 2
-corner_radius_top_right = 2
-corner_radius_bottom_right = 2
-corner_radius_bottom_left = 2
 
 [node name="InspectCollection" type="Control" unique_id=226476496 node_paths=PackedStringArray("_attribute_labels", "_attribute_gear_labels", "_selected_char_label", "_selected_char_level", "_selected_char_nature", "_selected_char_nature_tooltip", "_experience_bar", "_experience_bar_text", "_skill_rows", "_passive_row", "v_box_container_equipped_items", "_tab_bar_collection", "_characters_panel", "_scroll_container_items", "_scroll_container_reagents", "_grid_container_characters", "_button_sort_level", "_cancel_sacrifice_button", "_grid_container_items", "_selected_character_texture", "_deselect_button", "_name_plate", "_release_button", "_ascend_button", "_renown_window", "_buy_roster_slot", "_selected_char_renown_pips", "_grid_container_reagents", "_tab_bar_gear_skills", "_gear_tab_nodes", "_skills_panel")]
 custom_minimum_size = Vector2(1280, 720)
@@ -1030,8 +1018,7 @@ expand_mode = 1
 custom_minimum_size = Vector2(0, 25)
 layout_mode = 2
 theme = ExtResource("1_riq8p")
-theme_override_styles/background = SubResource("StyleBoxFlat_lgjj3")
-theme_override_styles/fill = SubResource("StyleBoxFlat_u3wy6")
+theme_override_styles/fill = SubResource("StyleBoxTexture_experience_fill")
 show_percentage = false
 
 [node name="Label" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/Panel_Details/VBoxContainer_Gear/ProgressBar" unique_id=855714334]
@@ -1052,7 +1039,7 @@ text_overrun_behavior = 3
 [node name="Label_Character_Nature" type="Label" parent="MarginContainer/HBoxContainer2/VBoxContainer2/Panel_Details/VBoxContainer_Gear" unique_id=1136376217]
 layout_mode = 2
 theme = ExtResource("1_riq8p")
-theme_override_colors/font_color = Color(0.5137255, 1, 0.5058824, 1)
+theme_override_colors/font_color = Color(1, 0.741176, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.47058824)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 3
