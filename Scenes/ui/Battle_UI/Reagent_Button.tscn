@@ -43,17 +43,21 @@ shader_parameter/noise_darkening = 0.4850000230375
 shader_parameter/shade_curve = SubResource("CurveTexture_vertical_shade")
 shader_parameter/shade_strength = 1.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_edge"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.04, 0.05, 0.065, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_frame"]
 draw_center = false
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
 
 [node name="Reagent_1" type="Button" unique_id=324898106 node_paths=PackedStringArray("_rarity_backdrop", "_icon_rect", "_frame")]
 offset_right = 100.0
@@ -86,11 +90,25 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
 
+[node name="Panel_Edge" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_edge")
+
 [node name="Panel_Frame" type="Panel" parent="." unique_id=1387462905]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
