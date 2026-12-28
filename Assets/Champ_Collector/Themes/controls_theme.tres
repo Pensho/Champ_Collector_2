@@ -1,57 +1,19 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" format=3 uid="uid://bpsonf8fm86f1"]
 
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/checkbox_checked_1.png" id="checkbox_checked"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/checkbox_checked_disabled_1.png" id="checkbox_checked_disabled"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/checkbox_unchecked_1.png" id="checkbox_unchecked"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/checkbox_unchecked_disabled_1.png" id="checkbox_unchecked_disabled"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/dropdown_arrow_1.png" id="dropdown_arrow"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/option_mark_1.png" id="option_mark"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/option_mark_empty_1.png" id="option_mark_empty"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/scroll_grabber_1.png" id="scroll_grabber"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/scroll_grabber_hover_1.png" id="scroll_grabber_hover"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/separator_1.png" id="separator"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/slider_grabber_1.png" id="slider_grabber"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/slider_grabber_hover_1.png" id="slider_grabber_hover"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Frames/tooltip_frame_1.png" id="tooltip_frame"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/bar_fill_1.png" id="bar_fill"]
-
-[sub_resource type="StyleBoxFlat" id="field"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-bg_color = Color(0.047, 0.067, 0.078, 0.9)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.59, 0.48, 0.31, 1)
-
-[sub_resource type="StyleBoxFlat" id="field_focus"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.89, 0.77, 0.53, 1)
-
-[sub_resource type="StyleBoxTexture" id="popup"]
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
-texture = ExtResource("tooltip_frame")
-texture_margin_left = 20.0
-texture_margin_top = 20.0
-texture_margin_right = 24.0
-texture_margin_bottom = 24.0
-
-[sub_resource type="StyleBoxFlat" id="popup_hover"]
-bg_color = Color(0.89, 0.77, 0.53, 0.18)
+[ext_resource type="Texture2D" uid="uid://dt8gp056jxpph" path="res://Assets/Champ_Collector/UI/Controls/bar_fill_1.png" id="bar_fill"]
+[ext_resource type="Texture2D" uid="uid://d1tluf2jvbo81" path="res://Assets/Champ_Collector/UI/Controls/checkbox_checked_1.png" id="checkbox_checked"]
+[ext_resource type="Texture2D" uid="uid://dk4nqkcy8rlto" path="res://Assets/Champ_Collector/UI/Controls/checkbox_checked_disabled_1.png" id="checkbox_checked_disabled"]
+[ext_resource type="Texture2D" uid="uid://djkmjdjh0uxyr" path="res://Assets/Champ_Collector/UI/Controls/checkbox_unchecked_1.png" id="checkbox_unchecked"]
+[ext_resource type="Texture2D" uid="uid://naf05c80yba3" path="res://Assets/Champ_Collector/UI/Controls/checkbox_unchecked_disabled_1.png" id="checkbox_unchecked_disabled"]
+[ext_resource type="Texture2D" uid="uid://b67b2cf1mxojk" path="res://Assets/Champ_Collector/UI/Controls/dropdown_arrow_1.png" id="dropdown_arrow"]
+[ext_resource type="Texture2D" uid="uid://cfk0q0ibtx2tb" path="res://Assets/Champ_Collector/UI/Controls/option_mark_1.png" id="option_mark"]
+[ext_resource type="Texture2D" uid="uid://bdp4karhmy8iv" path="res://Assets/Champ_Collector/UI/Controls/option_mark_empty_1.png" id="option_mark_empty"]
+[ext_resource type="Texture2D" uid="uid://dcmn4f3ckp87t" path="res://Assets/Champ_Collector/UI/Controls/scroll_grabber_1.png" id="scroll_grabber"]
+[ext_resource type="Texture2D" uid="uid://cq030kiwmpaon" path="res://Assets/Champ_Collector/UI/Controls/scroll_grabber_hover_1.png" id="scroll_grabber_hover"]
+[ext_resource type="Texture2D" uid="uid://d0dii83nxmsbk" path="res://Assets/Champ_Collector/UI/Controls/separator_1.png" id="separator"]
+[ext_resource type="Texture2D" uid="uid://df4myfb1cfqhp" path="res://Assets/Champ_Collector/UI/Controls/slider_grabber_1.png" id="slider_grabber"]
+[ext_resource type="Texture2D" uid="uid://dbq5p7qflyfqa" path="res://Assets/Champ_Collector/UI/Controls/slider_grabber_hover_1.png" id="slider_grabber_hover"]
+[ext_resource type="Texture2D" uid="uid://dxexouese026n" path="res://Assets/Champ_Collector/UI/Frames/tooltip_frame_1.png" id="tooltip_frame"]
 
 [sub_resource type="StyleBoxTexture" id="scroll_grabber"]
 content_margin_left = 8.0
@@ -75,18 +37,6 @@ texture_margin_top = 9.0
 texture_margin_right = 4.0
 texture_margin_bottom = 9.0
 
-[sub_resource type="StyleBoxFlat" id="scroll_track"]
-content_margin_left = 8.0
-content_margin_top = 0.0
-content_margin_right = 8.0
-content_margin_bottom = 0.0
-bg_color = Color(0.047, 0.067, 0.078, 0.9)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.45, 0.37, 0.24, 1)
-
 [sub_resource type="StyleBoxFlat" id="scroll_track_horizontal"]
 content_margin_left = 0.0
 content_margin_top = 8.0
@@ -106,9 +56,7 @@ content_margin_right = 0.0
 content_margin_bottom = 3.0
 texture = ExtResource("separator")
 texture_margin_left = 24.0
-texture_margin_top = 0.0
 texture_margin_right = 24.0
-texture_margin_bottom = 0.0
 
 [sub_resource type="StyleBoxFlat" id="slider_fill"]
 content_margin_left = 0.0
@@ -134,6 +82,44 @@ border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.047, 0.067, 0.078, 1)
 
+[sub_resource type="StyleBoxFlat" id="field_focus"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.89, 0.77, 0.53, 1)
+
+[sub_resource type="StyleBoxFlat" id="field"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.047, 0.067, 0.078, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.59, 0.48, 0.31, 1)
+
+[sub_resource type="StyleBoxFlat" id="popup_hover"]
+bg_color = Color(0.89, 0.77, 0.53, 0.18)
+
+[sub_resource type="StyleBoxTexture" id="popup"]
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+texture = ExtResource("tooltip_frame")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
 [sub_resource type="StyleBoxFlat" id="bar_track"]
 bg_color = Color(0.165, 0.173, 0.184, 1)
 border_width_left = 2
@@ -150,6 +136,18 @@ texture_margin_right = 2.0
 texture_margin_bottom = 3.0
 axis_stretch_horizontal = 1
 modulate_color = Color(1, 0.76, 0.37, 1)
+
+[sub_resource type="StyleBoxFlat" id="scroll_track"]
+content_margin_left = 8.0
+content_margin_top = 0.0
+content_margin_right = 8.0
+content_margin_bottom = 0.0
+bg_color = Color(0.047, 0.067, 0.078, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.45, 0.37, 0.24, 1)
 
 [resource]
 CheckBox/constants/h_separation = 10
