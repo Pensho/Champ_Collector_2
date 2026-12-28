@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c4m8w3yevqvj5" path="res://Assets/Champ_Collector/UI/Battle_Result/defeat_banner.png" id="defeat_banner"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/Post_Battle_Menu/Loss_Summary.tscn" id="losses"]
 [ext_resource type="Shader" uid="uid://gilvwaqs13oj" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/battle_picture.gdshader" id="picture_shader"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Laid_Plaque_Button.tscn" id="plaque_button"]
 [ext_resource type="PackedScene" uid="uid://bklqxrodicmr4" path="res://Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn" id="rewards"]
 [ext_resource type="Script" uid="uid://b4s2d8usop6na" path="res://Scripts/UI/Battle_UI/post_battle_menu.gd" id="script"]
 [ext_resource type="Resource" path="res://Data/Sound_Cues/battle_lost_sting_cue.tres" id="sting"]
@@ -192,6 +192,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 text = "Replay"
+theme_type_variation = &"PlaqueButton"
 
 [node name="Button_Edit_Team" parent="Results/HBoxContainer_Buttons" unique_id=1083698240 instance=ExtResource("plaque_button")]
 custom_minimum_size = Vector2(150, 46)
@@ -199,6 +200,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 text = "Edit team"
+theme_type_variation = &"PlaqueButton"
 
 [node name="Button_Keep_Fighting" parent="Results/HBoxContainer_Buttons" unique_id=212304110 instance=ExtResource("plaque_button")]
 visible = false
@@ -207,6 +209,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 text = "Keep fighting"
+theme_type_variation = &"PlaqueButton"
 
 [node name="Button_End" parent="Results/HBoxContainer_Buttons" unique_id=2088379344 instance=ExtResource("plaque_button")]
 custom_minimum_size = Vector2(150, 46)
@@ -214,6 +217,7 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 text = "Leave"
+theme_type_variation = &"PlaqueButton"
 
 [node name="Victory_Banner" type="Control" parent="Results" unique_id=202728616]
 anchors_preset = 0

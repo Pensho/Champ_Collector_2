@@ -3543,6 +3543,10 @@ no hover, so press and release carry the feedback and hover is a desktop extra.
 Feedback is tint and movement, never glow or outline (14.1, 14.2). Worked example:
 the hung Haul button, `Scripts/UI/Adventure/haul_button.gd`.
 
+**A slate plaque lying on a window or a map casts a hard drop shadow**, offset down
+and to the right (`Laid_Plaque_Button.tscn`). Plaques hung from chains and gold thread
+buttons, which are sewn into the cloth, cast none.
+
 > **Not yet written.** Outline weight at UI scale, corner treatment, panel fill
 > values, button states (idle, pressed, disabled), and whether UI chrome sits
 > inside the four-band ramp or is exempt.

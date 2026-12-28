@@ -39,7 +39,7 @@ lists get their look on every screen from `controls_theme.tres`, the project the
 | Variation | Purpose | First used on |
 |---|---|---|
 | `NavigationSign` (a `Label`) | Names a place in a scene's art; part of `Scenes/Hubs/Navigation_Place.tscn` | Reclaimed City |
-| `PlaqueButton` | An action in a scene, outside any window; placed as `Plaque_Button.tscn`, `Hung_Plaque_Button.tscn` at the top of the screen, or `Laid_Plaque_Button.tscn` (drop shadow) on top of a map | Every converted screen |
+| `PlaqueButton` | An action in a scene, outside any window; placed as `Plaque_Button.tscn`, `Hung_Plaque_Button.tscn` at the top of the screen, or `Laid_Plaque_Button.tscn` (drop shadow) on top of a window or a map | Every converted screen |
 | `PlaqueButtonSmall` | Small spots: Buy, sorting | Shop, collection |
 | `PlaqueButtonLarge` | The main action of a screen, unless it shares a row with other buttons | Pre-Adventure, Finish Adventure |
 | `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Every window that is not a document |
