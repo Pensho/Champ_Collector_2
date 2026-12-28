@@ -4409,10 +4409,6 @@ msgstr "행운의 은총 없음"
 msgid "You don't have any Fortune's Favors of this tier."
 msgstr "이 등급의 행운의 은총이 없습니다."
 
-#: Scripts/UI/recruitment_menu.gd:70
-msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr "행운의 은총 1개를 써서 모집할까요?"
-
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
 msgstr "아직 여기서 떠날 수 있는 모험이 없습니다."

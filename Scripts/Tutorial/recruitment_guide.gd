@@ -13,13 +13,14 @@ func _ready() -> void:
 	PointAt(_first_target)
 
 
-## In the recruitment menu, _first_target is the Bone Favor: Recruit while the confirm is open,
-## nothing while the reveal plays. Connect after the menu's own Recruit handler, which closes the
-## confirm and starts the reveal.
-func FollowRecruitment(p_confirm: ButtonWithOptions, p_reveal: FortunesFavorReveal) -> void:
-	p_confirm.visibility_changed.connect(func() -> void:
-		PointAt(p_confirm.button_left if p_confirm.visible else _first_target))
-	p_confirm.button_left.pressed.connect(HideSpotlight)
+## In the recruitment menu, _first_target is the Bone Favor: Recruit once a Favor is selected,
+## nothing from the click on it until the reveal closes. Connect after the menu's own Recruit
+## handler, which hides the button.
+func FollowRecruitment(p_recruit: Button, p_reveal: FortunesFavorReveal) -> void:
+	p_recruit.visibility_changed.connect(func() -> void:
+		if(p_recruit.visible):
+			PointAt(p_recruit))
+	p_recruit.pressed.connect(HideSpotlight)
 	p_reveal.finished.connect(PointAt.bind(_first_target))
 
 

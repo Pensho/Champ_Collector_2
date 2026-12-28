@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/casket_favor.gd" id="script"]
+[ext_resource type="Shader" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/fortunes_favor.gdshader" id="favor"]
+[ext_resource type="Shader" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/favor_glow.gdshader" id="favor_glow"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Recruitment/brass_favor_light.png" id="light_map"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Recruitment/brass_favor.png" id="tablet"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Recruitment/brass_favor_needle.png" id="needle"]
+[ext_resource type="Texture2D" uid="uid://d0teubjkahslu" path="res://Assets/Champ_Collector/Particles/Spark_Fleck.png" id="spark"]
+
+[sub_resource type="CanvasItemMaterial" id="additive"]
+blend_mode = 1
+
+[sub_resource type="FastNoiseLite" id="noise"]
+noise_type = 3
+frequency = 0.03
+
+[sub_resource type="NoiseTexture2D" id="burn_noise"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("noise")
+
+[sub_resource type="FastNoiseLite" id="soft_noise"]
+frequency = 0.02
+fractal_octaves = 2
+
+[sub_resource type="NoiseTexture2D" id="flow_noise"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("soft_noise")
+
+[sub_resource type="ShaderMaterial" id="magic"]
+shader = ExtResource("favor")
+shader_parameter/glow_color = Color(0.3, 0.85, 1, 1)
+shader_parameter/light_map = ExtResource("light_map")
+shader_parameter/flow_noise = SubResource("flow_noise")
+shader_parameter/power = 1.0
+shader_parameter/weakest = 0.1
+shader_parameter/strongest = 1.9
+shader_parameter/cast_light = 0.5
+shader_parameter/flow_speed = Vector2(0.05, -0.09)
+shader_parameter/flow_scale = 0.8
+shader_parameter/surge = 0.0
+shader_parameter/brightness = 1.0
+shader_parameter/burned = 0.0
+shader_parameter/ember_width = 0.12
+shader_parameter/burn_noise = SubResource("burn_noise")
+
+[sub_resource type="ShaderMaterial" id="needle_magic"]
+shader = ExtResource("favor")
+shader_parameter/glow_color = Color(0.3, 0.85, 1, 1)
+shader_parameter/flow_noise = SubResource("flow_noise")
+shader_parameter/power = 1.0
+shader_parameter/weakest = 0.1
+shader_parameter/strongest = 1.9
+shader_parameter/cast_light = 0.5
+shader_parameter/flow_speed = Vector2(0.05, -0.09)
+shader_parameter/flow_scale = 0.8
+shader_parameter/surge = 0.0
+shader_parameter/brightness = 1.0
+shader_parameter/burned = 0.0
+shader_parameter/ember_width = 0.12
+shader_parameter/burn_noise = SubResource("burn_noise")
+
+[sub_resource type="ShaderMaterial" id="hugging_light"]
+shader = ExtResource("favor_glow")
+shader_parameter/size = Vector2(206, 265)
+shader_parameter/reach = 28.0
+shader_parameter/flow_noise = SubResource("flow_noise")
+shader_parameter/flow_speed = 0.06
+
+[sub_resource type="Gradient" id="mote_fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.9, 1, 1, 1, 0.6, 1, 1, 1, 0)
+
+[node name="CasketFavor" type="TextureButton" node_paths=PackedStringArray("_body", "_tablet", "_needle", "_glow", "_motes", "_burn_sparks")]
+custom_minimum_size = Vector2(184, 200)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 184.0
+offset_bottom = 200.0
+script = ExtResource("script")
+_body = NodePath("Body")
+_tablet = NodePath("Body/Picture/Tablet")
+_needle = NodePath("Body/Picture/Needle")
+_glow = NodePath("Body/Picture/Glow")
+_motes = NodePath("Body/Picture/Motes")
+_light_map = ExtResource("light_map")
+_burn_sparks = NodePath("Body/Picture/Burn_Sparks")
+_rest_scale = 0.8
+_rise_height = 47.0
+_rise_duration = 0.45
+_float_distance = 4.0
+_float_speed = 1.7
+_rest_glow = 0.3
+_raised_glow = 0.95
+_rest_power = 0.7
+_rest_tremble_degrees = 1.0
+_raised_tremble_degrees = 5.0
+_tremble_speed = 17.0
+_spin_turns = 6.0
+_spin_duration = 1.1
+_surge = 1.6
+_burn_duration = 0.8
+_empty_brightness = 0.35
+
+[node name="Body" type="Node2D" parent="."]
+position = Vector2(92, 174)
+scale = Vector2(0.8, 0.8)
+
+[node name="Picture" type="Control" parent="Body"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -75.0
+offset_top = -209.0
+offset_right = 75.0
+mouse_filter = 2
+
+[node name="Glow" type="ColorRect" parent="Body/Picture"]
+modulate = Color(0.3, 0.85, 1, 0.3)
+material = SubResource("hugging_light")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 28.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tablet" type="TextureRect" parent="Body/Picture"]
+texture_filter = 4
+material = SubResource("magic")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("tablet")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Needle" type="TextureRect" parent="Body/Picture"]
+texture_filter = 4
+material = SubResource("needle_magic")
+layout_mode = 0
+offset_left = 66.8
+offset_top = 35.5
+offset_right = 83.2
+offset_bottom = 171.5
+rotation = 0.42
+pivot_offset = Vector2(8.2, 68.3)
+mouse_filter = 2
+texture = ExtResource("needle")
+expand_mode = 1
+
+[node name="Motes" type="CPUParticles2D" parent="Body/Picture"]
+material = SubResource("additive")
+position = Vector2(75, 110)
+amount = 14
+texture = ExtResource("spark")
+lifetime = 2.4
+preprocess = 2.4
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(70, 80)
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 20.0
+gravity = Vector2(0, -10)
+initial_velocity_min = 8.0
+initial_velocity_max = 22.0
+scale_amount_min = 0.25
+scale_amount_max = 0.5
+color = Color(0.3, 0.85, 1, 1)
+color_ramp = SubResource("mote_fade")
+
+[node name="Burn_Sparks" type="CPUParticles2D" parent="Body/Picture"]
+material = SubResource("additive")
+position = Vector2(75, 104)
+emitting = false
+amount = 70
+texture = ExtResource("spark")
+lifetime = 1.1
+one_shot = true
+explosiveness = 0.35
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(70, 95)
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 45.0
+gravity = Vector2(0, -60)
+initial_velocity_min = 40.0
+initial_velocity_max = 130.0
+scale_amount_min = 0.35
+scale_amount_max = 0.8
+color = Color(0.3, 0.85, 1, 1)
+color_ramp = SubResource("mote_fade")

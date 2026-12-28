@@ -4413,10 +4413,6 @@ msgstr "Keine Gunst Fortunas"
 msgid "You don't have any Fortune's Favors of this tier."
 msgstr "Du hast keine Gunst Fortunas dieser Stufe."
 
-#: Scripts/UI/recruitment_menu.gd:70
-msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr "1 Gunst Fortunas zum Rekrutieren ausgeben?"
-
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
 msgstr "Von hier führen noch keine Abenteuer hinaus."

@@ -29,7 +29,7 @@ enum Phase
 @export var _burst_duration: float
 @export var _burst_distance: float
 @export var _flash_duration: float
-## Space between the champion art and the name above it and the rarity below it.
+## Space between the champion art and the rarity above it, and at the top of the screen.
 @export var _name_label_gap: float
 @export var _name_fade_duration: float
 
@@ -98,7 +98,15 @@ func _gui_input(p_event: InputEvent) -> void:
 			_Close()
 			finished.emit()
 
-## A won champion and its labels stay on screen, letting clicks through, until the next Play or scene change.
+func IsChampionStanding() -> bool:
+	return visible and _champion_art.visible
+
+func DismissChampion() -> void:
+	if(IsChampionStanding()):
+		hide()
+
+## A won champion and its labels stay on screen, letting clicks through,
+## until DismissChampion or the next Play.
 func _Close() -> void:
 	if(not _champion_art.visible):
 		hide()
@@ -145,17 +153,15 @@ func _Burst(p_champion_entry: Dictionary) -> void:
 		_panels[index].BurstOut(direction, _burst_distance, _burst_duration)
 
 func _ShowChampionLabels(p_champion: CharacterPreset, p_art_height: float, p_rarity_color: Color) -> void:
-	var screen_height: float = get_viewport_rect().size.y
 	var art_top: float = _champion_art.position.y + (_champion_art.size.y - p_art_height) * 0.5
-	var art_bottom: float = art_top + p_art_height
+	var labels_height: float = _champion_name_label.size.y + _champion_rarity_label.size.y
+	var labels_top: float = maxf(art_top - _name_label_gap - labels_height, _name_label_gap)
 
 	_champion_name_label.text = p_champion._name
-	_champion_name_label.position.y = maxf(
-			art_top - _name_label_gap - _champion_name_label.size.y, _name_label_gap)
+	_champion_name_label.position.y = labels_top
 	_champion_rarity_label.text = Types.RarityName(p_champion._rarity)
 	_champion_rarity_label.add_theme_color_override("font_color", p_rarity_color)
-	_champion_rarity_label.position.y = minf(
-			art_bottom + _name_label_gap, screen_height - _name_label_gap - _champion_rarity_label.size.y)
+	_champion_rarity_label.position.y = labels_top + _champion_name_label.size.y
 
 	for label: Label in [_champion_name_label, _champion_rarity_label]:
 		label.modulate.a = 0.0

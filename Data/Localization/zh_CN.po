@@ -4409,10 +4409,6 @@ msgstr "没有命运眷顾"
 msgid "You don't have any Fortune's Favors of this tier."
 msgstr "你没有这一阶的命运眷顾。"
 
-#: Scripts/UI/recruitment_menu.gd:70
-msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr "消耗1个命运眷顾进行招募？"
-
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
 msgstr "这里暂时还没有通往外界的冒险。"

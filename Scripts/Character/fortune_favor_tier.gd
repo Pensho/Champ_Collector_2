@@ -15,6 +15,9 @@ enum TierType
 @export var supplies_amount: int
 @export var recruitable_champions: Array[CharacterPreset]
 
+## Light of the magic in this tier.
+@export var glow_color: Color
+
 @export_group("Reveal")
 @export var silver_texture: Texture2D
 @export var supplies_texture: Texture2D

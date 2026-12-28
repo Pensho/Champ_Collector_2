@@ -5220,10 +5220,6 @@ msgstr ""
 msgid "You don't have any Fortune's Favors of this tier."
 msgstr ""
 
-#: Scripts/UI/recruitment_menu.gd:70
-msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr ""
-
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
 msgstr ""

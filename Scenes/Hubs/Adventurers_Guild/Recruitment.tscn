@@ -4,15 +4,27 @@
 [ext_resource type="Texture2D" uid="uid://c8qfjupp5x8hn" path="res://Assets/Champ_Collector/Scenery/Reclaimed_City_Art/reclaimed_city_recruitment_tent_2.jpg" id="2_bume3"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="3_theme"]
 [ext_resource type="PackedScene" uid="uid://bm6xwrr37gevr" path="res://Scenes/ui/Resources/Resource_Bar.tscn" id="4_resource_bar"]
-[ext_resource type="Texture2D" uid="uid://d3ribnb76plyc" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Bone/Fortunes_Favor_Bone_1.png" id="5_favor_icon"]
-[ext_resource type="Texture2D" uid="uid://dq3fohqivkweb" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Brass/Fortunes_Favor_Brass_1.png" id="6_brass_icon"]
-[ext_resource type="Texture2D" uid="uid://d1le2k5exvc1b" path="res://Assets/Champ_Collector/Icons/Resources/Fortunes_Favor/Parchment/Fortunes_Favor_Parchment_1.png" id="7_parchment_icon"]
 [ext_resource type="PackedScene" uid="uid://cyim3fnbx3k8a" path="res://Scenes/Hubs/Adventurers_Guild/Fortunes_Favor_Reveal.tscn" id="8_reveal"]
+[ext_resource type="Texture2D" uid="uid://bpsg3msq6usuj" path="res://Assets/Champ_Collector/UI/Recruitment/bone_favor.png" id="bone_favor"]
+[ext_resource type="Texture2D" uid="uid://bytbxbllwpqfl" path="res://Assets/Champ_Collector/UI/Recruitment/bone_favor_light.png" id="bone_light"]
+[ext_resource type="Texture2D" uid="uid://n3d21buwclek" path="res://Assets/Champ_Collector/UI/Recruitment/bone_favor_needle.png" id="bone_needle"]
+[ext_resource type="Texture2D" uid="uid://bklqbugcgbf3x" path="res://Assets/Champ_Collector/UI/Recruitment/favor_casket.png" id="casket"]
+[ext_resource type="PackedScene" path="res://Scenes/Hubs/Adventurers_Guild/Casket_Favor.tscn" id="casket_favor"]
+[ext_resource type="Texture2D" uid="uid://it0vfk8bubt3" path="res://Assets/Champ_Collector/UI/Recruitment/favor_casket_front.png" id="casket_front"]
 [ext_resource type="Script" uid="uid://ftw3vakko6yx" path="res://Scripts/Tutorial/recruitment_guide.gd" id="guide_script"]
 [ext_resource type="PackedScene" uid="uid://obhiyxfr2ts5" path="res://Scenes/ui/General_UI/Spotlight_Overlay.tscn" id="guide_spotlight"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Laid_Plaque_Button.tscn" id="laid_plaque_button"]
+[ext_resource type="Texture2D" uid="uid://gtts5slyglm8" path="res://Assets/Champ_Collector/UI/Recruitment/parchment_favor.png" id="parchment_favor"]
+[ext_resource type="Texture2D" uid="uid://lyxvxyen0ym7" path="res://Assets/Champ_Collector/UI/Recruitment/parchment_favor_light.png" id="parchment_light"]
+[ext_resource type="Texture2D" uid="uid://1gnht2n23ngb" path="res://Assets/Champ_Collector/UI/Recruitment/parchment_favor_needle.png" id="parchment_needle"]
+[ext_resource type="Resource" uid="uid://ur2bxpb3t3fb" path="res://Data/Recruitment/Bone_Tier.tres" id="tier_bone"]
+[ext_resource type="Resource" uid="uid://bskediuji6170" path="res://Data/Recruitment/Brass_Tier.tres" id="tier_brass"]
+[ext_resource type="Resource" uid="uid://c5twqhky48bn4" path="res://Data/Recruitment/Parchment_Tier.tres" id="tier_parchment"]
+[ext_resource type="PackedScene" path="res://Scenes/Hubs/Adventurers_Guild/Yard_Champion.tscn" id="yard_champion"]
+[ext_resource type="Script" uid="uid://by7ki6w8iqf78" path="res://Scripts/UI/recruitment_yard.gd" id="yard_script"]
 
-[node name="RecruitmentMenu" type="Control" unique_id=259832161 node_paths=PackedStringArray("_bone_favor_count_label", "_brass_favor_count_label", "_parchment_favor_count_label", "_reveal", "_guide")]
+[node name="RecruitmentMenu" type="Control" unique_id=259832161 node_paths=PackedStringArray("_favors", "_yard", "_recruit_button", "_input_blocker", "_reveal", "_guide")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -20,11 +32,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_recruitment")
-_bone_favor_count_label = NodePath("ColorRect/Label_Bone_Favor_Count")
-_brass_favor_count_label = NodePath("ColorRect/Label_Brass_Favor_Count")
-_parchment_favor_count_label = NodePath("ColorRect/Label_Parchment_Favor_Count")
+_favors = [NodePath("Casket/Bone_Favor"), NodePath("Casket/Brass_Favor"), NodePath("Casket/Parchment_Favor")]
+_yard = NodePath("Yard")
+_recruit_button = NodePath("Button_Recruit")
+_input_blocker = NodePath("Input_Blocker")
 _reveal = NodePath("FortunesFavorReveal")
 _guide = NodePath("Guide_Layer/Recruitment_Guide")
+_resting_edge_color = Color(0.55, 0.62, 0.72, 0.6)
 
 [node name="Background" type="TextureRect" parent="." unique_id=68433673]
 layout_mode = 0
@@ -32,118 +46,197 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("2_bume3")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=835437436]
+[node name="Yard" type="Control" parent="." unique_id=1771716214 node_paths=PackedStringArray("_places", "_change_timer")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("yard_script")
+_places = [NodePath("Front"), NodePath("Left"), NodePath("Right"), NodePath("Far_Left"), NodePath("Far_Right")]
+_change_timer = NodePath("Change_Timer")
+
+[node name="Change_Timer" type="Timer" parent="Yard" unique_id=901827357]
+wait_time = 5.0
+
+[node name="Far_Left" parent="Yard" unique_id=1414152072 instance=ExtResource("yard_champion")]
 layout_mode = 0
-offset_left = 39.0
-offset_top = 202.0
-offset_right = 206.0
-offset_bottom = 593.0
-color = Color(0, 0, 0, 0.92156863)
+offset_left = 290.0
+offset_top = 462.0
+offset_right = 290.0
+offset_bottom = 462.0
+scale = Vector2(0.6, 0.6)
 
-[node name="Button_Bone_Favor" type="TextureButton" parent="ColorRect" unique_id=1446255100]
+[node name="Far_Right" parent="Yard" unique_id=1956635809 instance=ExtResource("yard_champion")]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 462.0
+offset_right = 500.0
+offset_bottom = 462.0
+scale = Vector2(0.6, 0.6)
+
+[node name="Left" parent="Yard" unique_id=1370445189 instance=ExtResource("yard_champion")]
+layout_mode = 0
+offset_left = 185.0
+offset_top = 492.0
+offset_right = 185.0
+offset_bottom = 492.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Right" parent="Yard" unique_id=1772132063 instance=ExtResource("yard_champion")]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 492.0
+offset_right = 600.0
+offset_bottom = 492.0
+scale = Vector2(0.8, 0.8)
+
+[node name="Front" parent="Yard" unique_id=374467944 instance=ExtResource("yard_champion")]
+layout_mode = 0
+offset_left = 395.0
+offset_top = 520.0
+offset_right = 395.0
+offset_bottom = 520.0
+
+[node name="Casket" type="Control" parent="." unique_id=747890462]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -75.5
-offset_top = -176.5
-offset_right = 24.5
-offset_bottom = -76.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_normal = ExtResource("5_favor_icon")
-ignore_texture_size = true
-stretch_mode = 5
+mouse_filter = 2
 
-[node name="Label_Bone_Favor_Count" type="Label" parent="ColorRect" unique_id=778897152]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 2.5
-offset_top = 39.0
-offset_right = 102.5
-offset_bottom = 89.0
-grow_horizontal = 2
+[node name="Inside" type="TextureRect" parent="Casket" unique_id=1449613894]
+texture_filter = 4
+layout_mode = 0
+offset_left = 40.0
+offset_top = 555.0
+offset_right = 700.0
+offset_bottom = 715.67
+mouse_filter = 2
+texture = ExtResource("casket")
+expand_mode = 1
+
+[node name="Bone_Favor" parent="Casket" unique_id=363530485 node_paths=PackedStringArray("_count_label") instance=ExtResource("casket_favor")]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 512.0
+offset_right = 269.0
+offset_bottom = 712.0
+tier = ExtResource("tier_bone")
+_count_label = NodePath("../Label_Bone_Favor_Count")
+_light_map = ExtResource("bone_light")
+
+[node name="Tablet" parent="Casket/Bone_Favor/Body/Picture" index="1"]
+offset_left = -9.9
+offset_top = -5.4
+offset_right = 4.6
+offset_bottom = 2.6
+texture = ExtResource("bone_favor")
+
+[node name="Needle" parent="Casket/Bone_Favor/Body/Picture" index="2"]
+offset_left = 65.4
+offset_top = 32.2
+offset_right = 83.4
+offset_bottom = 168.2
+pivot_offset = Vector2(9, 65.3)
+texture = ExtResource("bone_needle")
+
+[node name="Brass_Favor" parent="Casket" unique_id=349392082 node_paths=PackedStringArray("_count_label") instance=ExtResource("casket_favor")]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 512.0
+offset_right = 466.0
+offset_bottom = 712.0
+tier = ExtResource("tier_brass")
+_count_label = NodePath("../Label_Brass_Favor_Count")
+
+[node name="Parchment_Favor" parent="Casket" unique_id=317837225 node_paths=PackedStringArray("_count_label") instance=ExtResource("casket_favor")]
+layout_mode = 0
+offset_left = 473.0
+offset_top = 512.0
+offset_right = 657.0
+offset_bottom = 712.0
+tier = ExtResource("tier_parchment")
+_count_label = NodePath("../Label_Parchment_Favor_Count")
+_light_map = ExtResource("parchment_light")
+
+[node name="Tablet" parent="Casket/Parchment_Favor/Body/Picture" index="1"]
+offset_left = -7.0
+offset_right = 7.0
+texture = ExtResource("parchment_favor")
+
+[node name="Needle" parent="Casket/Parchment_Favor/Body/Picture" index="2"]
+offset_left = 67.0
+offset_top = 35.3
+offset_right = 83.0
+offset_bottom = 171.3
+pivot_offset = Vector2(8, 67.2)
+texture = ExtResource("parchment_needle")
+
+[node name="Front_Board" type="TextureRect" parent="Casket" unique_id=2119044268]
+texture_filter = 4
+layout_mode = 0
+offset_left = 40.0
+offset_top = 621.67
+offset_right = 700.0
+offset_bottom = 715.67
+mouse_filter = 2
+texture = ExtResource("casket_front")
+expand_mode = 1
+
+[node name="Label_Bone_Favor_Count" type="Label" parent="Casket" unique_id=629164488]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 674.0
+offset_right = 227.0
+offset_bottom = 709.0
 theme = ExtResource("3_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button_Brass_Favor" type="TextureButton" parent="ColorRect" unique_id=1392815342]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -75.5
-offset_top = -50.5
-offset_right = 24.5
-offset_bottom = 49.5
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("6_brass_icon")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label_Brass_Favor_Count" type="Label" parent="ColorRect" unique_id=1212287068]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 2.5
-offset_top = 169.0
-offset_right = 102.5
-offset_bottom = 219.0
-grow_horizontal = 2
+[node name="Label_Brass_Favor_Count" type="Label" parent="Casket" unique_id=768480174]
+layout_mode = 0
+offset_left = 324.0
+offset_top = 674.0
+offset_right = 424.0
+offset_bottom = 709.0
 theme = ExtResource("3_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button_Parchment_Favor" type="TextureButton" parent="ColorRect" unique_id=1230054914]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -75.5
-offset_top = 75.5
-offset_right = 24.5
-offset_bottom = 175.5
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("7_parchment_icon")
-ignore_texture_size = true
-stretch_mode = 5
-
-[node name="Label_Parchment_Favor_Count" type="Label" parent="ColorRect" unique_id=280003464]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 2.5
-offset_top = 293.0
-offset_right = 102.5
-offset_bottom = 343.0
-grow_horizontal = 2
+[node name="Label_Parchment_Favor_Count" type="Label" parent="Casket" unique_id=749096872]
+layout_mode = 0
+offset_left = 515.0
+offset_top = 674.0
+offset_right = 615.0
+offset_bottom = 709.0
 theme = ExtResource("3_theme")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(0.12, 0.07, 0.04, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 24
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Button_Recruit" parent="." unique_id=365392992 instance=ExtResource("laid_plaque_button")]
+layout_mode = 0
+offset_left = 790.0
+offset_top = 640.0
+offset_right = 990.0
+offset_bottom = 696.0
+text = "Recruit"
 
 [node name="ResourceBar" parent="." unique_id=1380831941 instance=ExtResource("4_resource_bar")]
 layout_mode = 0
@@ -166,6 +259,15 @@ offset_bottom = 60.0
 grow_horizontal = 0
 text = "Back"
 
+[node name="Input_Blocker" type="Control" parent="." unique_id=995487199]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="FortunesFavorReveal" parent="." unique_id=926866936 instance=ExtResource("8_reveal")]
 visible = false
 layout_mode = 1
@@ -178,9 +280,9 @@ layer = 10
 [node name="Recruitment_Guide" type="Node" parent="Guide_Layer" unique_id=1730846811 node_paths=PackedStringArray("_overlay", "_first_target")]
 script = ExtResource("guide_script")
 _overlay = NodePath("../Spotlight_Overlay")
-_first_target = NodePath("../../ColorRect/Button_Bone_Favor")
+_first_target = NodePath("../../Casket/Bone_Favor")
 
-[connection signal="pressed" from="ColorRect/Button_Bone_Favor" to="." method="_on_bone_favor_pressed"]
-[connection signal="pressed" from="ColorRect/Button_Brass_Favor" to="." method="_on_brass_favor_pressed"]
-[connection signal="pressed" from="ColorRect/Button_Parchment_Favor" to="." method="_on_parchment_favor_pressed"]
 [connection signal="pressed" from="Button_Back" to="." method="_on_back_pressed"]
+
+[editable path="Casket/Bone_Favor"]
+[editable path="Casket/Parchment_Favor"]

@@ -4417,10 +4417,6 @@ msgstr "Нет Милости Фортуны"
 msgid "You don't have any Fortune's Favors of this tier."
 msgstr "У вас нет Милостей Фортуны этого уровня."
 
-#: Scripts/UI/recruitment_menu.gd:70
-msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr "Потратить 1 Милость Фортуны на вербовку?"
-
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
 msgstr "Отсюда пока не ведёт ни одно приключение."

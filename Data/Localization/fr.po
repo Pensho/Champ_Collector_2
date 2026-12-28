@@ -4413,10 +4413,6 @@ msgstr "Aucune Faveur de la Fortune"
 msgid "You don't have any Fortune's Favors of this tier."
 msgstr "Vous n'avez aucune Faveur de la Fortune de ce rang."
 
-#: Scripts/UI/recruitment_menu.gd:70
-msgid "Spend 1 Fortune's Favor to recruit?"
-msgstr "Dépenser 1 Faveur de la Fortune pour recruter ?"
-
 #: Scripts/UI/region_map_menu.gd:11
 msgid "No adventures lead out from here yet."
 msgstr "Aucune aventure ne part encore d'ici."
