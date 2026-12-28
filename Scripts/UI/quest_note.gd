@@ -3,7 +3,6 @@ class_name QuestNote extends Control
 signal pressed(p_posted: QuestBoardHandler.PostedQuest)
 
 const MAX_TILT_DEGREES: float = 4.0
-const ACTIVE_TOOLTIP: String = "Accepted: your next Adventure in this Act takes it along."
 
 @export var _paper: TextureRect
 @export var _shadow: TextureRect
@@ -11,7 +10,6 @@ const ACTIVE_TOOLTIP: String = "Accepted: your next Adventure in this Act takes 
 @export var _challenge_paper: Texture2D
 @export var _main_paper: Texture2D
 @export var _stamp: TextureRect
-@export var _tooltip: ToolTip
 @export var _button_select: Button
 ## Where the nail is on the side note's paper.
 @export var _side_nail_point: Vector2 = Vector2.ZERO
@@ -58,10 +56,6 @@ func _ready() -> void:
 		_button_select.mouse_entered.connect(_on_mouse_entered)
 		_button_select.mouse_exited.connect(_on_mouse_exited)
 
-## Tooltips ignore what covers them, so the board turns them off behind an open quest.
-func SetToolTipEnabled(p_is_enabled: bool) -> void:
-	_tooltip.visible = p_is_enabled
-
 func ShowQuest(p_posted: QuestBoardHandler.PostedQuest, p_rect: Rect2) -> void:
 	_posted = p_posted
 	var kind: QuestData.Kind = p_posted.quest.kind
@@ -78,8 +72,6 @@ func ShowQuest(p_posted: QuestBoardHandler.PostedQuest, p_rect: Rect2) -> void:
 	_paper.offset_top = -_rise
 	_shadow.offset_top = _rest_shadow_offset.y - _rise
 	_stamp.visible = p_posted.is_active
-	_tooltip.title_text = p_posted.quest.summary
-	_tooltip.description_text = ACTIVE_TOOLTIP if p_posted.is_active else ""
 	show()
 
 func _PaperFor(p_kind: QuestData.Kind) -> Texture2D:

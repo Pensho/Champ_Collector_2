@@ -1,13 +1,12 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://Scripts/UI/quest_note.gd" id="1_quest_note"]
-[ext_resource type="Script" uid="uid://bumae467d28vx" path="res://Scripts/UI/tooltip.gd" id="2_tooltip"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_note_side_1.png" id="quest_note_side"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_note_challenge_1.png" id="quest_note_challenge"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_note_main_1.png" id="quest_note_main"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_stamp_1.png" id="quest_stamp"]
 
-[node name="QuestNote" type="Control" node_paths=PackedStringArray("_paper", "_shadow", "_stamp", "_tooltip", "_button_select")]
+[node name="QuestNote" type="Control" node_paths=PackedStringArray("_paper", "_shadow", "_stamp", "_button_select")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 102.0
@@ -20,7 +19,6 @@ _side_paper = ExtResource("quest_note_side")
 _challenge_paper = ExtResource("quest_note_challenge")
 _main_paper = ExtResource("quest_note_main")
 _stamp = NodePath("TextureRect_Stamp")
-_tooltip = NodePath("ToolTipArea")
 _button_select = NodePath("Button_Select")
 _side_nail_point = Vector2(52, 11)
 _challenge_blade_point = Vector2(72, 52)
@@ -78,17 +76,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 flat = true
-
-[node name="ToolTipArea" type="Control" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("2_tooltip")
-title_text = ""
-description_text = ""
 
 [connection signal="pressed" from="Button_Select" to="." method="_on_button_select_pressed"]

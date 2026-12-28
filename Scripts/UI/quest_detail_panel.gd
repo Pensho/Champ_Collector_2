@@ -35,3 +35,8 @@ func _on_confirm_pressed() -> void:
 
 func _on_cancel_pressed() -> void:
 	hide()
+
+func _on_dim_gui_input(p_event: InputEvent) -> void:
+	var click: InputEventMouseButton = p_event as InputEventMouseButton
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		hide()

@@ -10,9 +10,6 @@ class_name QuestBoardMenu extends Control
 var _self_context: ContextContainer
 var _act: ActData
 
-func _ready() -> void:
-	_detail_panel.visibility_changed.connect(_on_detail_panel_visibility_changed)
-
 static func AssignNotes(p_quests: Array[QuestBoardHandler.PostedQuest], p_main_note: QuestNote,
 		p_challenge_note: QuestNote, p_side_notes: Array[QuestNote]) -> Array[QuestNote]:
 	var notes: Array[QuestNote] = []
@@ -83,10 +80,6 @@ func _on_countdown_tick() -> void:
 		_label_restock.text = "Next quest when a spot frees up"
 	else:
 		_label_restock.text = tr("Next quest in {time}").format({"time": ShopMenu.FormatRestockCountdown(seconds_left)})
-
-func _on_detail_panel_visibility_changed() -> void:
-	for note: QuestNote in _AllNotes():
-		note.SetToolTipEnabled(not _detail_panel.visible)
 
 func _on_quest_accepted(p_posted: QuestBoardHandler.PostedQuest) -> void:
 	main.GetInstance()._quest_board.Accept(_act, p_posted)
