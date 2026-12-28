@@ -2,17 +2,13 @@
 
 Replaces the default-looking UI with one coherent set of frames, panels and buttons,
 starting from the look of the Haul button, `MapBorder` and Attention Waystone on the
-Adventure screen. Phases 1–3 are a test on the branch `feature/UI_Art`; the later phases
-start only if the test is approved.
+Adventure screen. The look is approved and in use on `master`.
 
-## Working on the branch
+## Working files
 
-- Only UI art work goes on the branch. Other work goes to `master`, which is merged into
-  the branch often, since both sides edit the same scenes.
 - Competing versions of an asset sit side by side as numbered files (`window_frame_1.png`,
   `window_frame_2.png`) and are compared by swapping the texture in the theme.
-- Raw generations stay outside the repository. Unused versions are deleted before merging.
-- Commit when a version is worth returning to.
+- Raw generations stay outside the repository. Unused versions are deleted.
 
 ## Decisions
 
@@ -78,7 +74,6 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Ink button, plain and filled | 96 × 41 | Nine-slice | 2 | draft `ink_button_1.png`, `ink_button_filled_1.png` |
 | Navigation parchment strip | 232 × 47 | Ripped ends fixed, middle stretches | 2 | `parchment_1.png` |
 | Quiet inset panel | 64 × 64 | Nine-slice | 4 | needed |
-| Header strip | 1280 × 48 | Horizontal tile | 4 | needed |
 | Divider | 256 × 8 | Horizontal stretch | 4 | needed |
 | Item slot frame, tinted by rarity | 100 × 120 | None | 4 | done, `character_frame_3.png`; dimmed when empty |
 | Reward and drop slots | 90 × 108, 60 × 72 | None | 4 | done, `Rarity_Frame.tscn` behind gear and reagents only |
@@ -134,18 +129,17 @@ Done when changing a style in the theme changes every sample in the gallery.
    reuse the texture with a different `modulate_color`.
 3. Compare them in the gallery at 1280×720, 1920×1080 and 2560×1440.
 
-### Phase 3 — Test in three scenes and verdict
+### Phase 3 — Test in three scenes and verdict (done)
 
 1. Adventure (done): Back, Retreat and the Haul window's Close as `Plaque_Button.tscn`,
    which adds press movement; the Haul window's frame as `WindowPanel`.
 2. Reclaimed City (done): a `Navigation_Place.tscn` for each place, Quit as a plaque.
 3. Adventurers Guild (done): the same for its three places, Back as a plaque.
-4. The user judges the three scenes: **continue**, **revise** (return to Phase 2) or
-   **stop**.
+4. Verdict: **continue**.
 
 ### Phase 4 — Finish Adventure
 
-Record the approved rules (see Documentation updates), then convert the header, Finish
+Record the approved rules (see Documentation updates), then convert the Finish
 button, retreat dialog, node preview, interaction panel and status panel.
 
 ### Phase 5 — Remaining screens
