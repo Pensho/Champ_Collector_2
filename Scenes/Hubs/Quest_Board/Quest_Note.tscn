@@ -5,14 +5,12 @@
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_note_side_1.png" id="quest_note_side"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_note_challenge_1.png" id="quest_note_challenge"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_note_main_1.png" id="quest_note_main"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_nail_1.png" id="quest_nail"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_dagger_1.png" id="quest_dagger"]
 [ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Quest_Board/quest_stamp_1.png" id="quest_stamp"]
 
-[node name="QuestNote" type="Control" node_paths=PackedStringArray("_paper", "_shadow", "_pin", "_dagger", "_stamp", "_tooltip", "_button_select")]
+[node name="QuestNote" type="Control" node_paths=PackedStringArray("_paper", "_shadow", "_stamp", "_tooltip", "_button_select")]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 120.0
+offset_right = 102.0
 offset_bottom = 150.0
 mouse_filter = 2
 script = ExtResource("1_quest_note")
@@ -21,16 +19,20 @@ _shadow = NodePath("TextureRect_Shadow")
 _side_paper = ExtResource("quest_note_side")
 _challenge_paper = ExtResource("quest_note_challenge")
 _main_paper = ExtResource("quest_note_main")
-_pin = NodePath("Pin")
-_dagger = NodePath("Dagger")
 _stamp = NodePath("TextureRect_Stamp")
 _tooltip = NodePath("ToolTipArea")
 _button_select = NodePath("Button_Select")
+_side_nail_point = Vector2(52, 11)
+_challenge_blade_point = Vector2(72, 52)
+_main_hang_point = Vector2(98, 20)
+_challenge_dagger_rise = 70.0
 _hover_brightness = 1.1
 _hover_shadow_offset = Vector2(9, 13)
 _press_shadow_offset = Vector2(2, 3)
 _lift_seconds = 0.12
-_sway_degrees = 4.0
+_side_sway_degrees = 4.0
+_challenge_sway_degrees = 1.5
+_main_sway_degrees = 1.5
 _sway_seconds = 1.2
 
 [node name="TextureRect_Shadow" type="TextureRect" parent="."]
@@ -65,37 +67,6 @@ anchor_right = 0.9
 anchor_bottom = 0.74
 mouse_filter = 2
 texture = ExtResource("quest_stamp")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Pin" type="TextureRect" parent="."]
-layout_mode = 1
-anchor_left = 0.5
-anchor_top = 0.0
-anchor_right = 0.5
-anchor_bottom = 0.0
-offset_left = -9.0
-offset_top = 6.0
-offset_right = 9.0
-offset_bottom = 24.0
-mouse_filter = 2
-texture = ExtResource("quest_nail")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Dagger" type="TextureRect" parent="."]
-layout_mode = 1
-anchor_left = 0.5
-anchor_top = 0.0
-anchor_right = 0.5
-anchor_bottom = 0.0
-offset_left = -18.0
-offset_top = -38.0
-offset_right = 18.0
-offset_bottom = 37.0
-pivot_offset = Vector2(18, 68)
-mouse_filter = 2
-texture = ExtResource("quest_dagger")
 expand_mode = 1
 stretch_mode = 5
 

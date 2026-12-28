@@ -10,23 +10,32 @@ const ACTIVE_TOOLTIP: String = "Accepted: your next Adventure in this Act takes 
 @export var _side_paper: Texture2D
 @export var _challenge_paper: Texture2D
 @export var _main_paper: Texture2D
-@export var _pin: Control
-@export var _dagger: Control
 @export var _stamp: TextureRect
 @export var _tooltip: ToolTip
 @export var _button_select: Button
+## Where the nail is on the side note's paper.
+@export var _side_nail_point: Vector2 = Vector2.ZERO
+## Where the dagger goes into the challenge paper.
+@export var _challenge_blade_point: Vector2 = Vector2.ZERO
+## The middle of the main quest's top edge, between its two nails.
+@export var _main_hang_point: Vector2 = Vector2.ZERO
+## How far the dagger rises above the challenge paper, outside the part that can be pressed.
+@export var _challenge_dagger_rise: float = 0.0
 @export_group("Hover")
 @export var _hover_brightness: float = 1.0
 @export var _hover_shadow_offset: Vector2 = Vector2.ZERO
 @export var _press_shadow_offset: Vector2 = Vector2.ZERO
 @export var _lift_seconds: float = 0.0
-@export var _sway_degrees: float = 0.0
+@export var _side_sway_degrees: float = 0.0
+@export var _challenge_sway_degrees: float = 0.0
+@export var _main_sway_degrees: float = 0.0
 ## Seconds a sway takes to settle back to hanging still.
 @export var _sway_seconds: float = 0.0
 
 var _posted: QuestBoardHandler.PostedQuest
 var _tilt_degrees: float = 0.0
 var _rest_shadow_offset: Vector2
+var _rise: float = 0.0
 var _lift_tween: Tween
 var _sway_tween: Tween
 
@@ -65,8 +74,9 @@ func ShowQuest(p_posted: QuestBoardHandler.PostedQuest, p_rect: Rect2) -> void:
 	_SetSway(0.0)
 	_paper.texture = _PaperFor(kind)
 	_shadow.texture = _paper.texture
-	_pin.visible = kind == QuestData.Kind.SIDE
-	_dagger.visible = kind == QuestData.Kind.CHALLENGE
+	_rise = _challenge_dagger_rise if kind == QuestData.Kind.CHALLENGE else 0.0
+	_paper.offset_top = -_rise
+	_shadow.offset_top = _rest_shadow_offset.y - _rise
 	_stamp.visible = p_posted.is_active
 	_tooltip.title_text = p_posted.quest.summary
 	_tooltip.description_text = ACTIVE_TOOLTIP if p_posted.is_active else ""
@@ -81,30 +91,36 @@ func _PaperFor(p_kind: QuestData.Kind) -> Texture2D:
 		_:
 			return _side_paper
 
-## A side note hangs from its nail and a challenge from its dagger; the main quest is nailed at both corners.
 func _PinPoint(p_kind: QuestData.Kind) -> Vector2:
 	match p_kind:
 		QuestData.Kind.CHALLENGE:
-			return _dagger.position + _dagger.pivot_offset
-		QuestData.Kind.SIDE:
-			return _pin.position + _pin.size * 0.5
+			return _challenge_blade_point
+		QuestData.Kind.MAIN:
+			return _main_hang_point
 		_:
-			return size * 0.5
+			return _side_nail_point
 
-## The dagger is stuck in the board, so it stays still while its note sways.
+func _SwayDegrees(p_kind: QuestData.Kind) -> float:
+	match p_kind:
+		QuestData.Kind.CHALLENGE:
+			return _challenge_sway_degrees
+		QuestData.Kind.MAIN:
+			return _main_sway_degrees
+		_:
+			return _side_sway_degrees
+
 func _SetSway(p_degrees: float) -> void:
 	rotation_degrees = _tilt_degrees + p_degrees
-	_dagger.rotation_degrees = -p_degrees
 
 ## Swings the way the pointer passed, each swing half the last.
 func _Sway() -> void:
-	if _posted.quest.kind == QuestData.Kind.MAIN:
-		return
 	if _sway_tween != null:
 		_sway_tween.kill()
 	_sway_tween = create_tween().set_trans(Tween.TRANS_SINE)
 	var from: float = rotation_degrees - _tilt_degrees
-	var swing: float = -_sway_degrees if Input.get_last_mouse_velocity().x > 0.0 else _sway_degrees
+	var swing: float = _SwayDegrees(_posted.quest.kind)
+	if Input.get_last_mouse_velocity().x > 0.0:
+		swing = -swing
 	for amplitude: float in [swing, -swing * 0.5, swing * 0.25, 0.0]:
 		_sway_tween.tween_method(_SetSway, from, amplitude, _sway_seconds * 0.25)
 		from = amplitude
@@ -113,7 +129,7 @@ func _Lift(p_shadow_offset: Vector2, p_brightness: float) -> void:
 	if _lift_tween != null:
 		_lift_tween.kill()
 	_lift_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	_lift_tween.tween_property(_shadow, "position", p_shadow_offset, _lift_seconds)
+	_lift_tween.tween_property(_shadow, "position", p_shadow_offset - Vector2(0.0, _rise), _lift_seconds)
 	_lift_tween.tween_property(
 			_paper, "self_modulate", Color(p_brightness, p_brightness, p_brightness), _lift_seconds)
 

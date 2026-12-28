@@ -3,13 +3,12 @@ class_name QuestBoardLayout extends RefCounted
 ## The area notes are pinned within, in quest board scene coordinates.
 const BOARD_RECT: Rect2 = Rect2(76.0, 142.0, 1128.0, 518.0)
 const NOTE_SIZES: Dictionary[QuestData.Kind, Vector2] = {
-	QuestData.Kind.SIDE: Vector2(120.0, 150.0),
-	QuestData.Kind.CHALLENGE: Vector2(160.0, 200.0),
+	QuestData.Kind.SIDE: Vector2(102.0, 150.0),
+	QuestData.Kind.CHALLENGE: Vector2(154.0, 220.0),
 	QuestData.Kind.MAIN: Vector2(196.0, 270.0),
 }
 const NOTE_SPACING: float = 16.0
-const PLACEMENT_ATTEMPTS: int = 60
-const WEDGED_PLACEMENT_ATTEMPTS: int = 1000
+const PLACEMENT_ATTEMPTS: int = 1000
 const PUSH_STEP: float = 4.0
 const MAX_PUSH_STEPS: int = 400
 const SEPARATION_PASSES: int = 32
@@ -27,7 +26,7 @@ static func Gap(p_a: Rect2, p_b: Rect2) -> float:
 
 static func RollPosition(
 		p_kind: QuestData.Kind, p_placed: Array[Rect2], p_rng: RandomNumberGenerator) -> Vector2:
-	return _FreePosition(NOTE_SIZES[p_kind], p_placed, p_rng, PLACEMENT_ATTEMPTS)
+	return _FreePosition(NOTE_SIZES[p_kind], p_placed, p_rng)
 
 static func ResolveLayout(p_rects: Array[Rect2], p_main_index: int, p_seeds: Array[int]) -> Array[Rect2]:
 	var rects: Array[Rect2] = p_rects.duplicate()
@@ -61,11 +60,10 @@ static func ResolveLayout(p_rects: Array[Rect2], p_main_index: int, p_seeds: Arr
 	return rects
 
 static func _FreePosition(
-		p_size: Vector2, p_placed: Array[Rect2],
-		p_rng: RandomNumberGenerator, p_attempts: int) -> Vector2:
+		p_size: Vector2, p_placed: Array[Rect2], p_rng: RandomNumberGenerator) -> Vector2:
 	var best_position: Vector2 = BOARD_RECT.position
 	var best_gap: float = -INF
-	for _attempt in p_attempts:
+	for _attempt in PLACEMENT_ATTEMPTS:
 		var candidate: Vector2 = Vector2(
 				p_rng.randf_range(BOARD_RECT.position.x, BOARD_RECT.end.x - p_size.x),
 				p_rng.randf_range(BOARD_RECT.position.y, BOARD_RECT.end.y - p_size.y)).round()
@@ -85,8 +83,7 @@ static func _RerollWedgedNotes(p_rects: Array[Rect2], p_main_index: int, p_seeds
 			continue
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 		rng.seed = p_seeds[index]
-		p_rects[index].position = _FreePosition(
-				p_rects[index].size, others, rng, WEDGED_PLACEMENT_ATTEMPTS)
+		p_rects[index].position = _FreePosition(p_rects[index].size, others, rng)
 
 static func _SmallestGap(p_rect: Rect2, p_placed: Array[Rect2]) -> float:
 	var smallest: float = INF

@@ -92,10 +92,9 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Resource bar | 547 × 46 | None | 5 | done, `Resource_Bar.tscn` |
 | Quest board, shared by every act | 1240 × 620 | None | 5 | done, in `UI/Quest_Board/` with the parts below |
 | Wall behind the quest board, one per act | 1280 × 720 | None | 5 | Act 1 done, `quest_board_background_act1.jpg`; the scene continues its shadow over the board |
-| Quest notes: side, challenge | 120 × 150, 160 × 200 | None | 5 | draft |
+| Quest notes: side, challenge with its dagger | 102 × 150, 154 × 290 | None | 5 | done, `quest_note_side_1.png`, `quest_note_challenge_1.png` |
 | Main quest banner | 196 × 270 | None | 5 | done |
 | Timber sign on posts | 128 × 82 | Nine-slice | 5 | draft |
-| Quest nail, dagger | 18 × 18, 36 × 75 | None | 5 | draft |
 | Accepted stamp: sigil of the God of Adventure | 176 × 176 | None | 5 | draft |
 | Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
 | Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
