@@ -4446,7 +4446,7 @@ msgid "Not enough Supplies, Haul lost"
 msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Opposing force"
+msgid "Opponents"
 msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
@@ -4458,19 +4458,11 @@ msgid "Possible rewards"
 msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Tap anywhere to continue"
+msgid "Choose team"
 msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select champions for battle"
-msgstr ""
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select reagents for battle"
-msgstr ""
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Next"
+msgid "Your team"
 msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
@@ -4964,6 +4956,14 @@ msgstr ""
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "The team is full"
+msgstr ""
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "Only three reagents per battle"
 msgstr ""
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276

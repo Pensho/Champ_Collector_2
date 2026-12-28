@@ -3635,8 +3635,8 @@ msgid "Not enough Supplies, Haul lost"
 msgstr "Faltan suministros, botín perdido"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Opposing force"
-msgstr "Fuerza enemiga"
+msgid "Opponents"
+msgstr "Oponentes"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
@@ -3647,20 +3647,12 @@ msgid "Possible rewards"
 msgstr "Recompensas posibles"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Tap anywhere to continue"
-msgstr "Toca en cualquier lugar para continuar"
+msgid "Choose team"
+msgstr "Elegir equipo"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select champions for battle"
-msgstr "Elige campeones para el combate"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select reagents for battle"
-msgstr "Elige reactivos para el combate"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Next"
-msgstr "Siguiente"
+msgid "Your team"
+msgstr "Tu equipo"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
@@ -4158,6 +4150,14 @@ msgstr "Elige al menos un campeón"
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
 msgstr "{champion} se une a este combate como refuerzo"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "The team is full"
+msgstr "El equipo está completo"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "Only three reagents per battle"
+msgstr "Solo tres reactivos por combate"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"

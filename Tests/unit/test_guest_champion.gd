@@ -61,3 +61,29 @@ func test_a_guest_turn_targets_an_opponent() -> void:
 			break
 	assert_eq(order[0], 0, "Sanity check: the ally should lead the targeting order.")
 	assert_eq(first_targets, [3] as Array[int])
+
+
+func test_the_last_team_returns_without_released_champions_or_the_roles_of_guests() -> void:
+	var collection: Array[Character] = [
+		_Character(Types.Role.Thief, 3), _Character(Types.Role.Bar_Brawler, 5), _Character(Types.Role.Lancer, 8)]
+	var chosen: Dictionary[int, Character] = {0: _Character(Types.Role.Bar_Brawler, -1)}
+	assert_eq(PreBattleMenu.RestorableTeam([8, 4, 5, 3], collection, chosen), [2, 0] as Array[int])
+	assert_eq(chosen.size(), 1, "Working out the team should not change it.")
+
+
+func test_the_last_team_survives_a_save_without_its_guests() -> void:
+	var progress: ProgressHandler = autofree(ProgressHandler.new())
+	progress.SetLastTeam([
+		_Character(Types.Role.Lancer, 8), _Character(Types.Role.Bar_Brawler, -1), _Character(Types.Role.Thief, 3)])
+	var restored: ProgressHandler = autofree(ProgressHandler.new())
+	restored.Deserialize(JSON.parse_string(JSON.stringify(progress.Serialize())))
+	assert_eq(restored.GetLastTeam(), [8, 3] as Array[int])
+
+
+func test_the_team_moves_up_when_a_champion_leaves() -> void:
+	var first: Character = _Character(Types.Role.Thief, 3)
+	var second: Character = _Character(Types.Role.Lancer, 8)
+	var third: Character = _Character(Types.Role.Diviner, 9)
+	var team: Dictionary[int, Character] = PreBattleMenu.TeamWithout({0: first, 1: second, 2: third}, 0)
+	assert_eq(team.keys(), [0, 1])
+	assert_eq(team.values(), [second, third], "The battle order should match the places on screen.")

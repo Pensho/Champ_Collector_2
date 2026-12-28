@@ -129,6 +129,8 @@ func _on_engage_confirmed(p_node: NodeData, p_preparation: CombatPreparation.Cho
 			context_container._arguments[CombatPreparation.ARGUMENT_KEY] = preparation
 			context_container._arguments["Difficulty"] = (difficulty + CombatPreparation.DifficultyIncrease(preparation)
 					+ DangerMarkers.DifficultyIncrease(markers))
+			context_container._arguments[PreBattleMenu.MAP_PICTURE_KEY] = await BattlePicture.Take(
+					get_viewport(), [], [_preview])
 		NodeData.Node_Type.REST_STOP, NodeData.Node_Type.GAMBLE, NodeData.Node_Type.ESCALATE, \
 				NodeData.Node_Type.UNIQUE, NodeData.Node_Type.QUIET:
 			_preview.visible = false

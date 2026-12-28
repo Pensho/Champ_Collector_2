@@ -45,7 +45,7 @@ lists get their look on every screen from `controls_theme.tres`, the project the
 | `WindowPanel` | A window: dark cloth in a thin slate frame with a gold rim | Every window that is not a document |
 | `WindowPanelDark` | The same window in darker cloth, where the scene behind it is teal | Shop cards |
 | `WindowPanelSheer` | The same window in see-through cloth, where a panel is part of the scene | Armory |
-| `WindowPanelDanger` | The same window in dark red cloth, before a fight | Node preview |
+| `WindowPanelDanger` | The same window in dark red cloth, before a fight | Node preview, pre-battle opponents |
 | `ThreadButton`, `ThreadButtonSmall`, `ThreadOptionButton` | An action or dropdown in a cloth window: gold thread frame, filled with gold on hover | Every cloth window |
 | `QuietPanel` | Small or frequent panels: near-black cloth, a narrow slate edge, gold rim and drop shadow | Tooltip, notification, status list |
 | `InsetPanel` | Plain dark area without a rim, behind text that is only read | Armory attributes, skills and name plate |

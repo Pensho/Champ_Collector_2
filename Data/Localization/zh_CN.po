@@ -3635,8 +3635,8 @@ msgid "Not enough Supplies, Haul lost"
 msgstr "补给不足，失去战利品"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Opposing force"
-msgstr "敌方阵容"
+msgid "Opponents"
+msgstr "对手"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
@@ -3647,20 +3647,12 @@ msgid "Possible rewards"
 msgstr "可能奖励"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Tap anywhere to continue"
-msgstr "点击任意位置继续"
+msgid "Choose team"
+msgstr "选择队伍"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select champions for battle"
-msgstr "选择出战英雄"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select reagents for battle"
-msgstr "选择战斗道具"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Next"
-msgstr "下一步"
+msgid "Your team"
+msgstr "你的队伍"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
@@ -4156,6 +4148,14 @@ msgstr "至少选择一名英雄"
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
 msgstr "{champion}作为客串加入本场战斗"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "The team is full"
+msgstr "队伍已满"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "Only three reagents per battle"
+msgstr "每场战斗最多携带三个道具"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"

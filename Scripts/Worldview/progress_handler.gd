@@ -15,6 +15,8 @@ var _stage_difficulty: Dictionary[String, int]
 var _current_act: ActData = STARTING_ACT
 var _tutorial_stage: Tutorial_Stage = Tutorial_Stage.ADVENTURE
 var _completed_unique_nodes: Array[String]
+## Instance IDs of the player's own champions in the last battle, in their battle order.
+var _last_team: Array[int]
 
 func _ready() -> void:
 	self.name = self.get_script().get_global_name()
@@ -26,6 +28,7 @@ func Serialize() -> Dictionary:
 		"current_act": _current_act.resource_path,
 		"tutorial_stage": _tutorial_stage,
 		"completed_unique_nodes": _completed_unique_nodes.duplicate(),
+		"last_team": _last_team.duplicate(),
 	}
 
 func Deserialize(p_data: Dictionary) -> void:
@@ -33,6 +36,9 @@ func Deserialize(p_data: Dictionary) -> void:
 	# Saves from before the tutorial existed never enter it.
 	_tutorial_stage = int(p_data.get("tutorial_stage", Tutorial_Stage.COMPLETE)) as Tutorial_Stage
 	_completed_unique_nodes.assign(p_data.get("completed_unique_nodes", []))
+	_last_team.clear()
+	for instance_ID in p_data.get("last_team", []):
+		_last_team.append(int(instance_ID))
 
 	if(not p_data.has("stage_difficulty")):
 		print("No stage difficulty found in save slot.")
@@ -47,6 +53,7 @@ func Reset() -> void:
 	_current_act = STARTING_ACT
 	_tutorial_stage = Tutorial_Stage.ADVENTURE
 	_completed_unique_nodes.clear()
+	_last_team.clear()
 
 ## The act path stored in a whole save's data, read without deserializing it.
 static func SavedActPath(p_save_data: Dictionary) -> String:
@@ -67,6 +74,16 @@ func GetCurrentAct() -> ActData:
 
 func SetCurrentAct(p_act: ActData) -> void:
 	_current_act = p_act
+
+func GetLastTeam() -> Array[int]:
+	return _last_team
+
+## Guests are not the player's own and are left out.
+func SetLastTeam(p_team: Array[Character]) -> void:
+	_last_team.clear()
+	for character: Character in p_team:
+		if character.IsInRoster():
+			_last_team.append(character._instance_ID)
 
 func GetTutorialStage() -> Tutorial_Stage:
 	return _tutorial_stage

@@ -30,6 +30,8 @@ common rewards; gear, reagents and Supplies are rarer.
 - **The challenge quest** has its own slot, one at most. A completed Adventure posts a new
   one there, replacing the current one unless it is active. It sets a harsh restriction on
   the boss or on every battle of the run, for a much stronger reward.
+  While active, its restriction stands in one line on both pre-battle screens: under the
+  Opponents heading, and to the right of the tabs on the team screen.
 - **Main quests** sit outside the timer and maximum, one posted at a time, and point to an
   objective in the Act: a battle replacing a node on the path to the boss, a Unique node to
   reach (`Concept_Document.md` section 3.9), or the boss itself. Only main quests unlock

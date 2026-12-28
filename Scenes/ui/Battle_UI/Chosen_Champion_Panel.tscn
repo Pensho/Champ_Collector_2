@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Battle_UI/chosen_champion_panel.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="filled"]
+bg_color = Color(0, 0, 0, 0.33)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.77, 0.63, 0.33, 1)
+
+[sub_resource type="StyleBoxFlat" id="empty"]
+bg_color = Color(0, 0, 0, 0.33)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36, 0.4, 0.4, 1)
+
+[node name="ChosenChampionPanel" type="Control" node_paths=PackedStringArray("_filled", "_empty", "_figure", "_label_name", "_label_level", "_button")]
+custom_minimum_size = Vector2(246, 272)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 246.0
+offset_bottom = 272.0
+script = ExtResource("1_script")
+_filled = NodePath("Panel_Filled")
+_empty = NodePath("Panel_Empty")
+_figure = NodePath("Panel_Filled/TextureRect_Figure")
+_label_name = NodePath("Panel_Filled/Label_Name")
+_label_level = NodePath("Panel_Filled/Label_Level")
+_button = NodePath("Button")
+
+[node name="Panel_Empty" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("empty")
+
+[node name="Label_Plus" type="Label" parent="Panel_Empty"]
+auto_translate_mode = 2
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+theme_override_font_sizes/font_size = 48
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel_Filled" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("filled")
+
+[node name="TextureRect_Figure" type="TextureRect" parent="Panel_Filled"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 240.0
+offset_bottom = 230.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label_Name" type="Label" parent="Panel_Filled"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 234.0
+offset_right = 200.0
+offset_bottom = 268.0
+theme = ExtResource("2_theme")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Champion"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Label_Level" type="Label" parent="Panel_Filled"]
+auto_translate_mode = 2
+layout_mode = 0
+offset_left = 200.0
+offset_top = 234.0
+offset_right = 234.0
+offset_bottom = 268.0
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(0.98, 0.86, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true

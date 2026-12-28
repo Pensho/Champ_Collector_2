@@ -3635,8 +3635,8 @@ msgid "Not enough Supplies, Haul lost"
 msgstr "Не хватило припасов, добыча потеряна"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Opposing force"
-msgstr "Силы противника"
+msgid "Opponents"
+msgstr "Противники"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
@@ -3647,20 +3647,12 @@ msgid "Possible rewards"
 msgstr "Возможные награды"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Tap anywhere to continue"
-msgstr "Коснитесь экрана, чтобы продолжить"
+msgid "Choose team"
+msgstr "Выбрать команду"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select champions for battle"
-msgstr "Выберите чемпионов для боя"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select reagents for battle"
-msgstr "Выберите реагенты для боя"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Next"
-msgstr "Далее"
+msgid "Your team"
+msgstr "Ваша команда"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
@@ -4160,6 +4152,14 @@ msgstr "Выберите хотя бы одного чемпиона"
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
 msgstr "В этом бою гостем участвует: {champion}"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "The team is full"
+msgstr "Команда уже собрана"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "Only three reagents per battle"
+msgstr "Не больше трёх реагентов за бой"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"

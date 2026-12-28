@@ -3635,8 +3635,8 @@ msgid "Not enough Supplies, Haul lost"
 msgstr "보급품 부족, 전리품 손실"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Opposing force"
-msgstr "적 병력"
+msgid "Opponents"
+msgstr "상대"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Guaranteed rewards"
@@ -3647,20 +3647,12 @@ msgid "Possible rewards"
 msgstr "획득 가능 보상"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Tap anywhere to continue"
-msgstr "아무 곳이나 눌러 계속하세요"
+msgid "Choose team"
+msgstr "팀 선택"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select champions for battle"
-msgstr "전투에 나갈 챔피언을 선택하세요"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select reagents for battle"
-msgstr "전투에 가져갈 소모품을 선택하세요"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Next"
-msgstr "다음"
+msgid "Your team"
+msgstr "내 팀"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
@@ -4156,6 +4148,14 @@ msgstr "챔피언을 하나 이상 선택하세요"
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
 msgstr "이번 전투에 손님으로 합류: {champion}"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "The team is full"
+msgstr "팀이 가득 찼습니다"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "Only three reagents per battle"
+msgstr "전투마다 소모품은 세 개까지 가져갈 수 있습니다"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"

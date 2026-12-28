@@ -3635,7 +3635,7 @@ msgid "Not enough Supplies, Haul lost"
 msgstr "För lite förnödenheter, byte förlorat"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Opposing force"
+msgid "Opponents"
 msgstr "Motståndare"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
@@ -3647,20 +3647,12 @@ msgid "Possible rewards"
 msgstr "Möjliga belöningar"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Tap anywhere to continue"
-msgstr "Tryck var som helst för att fortsätta"
+msgid "Choose team"
+msgstr "Välj lag"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select champions for battle"
-msgstr "Välj kämpar till striden"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Select reagents for battle"
-msgstr "Välj reagenser till striden"
-
-#: Scenes/ui/Pre_Battle_Menu.tscn
-msgid "Next"
-msgstr "Nästa"
+msgid "Your team"
+msgstr "Ditt lag"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Start Battle"
@@ -4158,6 +4150,14 @@ msgstr "Välj minst en kämpe"
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:243
 msgid "{champion} joins this battle as a guest"
 msgstr "{champion} deltar i striden som gäst"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "The team is full"
+msgstr "Laget är fullt"
+
+#: Scripts/UI/Battle_UI/pre_battle_menu.gd
+msgid "Only three reagents per battle"
+msgstr "Bara tre reagenser per strid"
 
 #: Scripts/UI/Battle_UI/pre_battle_menu.gd:276
 msgid "Only one character of each type per battle"

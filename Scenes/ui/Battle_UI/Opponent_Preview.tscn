@@ -4,44 +4,59 @@
 [ext_resource type="Script" path="res://Scripts/UI/Battle_UI/opponent_preview.gd" id="1_script"]
 [ext_resource type="Script" uid="uid://bumae467d28vx" path="res://Scripts/UI/tooltip.gd" id="2_tooltip"]
 
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0, 0, 0, 0.33)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.59, 0.38, 0.27, 1)
+
 [node name="OpponentPreview" type="Control" node_paths=PackedStringArray("_label_name", "_texture_rect", "_tooltip")]
-custom_minimum_size = Vector2(160, 220)
+custom_minimum_size = Vector2(236, 300)
 layout_mode = 2
 mouse_filter = 1
 script = ExtResource("1_script")
-_label_name = NodePath("VBoxContainer/Label_Name")
-_texture_rect = NodePath("VBoxContainer/TextureRect")
+_label_name = NodePath("Label_Name")
+_texture_rect = NodePath("TextureRect")
 _tooltip = NodePath("ToolTipArea")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[node name="Panel" type="Panel" parent="."]
 layout_mode = 0
-offset_right = 160.0
-offset_bottom = 220.0
+offset_right = 236.0
+offset_bottom = 246.0
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_styles/panel = SubResource("panel")
 
-[node name="Label_Name" type="Label" parent="VBoxContainer"]
-layout_mode = 2
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 230.0
+offset_bottom = 240.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label_Name" type="Label" parent="."]
+layout_mode = 0
+offset_top = 248.0
+offset_right = 236.0
+offset_bottom = 300.0
 mouse_filter = 2
 theme = ExtResource("1_theme")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = -6
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 22
 text = "Name"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 180)
-layout_mode = 2
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
 [node name="ToolTipArea" type="Control" parent="."]
-custom_minimum_size = Vector2(160, 220)
+custom_minimum_size = Vector2(236, 300)
 layout_mode = 0
-offset_right = 160.0
-offset_bottom = 220.0
+offset_right = 236.0
+offset_bottom = 300.0
 mouse_filter = 1
 script = ExtResource("2_tooltip")

@@ -2,21 +2,21 @@ class_name PreBattleMenu extends Control
 
 enum Part
 {
-	Briefing,
+	Opponents,
 	Team,
-	Reagents,
 }
 
-const MENU_ITEM_SLOT = preload("uid://di0y70sbai3yw")
+## The adventure map, kept in the context's arguments so that every return to this screen shows it.
+const MAP_PICTURE_KEY: String = "Map_Picture"
+const MENU_ITEM_SLOT = preload("res://Scenes/ui/Menu_Item_Slot_Small.tscn")
 const DROP_PREVIEW_SLOT_SCENE = preload("res://Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn")
 
 const NR_OF_CHARACTERS_IN_BATTLE: int = 3
-const CHARACTER_CHOSEN_COLOR: Color = Color(0.1, 0.1, 0.1)
+const CHARACTER_CHOSEN_COLOR: Color = Color(0.4, 0.4, 0.4)
 const CHARACTER_AVAILABLE_COLOR: Color = Color(1,1,1)
 const NR_OF_REAGENTS_IN_BATTLE: int = 3
 
-@export var _difficulty_option: OptionButton
-@export var _chosen_character_slots: Array[MenuItemSlot]
+@export var _chosen_champion_panels: Array[ChosenChampionPanel]
 @export var _chosen_reagent_slots: Array[MenuItemSlot]
 @export var _grid_container_characters: GridContainer
 @export var _grid_container_reagents: GridContainer
@@ -26,17 +26,17 @@ const NR_OF_REAGENTS_IN_BATTLE: int = 3
 @export var _possible_drops_group: Control
 @export var _possible_drops_row: HBoxContainer
 
-@export var _part_briefing: Control
+@export var _part_opponents: Control
 @export var _part_team: Control
-@export var _part_reagents: Control
-@export var _footer: Control
-@export var _button_next: Button
-@export var _button_start: Button
+@export var _map_picture: TextureRect
+@export var _tab_bar: TabBar
+@export var _scroll_characters: ScrollContainer
+@export var _scroll_reagents: ScrollContainer
+@export var _chosen_reagents_group: Control
 @export var _battle_start_cue: SoundCue
 
 var _chosen_characters: Dictionary[int, Character]
 var _character_collection: Array[Character]
-var _available_to_chosen_ids: Dictionary[int, int] = {0: -1, 1: -1, 2: -1}
 var _available_character_slots: Array[MenuItemSlot]
 var _character_collection_size: int
 var _guest_slots: Array[int] = []
@@ -48,7 +48,6 @@ var _displayed_reagent_keys: Array[String]
 var _reagent_collection: ReagentCollection
 
 var _self_context: ContextContainer
-var _current_part: Part = Part.Briefing
 
 func Init(p_context_container: ContextContainer) -> void:
 	if(null == p_context_container._static_context):
@@ -60,10 +59,12 @@ func Init(p_context_container: ContextContainer) -> void:
 	_character_collection = main.GetInstance()._character_collection.GetAllCharacters().values()
 	_BuildCharacterGrid()
 
-	for i in _chosen_character_slots.size():
-		_chosen_character_slots[i]._ID = i
-		_chosen_character_slots[i].ConnectButton(_on_remove_char_pressed)
+	for panel: ChosenChampionPanel in _chosen_champion_panels:
+		panel.pressed.connect(_on_champion_panel_pressed)
 	_PlaceGuests()
+	for index: int in RestorableTeam(
+			main.GetInstance()._progress.GetLastTeam(), _character_collection, _chosen_characters):
+		_PlaceCharacter(index)
 
 	_reagent_collection = main.GetInstance()._reagent_collection
 	for i in _chosen_reagent_slots.size():
@@ -71,23 +72,10 @@ func Init(p_context_container: ContextContainer) -> void:
 		_chosen_reagent_slots[i].ConnectButton(_on_remove_reagent_pressed)
 	RefreshAvailableReagents()
 
-	var encounter_id: String = _self_context._static_context.resource_path
-	if _self_context._adventure_state != null:
-		_difficulty_option.visible = false
-	elif encounter_id.is_empty():
-		_difficulty_option.add_item(
-				tr("Difficulty {level}").format({"level": _self_context._arguments.get("Difficulty", 1)}), 1)
-		_difficulty_option.select(_difficulty_option.item_count - 1)
-		_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
-	else:
-		for i in range(1, main.GetInstance()._progress.GetCurrentEncounterDifficulty(encounter_id) + 1):
-			_difficulty_option.add_item(tr("Difficulty {level}").format({"level": i}), i)
-		_difficulty_option.select(_difficulty_option.item_count - 1)
-		_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
-
-	_BuildBriefing()
-	_RefreshDrops()
-	_ShowPart(Part.Briefing)
+	_map_picture.texture = _self_context._arguments.get(MAP_PICTURE_KEY) as Texture2D
+	_ShowOpponents()
+	_ShowDrops()
+	_ShowPart(Part.Opponents)
 
 func _PlaceGuests() -> void:
 	var battle_context: Context_Battle = _self_context._static_context as Context_Battle
@@ -100,10 +88,7 @@ func _PlaceGuests() -> void:
 		guests.append(guest)
 	_guest_slots = PlaceGuests(_chosen_characters, guests, NR_OF_CHARACTERS_IN_BATTLE)
 	for slot: int in _guest_slots:
-		var guest: Character = _chosen_characters[slot]
-		_chosen_character_slots[slot].SetHeldObjectTexture(
-				TextureCache.GetHeadshot(guest._texture, guest._headshot_region))
-		_chosen_character_slots[slot].SetRarityBackdrop(guest._rarity)
+		_chosen_champion_panels[slot].ShowChampion(_chosen_characters[slot])
 
 ## Puts each guest in the lowest free chosen slot; returns the slots they took.
 static func PlaceGuests(
@@ -117,7 +102,25 @@ static func PlaceGuests(
 				break
 	return taken
 
-func _BuildBriefing() -> void:
+## Indexes in p_collection of last battle's champions that can join p_chosen, in their old order.
+static func RestorableTeam(
+		p_last_team: Array[int], p_collection: Array[Character],
+		p_chosen: Dictionary[int, Character]) -> Array[int]:
+	var team: Dictionary[int, Character] = p_chosen.duplicate()
+	var indexes: Array[int] = []
+	for instance_ID: int in p_last_team:
+		var index: int = p_collection.find_custom(
+				func(p_character: Character) -> bool: return p_character._instance_ID == instance_ID)
+		if index < 0 or team.size() >= NR_OF_CHARACTERS_IN_BATTLE or RoleAlreadyChosen(team, p_collection[index]):
+			continue
+		for slot in NR_OF_CHARACTERS_IN_BATTLE:
+			if not team.has(slot):
+				team[slot] = p_collection[index]
+				break
+		indexes.append(index)
+	return indexes
+
+func _ShowOpponents() -> void:
 	var battle_context: Context_Battle = _self_context._static_context as Context_Battle
 	if(null == battle_context):
 		return
@@ -127,16 +130,13 @@ func _BuildBriefing() -> void:
 		else:
 			_opponent_slots[i].visible = false
 
-func _RefreshDrops() -> void:
-	for row in [_guaranteed_drops_row, _possible_drops_row]:
-		for child in row.get_children():
-			row.remove_child(child)
-			child.queue_free()
-
+func _ShowDrops() -> void:
 	var battle_context: Context_Battle = _self_context._static_context as Context_Battle
 	if(null != battle_context and null != battle_context._loot_table):
 		var difficulty: int = int(_self_context._arguments.get("Difficulty", 1))
 		for entry in DropPreview.Entries(battle_context._loot_table, difficulty):
+			if(LootManager.LootType.Experience == entry["type"]):
+				continue
 			if(LootManager.LootType.Equipment == entry["type"]):
 				for preset in battle_context._loot_table._gear_pool:
 					_AddDropPreviewSlot(entry, TextureCache.Get(preset._texture_path), preset)
@@ -187,31 +187,18 @@ func _BuildCharacterGrid() -> void:
 		_available_character_slots.append(slot)
 
 func _ShowPart(p_part: Part) -> void:
-	_current_part = p_part
-	_part_briefing.visible = (Part.Briefing == p_part)
+	_part_opponents.visible = (Part.Opponents == p_part)
 	_part_team.visible = (Part.Team == p_part)
-	_part_reagents.visible = (Part.Reagents == p_part)
-	_footer.visible = (Part.Briefing != p_part)
-	if(Part.Briefing == p_part):
-		return
 
-	var has_reagents: bool = ShouldShowReagentStep(_reagent_collection.GetAllOwned())
-	_button_next.visible = (Part.Team == p_part) and has_reagents
-	_button_start.visible = (Part.Reagents == p_part) or (Part.Team == p_part and not has_reagents)
+func _on_choose_team_pressed() -> void:
+	_ShowPart(Part.Team)
 
-static func ShouldShowReagentStep(p_owned: Dictionary) -> bool:
-	return not p_owned.is_empty()
+func _on_back_pressed() -> void:
+	_ShowPart(Part.Opponents)
 
-func _on_part_briefing_gui_input(event: InputEvent) -> void:
-	if(event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed):
-		_ShowPart(Part.Team)
-
-func _on_difficulty_option_item_selected(_index: int) -> void:
-	_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
-	_RefreshDrops()
-
-func _on_next_pressed() -> void:
-	_ShowPart(Part.Reagents)
+func _on_tab_bar_tab_changed(p_tab: int) -> void:
+	_scroll_characters.visible = (0 == p_tab)
+	_scroll_reagents.visible = (1 == p_tab)
 
 func _on_exit_pressed() -> void:
 	CombatPreparation.RefundIfUnfought(_self_context._arguments, main.GetInstance()._resources)
@@ -224,8 +211,6 @@ func _on_start_pressed() -> void:
 		Notification_Handler.Notify(tr("Choose at least one champion"), Types.Notification_Kind.Info)
 		return
 
-	if _self_context._adventure_state == null:
-		_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
 	_self_context._scene = "uid://cc883blynrgq2"
 	_self_context._player_battle_characters = _chosen_characters.values()
 	_self_context._battle_reagents.assign(_chosen_reagents.values())
@@ -233,26 +218,39 @@ func _on_start_pressed() -> void:
 	if gauntlet_run != null:
 		gauntlet_run.Start(_self_context._adventure_state, _self_context._player_battle_characters)
 
+	main.GetInstance()._progress.SetLastTeam(_self_context._player_battle_characters)
 	main.GetInstance()._save_manager.RequestAutosave()
 	Audio_Handler.Play(_battle_start_cue)
 	main.GetInstance().change_scene(_self_context)
 	hide()
 
-func _on_remove_char_pressed(p_char_slot: int) -> void:
-	if (_guest_slots.has(p_char_slot)):
+func _on_champion_panel_pressed(p_panel: ChosenChampionPanel) -> void:
+	_RemoveCharacter(_chosen_champion_panels.find(p_panel))
+
+func _RemoveCharacter(p_slot: int) -> void:
+	if (_guest_slots.has(p_slot)):
 		Notification_Handler.Notify(tr("{champion} joins this battle as a guest").format(
-				{"champion": tr(_chosen_characters[p_char_slot]._name)}),
+				{"champion": tr(_chosen_characters[p_slot]._name)}),
 				Types.Notification_Kind.Info)
 		return
-	if (_chosen_characters.has(p_char_slot)):
-		_chosen_characters.erase(p_char_slot)
-		_chosen_character_slots[p_char_slot].SetHeldObjectTexture(null)
-		_chosen_character_slots[p_char_slot].ClearRarityBackdrop()
-		_chosen_character_slots[p_char_slot].ClearRenownPips()
-		_available_character_slots[_available_to_chosen_ids[p_char_slot]].SetHeldObjectModulate(
-				CHARACTER_AVAILABLE_COLOR)
-	else:
-		print("trying to remove a character from an empty slot nr: ", p_char_slot)
+	if (not _chosen_characters.has(p_slot)):
+		return
+	var index: int = _character_collection.find(_chosen_characters[p_slot])
+	_available_character_slots[index].SetHeldObjectModulate(CHARACTER_AVAILABLE_COLOR)
+	_chosen_characters = TeamWithout(_chosen_characters, p_slot)
+	for i in NR_OF_CHARACTERS_IN_BATTLE:
+		if (_chosen_characters.has(i)):
+			_chosen_champion_panels[i].ShowChampion(_chosen_characters[i])
+		else:
+			_chosen_champion_panels[i].Clear()
+
+## The rest of the team moves up, so the places always show the order of picking, which is the battle order.
+static func TeamWithout(p_chosen: Dictionary[int, Character], p_slot: int) -> Dictionary[int, Character]:
+	var team: Dictionary[int, Character] = {}
+	for slot in NR_OF_CHARACTERS_IN_BATTLE:
+		if slot != p_slot and p_chosen.has(slot):
+			team[team.size()] = p_chosen[slot]
+	return team
 
 static func RoleAlreadyChosen(p_chosen: Dictionary[int, Character], p_candidate: Character) -> bool:
 	for chosen: Character in p_chosen.values():
@@ -260,30 +258,29 @@ static func RoleAlreadyChosen(p_chosen: Dictionary[int, Character], p_candidate:
 			return true
 	return false
 
+## A champion already in the team leaves it.
 func _on_add_char_pressed(p_char_slot: int) -> void:
+	var character: Character = _character_collection[p_char_slot]
+	var chosen_slot: Variant = _chosen_characters.find_key(character)
+	if (chosen_slot != null):
+		_RemoveCharacter(chosen_slot)
+		return
 	if (_chosen_characters.size() >= NR_OF_CHARACTERS_IN_BATTLE):
-		print("Trying to add a character when the roster is full.")
+		Notification_Handler.Notify(tr("The team is full"), Types.Notification_Kind.Info)
 		return
-	if (_character_collection.size() <= p_char_slot):
-		print("Trying to add a character from an empty slot.")
-		return
-	for i in _chosen_characters.keys():
-		if (_chosen_characters[i]._instance_ID == _character_collection[p_char_slot]._instance_ID):
-			print("Trying to add a character already in the chosen roster.")
-			return
-	if (RoleAlreadyChosen(_chosen_characters, _character_collection[p_char_slot])):
+	if (RoleAlreadyChosen(_chosen_characters, character)):
 		Notification_Handler.Notify(
 				tr("Only one character of each type per battle"), Types.Notification_Kind.Info)
 		return
+	_PlaceCharacter(p_char_slot)
+
+## Puts a champion from the collection in the first free place.
+func _PlaceCharacter(p_index: int) -> void:
 	for i in NR_OF_CHARACTERS_IN_BATTLE:
 		if (!_chosen_characters.has(i)):
-			_chosen_characters[i] = _character_collection[p_char_slot]
-			_chosen_character_slots[i].SetHeldObjectTexture(
-					_available_character_slots[p_char_slot].texture_rect.texture)
-			_chosen_character_slots[i].SetRarityBackdrop(_character_collection[p_char_slot]._rarity)
-			_chosen_character_slots[i].SetRenownRank(_character_collection[p_char_slot].GetRenownRank())
-			_available_character_slots[p_char_slot].SetHeldObjectModulate(CHARACTER_CHOSEN_COLOR)
-			_available_to_chosen_ids[i] = p_char_slot
+			_chosen_characters[i] = _character_collection[p_index]
+			_chosen_champion_panels[i].ShowChampion(_character_collection[p_index])
+			_available_character_slots[p_index].SetHeldObjectModulate(CHARACTER_CHOSEN_COLOR)
 			return
 
 func RefreshAvailableReagents() -> void:
@@ -293,6 +290,8 @@ func RefreshAvailableReagents() -> void:
 	_displayed_reagent_keys.clear()
 
 	var owned: Dictionary[String, int] = _reagent_collection.GetAllOwned()
+	_tab_bar.visible = not owned.is_empty()
+	_chosen_reagents_group.visible = not owned.is_empty()
 	for reagent_key in owned.keys():
 		var reagent_data: ReagentData = ReagentRegistry.Get(reagent_key)
 		var slot: MenuItemSlot = MENU_ITEM_SLOT.instantiate()
@@ -315,7 +314,7 @@ func RemainingAvailableCount(p_reagent_key: String) -> int:
 
 func _on_add_reagent_pressed(p_reagent_slot: int) -> void:
 	if (_chosen_reagents.size() >= NR_OF_REAGENTS_IN_BATTLE):
-		print("Trying to add a reagent when the loadout is full.")
+		Notification_Handler.Notify(tr("Only three reagents per battle"), Types.Notification_Kind.Info)
 		return
 	if (_displayed_reagent_keys.size() <= p_reagent_slot):
 		print("Trying to add a reagent from an empty slot.")

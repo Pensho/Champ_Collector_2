@@ -1,4 +1,5 @@
-## The battlefield's last moment, shown behind the post-battle screen.
+## A still of the scene being left, shown behind the next screen: the battlefield after a battle, the adventure map
+## before one.
 class_name BattlePicture
 
 const ARGUMENT_KEY: String = "Battle_Picture"

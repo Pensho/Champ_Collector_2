@@ -1,311 +1,417 @@
 [gd_scene format=3 uid="uid://d3hg8jxy8xj8n"]
 
-[ext_resource type="Texture2D" uid="uid://2cqmliidmlr7" path="res://Assets/Champ_Collector/UI/Pre_Battle_Screen/Pre_Battle_2.png" id="1_bs66k"]
-[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_fbx8u"]
-[ext_resource type="Script" uid="uid://cpeob6aj52f4r" path="res://Scripts/UI/Battle_UI/pre_battle_menu.gd" id="1_i4o5r"]
-[ext_resource type="PackedScene" uid="uid://di0y70sbai3yw" path="res://Scenes/ui/Menu_Item_Slot.tscn" id="5_1jdpx"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/Battle_UI/Opponent_Preview.tscn" id="6_opponent"]
-[ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="6_rw35u"]
-[ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="7_4lwp5"]
-[ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="8_atwry"]
-[ext_resource type="Resource" path="res://Data/Sound_Cues/battle_start_cue.tres" id="9_battle_start"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="Resource" path="res://Data/Sound_Cues/battle_start_cue.tres" id="battle_start"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/Battle_UI/Chosen_Champion_Panel.tscn" id="champion"]
+[ext_resource type="Shader" uid="uid://gilvwaqs13oj" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/battle_picture.gdshader" id="picture_shader"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Laid_Plaque_Button.tscn" id="plaque_button"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/Battle_UI/Opponent_Preview.tscn" id="opponent"]
+[ext_resource type="Script" uid="uid://cpeob6aj52f4r" path="res://Scripts/UI/Battle_UI/pre_battle_menu.gd" id="script"]
+[ext_resource type="PackedScene" path="res://Scenes/ui/Menu_Item_Slot_Small.tscn" id="slot"]
+[ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="sound_profile"]
+[ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="sound_standard"]
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="theme"]
+[ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="ui_sounds"]
 
-[node name="PreBattleMenu" type="Control" unique_id=1325280994 node_paths=PackedStringArray("_difficulty_option", "_chosen_character_slots", "_chosen_reagent_slots", "_grid_container_characters", "_grid_container_reagents", "_opponent_slots", "_guaranteed_drops_group", "_guaranteed_drops_row", "_possible_drops_group", "_possible_drops_row", "_part_briefing", "_part_team", "_part_reagents", "_footer", "_button_next", "_button_start")]
+[sub_resource type="ShaderMaterial" id="picture"]
+shader = ExtResource("picture_shader")
+shader_parameter/progress = 1.0
+shader_parameter/light = Color(0.45, 0.45, 0.45, 1)
+shader_parameter/saturation = 0.8
+shader_parameter/blur = 2.0
+
+[node name="PreBattleMenu" type="Control" unique_id=1325280994 node_paths=PackedStringArray("_chosen_champion_panels", "_chosen_reagent_slots", "_opponent_slots", "_grid_container_characters", "_grid_container_reagents", "_guaranteed_drops_group", "_guaranteed_drops_row", "_possible_drops_group", "_possible_drops_row", "_part_opponents", "_part_team", "_map_picture", "_tab_bar", "_scroll_characters", "_scroll_reagents", "_chosen_reagents_group")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_i4o5r")
-_difficulty_option = NodePath("Part_Briefing/OptionButton_Difficulty")
-_chosen_character_slots = [NodePath("Part_Team/MarginContainer/VBoxContainer/Chosen_Characters/Chosen_Char_1"), NodePath("Part_Team/MarginContainer/VBoxContainer/Chosen_Characters/Chosen_Char_2"), NodePath("Part_Team/MarginContainer/VBoxContainer/Chosen_Characters/Chosen_Char_3")]
-_chosen_reagent_slots = [NodePath("Part_Reagents/MarginContainer/VBoxContainer/Chosen_Reagents/Chosen_Reagent_1"), NodePath("Part_Reagents/MarginContainer/VBoxContainer/Chosen_Reagents/Chosen_Reagent_2"), NodePath("Part_Reagents/MarginContainer/VBoxContainer/Chosen_Reagents/Chosen_Reagent_3")]
-_grid_container_characters = NodePath("Part_Team/MarginContainer/VBoxContainer/ScrollContainer_Characters/GridContainer")
-_grid_container_reagents = NodePath("Part_Reagents/MarginContainer/VBoxContainer/ScrollContainer_Reagents/GridContainer")
-_opponent_slots = [NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents/Opponent_1"), NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents/Opponent_2"), NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents/Opponent_3")]
-_guaranteed_drops_group = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed")
-_guaranteed_drops_row = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed/HBoxContainer_Slots")
-_possible_drops_group = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible")
-_possible_drops_row = NodePath("Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible/HBoxContainer_Slots")
-_part_briefing = NodePath("Part_Briefing")
+script = ExtResource("script")
+_chosen_champion_panels = [NodePath("Part_Team/HBoxContainer_Team/Champion_1"), NodePath("Part_Team/HBoxContainer_Team/Champion_2"), NodePath("Part_Team/HBoxContainer_Team/Champion_3")]
+_chosen_reagent_slots = [NodePath("Part_Team/Chosen_Reagents/VBoxContainer_Slots/Reagent_1"), NodePath("Part_Team/Chosen_Reagents/VBoxContainer_Slots/Reagent_2"), NodePath("Part_Team/Chosen_Reagents/VBoxContainer_Slots/Reagent_3")]
+_opponent_slots = [NodePath("Part_Opponents/HBoxContainer_Opponents/Opponent_1"), NodePath("Part_Opponents/HBoxContainer_Opponents/Opponent_2"), NodePath("Part_Opponents/HBoxContainer_Opponents/Opponent_3")]
+_grid_container_characters = NodePath("Part_Team/Scroll_Champions/GridContainer")
+_grid_container_reagents = NodePath("Part_Team/Scroll_Reagents/GridContainer")
+_guaranteed_drops_group = NodePath("Part_Opponents/HBoxContainer_Drops/Guaranteed")
+_guaranteed_drops_row = NodePath("Part_Opponents/HBoxContainer_Drops/Guaranteed/HBoxContainer_Slots")
+_possible_drops_group = NodePath("Part_Opponents/HBoxContainer_Drops/Possible")
+_possible_drops_row = NodePath("Part_Opponents/HBoxContainer_Drops/Possible/HBoxContainer_Slots")
+_part_opponents = NodePath("Part_Opponents")
 _part_team = NodePath("Part_Team")
-_part_reagents = NodePath("Part_Reagents")
-_footer = NodePath("Footer")
-_button_next = NodePath("Footer/Next")
-_button_start = NodePath("Footer/Start")
-_battle_start_cue = ExtResource("9_battle_start")
+_map_picture = NodePath("TextureRect_Map")
+_tab_bar = NodePath("Part_Team/TabBar")
+_scroll_characters = NodePath("Part_Team/Scroll_Champions")
+_scroll_reagents = NodePath("Part_Team/Scroll_Reagents")
+_chosen_reagents_group = NodePath("Part_Team/Chosen_Reagents")
+_battle_start_cue = ExtResource("battle_start")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2073567539]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-texture = ExtResource("1_bs66k")
-
-[node name="Part_Briefing" type="Control" parent="." unique_id=698853333]
-anchors_preset = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-
-[node name="ColorRect_Black" type="ColorRect" parent="Part_Briefing" unique_id=90677733]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+[node name="ColorRect_Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 1)
+color = Color(0.07, 0.09, 0.09, 1)
 
-[node name="MarginContainer" type="MarginContainer" parent="Part_Briefing" unique_id=751904529]
+[node name="TextureRect_Map" type="TextureRect" parent="."]
+texture_filter = 4
+material = SubResource("picture")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Part_Opponents" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel_Shadow" type="ColorRect" parent="Part_Opponents"]
 layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
+offset_left = 248.0
+offset_top = 38.0
+offset_right = 1048.0
+offset_bottom = 698.0
 mouse_filter = 2
-theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 64
-theme_override_constants/margin_bottom = 32
+color = Color(0, 0, 0, 0.45)
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Part_Briefing/MarginContainer" unique_id=924573576]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 24
+[node name="Panel" type="PanelContainer" parent="Part_Opponents"]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 30.0
+offset_right = 1040.0
+offset_bottom = 690.0
+theme = ExtResource("theme")
+theme_type_variation = &"WindowPanelDanger"
 
-[node name="Label" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=1595092030]
-layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 48
-text = "Opposing force"
+[node name="Label_Heading" type="Label" parent="Part_Opponents"]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 42.0
+offset_right = 940.0
+offset_bottom = 94.0
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.98, 0.86, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.055, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "Opponents"
 horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="HBoxContainer_Opponents" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=1240784751]
-layout_mode = 2
-size_flags_horizontal = 4
+[node name="HBoxContainer_Opponents" type="HBoxContainer" parent="Part_Opponents"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 102.0
+offset_right = 1010.0
+offset_bottom = 402.0
 mouse_filter = 2
-theme_override_constants/separation = 48
+theme_override_constants/separation = 14
+alignment = 1
 
-[node name="Opponent_1" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents" unique_id=1559162288 instance=ExtResource("6_opponent")]
-
-[node name="Opponent_2" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents" unique_id=1715973802 instance=ExtResource("6_opponent")]
-
-[node name="Opponent_3" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Opponents" unique_id=1843283676 instance=ExtResource("6_opponent")]
-
-[node name="HBoxContainer_Drops" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=985566700]
+[node name="Opponent_1" parent="Part_Opponents/HBoxContainer_Opponents" instance=ExtResource("opponent")]
 layout_mode = 2
-size_flags_horizontal = 4
+
+[node name="Opponent_2" parent="Part_Opponents/HBoxContainer_Opponents" instance=ExtResource("opponent")]
+layout_mode = 2
+
+[node name="Opponent_3" parent="Part_Opponents/HBoxContainer_Opponents" instance=ExtResource("opponent")]
+layout_mode = 2
+
+[node name="ColorRect_Rule" type="ColorRect" parent="Part_Opponents"]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 410.0
+offset_right = 980.0
+offset_bottom = 412.0
 mouse_filter = 2
-theme_override_constants/separation = 96
+color = Color(0.59, 0.38, 0.27, 1)
 
-[node name="VBoxContainer_Guaranteed" type="VBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops" unique_id=1159780893]
+[node name="HBoxContainer_Drops" type="HBoxContainer" parent="Part_Opponents"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 418.0
+offset_right = 1010.0
+offset_bottom = 618.0
+mouse_filter = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Guaranteed" type="VBoxContainer" parent="Part_Opponents/HBoxContainer_Drops"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed" unique_id=1873402215]
+[node name="Label" type="Label" parent="Part_Opponents/HBoxContainer_Drops/Guaranteed"]
 layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_font_sizes/font_size = 24
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.98, 0.86, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.055, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
 text = "Guaranteed rewards"
 horizontal_alignment = 1
 
-[node name="HBoxContainer_Slots" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Guaranteed" unique_id=503622401]
-layout_mode = 2
-size_flags_horizontal = 4
-mouse_filter = 2
-theme_override_constants/separation = 2
-
-[node name="VBoxContainer_Possible" type="VBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops" unique_id=1302958417]
+[node name="HBoxContainer_Slots" type="HBoxContainer" parent="Part_Opponents/HBoxContainer_Drops/Guaranteed"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 8
+alignment = 1
 
-[node name="Label" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible" unique_id=640218857]
+[node name="Possible" type="VBoxContainer" parent="Part_Opponents/HBoxContainer_Drops"]
 layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_font_sizes/font_size = 24
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Part_Opponents/HBoxContainer_Drops/Possible"]
+layout_mode = 2
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.98, 0.86, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.055, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
 text = "Possible rewards"
 horizontal_alignment = 1
 
-[node name="HBoxContainer_Slots" type="HBoxContainer" parent="Part_Briefing/MarginContainer/VBoxContainer/HBoxContainer_Drops/VBoxContainer_Possible" unique_id=1958830462]
+[node name="HBoxContainer_Slots" type="HBoxContainer" parent="Part_Opponents/HBoxContainer_Drops/Possible"]
 layout_mode = 2
-size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_constants/separation = 2
+alignment = 1
 
-[node name="Label_Continue_Hint" type="Label" parent="Part_Briefing/MarginContainer/VBoxContainer" unique_id=1724369282]
-layout_mode = 2
-size_flags_vertical = 10
-theme = ExtResource("1_fbx8u")
-theme_override_font_sizes/font_size = 20
-text = "Tap anywhere to continue"
-horizontal_alignment = 1
-
-[node name="OptionButton_Difficulty" type="OptionButton" parent="Part_Briefing" unique_id=1392597429]
-custom_minimum_size = Vector2(200, 50)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -99.0
-offset_top = 179.0
-offset_right = 101.0
-offset_bottom = 229.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_fbx8u")
-
-[node name="Part_Team" type="Control" parent="." unique_id=55862237]
-visible = false
-anchors_preset = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-
-[node name="MarginContainer" type="MarginContainer" parent="Part_Team" unique_id=1475023495]
+[node name="HBoxContainer_Buttons" type="HBoxContainer" parent="Part_Opponents"]
 layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 64
-theme_override_constants/margin_bottom = 32
+offset_left = 284.0
+offset_top = 626.0
+offset_right = 996.0
+offset_bottom = 674.0
+mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Part_Team/MarginContainer" unique_id=174574329]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Part_Team/MarginContainer/VBoxContainer" unique_id=1049345997]
-layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 48
-text = "Select champions for battle"
-horizontal_alignment = 1
-
-[node name="Chosen_Characters" type="HBoxContainer" parent="Part_Team/MarginContainer/VBoxContainer" unique_id=1099753082]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 100
-
-[node name="Chosen_Char_1" parent="Part_Team/MarginContainer/VBoxContainer/Chosen_Characters" unique_id=1829896111 instance=ExtResource("5_1jdpx")]
-layout_mode = 2
-
-[node name="Chosen_Char_2" parent="Part_Team/MarginContainer/VBoxContainer/Chosen_Characters" unique_id=1312635659 instance=ExtResource("5_1jdpx")]
-layout_mode = 2
-
-[node name="Chosen_Char_3" parent="Part_Team/MarginContainer/VBoxContainer/Chosen_Characters" unique_id=2094787841 instance=ExtResource("5_1jdpx")]
-layout_mode = 2
-
-[node name="ScrollContainer_Characters" type="ScrollContainer" parent="Part_Team/MarginContainer/VBoxContainer" unique_id=1033901681]
-custom_minimum_size = Vector2(0, 420)
-layout_mode = 2
-size_flags_vertical = 3
-scroll_deadzone = 12
-
-[node name="GridContainer" type="GridContainer" parent="Part_Team/MarginContainer/VBoxContainer/ScrollContainer_Characters" unique_id=555991057]
-layout_mode = 2
-size_flags_horizontal = 3
-columns = 9
-
-[node name="Part_Reagents" type="Control" parent="." unique_id=505262394]
-visible = false
-anchors_preset = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-
-[node name="MarginContainer" type="MarginContainer" parent="Part_Reagents" unique_id=1253844748]
-layout_mode = 0
-offset_right = 1280.0
-offset_bottom = 720.0
-theme_override_constants/margin_left = 64
-theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 64
-theme_override_constants/margin_bottom = 32
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Part_Reagents/MarginContainer" unique_id=906581708]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Part_Reagents/MarginContainer/VBoxContainer" unique_id=1489038338]
-layout_mode = 2
-theme = ExtResource("1_fbx8u")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 3
-theme_override_constants/shadow_offset_y = 3
-theme_override_font_sizes/font_size = 48
-text = "Select reagents for battle"
-horizontal_alignment = 1
-
-[node name="Chosen_Reagents" type="HBoxContainer" parent="Part_Reagents/MarginContainer/VBoxContainer" unique_id=1552287031]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/separation = 100
-
-[node name="Chosen_Reagent_1" parent="Part_Reagents/MarginContainer/VBoxContainer/Chosen_Reagents" unique_id=711768156 instance=ExtResource("5_1jdpx")]
-layout_mode = 2
-
-[node name="Chosen_Reagent_2" parent="Part_Reagents/MarginContainer/VBoxContainer/Chosen_Reagents" unique_id=472146835 instance=ExtResource("5_1jdpx")]
-layout_mode = 2
-
-[node name="Chosen_Reagent_3" parent="Part_Reagents/MarginContainer/VBoxContainer/Chosen_Reagents" unique_id=1077790753 instance=ExtResource("5_1jdpx")]
-layout_mode = 2
-
-[node name="ScrollContainer_Reagents" type="ScrollContainer" parent="Part_Reagents/MarginContainer/VBoxContainer" unique_id=1930188731]
-custom_minimum_size = Vector2(0, 420)
-layout_mode = 2
-size_flags_vertical = 3
-scroll_deadzone = 12
-
-[node name="GridContainer" type="GridContainer" parent="Part_Reagents/MarginContainer/VBoxContainer/ScrollContainer_Reagents" unique_id=1168852071]
-layout_mode = 2
-size_flags_horizontal = 3
-columns = 9
-
-[node name="Footer" type="HBoxContainer" parent="." unique_id=23505360]
-visible = false
-layout_mode = 0
-offset_left = 64.0
-offset_top = 620.0
-offset_right = 1216.0
-offset_bottom = 688.0
-theme_override_constants/separation = 32
-alignment = 2
-
-[node name="Exit" parent="Footer" unique_id=1791402004 instance=ExtResource("plaque_button")]
+[node name="Button_Exit" parent="Part_Opponents/HBoxContainer_Buttons" instance=ExtResource("plaque_button")]
+custom_minimum_size = Vector2(150, 0)
 layout_mode = 2
 size_flags_vertical = 4
+theme_type_variation = &"PlaqueButton"
 text = "Back"
 
-[node name="Next" parent="Footer" unique_id=1183982505 instance=ExtResource("plaque_button")]
-visible = false
+[node name="Spacer" type="Control" parent="Part_Opponents/HBoxContainer_Buttons"]
 layout_mode = 2
-size_flags_vertical = 4
-text = "Next"
+size_flags_horizontal = 3
+mouse_filter = 2
 
-[node name="Start" parent="Footer" unique_id=1226735069 instance=ExtResource("plaque_button")]
-visible = false
+[node name="Button_Choose_Team" parent="Part_Opponents/HBoxContainer_Buttons" instance=ExtResource("plaque_button")]
+custom_minimum_size = Vector2(190, 0)
 layout_mode = 2
 size_flags_vertical = 4
+theme_type_variation = &"PlaqueButton"
+text = "Choose team"
+
+[node name="Part_Team" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel_Shadow" type="ColorRect" parent="Part_Team"]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 22.0
+offset_right = 1258.0
+offset_bottom = 712.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Panel" type="PanelContainer" parent="Part_Team"]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 14.0
+offset_right = 1250.0
+offset_bottom = 704.0
+theme = ExtResource("theme")
+theme_type_variation = &"WindowPanel"
+
+[node name="Label_Heading" type="Label" parent="Part_Team"]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 26.0
+offset_right = 940.0
+offset_bottom = 78.0
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.98, 0.86, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.055, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "Your team"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer_Team" type="HBoxContainer" parent="Part_Team"]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 84.0
+offset_right = 1021.0
+offset_bottom = 356.0
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Champion_1" parent="Part_Team/HBoxContainer_Team" instance=ExtResource("champion")]
+layout_mode = 2
+
+[node name="Champion_2" parent="Part_Team/HBoxContainer_Team" instance=ExtResource("champion")]
+layout_mode = 2
+
+[node name="Champion_3" parent="Part_Team/HBoxContainer_Team" instance=ExtResource("champion")]
+layout_mode = 2
+
+[node name="Chosen_Reagents" type="Control" parent="Part_Team"]
+layout_mode = 0
+offset_left = 1072.0
+offset_top = 40.0
+offset_right = 1232.0
+offset_bottom = 370.0
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Part_Team/Chosen_Reagents"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 160.0
+offset_bottom = 32.0
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.98, 0.86, 0.57, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.055, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Reagents"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer_Slots" type="VBoxContainer" parent="Part_Team/Chosen_Reagents"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 36.0
+offset_right = 120.0
+offset_bottom = 330.0
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Reagent_1" parent="Part_Team/Chosen_Reagents/VBoxContainer_Slots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Reagent_2" parent="Part_Team/Chosen_Reagents/VBoxContainer_Slots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="Reagent_3" parent="Part_Team/Chosen_Reagents/VBoxContainer_Slots" instance=ExtResource("slot")]
+layout_mode = 2
+
+[node name="ColorRect_Rule" type="ColorRect" parent="Part_Team"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 378.0
+offset_right = 1220.0
+offset_bottom = 380.0
+mouse_filter = 2
+color = Color(0.38, 0.41, 0.38, 1)
+
+[node name="TabBar" type="TabBar" parent="Part_Team"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 390.0
+offset_right = 666.0
+offset_bottom = 430.0
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 20
+current_tab = 0
+tab_count = 2
+tab_0/title = "Champions"
+tab_1/title = "Reagents"
+
+[node name="Scroll_Champions" type="ScrollContainer" parent="Part_Team"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 438.0
+offset_right = 1214.0
+offset_bottom = 638.0
+theme = ExtResource("theme")
+scroll_deadzone = 12
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Part_Team/Scroll_Champions"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 13
+
+[node name="Scroll_Reagents" type="ScrollContainer" parent="Part_Team"]
+visible = false
+layout_mode = 0
+offset_left = 66.0
+offset_top = 438.0
+offset_right = 1214.0
+offset_bottom = 638.0
+theme = ExtResource("theme")
+scroll_deadzone = 12
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="GridContainer" type="GridContainer" parent="Part_Team/Scroll_Reagents"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 13
+
+[node name="HBoxContainer_Buttons" type="HBoxContainer" parent="Part_Team"]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 644.0
+offset_right = 1214.0
+offset_bottom = 692.0
+mouse_filter = 2
+
+[node name="Button_Back" parent="Part_Team/HBoxContainer_Buttons" instance=ExtResource("plaque_button")]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PlaqueButton"
+text = "Back"
+
+[node name="Spacer" type="Control" parent="Part_Team/HBoxContainer_Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Button_Start" parent="Part_Team/HBoxContainer_Buttons" instance=ExtResource("plaque_button")]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"PlaqueButton"
 text = "Start Battle"
 
 [node name="UISounds" type="Node" parent="." unique_id=1205510804]
-script = ExtResource("6_rw35u")
-buttons = Dictionary[NodePath, ExtResource("7_4lwp5")]({
-NodePath("../Part_Briefing/OptionButton_Difficulty"): ExtResource("8_atwry"),
-NodePath("../Footer/Back"): ExtResource("8_atwry"),
-NodePath("../Footer/Exit"): ExtResource("8_atwry"),
-NodePath("../Footer/Next"): ExtResource("8_atwry"),
-NodePath("../Footer/Start"): ExtResource("8_atwry")
+script = ExtResource("ui_sounds")
+buttons = Dictionary[NodePath, ExtResource("sound_profile")]({
+NodePath("../Part_Opponents/HBoxContainer_Buttons/Button_Exit"): ExtResource("sound_standard"),
+NodePath("../Part_Opponents/HBoxContainer_Buttons/Button_Choose_Team"): ExtResource("sound_standard"),
+NodePath("../Part_Team/HBoxContainer_Buttons/Button_Back"): ExtResource("sound_standard"),
+NodePath("../Part_Team/HBoxContainer_Buttons/Button_Start"): ExtResource("sound_standard")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"
 
-[connection signal="gui_input" from="Part_Briefing" to="." method="_on_part_briefing_gui_input"]
-[connection signal="item_selected" from="Part_Briefing/OptionButton_Difficulty" to="." method="_on_difficulty_option_item_selected"]
-[connection signal="pressed" from="Footer/Exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="Footer/Next" to="." method="_on_next_pressed"]
-[connection signal="pressed" from="Footer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Part_Opponents/HBoxContainer_Buttons/Button_Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Part_Opponents/HBoxContainer_Buttons/Button_Choose_Team" to="." method="_on_choose_team_pressed"]
+[connection signal="pressed" from="Part_Team/HBoxContainer_Buttons/Button_Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Part_Team/HBoxContainer_Buttons/Button_Start" to="." method="_on_start_pressed"]
+[connection signal="tab_changed" from="Part_Team/TabBar" to="." method="_on_tab_bar_tab_changed"]
