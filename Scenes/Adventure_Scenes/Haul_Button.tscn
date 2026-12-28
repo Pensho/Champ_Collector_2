@@ -28,21 +28,25 @@ _swing_seconds = 0.8
 self_modulate = Color(0.74978, 0.74978, 0.74977994, 1)
 layout_mode = 0
 offset_left = 7.0
+offset_top = -16.0
 offset_right = 24.0
-offset_bottom = 128.0
+offset_bottom = 144.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("2_chains")
+stretch_mode = 1
 
 [node name="Chains_2_TextureRect" type="TextureRect" parent="."]
 self_modulate = Color(0.7490196, 0.7490196, 0.7490196, 1)
 layout_mode = 0
 offset_left = 68.0
+offset_top = -16.0
 offset_right = 85.0
-offset_bottom = 128.0
+offset_bottom = 144.0
 scale = Vector2(0.5, 0.5)
 mouse_filter = 2
 texture = ExtResource("2_chains")
+stretch_mode = 1
 
 [node name="Button_Haul" type="TextureButton" parent="."]
 layout_mode = 0

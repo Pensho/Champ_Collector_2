@@ -8,6 +8,7 @@ class_name AdventureUi extends Control
 @export var _stake_layer: StakeFlightLayer
 @export var _button_finish: Button
 @export var _button_retreat: Button
+@export var _haul_button: Control
 @export var _retreat_confirm: ButtonWithOptions
 @export var _haul_window: HaulWindow
 @export var _payout_window: HaulWindow
@@ -34,8 +35,11 @@ func Init(p_context: ContextContainer) -> void:
 	if _IsBossComplete():
 		_button_finish.show()
 		_button_retreat.hide()
+		# With no button above it, the Haul bag hangs from the edge of the screen.
+		_haul_button.position.y = 0.0
 	if TutorialFlow.IsTutorial(_state):
 		_button_retreat.text = tr("Skip Tutorial")
+		_button_retreat.theme_type_variation = &"PlaqueButtonSmall"
 		_retreat_confirm.SetText(tr("Skip Tutorial"), tr("Skip the rest of the tutorial?"))
 		_retreat_confirm.SetLeftButton(tr("Skip"), _on_retreat_confirmed)
 	else:
