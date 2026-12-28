@@ -46,6 +46,8 @@ The Malediction of Knowledge: In modern society, being a "Sorcerer" or "Bloodmag
 
 Chants as Codes: "Chants" are treated like lost encryption keys found in ruins, used to unlock ancient vaults or weaponize old statues.
 
+Fortune's Favors: Heavy tablets a little larger than a sheet of writing paper, imbued with powerful magic. With magic shunned or outlawed, and few people aware that it can still be controlled, almost nobody can make a new one. The Favors that remain are hard to come by and hard to use, which is why they are worth so much and why debts are counted in them (see 4.4.2).
+
 ## 3. Flora, Fauna, and Minerals
 
 How the world has mutated since the "betrayal" of the God of Magic.
