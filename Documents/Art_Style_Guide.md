@@ -2926,6 +2926,8 @@ the same in every asset that shows it — icon, reward panel, particle (13.5).
   The needle is a separate picture, vertical, with a stone in the tier's light at
   its hub. Each tablet has a `_light.png` map for the engine's moving light: red
   where it glows, green for the light cast around it.
+  The icon is the tablet tilted, with one thick ring of light instead of the
+  symbols, a short wide needle and a thin edge in the tier's light.
 
 > **Not yet written.** Tallies.
 
