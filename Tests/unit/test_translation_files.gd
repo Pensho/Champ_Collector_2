@@ -15,6 +15,14 @@ func test_every_language_file_matches_the_template() -> void:
 		assert_eq(_Keys(_Catalog(path)), template_keys,
 				path + " is out of date: run Tools/update_translations.gd")
 
+func test_every_text_is_translated() -> void:
+	var untranslated: Array[String] = []
+	for path: String in _LanguageFiles():
+		for entry: Dictionary in _Catalog(path).slice(1):
+			if "" in entry.strings:
+				untranslated.append("%s: %s" % [path.get_file(), entry.id.left(60)])
+	assert_eq(untranslated, [] as Array[String])
+
 func test_translations_keep_their_placeholders_and_keywords() -> void:
 	var problems: Array[String] = []
 	for path: String in _LanguageFiles():

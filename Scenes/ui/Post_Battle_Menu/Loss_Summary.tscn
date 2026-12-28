@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://Scripts/UI/Post_Battle_UI/loss_summary.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Resources/Silver_Coin/Silver_Coin.png" id="silver"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Resources/Supplies/Supplies.png" id="supplies"]
+[ext_resource type="Script" path="res://Scripts/UI/Post_Battle_UI/reward_item_row.gd" id="row"]
+
+[node name="LossSummary" type="Control" node_paths=PackedStringArray("_label_supplies_total", "_label_supplies_lost", "_haul", "_silver", "_label_silver_lost", "_items")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 852.0
+offset_bottom = 138.0
+mouse_filter = 2
+script = ExtResource("script")
+_label_supplies_total = NodePath("Supplies/Label_Supplies_Total")
+_label_supplies_lost = NodePath("Supplies/Label_Supplies_Lost")
+_haul = NodePath("Haul")
+_silver = NodePath("Haul/Silver")
+_label_silver_lost = NodePath("Haul/Silver/Label_Silver_Lost")
+_items = NodePath("Haul/ScrollContainer_Items/Item_Row")
+_none_left_color = Color(0.93, 0.59, 0.52, 1)
+
+[node name="Label_Heading" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 276
+offset_bottom = 26
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 19
+text = "The defeat cost you"
+vertical_alignment = 1
+
+[node name="Supplies" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 36
+offset_right = 276
+offset_bottom = 100
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Supplies"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("supplies")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Label_Supplies_Total" type="Label" parent="Supplies"]
+layout_mode = 2
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 36
+text = "0"
+vertical_alignment = 1
+
+[node name="Label_Supplies_Lost" type="Label" parent="Supplies"]
+layout_mode = 2
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.93, 0.59, 0.52, 1)
+theme_override_font_sizes/font_size = 26
+text = "0"
+vertical_alignment = 1
+
+[node name="Haul" type="Control" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 284
+offset_top = 0
+offset_right = 852
+offset_bottom = 138
+mouse_filter = 2
+
+[node name="Label_Heading" type="Label" parent="Haul"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 568
+offset_bottom = 26
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 19
+text = "Not enough Supplies, Haul lost"
+vertical_alignment = 1
+
+[node name="Silver" type="HBoxContainer" parent="Haul"]
+layout_mode = 0
+offset_left = 0
+offset_top = 62
+offset_right = 110
+offset_bottom = 102
+theme_override_constants/separation = 10
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Haul/Silver"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("silver")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="Label_Silver_Lost" type="Label" parent="Haul/Silver"]
+layout_mode = 2
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.93, 0.59, 0.52, 1)
+theme_override_font_sizes/font_size = 24
+text = "0"
+vertical_alignment = 1
+
+[node name="ScrollContainer_Items" type="ScrollContainer" parent="Haul"]
+layout_mode = 0
+offset_left = 118
+offset_top = 28
+offset_right = 568
+offset_bottom = 138
+vertical_scroll_mode = 0
+
+[node name="Item_Row" type="HBoxContainer" parent="Haul/ScrollContainer_Items"]
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("row")
+_reveal_stagger_seconds = 0.15
+_reveal_seconds = 0.25

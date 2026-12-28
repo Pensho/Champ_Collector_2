@@ -136,6 +136,12 @@ func GetVisualEffects() -> CharacterVisualEffects:
 func GetSpriteAnimator() -> CharacterSpriteAnimator:
 	return _sprite_animator
 
+## Leaves only the character itself and its visual effects.
+func HideInterface() -> void:
+	for child: Node in get_children():
+		if child is Control:
+			child.hide()
+
 # Reads the bars rather than live state, so it shows what has been presented so far.
 func RefreshHealthText() -> void:
 	var has_barrier: bool = _barrier_bar.visible and _barrier_bar.value > 0

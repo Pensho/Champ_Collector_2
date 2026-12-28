@@ -3841,6 +3841,22 @@ msgstr ""
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/Hubs/Navigation_Place.tscn
+msgid "Place"
+msgstr ""
+
+#: Scenes/ui/General_UI/Plaque_Button.tscn
+msgid "Plaque"
+msgstr ""
+
+#: Scenes/ui/Post_Battle_Menu/Character_Damage_Result.tscn
+msgid "Champion"
+msgstr ""
+
+#: Scenes/ui/Post_Battle_Menu/Character_Damage_Result.tscn
+msgid "Level: 1"
+msgstr ""
+
 #: Scenes/ui/Pre_Battle_Menu.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scenes/ui/Settings_Menu.tscn
@@ -3907,7 +3923,6 @@ msgid "Haul"
 msgstr ""
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Silver: 0"
 msgstr ""
 
@@ -4078,10 +4093,6 @@ msgstr ""
 
 #: Scenes/ui/Battle_Over.tscn
 msgid "Edit team"
-msgstr ""
-
-#: Scenes/ui/Battle_Over.tscn
-msgid "End"
 msgstr ""
 
 #: Scenes/ui/Battle_Over.tscn
@@ -4422,16 +4433,16 @@ msgstr ""
 msgid "Exit"
 msgstr ""
 
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-msgid "Rewards"
+#: Scenes/ui/Post_Battle_Menu/Character_Damage_Result.tscn
+msgid "Damage dealt"
 msgstr ""
 
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-msgid "Experience: 0"
+#: Scenes/ui/Post_Battle_Menu/Loss_Summary.tscn
+msgid "The defeat cost you"
 msgstr ""
 
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-msgid "Supplies: 0"
+#: Scenes/ui/Post_Battle_Menu/Loss_Summary.tscn
+msgid "Not enough Supplies, Haul lost"
 msgstr ""
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
@@ -4977,24 +4988,6 @@ msgstr ""
 
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:31
 msgid "{item} ({rarity})"
-msgstr ""
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
-msgid "Experience: {amount}"
-msgstr ""
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
-msgid "Supplies: {amount}"
-msgstr ""
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:56
-msgid "Losses"
-msgstr ""
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
-msgid "Haul Silver: {amount}"
 msgstr ""
 
 #: Scripts/UI/confirm_delete_dialog.gd:9

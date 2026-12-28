@@ -368,7 +368,8 @@ This is a **one-way initialization** contract: the scene receives a context once
 not hold a live reference back to global state except through `main.GetInstance()`. Results that
 must survive the transition (battle outcome, damage dealt, chosen difficulty) are written back
 into `_arguments` on the same context, which is then re-used for the next `change_scene` call. The
-post-battle screen reads `_arguments` for damage dealt, and reads the battle's `LootTable`
+post-battle screen reads `_arguments` for damage dealt, battle time, each champion's
+`ExperienceGain` and the `BattlePicture`, and reads the battle's `LootTable`
 (via `_static_context`) to render a `RewardSummaryUI` of what was granted.
 
 ### 5.1. Asset load points
@@ -1303,8 +1304,8 @@ is a separate, simpler path straight to `ZoneResolver.ClearZone` with no damage/
 team aliveness. `Battle.EndBattle()` enters `Battle_Over`, records the result in `_arguments`, and
 on victory: computes the loot budget (`LootManager.CalculateBudget`), distributes rewards
 (`LootManager.DistributeRewards`), adds any dropped equipment to the `ItemCollection`, awards
-experience via `LevelSystem.AddExperience`, restores player HP, then transitions to the
-post-battle scene through `main.GetInstance().change_scene()`. The resolver (and all its
+experience via `ExperienceGain.Grant`, restores player HP, has `BattlePicture` capture the
+battlefield without its interface, then transitions to the post-battle scene through `main.GetInstance().change_scene()`. The resolver (and all its
 per-combat state) is simply discarded with the scene — there is no global state to reset.
 `DistributeRewards` clears the `LootTable`'s previous `DropResult` on entry, since the table is a
 shared `Resource` that would otherwise accumulate rewards across a replayed encounter.
@@ -2163,7 +2164,7 @@ The adventure (run) system lives in `Scripts/Adventure_Scripts/`:
   screen's `_EndRun` pays it out and saves before its `HaulWindow` shows the payout; the same
   scene views the haul from the Haul button. On a loss the post-battle menu takes the
   adventure's `LostBattlePayment` (`Lost_Battle_Payment.tres`): Supplies, then
-  `AdventureHaul.TakeShare` for the unpaid share, shown in its reward area.
+  `AdventureHaul.TakeShare` for the unpaid share, shown in its `LossSummaryUI`.
 - A GAUNTLET node's `ContextGauntlet` holds its fights, rolled at generation from the
   adventure's `GauntletSettings`. Engaging it puts a `GauntletRun` in the `ContextContainer`
   arguments, in memory only: it marks the node complete when the first fight starts, and

@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://c6b6hoe3au6xy"]
+
+[ext_resource type="Shader" uid="uid://dj072k3k78j6j" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/torch_firelight.gdshader" id="firelight"]
+[ext_resource type="Texture2D" uid="uid://cau8shtdscysx" path="res://Assets/Champ_Collector/Particles/Torch_Flame_sheet.png" id="flames"]
+[ext_resource type="Script" uid="uid://ctnt8g8i6cev8" path="res://Scripts/UI/Post_Battle_UI/torch.gd" id="script"]
+[ext_resource type="Texture2D" uid="uid://bqklqc6kkn1q2" path="res://Assets/Champ_Collector/Particles/Torch_Smoke_sheet.png" id="smoke"]
+[ext_resource type="Texture2D" uid="uid://d0teubjkahslu" path="res://Assets/Champ_Collector/Particles/Spark_Fleck.png" id="spark"]
+[ext_resource type="Texture2D" uid="uid://clc603gto6gci" path="res://Assets/Champ_Collector/UI/Battle_Result/torch.png" id="torch"]
+
+[sub_resource type="CanvasItemMaterial" id="four_shapes"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="puff_size"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.6, 0.9), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="puff_colors"]
+offsets = PackedFloat32Array(0, 0.12, 0.5, 1)
+colors = PackedColorArray(0.85, 0.88, 0.95, 0, 0.85, 0.88, 0.95, 0.6, 0.85, 0.88, 0.95, 0.4, 0.85, 0.88, 0.95, 0)
+
+[sub_resource type="Gradient" id="haze_colors"]
+offsets = PackedFloat32Array(0, 0.2, 0.6, 1)
+colors = PackedColorArray(0.5, 0.5, 0.56, 0, 0.5, 0.5, 0.56, 0.4, 0.5, 0.5, 0.56, 0.25, 0.5, 0.5, 0.56, 0)
+
+[sub_resource type="Curve" id="flame_width"]
+_data = [Vector2(0, 0.55), 0.0, 0.0, 0, 0, Vector2(0.25, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.8), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="flame_height"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.45, 0.95), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="flame_colors"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0.9, 0.65, 0.55, 0)
+
+[sub_resource type="Gradient" id="spark_colors"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 0.89, 0.55, 1, 0.94, 0.55, 0.2, 1, 0.59, 0.2, 0.1, 1, 0.24, 0.08, 0.1, 0)
+
+[sub_resource type="ShaderMaterial" id="lit"]
+shader = ExtResource("firelight")
+shader_parameter/light_strength = 1.4
+shader_parameter/light_reach = 0.3
+shader_parameter/phase_per_pixel = 0.0018
+
+[node name="Torch" type="Node2D" unique_id=1640993636 node_paths=PackedStringArray("_fire", "_smoke", "_torch")]
+script = ExtResource("script")
+_fire = NodePath("Fire")
+_smoke = NodePath("CPUParticles2D_Smoke")
+_torch = NodePath("Sprite2D_Torch")
+
+[node name="CPUParticles2D_Smoke" type="CPUParticles2D" parent="." unique_id=76930210]
+visible = false
+material = SubResource("four_shapes")
+position = Vector2(0, -90)
+amount = 30
+texture = ExtResource("smoke")
+lifetime = 7.0
+preprocess = 5.0
+local_coords = true
+draw_order = 1
+emission_shape = 4
+emission_points = PackedVector2Array(-24, 113, -18, 109.2, -12, 105.5, -6, 101.8, 0, 98, 6, 94.2, 12, 90.5, 18, 86.8, 24, 83)
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 8.0
+gravity = Vector2(2, -1)
+initial_velocity_min = 13.0
+initial_velocity_max = 20.0
+radial_accel_min = -2.5
+radial_accel_max = -2.5
+angle_min = -14.0
+angle_max = 14.0
+scale_amount_min = 0.4
+scale_amount_max = 0.62
+scale_amount_curve = SubResource("puff_size")
+color_ramp = SubResource("puff_colors")
+anim_offset_max = 0.99
+
+[node name="Fire" type="Node2D" parent="." unique_id=1221256723]
+
+[node name="CPUParticles2D_Haze" type="CPUParticles2D" parent="Fire" unique_id=945090437]
+material = SubResource("four_shapes")
+position = Vector2(2, -48)
+amount = 7
+texture = ExtResource("smoke")
+lifetime = 4.0
+preprocess = 4.0
+local_coords = true
+draw_order = 1
+emission_shape = 4
+emission_points = PackedVector2Array(-9, 4, -4, 0, 0, -3, 4, 0, 9, 4)
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 14.0
+gravity = Vector2(2, -3)
+initial_velocity_min = 14.0
+initial_velocity_max = 22.0
+angle_min = -14.0
+angle_max = 14.0
+scale_amount_min = 0.3
+scale_amount_max = 0.5
+scale_amount_curve = SubResource("puff_size")
+color_ramp = SubResource("haze_colors")
+anim_offset_max = 0.99
+
+[node name="CPUParticles2D_Flame_Edge" type="CPUParticles2D" parent="Fire" unique_id=49961772]
+material = SubResource("four_shapes")
+position = Vector2(2, -50)
+amount = 15
+texture = ExtResource("flames")
+lifetime = 1.3
+preprocess = 1.3
+local_coords = true
+draw_order = 1
+emission_shape = 4
+emission_points = PackedVector2Array(-20, 75.1, -17.8, 71.8, -12.5, 68.6, -7.2, 65.3, -2, 62, 3.2, 58.7, 8.5, 55.4, 13.8, 52.2, 19, 48.9)
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 3.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 2.0
+initial_velocity_max = 7.0
+radial_accel_min = -34.0
+radial_accel_max = -34.0
+angle_min = -6.0
+angle_max = 6.0
+scale_amount_min = 0.45
+scale_amount_max = 0.68
+split_scale = true
+scale_curve_x = SubResource("flame_width")
+scale_curve_y = SubResource("flame_height")
+color_ramp = SubResource("flame_colors")
+anim_offset_min = 0.5
+anim_offset_max = 0.99
+
+[node name="CPUParticles2D_Flame_Core" type="CPUParticles2D" parent="Fire" unique_id=480879316]
+material = SubResource("four_shapes")
+position = Vector2(2, -50)
+amount = 6
+texture = ExtResource("flames")
+lifetime = 1.6
+preprocess = 1.6
+local_coords = true
+draw_order = 1
+emission_shape = 4
+emission_points = PackedVector2Array(-13, 68.9, -10.2, 67.2, -7.5, 65.4, -4.8, 63.7, -2, 62, 0.8, 60.3, 3.5, 58.6, 6.2, 56.8, 9, 55.1)
+emission_colors = PackedColorArray()
+direction = Vector2(0, -1)
+spread = 3.0
+gravity = Vector2(0, -6)
+initial_velocity_min = 8.0
+initial_velocity_max = 16.0
+radial_accel_min = -26.0
+radial_accel_max = -26.0
+angle_min = -4.0
+angle_max = 4.0
+scale_amount_min = 0.6
+scale_amount_max = 0.78
+split_scale = true
+scale_curve_x = SubResource("flame_width")
+scale_curve_y = SubResource("flame_height")
+color_ramp = SubResource("flame_colors")
+anim_offset_max = 0.74
+
+[node name="CPUParticles2D_Sparks" type="CPUParticles2D" parent="Fire" unique_id=1074615108]
+position = Vector2(2, -40)
+texture = ExtResource("spark")
+lifetime = 1.8
+preprocess = 1.8
+randomness = 0.6
+lifetime_randomness = 0.4
+emission_shape = 3
+emission_rect_extents = Vector2(17, 14)
+particle_flag_align_y = true
+direction = Vector2(0, -1)
+spread = 16.0
+gravity = Vector2(3, -14)
+initial_velocity_min = 18.0
+initial_velocity_max = 38.0
+scale_amount_min = 0.3
+scale_amount_max = 0.6
+color_ramp = SubResource("spark_colors")
+
+[node name="Sprite2D_Torch" type="Sprite2D" parent="." unique_id=1868477076]
+material = SubResource("lit")
+rotation = -0.5585
+scale = Vector2(1.15, 1.15)
+texture = ExtResource("torch")
+centered = false
+offset = Vector2(-30, 0)

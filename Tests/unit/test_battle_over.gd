@@ -4,7 +4,6 @@ extends GutTest
 # GUT uses "doubles" (mocks/stubs) for dependencies.
 
 const MainInstanceScript = preload("res://Scripts/main_instance.gd")
-const BattleOverScreen = preload("uid://b4s2d8usop6na")
 const CHARACTER_COLLECTION_SCRIPT = preload("res://Scripts/Character/character_collection.gd")
 
 # Declare the mock instance of the nested Main_Instance class.
@@ -49,46 +48,14 @@ func before_each():
 	MainMock_Instance._save_manager = double(preload("res://Scripts/Worldview/save_manager.gd")).new()
 	stub(MainMock_Instance._resources, "SpendSupplies").to_return(true)
 	
-	# 4. Create the scene structure and assign the script
-	screen = Control.new()
-	screen.name = "BattleOverScreen"
-	
-	# Mock the TextureRect (_texture_rect_background)
-	var texture_rect = TextureRect.new()
-	texture_rect.name = "TextureRect_Background"
-	screen.add_child(texture_rect)
-	
-	var margin_container = MarginContainer.new()
-	margin_container.name = "MarginContainer"
-	screen.add_child(margin_container)
-	
-	var vbox_container = VBoxContainer.new()
-	vbox_container.name = "VBoxContainer"
-	margin_container.add_child(vbox_container)
-	
-	# Mock the Label (_heading)
-	var heading_label = Label.new()
-	heading_label.name = "Label"
-	vbox_container.add_child(heading_label)
-
-	# Mock the HBoxContainer (_h_box_container) and its child Button
-	var h_box_container = HBoxContainer.new()
-	h_box_container.name = "HBoxContainer"
-	vbox_container.add_child(h_box_container)
-	var button = Button.new()
-	h_box_container.add_child(button)
-	
-	# 5. Assign the script and instantiate it
-	screen.set_script(BattleOverScreen)
-	
 	# 6. CRITICAL DEPENDENCY INJECTION: Inject the mock instance
 	# This uses the 'main_service' variable defined in battle_over.gd for DI.
 	#screen.main_service = MainMock_Instance
 	main._instance = MainMock_Instance
 
-	# 7. Add to scene tree so grab_focus() works, then call _ready()
+	# 7. Add to scene tree so grab_focus() works
+	screen = load("res://Scenes/ui/Battle_Over.tscn").instantiate()
 	add_child_autoqfree(screen)
-	screen.call("_ready")
 
 	# 8. Setup mock characters and state for tests
 	mock_char_1 = MockCharacter.new()
@@ -109,23 +76,7 @@ func after_each():
 
 # --- 3. Test Cases ---
 
-func test_10_init_populates_character_result_UI_calls():
-	var repr_script = preload("res://Scripts/UI/Post_Battle_UI/character_damage_result.gd")
-	var repr1 = double(repr_script).new()
-	var repr2 = double(repr_script).new()
-	var repr3 = double(repr_script).new()
-
-	# Stub the methods we expect Init to call
-	for r in [repr1, repr2, repr3]:
-		stub(r, "SetName")
-		stub(r, "SetTexture")
-		stub(r, "SetDamageDealt")
-
-	# Inject the repr doubles directly
-	var typed_result_ui: Array[CharacterDamageResultUI] = []
-	typed_result_ui.assign([repr1, repr2, repr3])
-	screen._character_result_UI = typed_result_ui
-
+func test_a_win_shows_each_champions_damage_against_the_highest_and_its_level_ups():
 	for character: Character in [mock_char_1, mock_char_2, mock_char_3]:
 		character._texture = "res://Assets/Champ_Collector/Creatures/Plague_Doctor/plague_doctor.png"
 
@@ -133,11 +84,6 @@ func test_10_init_populates_character_result_UI_calls():
 	var progress_mock = double(preload("res://Scripts/Worldview/progress_handler.gd")).new()
 	stub(progress_mock, "MarkDifficultyCompleted")
 	MainMock_Instance._progress = progress_mock
-
-	var reward_summary_script = preload("res://Scripts/UI/Post_Battle_UI/reward_summary.gd")
-	var reward_summary_mock = double(reward_summary_script).new()
-	stub(reward_summary_mock, "SetRewards")
-	screen._reward_summary = reward_summary_mock
 
 	# Setup mock context with 3 characters and damage values
 	var mock_context = MockContextContainer.new()
@@ -153,30 +99,37 @@ func test_10_init_populates_character_result_UI_calls():
 	battle_ctx._loot_table = LootTable.new()
 	mock_context._static_context = battle_ctx
 
+	battle_ctx._loot_table._drop_result._silver = 125
+	mock_context._arguments["Battle_Seconds"] = 222.4
+	mock_char_2._level = 3
+	mock_char_2._experience = 10
+	var gain := ExperienceGain.new()
+	gain.from_level = 2
+	gain.to_level = 3
+	gain.to_experience = 10
+	var gains: Dictionary[Character, ExperienceGain] = {mock_char_2: gain}
+	mock_context._arguments[ExperienceGain.ARGUMENT_KEY] = gains
+
 	screen.Init(mock_context)
 
-	# Verify Init populated the UI by calling expected methods
-	for r in [repr1, repr2, repr3]:
-		assert_call_count(r, "SetName", 1)
-		assert_call_count(r, "SetTexture", 1)
-		assert_call_count(r, "SetDamageDealt", 1)
+	var results: Array[CharacterDamageResultUI] = screen._character_result_UI
+	assert_eq(results[0]._damage_bar.max_value, 200.0, "Bars are measured against the highest damage.")
+	assert_eq(results[0]._damage_bar.value, 100.0)
+	assert_eq(results[1]._damage_label.text, "200")
+	assert_false(results[0]._experience.visible, "No experience bar without a gain.")
+	assert_true(results[1]._experience.visible)
+	assert_string_contains(results[1]._label_level.text, "3")
+	assert_eq(screen._label_battle_time.text, "3:42")
 
 	# Verify progress was marked
 	assert_call_count(progress_mock, "MarkDifficultyCompleted", 1)
 
-	# Verify the reward summary was populated with the battle's drop result
-	assert_call_count(reward_summary_mock, "SetRewards", 1)
+	assert_eq(screen._reward_summary._label_silver.text, "125")
+	mock_context.free()
 
 # --- Gauntlet ---
 
 func _GauntletContext(p_result: String, p_fight_count: int) -> MockContextContainer:
-	for button_name: String in ["_button_end", "_button_keep_fighting", "_button_replay", "_button_edit_team"]:
-		var button := Button.new()
-		screen.add_child(button)
-		screen.set(button_name, button)
-	var loss_background := TextureRect.new()
-	screen.add_child(loss_background)
-	screen._texture_rect_loss_background = loss_background
 	var state := AdventureState.new()
 	var node := NodeData.new()
 	node.node_type = NodeData.Node_Type.GAUNTLET

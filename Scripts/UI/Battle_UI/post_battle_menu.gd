@@ -2,36 +2,51 @@ extends Control
 
 @export var _character_result_UI: Array[CharacterDamageResultUI]
 @export var _reward_summary: RewardSummaryUI
+@export var _loss_summary: LossSummaryUI
 @export var _button_edit_team: Button
 @export var _button_replay: Button
 @export var _button_end: Button
 @export var _button_keep_fighting: Button
-@export var _texture_rect_loss_background: TextureRect
+@export var _buttons: HBoxContainer
 @export var _loss_sting_cue: SoundCue
+@export_group("Look")
+@export var _results: Control
+@export var _battle_picture: TextureRect
+@export var _heading: Label
+@export var _label_battle_time: Label
+@export var _victory_banner: Control
+@export var _defeat_banner: Control
+@export var _torches: Array[Torch]
+@export var _confetti: CPUParticles2D
+@export var _defeat_heading_color: Color = Color.WHITE
+@export_subgroup("Victory", "_victory_")
+@export var _victory_picture_light: Color = Color.WHITE
+@export var _victory_picture_saturation: float = 1.0
+@export var _victory_fade_seconds: float = 0.0
+@export_subgroup("Defeat", "_defeat_")
+@export var _defeat_picture_light: Color = Color.WHITE
+@export var _defeat_picture_saturation: float = 1.0
+@export var _defeat_fade_seconds: float = 0.0
+@export_subgroup("")
+@export var _results_fade_seconds: float = 0.0
 
 var _context: ContextContainer = ContextContainer.new()
-
-@onready var _h_box_container: HBoxContainer = $MarginContainer/VBoxContainer/HBoxContainer
-@onready var _heading: Label = $MarginContainer/VBoxContainer/Label
-@onready var _texture_rect_background: TextureRect = $TextureRect_Background
-
-func _ready() -> void:
-	focus_button()
+var _experience_gains: Dictionary[Character, ExperienceGain] = {}
 
 func Init(p_context_container: ContextContainer) -> void:
 	_context = p_context_container
+	if _context._arguments.has(ExperienceGain.ARGUMENT_KEY):
+		_experience_gains = _context._arguments[ExperienceGain.ARGUMENT_KEY]
 	if(not p_context_container._arguments.has("Battle_Result")):
 		print("There was no definition of win or loss after battle.")
 		get_tree().quit()
 	
+	var is_victory: bool = p_context_container._arguments["Battle_Result"] == "Victory"
+	_Dress(is_victory)
+
 	# Win or loss handling
 	if(p_context_container._arguments["Battle_Result"] == "Loss"):
-		_texture_rect_background.hide()
-		_texture_rect_loss_background.show()
-		_heading.text = "Defeat"
 		Audio_Handler.Play(_loss_sting_cue)
-		if(null != _reward_summary):
-			_reward_summary.hide()
 		_TakeLostBattlePayment()
 		if GauntletRun.Of(_context) != null:
 			# A lost gauntlet is spent, so none of its fights can be refought.
@@ -47,7 +62,7 @@ func Init(p_context_container: ContextContainer) -> void:
 			# A won Adventure encounter is complete and cannot be refought.
 			_button_edit_team.hide()
 			_button_replay.hide()
-			focus_button()
+			_button_end.text = "Continue"
 		if adventure_path.is_empty():
 			main.GetInstance()._progress.MarkDifficultyCompleted(
 					_context._static_context.resource_path, _context._arguments["Difficulty"])
@@ -71,20 +86,67 @@ func Init(p_context_container: ContextContainer) -> void:
 			else:
 				_ShowGauntletProgress(gauntlet_run)
 	
-	var total_damage_dealt = 0
-	for character_ID in _context._player_battle_characters.size():
-		total_damage_dealt += _context._arguments["character_dmg_" + str(character_ID)]
-	
-	for character_ID in _context._player_battle_characters.size():
-		_character_result_UI[character_ID].SetName(_context._player_battle_characters[character_ID]._name)
-		var character: Character = _context._player_battle_characters[character_ID]
-		_character_result_UI[character_ID].SetTexture(
-				TextureCache.GetHeadshot(character._texture, character._headshot_region))
-		_character_result_UI[character_ID].SetDamageDealt(
-				_context._arguments["character_dmg_" + str(character_ID)], total_damage_dealt)
-		_character_result_UI[character_ID].show()
+	_ShowTeam()
 
 	main.GetInstance()._save_manager.RequestAutosave()
+	_PlayFade(is_victory)
+
+func _Dress(p_is_victory: bool) -> void:
+	_battle_picture.texture = _context._arguments.get(BattlePicture.ARGUMENT_KEY) as Texture2D
+	_context._arguments.erase(BattlePicture.ARGUMENT_KEY)
+	_victory_banner.visible = p_is_victory
+	_defeat_banner.visible = not p_is_victory
+	_reward_summary.visible = p_is_victory
+	_loss_summary.hide()
+	for torch: Torch in _torches:
+		torch.SetLit(p_is_victory)
+	if not p_is_victory:
+		_heading.text = "Defeat"
+		_heading.add_theme_color_override("font_color", _defeat_heading_color)
+	var seconds: int = int(_context._arguments.get("Battle_Seconds", 0.0))
+	@warning_ignore("integer_division")
+	_label_battle_time.text = "%d:%02d" % [seconds / 60, seconds % 60]
+
+func _ShowTeam() -> void:
+	var team: Array[Character] = _context._player_battle_characters
+	var highest_damage: int = 0
+	for index: int in team.size():
+		highest_damage = maxi(highest_damage, _context._arguments["character_dmg_" + str(index)])
+	for index: int in _character_result_UI.size():
+		_character_result_UI[index].visible = index < team.size()
+	for index: int in team.size():
+		var character: Character = team[index]
+		var result: CharacterDamageResultUI = _character_result_UI[index]
+		result.SetName(character._name)
+		result.SetTexture(TextureCache.GetHeadshot(character._texture, character._headshot_region))
+		result.SetDamageDealt(_context._arguments["character_dmg_" + str(index)], highest_damage)
+		result.SetExperience(character._level, _experience_gains.get(character) as ExperienceGain)
+
+## The battle's last moment dims, then the results appear over it.
+func _PlayFade(p_is_victory: bool) -> void:
+	var picture: ShaderMaterial = _battle_picture.material as ShaderMaterial
+	picture.set_shader_parameter("light", _victory_picture_light if p_is_victory else _defeat_picture_light)
+	picture.set_shader_parameter(
+			"saturation", _victory_picture_saturation if p_is_victory else _defeat_picture_saturation)
+	_results.hide()
+	var tween: Tween = create_tween()
+	tween.tween_method(func(p_progress: float) -> void: picture.set_shader_parameter("progress", p_progress),
+			0.0, 1.0, _victory_fade_seconds if p_is_victory else _defeat_fade_seconds)
+	tween.tween_callback(_RevealResults.bind(p_is_victory))
+	tween.tween_property(_results, "modulate:a", 1.0, _results_fade_seconds).from(0.0)
+
+func _RevealResults(p_is_victory: bool) -> void:
+	_results.modulate.a = 0.0
+	_results.show()
+	focus_button()
+	for result: CharacterDamageResultUI in _character_result_UI:
+		if result.visible:
+			result.PlayReveal()
+	if p_is_victory:
+		_confetti.restart()
+		_reward_summary.PlayReveal()
+	else:
+		_loss_summary.PlayReveal()
 
 func _PayVictory(p_drop_result: LootTable.DropResult) -> void:
 	main.GetInstance()._resources.AddSupplies(p_drop_result._supplies)
@@ -96,8 +158,7 @@ func _PayVictory(p_drop_result: LootTable.DropResult) -> void:
 		main.GetInstance()._resources._silver += p_drop_result._silver
 		for reagent_key in p_drop_result._reagents:
 			main.GetInstance()._reagent_collection.Add(reagent_key)
-	if(null != _reward_summary):
-		_reward_summary.SetRewards(p_drop_result)
+	_reward_summary.SetRewards(p_drop_result)
 	if _context._adventure_state != null:
 		_context._adventure_state.MarkCurrentNodeComplete()
 		_context._adventure_state.DecrementAdventureEffects()
@@ -105,27 +166,21 @@ func _PayVictory(p_drop_result: LootTable.DropResult) -> void:
 		_context._adventure_state.RaiseAttentionFor(_context._adventure_state.CurrentNode().node_type)
 
 func _ShowGauntletProgress(p_gauntlet_run: GauntletRun) -> void:
-	if(null != _reward_summary):
-		_reward_summary.SetRewards(p_gauntlet_run.HeldRewards(), tr("Won so far"))
+	_reward_summary.SetRewards(p_gauntlet_run.HeldRewards(), tr("Won so far"))
 	_button_end.text = "Leave"
 	_button_keep_fighting.show()
-	focus_button()
 
 ## Leaving after a win or winning the last fight pays every held reward and completes the node.
 func _FinishGauntlet(p_gauntlet_run: GauntletRun) -> void:
 	_PayVictory(p_gauntlet_run.Finish())
+	_experience_gains = p_gauntlet_run.experience_gains
 	_context._arguments.erase(GauntletRun.ARGUMENT_KEY)
 
 func focus_button() -> void:
-	if _h_box_container:
-		for button: Button in _h_box_container.get_children():
-			if button.visible:
-				button.grab_focus()
-				return
-
-func _on_visibility_changed() -> void:
-	if visible:
-		focus_button()
+	for button: Button in _buttons.get_children():
+		if button.visible:
+			button.grab_focus()
+			return
 
 ## Bait draws Attention whether the battle is won or lost.
 func _RaiseBaitAttention() -> void:
@@ -140,8 +195,8 @@ func _TakeLostBattlePayment() -> void:
 	if null == state or null == state.adventure or null == state.adventure.lost_battle_payment:
 		return
 	var taken: LootTable.DropResult = state.adventure.lost_battle_payment.Take(main.GetInstance()._resources, state.haul)
-	if(null != _reward_summary):
-		_reward_summary.ShowLosses(taken, state.haul.contents._silver)
+	_loss_summary.SetLosses(taken, main.GetInstance()._resources.GetSupplies())
+	_loss_summary.show()
 
 func _on_button_end_pressed() -> void:
 	var gauntlet_run: GauntletRun = GauntletRun.Of(_context)

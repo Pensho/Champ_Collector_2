@@ -4,6 +4,8 @@ class_name GauntletRun extends RefCounted
 const ARGUMENT_KEY: String = "Gauntlet_Run"
 
 var fight_index: int = 0
+## What the team gained, filled when the run finishes.
+var experience_gains: Dictionary[Character, ExperienceGain] = {}
 
 var _fights: Array[Context_Battle] = []
 var _budget_growth: float = 0.0
@@ -60,5 +62,5 @@ func Advance() -> Array[Character]:
 func Finish() -> LootTable.DropResult:
 	for character: Character in _team:
 		if character.IsInRoster():
-			LevelSystem.AddExperience(character, _held.contents._experience)
+			experience_gains[character] = ExperienceGain.Grant(character, _held.contents._experience)
 	return _held.contents

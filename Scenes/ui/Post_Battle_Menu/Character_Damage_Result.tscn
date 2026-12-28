@@ -1,63 +1,195 @@
 [gd_scene format=3 uid="uid://d230va33ir4c1"]
 
-[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_fu18n"]
-[ext_resource type="Script" uid="uid://30ag8l24uc1l" path="res://Scripts/UI/Post_Battle_UI/character_damage_result.gd" id="1_ptaac"]
+[ext_resource type="Theme" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://Scripts/UI/Post_Battle_UI/character_damage_result.gd" id="script"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Character_Frames/character_frame_3.png" id="frame"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/UI/Controls/bar_fill_1.png" id="bar_fill"]
+[ext_resource type="Shader" path="res://Assets/Champ_Collector/Shaders/UI_Shaders/level_up_burst.gdshader" id="burst_shader"]
 
-[node name="CharacterDamageResult" type="Control" unique_id=459099040 node_paths=PackedStringArray("_name", "_texture", "_damage_bar", "_damage_label")]
+[sub_resource type="ShaderMaterial" id="burst"]
+resource_local_to_scene = true
+shader = ExtResource("burst_shader")
+shader_parameter/progress = 1.0
+shader_parameter/inner_radius = 0.5
+
+[sub_resource type="StyleBoxTexture" id="damage_fill"]
+texture = ExtResource("bar_fill")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+modulate_color = Color(0.72, 0.2, 0.16, 1)
+
+[sub_resource type="StyleBoxTexture" id="experience_fill"]
+texture = ExtResource("bar_fill")
+texture_margin_left = 2.0
+texture_margin_top = 3.0
+texture_margin_right = 2.0
+texture_margin_bottom = 3.0
+axis_stretch_horizontal = 1
+modulate_color = Color(0.68, 0.35, 0.7, 1)
+
+[node name="CharacterDamageResult" type="Control" node_paths=PackedStringArray("_name", "_label_level", "_texture", "_frame", "_damage_bar", "_damage_label", "_experience", "_experience_bar", "_level_up_burst")]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_ptaac")
-_name = NodePath("VBoxContainer/Label")
-_texture = NodePath("VBoxContainer/TextureRect")
-_damage_bar = NodePath("VBoxContainer/ProgressBar")
-_damage_label = NodePath("VBoxContainer/ProgressBar/Label")
+anchors_preset = 0
+offset_right = 224.0
+offset_bottom = 230.0
+mouse_filter = 2
+script = ExtResource("script")
+_name = NodePath("Label_Name")
+_label_level = NodePath("Experience/Label_Level")
+_texture = NodePath("Portrait/TextureRect_Portrait")
+_frame = NodePath("Portrait/TextureRect_Frame")
+_damage_bar = NodePath("ProgressBar_Damage")
+_damage_label = NodePath("ProgressBar_Damage/Label")
+_experience = NodePath("Experience")
+_experience_bar = NodePath("Experience/ProgressBar_Experience")
+_level_up_burst = NodePath("ColorRect_Burst")
+_level_up_color = Color(0.98, 0.81, 0.43, 1)
+_damage_seconds = 0.8
+_experience_seconds = 1.0
+_burst_seconds = 0.7
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1116540809]
+[node name="ColorRect_Burst" type="ColorRect" parent="."]
+material = SubResource("burst")
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 2
+offset_top = -50
+offset_right = 222
+offset_bottom = 175
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=187007135]
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("1_fu18n")
-theme_override_font_sizes/font_size = 20
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Portrait" type="Control" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 60
+offset_top = 0
+offset_right = 164
+offset_bottom = 125
+mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1137753494]
-custom_minimum_size = Vector2(100, 120)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 0
+[node name="ColorRect_Background" type="ColorRect" parent="Portrait"]
+layout_mode = 0
+offset_left = 2
+offset_top = 2
+offset_right = 102
+offset_bottom = 123
+color = Color(0.11, 0.115, 0.13, 1)
+mouse_filter = 2
+
+[node name="TextureRect_Portrait" type="TextureRect" parent="Portrait"]
+layout_mode = 0
+offset_left = 4
+offset_top = 4
+offset_right = 100
+offset_bottom = 121
 expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer" unique_id=1221130495]
-custom_minimum_size = Vector2(100, 10)
-layout_mode = 2
-size_flags_horizontal = 0
+[node name="TextureRect_Frame" type="TextureRect" parent="Portrait"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 104
+offset_bottom = 125
+texture = ExtResource("frame")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Label_Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 130
+offset_right = 224
+offset_bottom = 154
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 18
+text = "Champion"
+vertical_alignment = 1
+text_overrun_behavior = 3
+
+[node name="Label_Damage" type="Label" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 154
+offset_right = 224
+offset_bottom = 173
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.74, 0.75, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+text = "Damage dealt"
+vertical_alignment = 1
+
+[node name="ProgressBar_Damage" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 0
+offset_top = 174
+offset_right = 224
+offset_bottom = 195
+theme_override_styles/fill = SubResource("damage_fill")
+step = 0.0
+value = 60.0
 show_percentage = false
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="VBoxContainer/ProgressBar" unique_id=1952738908]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -15.0
-offset_right = 20.0
-offset_bottom = 15.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_fu18n")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 20
+[node name="Label" type="Label" parent="ProgressBar_Damage"]
+layout_mode = 0
+offset_left = 0
+offset_top = -3
+offset_right = 224
+offset_bottom = 24
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 18
+text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+
+[node name="Experience" type="Control" parent="."]
+layout_mode = 0
+anchors_preset = 0
+offset_left = 0
+offset_top = 197
+offset_right = 224
+offset_bottom = 230
+mouse_filter = 2
+
+[node name="Label_Experience" type="Label" parent="Experience"]
+layout_mode = 0
+offset_left = 0
+offset_top = 0
+offset_right = 224
+offset_bottom = 19
+theme = ExtResource("theme")
+theme_override_colors/font_color = Color(0.74, 0.75, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+text = "Experience"
+vertical_alignment = 1
+
+[node name="Label_Level" type="Label" parent="Experience"]
+layout_mode = 0
+offset_left = 110
+offset_top = -2
+offset_right = 224
+offset_bottom = 19
+theme = ExtResource("theme")
+theme_override_font_sizes/font_size = 17
+text = "Level: 1"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="ProgressBar_Experience" type="ProgressBar" parent="Experience"]
+layout_mode = 0
+offset_left = 0
+offset_top = 20
+offset_right = 224
+offset_bottom = 32
+theme_override_styles/fill = SubResource("experience_fill")
+max_value = 1.0
+step = 0.0
+value = 0.4
+show_percentage = false
+mouse_filter = 2

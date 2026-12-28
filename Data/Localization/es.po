@@ -3030,6 +3030,22 @@ msgstr "Retirarse"
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 #: Scenes/ui/Battle_UI/Battle_Menu.tscn
 #: Scenes/ui/Inspect_Collection_Menu.tscn
+#: Scenes/Hubs/Navigation_Place.tscn
+msgid "Place"
+msgstr "Lugar"
+
+#: Scenes/ui/General_UI/Plaque_Button.tscn
+msgid "Plaque"
+msgstr "Placa"
+
+#: Scenes/ui/Post_Battle_Menu/Character_Damage_Result.tscn
+msgid "Champion"
+msgstr "Campeón"
+
+#: Scenes/ui/Post_Battle_Menu/Character_Damage_Result.tscn
+msgid "Level: 1"
+msgstr "Nivel: 1"
+
 #: Scenes/ui/Pre_Battle_Menu.tscn
 #: Scenes/ui/Save_Load_Menu/Profile_Menu.tscn
 #: Scenes/ui/Settings_Menu.tscn
@@ -3044,12 +3060,12 @@ msgstr "Terminar aventura"
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 msgid "Node Type"
-msgstr ""
+msgstr "Tipo de nodo"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 #: Scenes/Adventure_Scenes/Adventure_Node_Preview.tscn
 msgid "Description"
-msgstr ""
+msgstr "Descripción"
 
 #: Scenes/Adventure_Scenes/Adventure_Interaction_Panel.tscn
 msgid "Primary"
@@ -3084,7 +3100,7 @@ msgstr "Combates restantes"
 
 #: Scenes/Adventure_Scenes/Adventure_Status_Row.tscn
 msgid "3"
-msgstr ""
+msgstr "3"
 
 #: Scenes/Adventure_Scenes/Attention_Waystone.tscn
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
@@ -3096,9 +3112,8 @@ msgid "Haul"
 msgstr "Botín"
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
 msgid "Silver: 0"
-msgstr ""
+msgstr "Plata: 0"
 
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
@@ -3118,13 +3133,13 @@ msgstr "Efecto"
 
 #: Scenes/Adventure_Scenes/Preparation_Card.tscn
 msgid "0 Supplies"
-msgstr ""
+msgstr "0 suministros"
 
 #: Scenes/Characters/Character_Battle_Representation.tscn
 #: Scenes/Hubs/Adventurers_Guild/Recruitment.tscn
 #: Scripts/UI/inspect_collection_menu.gd:733
 msgid "0"
-msgstr ""
+msgstr "0"
 
 #: Scenes/Hubs/Adventurers_Guild/Adventurers_Guild.tscn
 msgid "Recruitment"
@@ -3151,7 +3166,7 @@ msgstr "Ciudad"
 #: Scenes/Hubs/Adventurers_Guild/Tally_Board.tscn
 #: Scenes/ui/Shop.tscn
 msgid "Restocks in 00:00:00"
-msgstr ""
+msgstr "Se repone en 00:00:00"
 
 #: Scenes/Hubs/Clockwork_Spire/Clockwork_Spire.tscn
 #: Scenes/Hubs/Iron_Ledger/Iron_Ledger.tscn
@@ -3203,15 +3218,15 @@ msgstr "Tablón de misiones"
 
 #: Scenes/Hubs/Quest_Board/Quest_Board.tscn
 msgid "Next quest in 10 minutes"
-msgstr ""
+msgstr "Nueva misión en 10 minutos"
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Quest name"
-msgstr ""
+msgstr "Nombre de la misión"
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Quest description."
-msgstr ""
+msgstr "Descripción de la misión."
 
 #: Scenes/Hubs/Quest_Board/Quest_Detail_Panel.tscn
 msgid "Accepted: your next Adventure in this Act takes it along."
@@ -3270,10 +3285,6 @@ msgid "Edit team"
 msgstr "Editar equipo"
 
 #: Scenes/ui/Battle_Over.tscn
-msgid "End"
-msgstr "Terminar"
-
-#: Scenes/ui/Battle_Over.tscn
 msgid "Keep fighting"
 msgstr "Seguir luchando"
 
@@ -3308,27 +3319,27 @@ msgstr "Abandonar"
 
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #: Scenes/ui/Battle_UI/Drop_Preview_Slot.tscn
 msgid "Band"
-msgstr ""
+msgstr "Rareza"
 
 #: Scenes/ui/Battle_UI/Opponent_Preview.tscn
 msgid "Name"
-msgstr ""
+msgstr "Nombre"
 
 #: Scenes/ui/Battle_UI/Skill_Button.tscn
 msgid "2"
-msgstr ""
+msgstr "2"
 
 #: Scenes/ui/Battle_UI/Status_Row.tscn
 msgid "2 turns"
-msgstr ""
+msgstr "2 turnos"
 
 #: Scenes/ui/Battle_UI/Status_Row.tscn
 msgid "What this status does."
-msgstr ""
+msgstr "Lo que hace este estado."
 
 #: Scenes/ui/Battle_UI/Thread_Switch_Button.tscn
 #: Scripts/UI/Battle_UI/battle_ui.gd:85
@@ -3348,15 +3359,15 @@ msgstr "Menú"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 msgid "This is my Description"
-msgstr ""
+msgstr "Esta es mi descripción"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 msgid "Left"
-msgstr ""
+msgstr "Izquierda"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 msgid "Middle"
-msgstr ""
+msgstr "Centro"
 
 #: Scenes/ui/General_UI/Button_With_Options.tscn
 #: Scripts/UI/inspect_collection_menu.gd:392
@@ -3369,7 +3380,7 @@ msgstr "Mejorar"
 
 #: Scenes/ui/General_UI/Frames_Per_Second_Overlay.tscn
 msgid "FPS: 0"
-msgstr ""
+msgstr "FPS: 0"
 
 #: Scenes/ui/General_UI/Info_Box.tscn
 msgid "Info"
@@ -3389,7 +3400,7 @@ msgstr "Aviso"
 
 #: Scenes/ui/General_UI/ToolTip.tscn
 msgid "Description text."
-msgstr ""
+msgstr "Texto descriptivo."
 
 #: Scenes/ui/Hollow_Ledger_Window.tscn
 msgid "Champion_Odds"
@@ -3611,17 +3622,17 @@ msgstr "Ajustes"
 msgid "Exit"
 msgstr "Salir"
 
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-msgid "Rewards"
-msgstr "Recompensas"
+#: Scenes/ui/Post_Battle_Menu/Character_Damage_Result.tscn
+msgid "Damage dealt"
+msgstr "Daño infligido"
 
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-msgid "Experience: 0"
-msgstr ""
+#: Scenes/ui/Post_Battle_Menu/Loss_Summary.tscn
+msgid "The defeat cost you"
+msgstr "La derrota te costó"
 
-#: Scenes/ui/Post_Battle_Menu/Reward_Summary.tscn
-msgid "Supplies: 0"
-msgstr ""
+#: Scenes/ui/Post_Battle_Menu/Loss_Summary.tscn
+msgid "Not enough Supplies, Haul lost"
+msgstr "Faltan suministros, botín perdido"
 
 #: Scenes/ui/Pre_Battle_Menu.tscn
 msgid "Opposing force"
@@ -3670,7 +3681,7 @@ msgstr "Borrar"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 msgid "Save slot X"
-msgstr ""
+msgstr "Ranura X"
 
 #: Scenes/ui/Save_Load_Menu/Profile_Data_Slot.tscn
 #: Scripts/UI/profile_data_slot.gd:17
@@ -4171,24 +4182,6 @@ msgstr "{stacks}, {turns}"
 #: Scripts/UI/Post_Battle_UI/reward_item_slot.gd:31
 msgid "{item} ({rarity})"
 msgstr "{item} ({rarity})"
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:27
-msgid "Experience: {amount}"
-msgstr "Experiencia: {amount}"
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:29
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:59
-msgid "Supplies: {amount}"
-msgstr "Suministros: {amount}"
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:56
-msgid "Losses"
-msgstr "Pérdidas"
-
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:61
-#: Scripts/UI/Post_Battle_UI/reward_summary.gd:77
-msgid "Haul Silver: {amount}"
-msgstr "Plata del botín: {amount}"
 
 #: Scripts/UI/confirm_delete_dialog.gd:9
 msgid "Delete \"{profile}\"? This cannot be undone."

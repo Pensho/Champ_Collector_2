@@ -96,6 +96,10 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Main quest banner | 196 × 270 | None | 5 | done |
 | Timber sign on posts | 128 × 82 | Nine-slice | 5 | draft |
 | Accepted stamp: sigil of the God of Adventure | 176 × 176 | None | 5 | draft |
+| Post-battle banners: victory, defeat | 1020 × 384, 1020 × 356 | None | 5 | done, in `UI/Battle_Result/` |
+| Torch | 61 × 180 | None | 5 | done, `torch.png` |
+| Torch flames, 4 shapes in a row | 192 × 252 | None | 5 | done, `Particles/Torch_Flame_sheet.png` |
+| Torch smoke, 4 shapes in a row | 240 × 96 | None | 5 | done, `Particles/Torch_Smoke_sheet.png` |
 | Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
 | Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
 

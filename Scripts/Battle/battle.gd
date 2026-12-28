@@ -51,6 +51,7 @@ var _state: BattleState = BattleState.Advancing
 var _turn_character_ID: int = -1
 var _selected_skill_ID: int = 0
 var _initialized: bool = false
+var _battle_seconds: float = 0.0
 var _targeting_order: Array[int]
 var _sides: CombatSides
 # Maps resolver status-effect IDs to the representation's status-icon IDs.
@@ -258,8 +259,9 @@ func RefreshTurnBarSpeeds() -> void:
 	_battle_ui._turn_bar.RefreshSpeeds(speeds)
 
 func _process(p_delta: float) -> void:
-	if(not _initialized):
+	if(not _initialized or BattleState.Battle_Over == _state):
 		return
+	_battle_seconds += p_delta
 	_AdvancePendingFreeBasics(p_delta)
 	match _state:
 		BattleState.Advancing:
@@ -996,8 +998,11 @@ func EndBattle(p_winner: BattleResolver.Winner) -> void:
 
 	_self_context._battle_reagents = _reagent_loadout.GetReagentsForContext()
 
+	_self_context._arguments["Battle_Seconds"] = _battle_seconds
 	_self_context._scene = "uid://d3ooarqabyw0p"
 
+	_self_context._arguments[BattlePicture.ARGUMENT_KEY] = await BattlePicture.Take(
+			get_viewport(), _character_representations, [_battle_ui, _turn_indicator])
 	main.GetInstance().change_scene(_self_context)
 
 func _on_character_battle_target_selected(p_target_ID: int) -> void:

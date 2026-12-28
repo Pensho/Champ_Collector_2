@@ -17,6 +17,7 @@ static func RollVictoryRewards(
 static func ResetTeam(
 		p_team: Array[Character], p_is_victory: bool, p_experience: int, p_context: ContextContainer) -> void:
 	var gauntlet_run: GauntletRun = GauntletRun.Of(p_context)
+	var gains: Dictionary[Character, ExperienceGain] = {}
 	for character: Character in p_team:
 		character._active_buffs.clear()
 		character._active_debuffs.clear()
@@ -25,6 +26,7 @@ static func ResetTeam(
 		if gauntlet_run != null:
 			gauntlet_run.RecordHealth(character)
 		elif p_is_victory and character.IsInRoster():
-			LevelSystem.AddExperience(character, p_experience)
+			gains[character] = ExperienceGain.Grant(character, p_experience)
 		character._current_health = (character.GetTotalAttribute(Types.Attribute.Health) *
 			Game_Balance.ATTRIBUTE_HEALTH_MULTIPLIER)
+	p_context._arguments[ExperienceGain.ARGUMENT_KEY] = gains
