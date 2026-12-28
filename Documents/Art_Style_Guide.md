@@ -2913,7 +2913,41 @@ the same in every asset that shows it — icon, reward panel, particle (13.5).
 - **Supplies.** Provisional: travel provisions — a canvas sack in pale oatmeal,
   hard bread, rope, a waterskin, a pine crate. Settle against the remade icon.
 
-> **Not yet written.** Fortune's Favor tiers and Tallies.
+- **Fortune's Favor.** A thick upright tablet in two contrasting materials, with a
+  ring of glowing symbols around a solid black center. Light comes from the
+  upper left; the magic's own light has one color and one outlet per tier:
+
+| Tier | Materials | Light | Outlet besides the symbols | Needle |
+|---|---|---|---|---|
+| Bone | Scored ivory bone, near-black thorn vine | Lime green | Cracks in the slab | Bone claw, thorn |
+| Brass | Reddish bronze, yellow brass | Cyan | Inlaid lines to the corners | Brass blade, bronze blade |
+| Parchment | Pressed tan sheets, oxblood leather | Fire orange | Burning sheet edges, lines to the corners | Violet crystal, charred wood |
+
+  The needle is a separate picture, vertical, with a stone in the tier's light at
+  its hub. Each tablet has a `_light.png` map for the engine's moving light: red
+  where it glows, green for the light cast around it.
+
+> **Not yet written.** Tallies.
+
+#### 11.4.1 Approved prompts
+
+**Bone Favor.**
+
+```
+bold woodcut icon with heavy engraved structural linework deeply cut into every surface, very thick black contour outline on the outer silhouette, hard-edged shadows, no gradients, four values, hand-carved edge quality with visible gouge marks, a single ancient magical tablet carved from one large thick slab of pale ivory yellow bone, shown whole and in one solid piece, upright, seen straight on from the front, one quarter taller than it is wide, roughly rectangular, heavy and weathered, its outer edges chipped and broken unevenly with one corner snapped off and the porous inside of the bone showing along the breaks, the flat face of the slab scored all over with rows of short rough hand-cut scratches and tally marks, a wide circle cut deep into the middle of the bone filling two thirds of the width of the slab, its rim a raised ridge of the same bone, inside the rim a dark sunken ring holding nine large bold simple claw-mark symbols glowing white hot with bright lime green edges, the center of the circle one large pure solid black empty disc, a few jagged cracks of different lengths running inward from the broken edges, wide at the edge and thin at the tip, filled with bright lime green light, two thick near-black thorn vines wrapping around the slab, one crossing the lower left corner and one curling over the upper right edge, leaving the circle and most of the bone bare, strong single light from the upper left, the upper left edges catching crisp pale highlights, the lower right half falling into large hard-edged shapes of deep umber and ink black shadow, hard-edged lime green light catching the bone beside the cracks, the ring of symbols the focal point, isolated on a plain flat solid white background with margin on all sides
+```
+
+**Brass Favor.**
+
+```
+bold woodcut icon with heavy engraved structural linework deeply cut into every surface, very thick black contour outline on the outer silhouette, hard-edged shadows, no gradients, four values, hand-carved edge quality with visible gouge marks, a single magnificent ancient magical tablet made of two different metals, dark reddish bronze and bright yellow brass, shown whole and in one solid piece, upright, seen straight on from the front, one quarter taller than it is wide, thick and heavy, the outer frame a broad smooth plain border of dark reddish bronze stepping down inward in three flat ledges, each of the four corners gripped by a heavy angular clasp of bright yellow brass, inside the frame the whole surface filled with dense raised scrollwork of curling leaves and knots in deep copper red bronze, a brass arc sweeping across each inner corner, the circle in the middle sunk deep behind a broad raised rim of bright yellow brass and filling two thirds of the width of the tablet, inside the rim a dark ring divided by brass bars into twelve framed segments, each segment holding one large bold angular rune glowing white hot with a bright cyan edge, a thin bright cyan line framing the ring, the center of the circle one large pure solid black empty disc, four carved channels filled with bright cyan light running from the rim diagonally out through the scrollwork and ending in one glowing rune inside each corner arc, strong single light from the upper left, the upper left faces of the frame, rim and scrollwork catching crisp pale highlights, the lower right half of the tablet falling into large hard-edged shapes of deep umber and ink black shadow, hard-edged cyan light catching the carved edges closest to the circle and the channels, three levels of detail: the ring of runes and the brass rim carry the heaviest engraved detail and read as the focal point, the scrollwork carries moderate detail, the frame is almost plain, the bronze clearly redder and darker than the brass, isolated on a plain flat solid white background with margin on all sides
+```
+
+**Parchment Favor.**
+
+```
+bold woodcut icon with heavy engraved structural linework deeply cut into every surface, very thick black contour outline on the outer silhouette, hard-edged shadows, no gradients, four values, hand-carved edge quality with visible gouge marks, a single magnificent ancient magical tablet made of two different materials, pale tan parchment and dark oxblood red leather, shown whole and in one solid piece, upright, seen straight on from the front, one quarter taller than it is wide, a thick heavy slab of hundreds of parchment sheets pressed together, the outer frame the stacked edges of the sheets stepping inward in uneven layers, their outermost edges charred black and lined with thin glowing fire orange embers, a broad flat strap of dark oxblood leather crossing each of the four corners diagonally, inside the frame the pale parchment surface filled with dense bold inked ornament of interlaced flowing pen strokes and curling flames, the circle in the middle sunk deep behind a broad raised rim of dark oxblood leather tooled with a simple repeated pattern and filling two thirds of the width of the tablet, inside the rim a dark ring divided by slim parchment bars into eight framed segments, each segment holding one large bold flowing calligraphic symbol glowing white hot with a bright fire orange edge, a thin bright fire orange line framing the ring, the center of the circle one large pure solid black empty disc, four flowing curved channels filled with bright fire orange light burned from the rim diagonally out through the parchment to the four corners, strong single light from the upper left, the upper left faces of the sheets, straps and rim catching crisp pale highlights, the lower right half of the tablet falling into large hard-edged shapes of deep umber and ink black shadow, hard-edged fire orange light catching the edges closest to the circle and the channels, three levels of detail: the ring of symbols and the leather rim carry the heaviest engraved detail and read as the focal point, the inked ornament carries moderate detail, the leather straps are almost plain, the leather clearly darker and redder than the parchment, isolated on a plain flat solid white background with margin on all sides
+```
 
 ### 11.5 Rarity and gear-set signalling
 
