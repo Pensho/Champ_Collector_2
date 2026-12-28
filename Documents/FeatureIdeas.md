@@ -88,9 +88,6 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **Explain the haul and Attention on first encounter** *(Priority: High | Effort: M)*
   Teach how the haul works (what waits in it, Retreat, the lost-battle payment) and how Attention and danger markers work when the player first meets them in a real adventure, rather than in the tutorial run.
 
-- **Enemy Passive Reveal-on-Trigger with Bestiary** *(Priority: Low | Effort: L)*
-  Enemy passives show only a name and a flavor line until the effect triggers once, then the full mechanical text unlocks — for the rest of the battle and permanently in a bestiary, so knowledge transfers across encounters re-using the variant. Upgrade path from the current rule (enemy passives not inspectable at all, Concept_Document 3.2); needs investigation of screen-space budget and reveal handling first.
-
 - **Luck and Hexed roll callout** *(Priority: Medium | Effort: S)*
   Show "Lucky" or "Hexed" combat text when the second roll from Luck or Hexed changed an outcome (a dodge, a crit, a resist), so these statuses visibly matter. `BattleResolver.RollFavoring` returns only the kept value today, so it needs to report whether the second roll decided the outcome.
 
