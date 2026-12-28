@@ -82,6 +82,9 @@ Effort: **S** = hours, **M** = days, **L** = week+
 
 ## UI & Quality of Life
 
+- **Named difficulties** *(Priority: Medium | Effort: M)*
+  Normal, Hard, Veteran, Brutal and Nightmare replace the numbers 1–20, so the levels behind a name can be tuned without changing what the player sees. The difficulty sets the opponents' starting level, and the adventure raises it by one per a set number of depths. Ranges may overlap so that a run starts gently, for example Normal 1–5 and Hard 4–8. Five emblems in a row, each with its own shape and dimmed while locked, replace the dropdown where an adventure is chosen; the layout there has to make room for them. Needs a check of the loot budgets, the levels added by Bait, Hardened and Escalate, and a conversion of saved progress.
+
 - **Show a character's Role** *(Priority: Low | Effort: S)*
   The UI never shows a Role, so the one-per-Role notification does not explain Knight against Centaur Lancer.
 
