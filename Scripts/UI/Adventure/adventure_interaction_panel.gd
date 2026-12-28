@@ -4,6 +4,7 @@ signal resolved
 
 @export var _label_type: Label
 @export var _label_description: Label
+@export var _buttons: BoxContainer
 @export var _button_primary: Button
 @export var _button_secondary: Button
 @export var _button_tertiary: Button
@@ -32,6 +33,7 @@ func Show(p_node: NodeData, p_state: AdventureState) -> void:
 			_ShowUnique(p_node.scene_context as ContextUnique)
 		NodeData.Node_Type.QUIET:
 			_ShowQuiet()
+	_buttons.vertical = _button_tertiary.visible
 	visible = true
 
 func _DisconnectAll(p_signal: Signal) -> void:
