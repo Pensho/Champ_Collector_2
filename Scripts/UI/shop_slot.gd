@@ -24,7 +24,7 @@ func Setup(p_entry: Dictionary) -> void:
 	_entry = p_entry
 	_rarity_frame.SetPicture(_IconFor(p_entry))
 	_label_name.text = _NameFor(p_entry)
-	_texture_rect_silver.texture = ResourceHandler.SILVER_COIN_TEXTURE
+	_texture_rect_silver.texture = ResourceHandler.SILVER_COIN_SMALL_TEXTURE
 	_ShowRarity(p_entry)
 	_tooltip.title_text = _label_name.text
 	ClearSoldOut()

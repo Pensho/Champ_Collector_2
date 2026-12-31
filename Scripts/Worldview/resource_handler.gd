@@ -4,6 +4,9 @@ signal resources_changed
 
 const SILVER_COIN_TEXTURE = preload("uid://cqc2eqqmdc30j")
 const SUPPLIES_TEXTURE = preload("uid://64keags07tr4")
+# Sharpened for the spots around 30 pixels, such as the resource bar.
+const SILVER_COIN_SMALL_TEXTURE = preload("uid://mdvuieesqy7h")
+const SUPPLIES_SMALL_TEXTURE = preload("uid://wjf5xptpt32x")
 const TALLY_TEXTURE = preload("uid://bmmqvp1iw712t")
 const FORTUNES_FAVOR_BONE_1 = preload("uid://d3ribnb76plyc")
 const FORTUNES_FAVOR_BRASS_1 = preload("uid://dq3fohqivkweb")

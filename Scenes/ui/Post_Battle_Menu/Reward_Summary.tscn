@@ -2,8 +2,8 @@
 
 [ext_resource type="Theme" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://Scripts/UI/Post_Battle_UI/reward_summary.gd" id="script"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Resources/Silver_Coin/Silver_Coin.png" id="silver"]
-[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Resources/Supplies/Supplies.png" id="supplies"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Resources/Silver_Coin/Silver_Coin_Small.png" id="silver"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Resources/Supplies/Supplies_Small.png" id="supplies"]
 [ext_resource type="Script" path="res://Scripts/UI/Post_Battle_UI/reward_item_row.gd" id="row"]
 
 [node name="RewardSummary" type="Control" node_paths=PackedStringArray("_label_heading", "_silver", "_label_silver", "_supplies", "_label_supplies", "_items")]

@@ -13,12 +13,12 @@ func Refresh() -> void:
 	var resources: ResourceHandler = main.GetInstance()._resources
 
 	_silver_UI.SetText(str(resources._silver))
-	_silver_UI.SetTexture(resources.SILVER_COIN_TEXTURE)
+	_silver_UI.SetTexture(resources.SILVER_COIN_SMALL_TEXTURE)
 	_silver_UI.SetToolTip(DropPreview.ResourceTitle(LootManager.LootType.Silver),
 			DropPreview.ResourceDescription(LootManager.LootType.Silver))
 
 	_supplies_UI.SetText(str(resources._supplies))
-	_supplies_UI.SetTexture(resources.SUPPLIES_TEXTURE)
+	_supplies_UI.SetTexture(resources.SUPPLIES_SMALL_TEXTURE)
 	_supplies_UI.SetToolTip(DropPreview.ResourceTitle(LootManager.LootType.Supplies),
 			DropPreview.ResourceDescription(LootManager.LootType.Supplies))
 
