@@ -101,7 +101,7 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Region map outside the city | 1280 × 720 | None | 5 | needed, replaces `Atlas_Screen.jpg` |
 | Loading screen | 1280 × 720 | None | 5 | needed |
 | Silver and Supplies icons | 256 × 256, 48 × 48 | None | 5 | done, in `Icons/Resources/` |
-| Adventure map node icons | Various | None | 5 | needed |
+| Adventure map node icons | 72 × 72 | None | 5 | done, in `Assets/Adventure/Node_UI/` |
 | Restock sign, a wooden post | Various | None | 5 | needed |
 | Tidal Corsair stack icons | Various | None | 5 | needed |
 | Architect's turn bar zone | Various | None | 5 | needed |
@@ -167,7 +167,6 @@ Left to convert in Act 1:
 |---|---|
 | Region map outside the city | Glossy painting |
 | Loading screen | Near-black, with a label and a bar |
-| Adventure map | Fight icon is pixel art; boss, mini-boss and Gamble icons look like stickers |
 | Battle | Tidal Corsair stack icons are pixel art; the Architect's zone is a flat white gear and wrench; glossy arrow marker; plain orb behind the trait counters |
 | Shop | Brown placeholder box behind the Restock label |
 

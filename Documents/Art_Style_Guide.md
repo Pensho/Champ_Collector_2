@@ -3145,25 +3145,20 @@ classes and do not follow these.
 ### 12.2 Prompt pattern
 
 ```
-bold woodcut icon with engraved structural linework, very thick black contour
-outline on the outer silhouette, flat color fields, hard-edged shadows, four
-values, hand-carved edge quality with visible gouge marks, all marks bold and
-structural, readable at very small size, lit from the upper left with the lower
-right side falling into ink black shadow carrying parallel hatching lines, one
-broad bone white edge along the upper left rim, a single {SUBJECT}, {FOCAL}
-carrying the heaviest engraved detail, {MASSES} carrying moderate detail, in
-{COLOR} with a darker {COLOR} shadow side, isolated on a plain flat solid white
-background
+bold woodcut icon in a dark fantasy world, very thick black outline, broad confident
+hand-carved cuts, hard-edged shadows and extreme contrast, a single {SUBJECT},
+{COLOR AND ONE CONTRASTING PART}, {WHAT IT MEANS TO THE ADVENTURERS}, light from the
+upper left against deep black shadow, {MOOD} and full of character, drawn like an
+iconic map marker that is recognizable at a glance even when tiny, isolated on a
+plain solid white background
 ```
 
-**A set generates as one sheet:** *three separate icons standing far apart in a
-row with wide empty background between them*, each described in its own clause
-with its color named inside that clause. The colors held apart on the first
-sheet.
+One icon per picture. The subject stays loose (5.10).
 
 ### 12.3 Node icon subjects (Adventure map)
 
-One unmistakable object each, in its own color. Judged at 64 px.
+One unmistakable object each, in its own color. Judged at 48 px on the node's white
+disc, where broad bone white areas along the outline disappear.
 
 | Node | Subject | Color |
 |---|---|---|
@@ -3171,22 +3166,16 @@ One unmistakable object each, in its own color. Judged at 64 px.
 | Gauntlet | armoured gauntlet fist, upright | burnished bronze orange |
 | Mini-boss | horned helm, front view | deep poison green |
 | Boss | skull | deep royal violet |
-| Rest Stop | tent | dusty rose |
-| Gamble | bag of coins and dice | bright gold yellow |
+| Rest Stop | tent | warm orange |
+| Gamble | pouch of silver coins and a die | dark leather brown |
 | Escalate | bloodied parchment contract | crimson |
 | Quiet | doused lantern, smoke rising | cool slate blue |
 | Unique | not chosen | bone white / ivory |
 
-Colors are approved on Gauntlet, Mini-boss and Quiet only; the rest are proposals
-until those five icons are regenerated on 12.2 (19.4). Steel teal and slate blue
-are the pair to watch; if they blur, separate them by value.
+Escalate keeps its earlier icon. Steel teal and slate blue are the pair
+to watch; if they blur, separate them by value.
 
-**Approved sheet — Quiet, Gauntlet, Mini-boss.** **Cut order:** hatching, then
-dents and notches, then rivets. The smoke, knuckle ridges and horn rings stay.
-
-```
-bold woodcut icon sheet with engraved structural linework, very thick black contour outline on the outer silhouette, flat color fields, hard-edged shadows, four values, hand-carved edge quality with visible gouge marks, all marks bold and structural, readable at very small size, lit from the upper left with the lower right side of each icon falling into ink black shadow carrying parallel hatching lines, one broad bone white edge along the upper left rim of each icon, three separate icons standing far apart in a row with wide empty background between them, each icon a single object centered in its own space and each in its own color: on the left, a doused iron lantern standing upright, a squat square body of four glass panes held in a heavy frame, a peaked cap with one ring handle on top, the wick snuffed and the panes solid ink black inside, one thin solid ribbon of bone white smoke rising from the vent in the cap and curling away toward the right, the cap and the smoke carrying the heaviest engraved detail through the vent slots and the carved curl lines of the smoke, the frame carrying moderate detail through two rivets at each corner and one dent in its side, the frame and cap in cool slate blue with a darker slate blue shadow side; in the middle, an armoured gauntlet clenched into a fist, raised upright with the back of the hand facing the viewer, four heavy knuckle plates across the top of the fist, the thumb plate folded across the front of the fingers, three overlapping plates stepping down the back of the hand to a flared cuff cut off straight at the bottom, the knuckle plates carrying the heaviest engraved detail through a ridge along each plate and two scratched grooves, the lower plates carrying moderate detail through one rivet on each plate, the plates in burnished bronze orange with a darker bronze shadow side and the gaps between them in ink black; on the right, a closed war helm seen straight on from the front, a tall rounded crown with one raised ridge running down its center, a single narrow eye slit cut straight across as one solid ink black bar, a brow band with five rivets, cut off flat and straight at the neck, two thick curved horns sweeping out from the sides and curling upward, together wider than the helm itself, the horns carrying the heaviest engraved detail through ridged growth rings across each horn, the crown carrying moderate detail through the rivets and one chipped notch in the brow band, the helm in deep poison green with a darker green shadow side, the horns in bone white with their undersides in ink black, isolated on a plain flat solid white background
-```
+The prompts are in `Assets/Adventure/Node_UI/prompt.txt`.
 
 ### 12.4 Active skill art — the chiaroscuro print class
 
@@ -4309,9 +4298,8 @@ together, at six characters rather than at fifteen.
 - **Zone lore family language.** Which Gilded Deck choices belong to its family and
   which to the zone alone (13.3.1).
 - **Model and settings lock.** Not yet recorded (18).
-- **Node icon colors.** Proposals in 12.3. The five older icons need regenerating
-  on 12.2 before the set is locked, and `Concept_Document.md` 7 asks for an
-  explicit decision on any new color-coded system — record it there.
+- **Node icon colors.** `Concept_Document.md` 7 asks for an explicit decision on any new
+  color-coded system — record it there.
 - **Non-negotiable 7 retrofit.** Selection panels (10.8) and the Jungle grass tufts
   (10.6.1.2) were approved without the carved line; decide whether they get it or
   an exemption.
