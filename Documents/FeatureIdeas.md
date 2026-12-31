@@ -91,9 +91,6 @@ Effort: **S** = hours, **M** = days, **L** = week+
 - **Luck and Hexed roll callout** *(Priority: Medium | Effort: S)*
   Show "Lucky" or "Hexed" combat text when the second roll from Luck or Hexed changed an outcome (a dodge, a crit, a resist), so these statuses visibly matter. `BattleResolver.RollFavoring` returns only the kept value today, so it needs to report whether the second roll decided the outcome.
 
-- **On-character trait state markers** *(Priority: Medium | Effort: M)*
-  Show trait state on the character representations instead of in passive tooltips: the Cultist's Vessel, marked by a start-of-combat passive effect; each enemy's Infraction tally; and the stack and charge counts passives write into their tooltip today (Instability, Calibration, Tension, Devotion).
-
 - **Tooltips open on clipped-out controls** *(Priority: Low | Effort: S)*
   Bug: `tooltip.gd` opens whenever the pointer is inside its control's rect while the control is visible in the tree, even when a `clip_contents` ancestor or the screen edge hides it. It should open only over the part of the control the player can see.
 

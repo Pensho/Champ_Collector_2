@@ -103,9 +103,6 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Silver and Supplies icons | 256 × 256, 48 × 48 | None | 5 | done, in `Icons/Resources/` |
 | Adventure map node icons | 72 × 72 | None | 5 | done, in `Assets/Adventure/Node_UI/` |
 | Restock sign, a wooden post | Various | None | 5 | needed |
-| Tidal Corsair stack icons | Various | None | 5 | needed |
-| Architect's turn bar zone | Various | None | 5 | needed |
-| Battle arrow marker, orb behind trait counters | Various | None | 5 | needed |
 | Empty roster slot | Various | None | 5 | needed |
 
 Requirements for every sliced asset:
@@ -163,17 +160,43 @@ One screen group at a time, each reviewed and committed separately:
 
 Left to convert in Act 1:
 
-| Where | What still has the old look |
+| Where | What is left |
 |---|---|
 | Region map outside the city | Glossy painting |
 | Loading screen | Near-black, with a label and a bar |
-| Battle | Tidal Corsair stack icons are pixel art; the Architect's zone is a flat white gear and wrench; glossy arrow marker; plain orb behind the trait counters |
+| Battle | Passive icons and stacks beside every champion, see "Passives in battle" |
 | Shop | Brown placeholder box behind the Restock label |
+| Pre-battle | The opponents' level is missing; show it with the opponents so the player knows what they are up against (`opponent_preview.gd`) |
 
-The main menu gets its own overhaul and plan.
+The arrow marker and the orb behind the trait counters stay as they are for now. The
+main menu gets its own overhaul and plan.
 
 While converting a screen, move its repeated font outline and shadow overrides into the
 theme. Debug pages are left alone.
+
+#### Passives in battle
+
+A design topic to settle before any art. Every champion shows its passive as an icon
+with a tooltip (`VBoxContainer_Trait_Elements` in `Character_Battle_Representation.tscn`,
+filled by `CharacterTrait.RefreshVisuals`), which clutters the screen.
+
+- The passive's icon and text leave the battlefield: moved elsewhere or removed.
+- Stacks and other changing state are shown by a visual on or around the character
+  or the turn bar, never by a tooltip.
+- Opponents' passives stay hidden, as now.
+
+What the passives show today:
+
+| Shown as | Passives |
+|---|---|
+| Count written into the tooltip | Sorcerer's Instability, Calibration's charges, Double the Fun's avoidance chance, Chosen Vessel's Devotion, Weft and Warp's state; the Reactive Plating, Overgrowth and Detritivore grafts |
+| Row of up to three icons | Tidal Corsair's Sea and Steel stacks, pixel art |
+| Overlay on the turn bar (`trait_reach_overlay.gd`) | Contagion Bond, Foresight, Gravitic Rot, Plan, Shield Wall |
+| Own visuals on the character (`CharacterVisualEffects.TraitVisuals`) | The opponents Hue-Eater and Gatherer |
+| Icon and fixed text only | The rest |
+
+Without a marker today: which ally is the Cultist's Vessel, and each opponent's
+Infraction tally.
 
 ## Documentation updates
 
