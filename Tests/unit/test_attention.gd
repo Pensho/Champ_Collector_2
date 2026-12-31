@@ -61,7 +61,10 @@ func test_dropping_below_level_n_removes_n_markers_and_rising_again_places_them(
 	assert_eq(_MarkerCount(), 3)
 	_state.ChangeAttention(-10)
 	assert_eq(_MarkerCount(), 1, "Dropping below level 2 removes two markers.")
-	_state.ChangeAttention(10)
+	assert_eq(_state.attention, 50, "The drop lands at the start of level 1.")
+	_state.ChangeAttention(49)
+	assert_eq(_MarkerCount(), 1)
+	_state.ChangeAttention(1)
 	assert_eq(_MarkerCount(), 3)
 
 func test_an_attention_change_clears_markers_the_player_can_no_longer_reach() -> void:

@@ -70,9 +70,10 @@ func RaiseAttentionFor(p_node_type: NodeData.Node_Type) -> void:
 	if settings != null:
 		ChangeAttention(settings.GainFor(p_node_type))
 
-## Reaching level N places N danger markers and dropping below it removes N; Attention never
-## drops below 0. Markers the player can no longer reach are cleared first, so removals only count
-## the ones ahead; a drop with fewer left than it removes clears them all.
+## Reaching level N places N danger markers. Dropping below it removes N and puts Attention at the
+## start of the level it lands in; Attention never drops below 0. Markers the player can no longer
+## reach are cleared first, so removals only count the ones ahead; a drop with fewer left than it
+## removes clears them all.
 func ChangeAttention(p_amount: int) -> void:
 	_ClearUnreachableMarkers()
 	var settings: AttentionSettings = AttentionSettingsOrNull()
@@ -82,6 +83,8 @@ func ChangeAttention(p_amount: int) -> void:
 		return
 	var level_before: int = before / settings.level_step
 	var level_after: int = attention / settings.level_step
+	if level_after < level_before:
+		attention = level_after * settings.level_step
 	for level: int in range(level_before + 1, level_after + 1):
 		for marker: int in level:
 			PlaceDangerMarker()
