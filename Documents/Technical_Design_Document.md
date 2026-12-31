@@ -505,7 +505,7 @@ The effect subclasses, all under `Scripts/Battle/Skill_Effects/`:
 | `ApplyBuffEffect` | `buff_type`, `duration` | Applies one buff type, with its own duration, to the target group (a second buff on the same skill with a different duration is just a second `ApplyBuffEffect`) |
 | `ApplyDebuffEffect` | `debuff_type`, `duration` | Applies one debuff type; consults `CharacterTrait.GetAppliedStatusValue` for a value override before casting |
 | `BarrierEffect` | `source` (`Health_Paid` or `Target_Max_Health`), `fraction`, `duration` | Grants a Barrier sized as a fraction of `context.health_paid` or the recipient's own max Health; skips entirely on a non-positive value |
-| `StealBuffEffect` | `count`, `to`, `duration_override` | Steals `count` buffs from the target group and re-applies them to one recipient rolled once from the `to` group |
+| `StealBuffEffect` | `count`, `to`, `duration_override` | Steals `count` buffs from the target group and re-applies them to one recipient rolled once from the `to` group; a target the same cast killed still yields the buffs it held |
 | `ConsumeBuffsEffect` | `count` (`-1` = all) | Consumes buffs from the target group, adding the removed count to `context.buffs_consumed` |
 | `ReduceBuffDurationsEffect` | `amount` | Shaves `amount` turns off every buff already on the target group |
 | `AllyBasicsEffect` | *(none)* | Every living ally of the caster not under crowd control resolves their basic against the target through `StatusEffectResolver.ResolveFreeBasic` (Bar Fight) |

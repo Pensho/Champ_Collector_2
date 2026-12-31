@@ -170,6 +170,25 @@ func test_steal_buff_count_skips_a_dead_ward_in_favor_of_a_living_one() -> void:
 	assert_eq(roster[4]._active_buffs.size(), 0, "A dead ward must never receive the stolen buff")
 	assert_eq(roster[5]._active_buffs.size(), 1, "The buff should go to the only living ally")
 
+func test_a_steal_takes_a_buff_from_a_target_the_same_skill_killed() -> void:
+	var roster: Dictionary[int, Character] = {}
+	for character_ID: int in [0, 3]:
+		roster[character_ID] = TestFactory.make_character()
+		roster[character_ID]._current_health = 1
+	roster[3]._active_buffs.append(_buff(Types.Buff_Type.Empower, 3))
+	var resolver: BattleResolver = TestFactory.make_resolver(roster, CombatSides.new([0], [3]))
+	var skill: Skill = TestFactory.make_empty_skill()
+	var damage: DamageEffect = DamageEffect.new()
+	damage.damage_scaling = {Types.Attribute.Attack: 100.0}
+	skill.effects = [damage, StealBuffEffect.new()]
+	roster[0]._skills.append(skill)
+
+	resolver.ResolveSkill(0, [3], 0)
+
+	assert_eq(roster[3]._current_health, 0)
+	assert_eq(roster[3]._active_buffs.size(), 0)
+	assert_eq(roster[0]._active_buffs.size(), 1, "The buff the target died with should be stolen")
+
 # --- RemoveBuff ---
 
 func test_remove_buff_erases_from_active_buffs() -> void:

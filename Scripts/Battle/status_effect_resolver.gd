@@ -148,12 +148,18 @@ func ConsumeBuffs(p_target_ID: int, p_count: int) -> int:
 		RemoveBuff(p_target_ID, buff)
 	return to_remove.size()
 
+## A target killed by the current skill can still be stolen from.
 func StealBuff(p_from_ID: int, p_to_ID: int, p_duration: int = -1, p_duration_bonus: int = 0) -> bool:
 	var source: Character = _resolver._characters[p_from_ID]
-	if(source._active_buffs.is_empty()):
+	var is_dead: bool = source._current_health <= 0
+	var stealable: Array = _resolver._buffs_at_death.get(p_from_ID, []) if is_dead else source._active_buffs
+	if(stealable.is_empty()):
 		return false
-	var buff: StatusEffects.Buff = source._active_buffs[_resolver._random.randi() % source._active_buffs.size()]
-	RemoveBuff(p_from_ID, buff)
+	var buff: StatusEffects.Buff = stealable[_resolver._random.randi() % stealable.size()]
+	if(is_dead):
+		stealable.erase(buff)
+	else:
+		RemoveBuff(p_from_ID, buff)
 	var stolen: StatusEffects.Buff = StatusEffects.Buff.new()
 	stolen.type = buff.type
 	stolen.value = buff.value

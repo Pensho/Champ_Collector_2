@@ -50,6 +50,8 @@ var _skill_use_counts: Dictionary[String, int] = {}
 var _battle_long_attribute_bonus: Dictionary[int, Dictionary] = {}
 # Battle persistent damage-dealt multiplier.
 var _damage_dealt_bonus: Dictionary[int, float] = {}
+# Inner Array is Array[StatusEffects.Buff]: what each character killed by the current skill still held.
+var _buffs_at_death: Dictionary[int, Array] = {}
 
 var _next_status_ID: int = 0
 var _batch: Array[CombatResult] = []
@@ -204,6 +206,7 @@ func ResolveSkill(p_caster_ID: int, p_target_IDs: Array[int], p_skill_ID: int) -
 	if(not _turn_ordinal_opened):
 		_OpenTurnOrdinal()
 	_turn_ordinal_opened = false
+	_buffs_at_death.clear()
 	var caster: Character = _characters[p_caster_ID]
 	var cast_skill: Skill = caster._skills[p_skill_ID]
 	var caster_attributes: Dictionary[Types.Attribute, int] = GetEffectiveAttributes(p_caster_ID)
@@ -851,6 +854,7 @@ func _ApplyHealthCost(p_character_ID: int, p_amount: int) -> int:
 
 func _HandleDeath(p_character_ID: int) -> void:
 	var character: Character = _characters[p_character_ID]
+	_buffs_at_death[p_character_ID] = character._active_buffs.duplicate()
 	character._active_buffs.clear()
 	character._active_debuffs.clear()
 	var cleared: CombatResult = CombatResult.new(CombatResult.Kind.Statuses_Cleared)
