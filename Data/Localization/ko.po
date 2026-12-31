@@ -297,8 +297,8 @@ msgid "Rubble Breaker"
 msgstr "잔해 파쇄자"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
-msgid "Clearing a path through whoever stands at the near end."
-msgstr "가장 앞에 선 자를 밀어내며 길을 엽니다."
+msgid "Clearing a path through whoever stands at the left end."
+msgstr "왼쪽 끝에 선 자를 밀어내며 길을 엽니다."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
@@ -386,8 +386,8 @@ msgid "Vinecutter"
 msgstr "덩굴 절단자"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
-msgid "Fast, and working the far edge of the line."
-msgstr "빠르며, 대열의 먼 끝을 노립니다."
+msgid "Fast, and working the right end of the line."
+msgstr "빠르며, 대열의 오른쪽 끝을 노립니다."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"

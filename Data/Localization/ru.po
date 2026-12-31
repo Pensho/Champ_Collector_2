@@ -297,8 +297,8 @@ msgid "Rubble Breaker"
 msgstr "Крушитель завалов"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
-msgid "Clearing a path through whoever stands at the near end."
-msgstr "Прокладывает путь сквозь того, кто стоит ближе всех."
+msgid "Clearing a path through whoever stands at the left end."
+msgstr "Прокладывает путь сквозь того, кто стоит на левом краю."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
@@ -386,8 +386,8 @@ msgid "Vinecutter"
 msgstr "Лозоруб"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
-msgid "Fast, and working the far edge of the line."
-msgstr "Быстрый, действует на дальнем краю строя."
+msgid "Fast, and working the right end of the line."
+msgstr "Быстрый, действует на правом краю строя."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"

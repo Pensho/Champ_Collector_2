@@ -297,8 +297,8 @@ msgid "Rubble Breaker"
 msgstr "Brise-gravats"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
-msgid "Clearing a path through whoever stands at the near end."
-msgstr "Se fraie un chemin à travers celui qui se tient en tête."
+msgid "Clearing a path through whoever stands at the left end."
+msgstr "Se fraie un chemin à travers celui qui se tient à l'extrémité gauche."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
@@ -386,8 +386,8 @@ msgid "Vinecutter"
 msgstr "Coupe-lianes"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
-msgid "Fast, and working the far edge of the line."
-msgstr "Rapide, il travaille l'extrémité de la ligne."
+msgid "Fast, and working the right end of the line."
+msgstr "Rapide, il travaille l'extrémité droite de la ligne."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"

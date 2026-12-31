@@ -297,8 +297,8 @@ msgid "Rubble Breaker"
 msgstr "Rompescombros"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
-msgid "Clearing a path through whoever stands at the near end."
-msgstr "Se abre paso a través de quien esté en primera fila."
+msgid "Clearing a path through whoever stands at the left end."
+msgstr "Se abre paso a través de quien esté en el extremo izquierdo."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
@@ -386,8 +386,8 @@ msgid "Vinecutter"
 msgstr "Cortalianas"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
-msgid "Fast, and working the far edge of the line."
-msgstr "Rápido, y se mueve por el extremo lejano de la fila."
+msgid "Fast, and working the right end of the line."
+msgstr "Rápido, y se mueve por el extremo derecho de la fila."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"

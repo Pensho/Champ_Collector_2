@@ -1248,7 +1248,7 @@ msgid "Rubble Breaker"
 msgstr ""
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
-msgid "Clearing a path through whoever stands at the near end."
+msgid "Clearing a path through whoever stands at the left end."
 msgstr ""
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
@@ -1337,7 +1337,7 @@ msgid "Vinecutter"
 msgstr ""
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
-msgid "Fast, and working the far edge of the line."
+msgid "Fast, and working the right end of the line."
 msgstr ""
 
 #: Data/Character_Player_Variants/Alchemist.tres

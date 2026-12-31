@@ -297,8 +297,8 @@ msgid "Rubble Breaker"
 msgstr "Rasbrytare"
 
 #: Data/Character_Enemy_Variants/Rubble_Breaker.tres
-msgid "Clearing a path through whoever stands at the near end."
-msgstr "Röjer väg genom den som står i den närmaste änden."
+msgid "Clearing a path through whoever stands at the left end."
+msgstr "Röjer väg genom den som står längst till vänster."
 
 #: Data/Character_Enemy_Variants/Salvage_Baron.tres
 msgid "Salvage Baron"
@@ -386,8 +386,8 @@ msgid "Vinecutter"
 msgstr "Rankskärare"
 
 #: Data/Character_Enemy_Variants/Vinecutter.tres
-msgid "Fast, and working the far edge of the line."
-msgstr "Snabb, och verkar i ledets bortre kant."
+msgid "Fast, and working the right end of the line."
+msgstr "Snabb, och verkar i ledets högra ände."
 
 #: Data/Character_Player_Variants/Alchemist.tres
 msgid "Alchemist"
