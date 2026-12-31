@@ -46,4 +46,8 @@ static func ForPreset(
 static func AttributeLine(p_attribute: Types.Attribute, p_value: int) -> String:
 	return Types.tr("{attribute} {value}").format(
 			{"attribute": KeyWordColors.Mark(Types.AttributeKeyword(p_attribute), Types.AttributeName(p_attribute)),
-				"value": "%+d" % p_value})
+				"value": "%+d" % _DisplayedAmount(p_attribute, p_value)})
+
+## Health reads as the Health it gives in battle.
+static func _DisplayedAmount(p_attribute: Types.Attribute, p_value: int) -> int:
+	return p_value * GameBalance.ATTRIBUTE_HEALTH_MULTIPLIER if Types.Attribute.Health == p_attribute else p_value

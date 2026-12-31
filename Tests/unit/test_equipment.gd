@@ -164,3 +164,7 @@ func test_item_text_splits_type_and_signed_attributes() -> void:
 	assert_false(standard.body.contains("--"), "A negative attribute shows a single minus")
 	var relic: ItemText = ItemText.Build(Types.Slot.Weapon, Types.Item_Type.Relic, Types.Rarity.Common, attributes)
 	assert_eq(relic.subtitle, "Relic Weapon")
+
+func test_item_text_shows_health_as_the_health_it_gives() -> void:
+	assert_eq(KeyWordColors.Strip(ItemText.AttributeLine(Types.Attribute.Health, 5)),
+			"Health +%d" % (5 * GameBalance.ATTRIBUTE_HEALTH_MULTIPLIER))
