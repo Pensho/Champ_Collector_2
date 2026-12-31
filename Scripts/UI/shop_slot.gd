@@ -105,7 +105,7 @@ func _IconFor(p_entry: Dictionary) -> Texture2D:
 		Types.Category.Supplies:
 			return ResourceHandler.SUPPLIES_TEXTURE
 		Types.Category.FortunesFavor:
-			return ResourceHandler.FORTUNES_FAVOR_BONE_1
+			return ResourceHandler.FORTUNES_FAVOR_LARGE[FortuneFavorTier.TierType.BONE]
 	return null
 
 func _DescriptionFor(p_entry: Dictionary) -> String:

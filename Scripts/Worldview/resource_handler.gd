@@ -11,6 +11,12 @@ const TALLY_TEXTURE = preload("uid://bmmqvp1iw712t")
 const FORTUNES_FAVOR_BONE_1 = preload("uid://d3ribnb76plyc")
 const FORTUNES_FAVOR_BRASS_1 = preload("uid://dq3fohqivkweb")
 const FORTUNES_FAVOR_PARCHMENT_1 = preload("uid://d1le2k5exvc1b")
+# The whole tablet with its needle, for spots large enough to show it.
+const FORTUNES_FAVOR_LARGE: Dictionary[FortuneFavorTier.TierType, Texture2D] = {
+	FortuneFavorTier.TierType.BONE: preload("uid://d3e1cclxj3ov3"),
+	FortuneFavorTier.TierType.BRASS: preload("uid://cs6xq6tgpda33"),
+	FortuneFavorTier.TierType.PARCHMENT: preload("uid://b7vq5svjqvhg0"),
+}
 
 var _silver: int
 var _supplies: int
