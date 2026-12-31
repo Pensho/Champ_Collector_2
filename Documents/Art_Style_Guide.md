@@ -534,6 +534,26 @@ whatever the general block says.
   woodblocks* held this on the map frame where *bold woodcut illustration*
   did not.
 
+### 5.10 Leave the model room to invent
+
+**Fix the style, the subject, its one or two must-haves and the mood; let the
+model fill in the rest.** A prompt that lists every element of an object returns
+exactly that list, correct and lifeless. This holds most for objects full of
+things or ornament: a crate, a hoard, a crest.
+
+- **Describe richness, not an inventory:** *overflowing with everything an
+  adventuring party needs* returned a bedroll, a lantern, arrows and a book that
+  nobody asked for.
+- **Character and history are welcome here:** *battered by many roads*, *passed
+  through a thousand hands* put wear and nicks on the object.
+- **For an icon shown small, ask for a handful of big, chunky shapes and large calm
+  areas;** *few*, *plain* and *simple* return lifeless art. The focal shape
+  contrasts with what lies behind it in brightness or color, not in outline alone:
+  a silver crown on silver disappears at 30 px.
+- **Add a specific, or a count (5.4), only to fix what a result got wrong.**
+
+The Silver and Supplies icons (11.4) are the working examples.
+
 ---
 
 ## 6. Post-processing
@@ -2909,9 +2929,11 @@ the same in every asset that shows it — icon, reward panel, particle (13.5).
   crown framed by a wreath at its center, in cool pale silver grey. Say
   *octagonal* on every coin clause, tumbling and edge-on coins included, or the
   model rounds them. Under warm light the coins print gold unless left pale
-  against it.
-- **Supplies.** Provisional: travel provisions — a canvas sack in pale oatmeal,
-  hard bread, rope, a waterskin, a pine crate. Settle against the remade icon.
+  against it. The icon keeps only the crown.
+- **Supplies.** A single battered wooden crate heaped with a handful of
+  chunky, brightly colored provisions.
+- **Tally.** A short, wide pointed tag of honey-gold wood on a loop of cord, with
+  notches along its edge and one large crimson wax seal.
 
 - **Fortune's Favor.** A thick upright tablet in two contrasting materials, with a
   ring of glowing symbols around a solid black center. Light comes from the
@@ -2928,8 +2950,13 @@ the same in every asset that shows it — icon, reward panel, particle (13.5).
   where it glows, green for the light cast around it.
   The icon is the tablet tilted, with one thick ring of light instead of the
   symbols, a short wide needle and a thin edge in the tier's light.
+  Where there is room, such as the shop, the 180 px tall `_Large` picture shows the
+  whole tablet with its needle.
 
-> **Not yet written.** Tallies.
+Silver and Supplies come in two sizes. A 48 px `_Small` file, brightened and
+sharpened after shrinking, serves the spots around 30 px; a 256 px file with
+mipmaps, on nodes with the mipmap texture filter, serves the larger ones. The Tally
+has only a 48 px file. Their prompts are in `prompt.txt` beside each icon.
 
 #### 11.4.1 Approved prompts
 

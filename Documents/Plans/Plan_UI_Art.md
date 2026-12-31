@@ -100,7 +100,7 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Difficulty emblems, five motifs | 44 × 44 | None | 5 | placeholder, in `Icons/Difficulty/`; final motifs by the user |
 | Region map outside the city | 1280 × 720 | None | 5 | needed, replaces `Atlas_Screen.jpg` |
 | Loading screen | 1280 × 720 | None | 5 | needed |
-| Silver and Supplies icons | Various | None | 5 | needed; Silver matches the octagonal crowned coin |
+| Silver and Supplies icons | 256 × 256, 48 × 48 | None | 5 | done, in `Icons/Resources/` |
 | Adventure map node icons | Various | None | 5 | needed |
 | Restock sign, a wooden post | Various | None | 5 | needed |
 | Tidal Corsair stack icons | Various | None | 5 | needed |
@@ -167,10 +167,8 @@ Left to convert in Act 1:
 |---|---|
 | Region map outside the city | Glossy painting |
 | Loading screen | Near-black, with a label and a bar |
-| Resource bar, shop and rewards | Glossy Silver and Supplies icons |
 | Adventure map | Fight icon is pixel art; boss, mini-boss and Gamble icons look like stickers |
 | Battle | Tidal Corsair stack icons are pixel art; the Architect's zone is a flat white gear and wrench; glossy arrow marker; plain orb behind the trait counters |
-| Collection and team selection | Flat gray plus on empty roster slots |
 | Shop | Brown placeholder box behind the Restock label |
 
 The main menu gets its own overhaul and plan.
