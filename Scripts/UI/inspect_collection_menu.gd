@@ -582,6 +582,7 @@ func UpgradeItem() -> void:
 
 	var cost: int = LootManager.GetUpgradeCost(item._rarity, item._level)
 	if(not main.GetInstance()._resources.SpendSilver(cost)):
+		Notification_Handler.Notify(tr("Not Enough Silver"), Types.Notification_Kind.Failure)
 		return
 
 	item.Upgrade()
@@ -590,8 +591,11 @@ func UpgradeItem() -> void:
 		_available_items[_selected_item_slot_ID].level.text = str(item._level)
 	if(-1 != _selected_character_ID):
 		ShowSelectedCharacter(_selected_character_ID)
-	_confirm_option.hide()
-	_select_item_option.hide()
+	if(-1 != _selected_equipped_item_ID):
+		_select_item_option.SetItemText(item._name, GetItemText(item))
+	else:
+		AvailableItemButton(_selected_item_slot_ID)
+	TryUpgrade()
 
 func RefreshReagentGrid() -> void:
 	for slot in _reagent_slots:
