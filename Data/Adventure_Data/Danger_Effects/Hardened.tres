@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_effect")
 display_name = "Hardened"
-description = "Opponents are one level of difficulty stronger."
+description = "Opponents are one level higher."
 difficulty_increase = 1

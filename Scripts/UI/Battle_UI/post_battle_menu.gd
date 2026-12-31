@@ -63,17 +63,8 @@ func Init(p_context_container: ContextContainer) -> void:
 			_button_edit_team.hide()
 			_button_replay.hide()
 			_button_end.text = "Continue"
-		if adventure_path.is_empty():
-			main.GetInstance()._progress.MarkDifficultyCompleted(
-					_context._static_context.resource_path, _context._arguments["Difficulty"])
-		elif _context._arguments.get("Is_Boss", false):
-			# Bait and Hardened raise the fight, not the player's adventure progress.
-			var bait_increase: int = CombatPreparation.DifficultyIncrease(
-					_context._arguments.get(CombatPreparation.ARGUMENT_KEY, CombatPreparation.Choice.NONE))
-			var danger_increase: int = DangerMarkers.DifficultyIncrease(
-					_context._adventure_state.MarkersOn(_context._adventure_state.current_node_index))
-			main.GetInstance()._progress.MarkDifficultyCompleted(
-					adventure_path, _context._arguments["Difficulty"] - bait_increase - danger_increase)
+		if _context._arguments.get("Is_Boss", false):
+			main.GetInstance()._progress.MarkDifficultyCompleted(adventure_path, _context._adventure_state.difficulty)
 		var drop_result: LootTable.DropResult = (
 				(p_context_container._static_context as Context_Battle)._loot_table._drop_result)
 		var gauntlet_run: GauntletRun = GauntletRun.Of(_context)

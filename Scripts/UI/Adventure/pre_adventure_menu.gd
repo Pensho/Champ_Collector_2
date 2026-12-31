@@ -4,13 +4,13 @@ const REST_STRETCH_RATIO: float = 1.0
 const EXPANDED_STRETCH_RATIO: float = 1.2
 const SPLIT_TWEEN_SECONDS: float = 0.5
 
-@export var _difficulty_option: OptionButton
 @export var _panel_left: BiomeSelectionPanel
 @export var _panel_right: BiomeSelectionPanel
 
 var _panels: Array[BiomeSelectionPanel] = []
 var _act: ActData
 var _selected_index: int = 0
+var _difficulty: int = AdventureDifficulty.EASIEST
 var _self_context: ContextContainer
 var _split_tween: Tween
 
@@ -24,18 +24,19 @@ func Init(p_context: ContextContainer) -> void:
 		_panels[i].Populate(_act.adventures[i])
 		_panels[i].pressed.connect(_on_panel_pressed)
 		_panels[i].hover_changed.connect(_on_panel_hover_changed)
+		_panels[i].difficulty_pressed.connect(_on_difficulty_pressed)
+		_panels[i].start_pressed.connect(_on_start_pressed)
 
 	var handler: AdventureStateHandler = main.GetInstance()._adventure_state_handler
 	if handler._state.is_active:
 		var active_index: int = _act.FindAdventureIndex(handler._state.adventure)
 		_selected_index = active_index if active_index != -1 else 0
-		_difficulty_option.disabled = true
 		for panel in _panels:
 			panel.SetInteractive(false)
 	else:
 		_selected_index = 0
 	_ApplySelection()
-	_RefreshDifficultyOptions()
+	_ChooseDifficulty()
 
 func _ApplySelection() -> void:
 	for i in range(_panels.size()):
@@ -51,14 +52,17 @@ func _ApplySplit(p_expanded_index: int) -> void:
 		var target: float = EXPANDED_STRETCH_RATIO if i == p_expanded_index else REST_STRETCH_RATIO
 		_split_tween.tween_property(_panels[i], "size_flags_stretch_ratio", target, SPLIT_TWEEN_SECONDS)
 
-func _RefreshDifficultyOptions() -> void:
-	_difficulty_option.clear()
-	var adventure: AdventureData = _act.adventures[_selected_index]
-	var max_diff: int = main.GetInstance()._progress.GetCurrentEncounterDifficulty(adventure.resource_path)
-	for i in range(1, max_diff + 1):
-		_difficulty_option.add_item(tr("Difficulty {level}").format({"level": i}), i)
-	_difficulty_option.select(_difficulty_option.item_count - 1)
-	_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
+## A run under way keeps its difficulty; otherwise the hardest unlocked one is the starting choice.
+func _ChooseDifficulty() -> void:
+	var state: AdventureState = main.GetInstance()._adventure_state_handler._state
+	_difficulty = state.difficulty if state.is_active else _UnlockedDifficulty()
+	_ShowDifficulty()
+
+func _UnlockedDifficulty() -> int:
+	return main.GetInstance()._progress.GetCurrentEncounterDifficulty(_act.adventures[_selected_index].resource_path)
+
+func _ShowDifficulty() -> void:
+	_panels[_selected_index].ShowDifficulty(_difficulty, _UnlockedDifficulty())
 
 func _on_panel_pressed(p_panel: BiomeSelectionPanel) -> void:
 	var index: int = _panels.find(p_panel)
@@ -66,7 +70,7 @@ func _on_panel_pressed(p_panel: BiomeSelectionPanel) -> void:
 		return
 	_selected_index = index
 	_ApplySelection()
-	_RefreshDifficultyOptions()
+	_ChooseDifficulty()
 
 func _on_panel_hover_changed(p_panel: BiomeSelectionPanel, p_is_hovered: bool) -> void:
 	var index: int = _panels.find(p_panel)
@@ -77,15 +81,25 @@ func _on_panel_hover_changed(p_panel: BiomeSelectionPanel, p_is_hovered: bool) -
 	else:
 		_ApplySplit(_selected_index)
 
-func _on_difficulty_item_selected(_index: int) -> void:
-	_self_context._arguments["Difficulty"] = _difficulty_option.get_selected_id()
+func _on_difficulty_pressed(p_difficulty: int) -> void:
+	if main.GetInstance()._adventure_state_handler._state.is_active:
+		if p_difficulty != _difficulty:
+			Notification_Handler.Notify(tr("This adventure is already under way"))
+		return
+	if p_difficulty > _UnlockedDifficulty():
+		Notification_Handler.Notify(tr("Complete {adventure} on {difficulty} first").format({
+				"adventure": tr(_act.adventures[_selected_index].display_name),
+				"difficulty": AdventureDifficulty.DisplayName(p_difficulty - 1)}))
+		return
+	_difficulty = p_difficulty
+	_ShowDifficulty()
 
 func _on_start_pressed() -> void:
 	var handler: AdventureStateHandler = main.GetInstance()._adventure_state_handler
 	if not handler._state.is_active:
 		var state: AdventureState = AdventureState.new()
 		state.adventure = _act.adventures[_selected_index]
-		state.difficulty = _self_context._arguments.get("Difficulty", 1)
+		state.difficulty = _difficulty
 		state.unique_claims = handler.TakePendingUniqueClaims()
 		state._generation_seed = randi()
 		seed(state._generation_seed)

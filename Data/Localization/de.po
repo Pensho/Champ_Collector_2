@@ -70,8 +70,8 @@ msgid "Hardened"
 msgstr "Abhärtung"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
-msgid "Opponents are one level of difficulty stronger."
-msgstr "Gegner sind eine Schwierigkeitsstufe stärker."
+msgid "Opponents are one level higher."
+msgstr "Gegner sind eine Stufe höher."
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Harried"
@@ -3106,7 +3106,6 @@ msgstr "3"
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
 msgstr "Laute Taten hallen weit. Je mehr sich herumspricht, desto mehr Gefahr sammelt sich bei den kommenden Kämpfen. Eine Niederlage lässt sie abklingen."
 
-#: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
 msgstr "Beute"
@@ -3118,10 +3117,6 @@ msgstr "Silber: 0"
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
 msgstr "Noch nichts gesammelt."
-
-#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
-msgid "Select an expedition"
-msgstr "Wähle eine Expedition"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
@@ -3972,8 +3967,8 @@ msgid "Escalate Challenge"
 msgstr "Herausforderung steigern"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
-msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr "Erhalte {silver} Silber, {supplies} Vorräte und ein Reagenz, doch der Rest dieses Abenteuers wird dauerhaft schwerer (+{difficulty} Schwierigkeit)."
+msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but opponents gain +{levels} level for the rest of this adventure."
+msgstr "Erhalte {silver} Silber, {supplies} Vorräte und ein Reagenz, doch Gegner erhalten für den Rest dieses Abenteuers +{levels} Stufe."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
@@ -4025,12 +4020,40 @@ msgid "Bait"
 msgstr "Köder"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
-msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr "Kämpfe mit +{difficulty} Schwierigkeit für bessere Beute"
+msgid "Opponents gain +{levels} levels, for better loot"
+msgstr "Gegner erhalten +{levels} Stufen, für bessere Beute"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
 msgstr "Angehen (−{cost} Vorräte)"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Normal"
+msgstr "Normal"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Hard"
+msgstr "Schwer"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Veteran"
+msgstr "Veteran"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Brutal"
+msgstr "Brutal"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Nightmare"
+msgstr "Albtraum"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "This adventure is already under way"
+msgstr "Dieses Abenteuer läuft bereits"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "Complete {adventure} on {difficulty} first"
+msgstr "Schließe zuerst {adventure} auf {difficulty} ab"
 
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses >"
@@ -4073,12 +4096,6 @@ msgstr "Zurückgezogen"
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
 msgstr "Silber: {amount}"
-
-#: Scripts/UI/Adventure/pre_adventure_menu.gd:59
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
-msgid "Difficulty {level}"
-msgstr "Schwierigkeit {level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"

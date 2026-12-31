@@ -88,7 +88,13 @@ func test_a_win_shows_each_champions_damage_against_the_highest_and_its_level_up
 	# Setup mock context with 3 characters and damage values
 	var mock_context = MockContextContainer.new()
 	mock_context._arguments["Battle_Result"] = "Victory"
-	mock_context._arguments["Difficulty"] = 1
+	mock_context._arguments["Difficulty"] = 7
+	mock_context._arguments["Is_Boss"] = true
+	mock_context._arguments["Adventure_Path"] = "res://adventure.tres"
+	mock_context._adventure_state = AdventureState.new()
+	mock_context._adventure_state.difficulty = 2
+	var nodes: Array[NodeData] = [NodeData.new()]
+	mock_context._adventure_state.nodes = nodes
 	mock_context._arguments["character_dmg_0"] = 100
 	mock_context._arguments["character_dmg_1"] = 200
 	mock_context._arguments["character_dmg_2"] = 150
@@ -122,7 +128,7 @@ func test_a_win_shows_each_champions_damage_against_the_highest_and_its_level_up
 	assert_eq(screen._label_battle_time.text, "3:42")
 
 	# Verify progress was marked
-	assert_call_count(progress_mock, "MarkDifficultyCompleted", 1)
+	assert_called(progress_mock, "MarkDifficultyCompleted", ["res://adventure.tres", 2])
 
 	assert_eq(screen._reward_summary._label_silver.text, "125")
 	mock_context.free()

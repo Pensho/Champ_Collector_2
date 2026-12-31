@@ -70,8 +70,8 @@ msgid "Hardened"
 msgstr "硬化"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
-msgid "Opponents are one level of difficulty stronger."
-msgstr "敌人强度提高一级难度。"
+msgid "Opponents are one level higher."
+msgstr "敌人等级提高一级。"
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Harried"
@@ -3106,7 +3106,6 @@ msgstr "3"
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
 msgstr "声名远播。你的事迹传得越广，前方的战斗就越凶险。一次失败会让它平息。"
 
-#: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
 msgstr "战利品"
@@ -3118,10 +3117,6 @@ msgstr "银币：0"
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
 msgstr "尚未收集到任何东西。"
-
-#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
-msgid "Select an expedition"
-msgstr "选择一次远征"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
@@ -3970,8 +3965,8 @@ msgid "Escalate Challenge"
 msgstr "提升挑战"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
-msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr "获得{silver}银币、{supplies}补给和一个道具，但本次冒险余下部分将永久变难（难度+{difficulty}）。"
+msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but opponents gain +{levels} level for the rest of this adventure."
+msgstr "获得{silver}银币、{supplies}补给和一个道具，但本次冒险余下部分敌人等级+{levels}。"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
@@ -4023,12 +4018,40 @@ msgid "Bait"
 msgstr "诱饵"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
-msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr "以+{difficulty}难度作战，换取更好的战利品"
+msgid "Opponents gain +{levels} levels, for better loot"
+msgstr "敌人等级+{levels}，换取更好的战利品"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
 msgstr "进发（−{cost}补给）"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Normal"
+msgstr "普通"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Hard"
+msgstr "困难"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Veteran"
+msgstr "老兵"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Brutal"
+msgstr "残酷"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Nightmare"
+msgstr "噩梦"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "This adventure is already under way"
+msgstr "本次冒险已在进行中"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "Complete {adventure} on {difficulty} first"
+msgstr "请先完成{adventure}（{difficulty}）"
 
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses >"
@@ -4071,12 +4094,6 @@ msgstr "已撤退"
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
 msgstr "银币：{amount}"
-
-#: Scripts/UI/Adventure/pre_adventure_menu.gd:59
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
-msgid "Difficulty {level}"
-msgstr "难度{level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"

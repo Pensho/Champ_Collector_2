@@ -15,7 +15,7 @@ func _ready() -> void:
 	for wave_name in DebugCatalog.BATTLE_CONTEXTS.keys():
 		_enemy_wave_option.add_item(wave_name)
 	_difficulty_spin.min_value = 1
-	_difficulty_spin.max_value = Game_Balance.MAX_DIFFICULTY
+	_difficulty_spin.max_value = Game_Balance.MAX_OPPONENT_LEVEL
 
 func Refresh() -> void:
 	_status_label.text = ""

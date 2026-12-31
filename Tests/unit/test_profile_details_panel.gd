@@ -24,3 +24,10 @@ func test_set_profile_with_missing_keys_renders_dash() -> void:
 	assert_eq(panel._unique_characters_label.text, "—")
 	assert_eq(panel._silver_label.text, "—")
 	assert_eq(panel._supplies_label.text, "—")
+
+func test_highest_difficulty_shows_its_name_for_new_and_older_saves() -> void:
+	var panel: ProfileDetailsPanel = _make_panel()
+	panel.SetProfile({"unlocked_difficulty": 2})
+	assert_eq(panel._highest_difficulty_label.text, "Hard")
+	panel.SetProfile({"highest_difficulty": 12})
+	assert_eq(panel._highest_difficulty_label.text, "Brutal")

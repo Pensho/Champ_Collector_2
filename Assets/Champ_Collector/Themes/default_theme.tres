@@ -258,6 +258,19 @@ texture_margin_top = 12.0
 texture_margin_right = 14.0
 texture_margin_bottom = 14.0
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slate_panel"]
+content_margin_left = 28.0
+content_margin_top = 0.0
+content_margin_right = 28.0
+content_margin_bottom = 0.0
+texture = ExtResource("4_plaque_large")
+texture_margin_left = 14.0
+texture_margin_top = 12.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_plaque_large_pressed"]
 content_margin_left = 28.0
 content_margin_top = 0.0
@@ -572,6 +585,8 @@ TabBar/styles/tab_disabled = SubResource("StyleBoxFlat_tab_disabled")
 TabBar/styles/tab_hovered = SubResource("StyleBoxFlat_tab_hovered")
 TabBar/styles/tab_selected = SubResource("StyleBoxFlat_tab_selected")
 TabBar/styles/tab_unselected = SubResource("StyleBoxFlat_tab_unselected")
+SlatePanel/base_type = &"PanelContainer"
+SlatePanel/styles/panel = SubResource("StyleBoxTexture_slate_panel")
 ThreadButton/base_type = &"Button"
 ThreadButton/colors/font_color = Color(0.89, 0.77, 0.53, 1)
 ThreadButton/colors/font_disabled_color = Color(0.89, 0.77, 0.53, 0.4)

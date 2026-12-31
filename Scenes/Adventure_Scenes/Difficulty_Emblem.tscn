@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/UI/Adventure/difficulty_emblem.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/emblem.png" id="2_emblem"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/emblem_chosen.png" id="3_chosen"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/emblem_locked.png" id="4_locked"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/normal.png" id="5_glyph"]
+
+[node name="DifficultyEmblem" type="TextureButton" node_paths=PackedStringArray("_glyph")]
+custom_minimum_size = Vector2(60, 60)
+offset_right = 60.0
+offset_bottom = 60.0
+texture_normal = ExtResource("2_emblem")
+script = ExtResource("1_script")
+_glyph = NodePath("Glyph")
+_state_textures = Dictionary[int, Texture2D]({
+0: ExtResource("2_emblem"),
+1: ExtResource("3_chosen"),
+2: ExtResource("4_locked")
+})
+_glyph_brightness = Dictionary[int, float]({
+0: 0.62,
+1: 1.0,
+2: 1.0
+})
+_locked_color = Color(0.21, 0.215, 0.245, 1)
+_hover_brightness = 1.3
+
+[node name="Glyph" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_glyph")
+stretch_mode = 3
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://cwjabuf3kdtft"]
 
-[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_w410e"]
 [ext_resource type="Script" uid="uid://c3vkcybscrqwm" path="res://Scripts/UI/Adventure/pre_adventure_menu.gd" id="2_premenu"]
 [ext_resource type="PackedScene" uid="uid://dqxk8n3wj4bpt" path="res://Scenes/Adventure_Scenes/Biome_Selection_Panel.tscn" id="3_panel"]
 [ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="4_0duul"]
 [ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="5_27xsx"]
 [ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="6_au5p8"]
 [ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Hung_Plaque_Button.tscn" id="hung_plaque_button"]
-[ext_resource type="PackedScene" path="res://Scenes/ui/General_UI/Plaque_Button.tscn" id="plaque_button"]
 
-[node name="PreAdventure" type="Control" unique_id=470668109 node_paths=PackedStringArray("_difficulty_option", "_panel_left", "_panel_right")]
+[node name="PreAdventure" type="Control" unique_id=470668109 node_paths=PackedStringArray("_panel_left", "_panel_right")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,7 +15,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_premenu")
-_difficulty_option = NodePath("MarginContainer/VBoxContainer/HBoxContainer_Difficulty/OptionButton_Difficulty")
 _panel_left = NodePath("HBoxContainer_Panels/Panel_Left")
 _panel_right = NodePath("HBoxContainer_Panels/Panel_Right")
 
@@ -60,48 +57,6 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="Label_Description" type="Label" parent="MarginContainer" unique_id=369816700]
-layout_mode = 2
-size_flags_vertical = 0
-theme = ExtResource("1_w410e")
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5529412)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 4
-theme_override_constants/shadow_outline_size = 5
-text = "Select an expedition"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1988926716]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-mouse_filter = 2
-theme = ExtResource("1_w410e")
-theme_override_constants/separation = 32
-
-[node name="HBoxContainer_Difficulty" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1000100004]
-layout_mode = 2
-size_flags_vertical = 4
-theme = ExtResource("1_w410e")
-alignment = 1
-
-[node name="OptionButton_Difficulty" type="OptionButton" parent="MarginContainer/VBoxContainer/HBoxContainer_Difficulty" unique_id=1000100006]
-custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-theme = ExtResource("1_w410e")
-
-[node name="Button_Start" parent="MarginContainer/VBoxContainer" unique_id=1020529632 instance=ExtResource("plaque_button")]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_type_variation = &"PlaqueButtonLarge"
-text = "Start"
-
 [node name="Button_Exit" parent="MarginContainer" unique_id=635165248 instance=ExtResource("hung_plaque_button")]
 layout_mode = 2
 size_flags_horizontal = 8
@@ -111,12 +66,8 @@ text = "Back"
 [node name="UISounds" type="Node" parent="." unique_id=1129828351]
 script = ExtResource("4_0duul")
 buttons = Dictionary[NodePath, ExtResource("5_27xsx")]({
-NodePath("../MarginContainer/VBoxContainer/HBoxContainer_Difficulty/OptionButton_Difficulty"): ExtResource("6_au5p8"),
-NodePath("../MarginContainer/VBoxContainer/Button_Start"): ExtResource("6_au5p8"),
 NodePath("../MarginContainer/Button_Exit"): ExtResource("6_au5p8")
 })
 metadata/_custom_type_script = "uid://brborf0wdvmjy"
 
-[connection signal="item_selected" from="MarginContainer/VBoxContainer/HBoxContainer_Difficulty/OptionButton_Difficulty" to="." method="_on_difficulty_item_selected"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Button_Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="MarginContainer/Button_Exit" to="." method="_on_exit_pressed"]

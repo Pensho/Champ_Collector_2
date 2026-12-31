@@ -1193,7 +1193,7 @@ Then each drop is given a "reward value", where e.g.
   the same as the standard item of its rarity, since item type is rolled outside the budget
   (section 3.3.1)
 
-Then every encounter will be given a reward value points buffer depending on difficulty.
+Then every encounter will be given a reward value points buffer depending on the opponents' level.
 
 When a victory is achieved, rewards will be randomly selected from the loot table and subtract that value from the reward value points buffer. Note that some drops may be guaranteed and will be picked out first before random selection. This goes on until the buffer is spent or if the remaining value is too small to equate another reward.
 
@@ -1227,7 +1227,7 @@ interactive node types resolve directly in the adventure scene without entering 
   on a loss, a debuff lasting 2 combats.
 - **Escalate**: offers Silver and/or Supplies (15% of the encounter's reward budget) plus a
   guaranteed reagent (Uncommon-Epic; Legendary is boss-exclusive, see section 3.3.3) in
-  exchange for a permanent +1 to the adventure's difficulty for its remainder.
+  exchange for opponents one level higher for the rest of the adventure.
 - **Quiet** (working name): gives no reward. The player chooses to lie low, lowering Attention,
   or to move on; its text hints at the effect without numbers.
 - **Unique**: This nodes intent is mainly to be used for game progression purposes like unlocking future content. This node type is supposed to be instantiated by multiple variants but each variant should be a appear once only if completed, hence "unique".
@@ -1235,8 +1235,8 @@ interactive node types resolve directly in the adventure scene without entering 
 Before entering a combat node, the player may spend Supplies on at most one of:
 
 - **Prepare** (any combat node): 6 Supplies; the team starts that combat with +40% turn bar.
-- **Bait** (Boss and mini-boss nodes): 10 Supplies; that combat runs at +2 difficulty, raising
-  both the opponents' level and the loot budget (section 3.8). The Supplies are spent whether
+- **Bait** (Boss and mini-boss nodes): 10 Supplies; that combat's opponents are two levels
+  higher, which also raises the loot budget (section 3.8). The Supplies are spent whether
   or not the combat is won.
 
 **Attention** (working name) rises with loud or rewarding actions: a won Fight adds least, then
@@ -1251,7 +1251,7 @@ player can no longer reach are cleared. Each marker rolls one of the
 effects that would still add to its node, and stacked effects add up:
 
 - **Ambush**: opponents start ahead on the turn bar.
-- **Hardened**: +1 difficulty.
+- **Hardened**: opponents are one level higher.
 - **Harried**: the team starts the battle with Expose Weakness for the whole battle; each further
   stack, or a debuff the team already carries, moves to the next of Burning and Enfeeble.
 - **Watched**: no Prepare or Bait for this node, and the team's adventure-spanning buffs do not
@@ -1398,9 +1398,18 @@ Forms of encounters shall have difficulty options, this is for several reasons. 
 Intended to be adventures aimed to span days to complete.
 
 When a player enters the adventure screen they should be met with 2 options that cover the left and correspondingly the right side of the screen.
-In the top right an Exit button.
-Centered there should be a difficulty option if the first one has been completed and a start button.
-The player should be expected to click on either the left or right side to choose an adventure, then difficulty if available and lastly the start button. If an adventure is already in progress darken the difficulty option and do not allow edits, only to show which was the current difficulty.
+In the top right a Back button.
+The player clicks the left or right side to choose an adventure. That side then shows a row of five difficulty emblems with a start button below; locked ones are dark, and clicking one tells what unlocks it. If an adventure is already in progress its difficulty is shown and cannot be changed.
+
+Completing an adventure unlocks its next difficulty. Opponents rise evenly from the first level at the start to the last at the boss:
+
+| Difficulty | Opponent levels |
+|---|---|
+| Normal | 1–5 |
+| Hard | 4–8 |
+| Veteran | 7–11 |
+| Brutal | 10–14 |
+| Nightmare | 13–17 |
 
 An adventures content is a series of connected nodes of various types where the player has to unlock following nodes by completing a currently available one. It will have branching paths of nodes, where completing a node on one path locks the other paths of that fork, and end in a boss battle to complete the Adventure at which point new difficulties will unlock and the player may start a new one.
 Silver, gear, reagents and Fortune's Favor won in a run go into its haul, paid out when the boss is beaten or the player retreats; experience and Supplies pay at once. A lost battle does not end the Adventure, but a quest can react to it (section 5.2). It takes 10 Supplies. A player holding fewer pays what they hold, and the haul loses the unpaid share of half its Silver and items, picked at random. It halves Attention (section 3.9). The loss screen shows the Supplies paid and what the haul lost. The Adventure's state persists over sessions.
@@ -1503,7 +1512,7 @@ Act
      ├─ Biome      — scenery and battle stages
      ├─ Opponents  — regular enemies, mini-bosses, boss, and their rewards
      ├─ Gear pool  — the subset of the Act's pool it drops
-     └─ Difficulty — unlocked per adventure by completing it, chosen at start
+     └─ Difficulty — Normal to Nightmare, unlocked per adventure by completing the one before, chosen at start
 ```
 
 #### 5.4.1. Roster expectation per Act

@@ -16,7 +16,7 @@ var _quests: Array[QuestData] = []
 func _ready() -> void:
 	page_title = "Currencies & Progression"
 	_difficulty_spin.min_value = 1
-	_difficulty_spin.max_value = Game_Balance.MAX_DIFFICULTY
+	_difficulty_spin.max_value = AdventureDifficulty.Hardest()
 	_quests = DebugCatalog.GetQuests()
 	for quest: QuestData in _quests:
 		_quest_option.add_item("%s (%s)" % [quest.display_name, QuestDetailPanel.KIND_NAMES[quest.kind]])

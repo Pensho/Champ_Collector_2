@@ -120,7 +120,7 @@ func EnsureFresh() -> void:
 	if(not IsRestockDue(_restock_anchor_unix, now)):
 		return
 	var progress: ProgressHandler = main.GetInstance()._progress
-	var budget: int = LootManager.CalculateBudget(progress.GetHighestDifficulty())
+	var budget: int = LootManager.CalculateBudget(AdventureDifficulty.FirstLevel(progress.GetHighestDifficulty()))
 	_stock = RollStock(budget, progress.GetCurrentAct().gear_pool)
 	_restock_anchor_unix = now
 	stock_changed.emit()

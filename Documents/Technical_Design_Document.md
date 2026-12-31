@@ -2626,6 +2626,8 @@ The headless combat core leaves turn-bar *positions* on the view side, reached t
 
 `ContextContainer._arguments` passes data between scenes as untyped string keys
 (`"Difficulty"`, `"Is_Boss"`, `"Combat_Preparation"`, `"character_dmg_<i>"`, `"Battle_Result"`).
+`"Difficulty"` holds the battle's opponent level; the chosen `AdventureDifficulty` is on
+`AdventureState.difficulty`.
 
 *Impact:* no compile-time safety; typos surface only at runtime.
 *Direction:* promote the recurring keys to typed fields on `Static_Context` subclasses (as

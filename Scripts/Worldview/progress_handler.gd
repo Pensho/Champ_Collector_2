@@ -11,6 +11,7 @@ enum Tutorial_Stage
 
 const STARTING_ACT: ActData = preload("res://Data/Adventure_Data/Acts/act_reclaimed_city.tres")
 
+## Adventure path -> the hardest AdventureDifficulty unlocked there.
 var _stage_difficulty: Dictionary[String, int]
 var _current_act: ActData = STARTING_ACT
 var _tutorial_stage: Tutorial_Stage = Tutorial_Stage.ADVENTURE
@@ -24,7 +25,7 @@ func _ready() -> void:
 
 func Serialize() -> Dictionary:
 	return {
-		"stage_difficulty": _stage_difficulty.duplicate(true),
+		"unlocked_difficulties": _stage_difficulty.duplicate(true),
 		"current_act": _current_act.resource_path,
 		"tutorial_stage": _tutorial_stage,
 		"completed_unique_nodes": _completed_unique_nodes.duplicate(),
@@ -40,13 +41,14 @@ func Deserialize(p_data: Dictionary) -> void:
 	for instance_ID in p_data.get("last_team", []):
 		_last_team.append(int(instance_ID))
 
-	if(not p_data.has("stage_difficulty")):
-		print("No stage difficulty found in save slot.")
-		return
-
 	_stage_difficulty.clear()
-	for key in p_data["stage_difficulty"]:
-		_stage_difficulty[key] = int(p_data["stage_difficulty"][key])
+	var unlocked: Dictionary = p_data.get("unlocked_difficulties", {})
+	for path: String in unlocked:
+		_stage_difficulty[path] = int(unlocked[path])
+	# Saves from before the named difficulties.
+	var unlocked_levels: Dictionary = p_data.get("stage_difficulty", {})
+	for path: String in unlocked_levels:
+		_stage_difficulty[path] = AdventureDifficulty.FromLevel(int(unlocked_levels[path]))
 
 func Reset() -> void:
 	_stage_difficulty.clear()
@@ -104,7 +106,7 @@ func RegisterEncounter(p_encounter_ID: String) -> void:
 	print("RegisterEncounter for: ", p_encounter_ID)
 	if (_stage_difficulty.has(p_encounter_ID)):
 		return
-	_stage_difficulty[p_encounter_ID] = 1
+	_stage_difficulty[p_encounter_ID] = AdventureDifficulty.EASIEST
 
 func GetCurrentEncounterDifficulty(p_encounter_ID: String) -> int:
 	if (!_stage_difficulty.has(p_encounter_ID)):
@@ -114,17 +116,10 @@ func GetCurrentEncounterDifficulty(p_encounter_ID: String) -> int:
 
 func GetHighestDifficulty() -> int:
 	if (_stage_difficulty.is_empty()):
-		return 1
+		return AdventureDifficulty.EASIEST
 	return _stage_difficulty.values().max()
 
 func MarkDifficultyCompleted(p_encounter_ID: String, p_difficulty: int) -> void:
-	if (!_stage_difficulty.has(p_encounter_ID)):
-		RegisterEncounter(p_encounter_ID)
-		return
-	if (_stage_difficulty[p_encounter_ID] > p_difficulty):
-		return
-	if (_stage_difficulty[p_encounter_ID] >= Game_Balance.MAX_DIFFICULTY):
-		_stage_difficulty[p_encounter_ID] = Game_Balance.MAX_DIFFICULTY
-		return
-	_stage_difficulty[p_encounter_ID] = _stage_difficulty[p_encounter_ID] + 1
-	
+	RegisterEncounter(p_encounter_ID)
+	var next: int = mini(p_difficulty + 1, AdventureDifficulty.Hardest())
+	_stage_difficulty[p_encounter_ID] = maxi(_stage_difficulty[p_encounter_ID], next)

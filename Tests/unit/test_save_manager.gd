@@ -61,7 +61,7 @@ func test_build_metadata_includes_profile_name_and_stat_snapshot() -> void:
 
 	assert_eq(meta["profile_name"], "Test Profile")
 	assert_true(meta.has("saved_at"))
-	assert_true(meta.has("highest_difficulty"))
+	assert_true(meta.has("unlocked_difficulty"))
 	assert_true(meta.has("character_count"))
 	assert_true(meta.has("character_capacity"))
 	assert_true(meta.has("highest_character_level"))

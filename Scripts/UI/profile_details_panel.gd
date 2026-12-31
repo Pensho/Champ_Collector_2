@@ -16,8 +16,7 @@ func SetProfile(p_meta: Dictionary) -> void:
 
 	_empty_label.hide()
 	_stats_container.show()
-	_highest_difficulty_label.text = _FormatStat(
-		p_meta, "highest_difficulty", "%s / " + str(Game_Balance.MAX_DIFFICULTY))
+	_highest_difficulty_label.text = _HighestDifficulty(p_meta)
 	_highest_character_level_label.text = _FormatStat(
 		p_meta, "highest_character_level", tr("Lv %s"))
 	_character_count_label.text = _FormatCount(
@@ -29,6 +28,14 @@ func SetProfile(p_meta: Dictionary) -> void:
 func Clear() -> void:
 	_empty_label.show()
 	_stats_container.hide()
+
+func _HighestDifficulty(p_meta: Dictionary) -> String:
+	if p_meta.has("unlocked_difficulty"):
+		return AdventureDifficulty.DisplayName(int(p_meta["unlocked_difficulty"]))
+	# Saves from before the named difficulties.
+	if p_meta.has("highest_difficulty"):
+		return AdventureDifficulty.DisplayName(AdventureDifficulty.FromLevel(int(p_meta["highest_difficulty"])))
+	return "—"
 
 func _FormatStat(p_meta: Dictionary, p_key: String, p_format: String) -> String:
 	if (not p_meta.has(p_key)):

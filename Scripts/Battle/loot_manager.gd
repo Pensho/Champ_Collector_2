@@ -44,7 +44,7 @@ const RARITY_VALUE_POWER: float = 0.27
 const RARITY_SELLING_POWER: float = 0.15
 
 static func CalculateBudget(p_difficulty: int) -> int:
-	# Given the difficulty options of 1-20
+	# Given opponent levels of 1-20
 	# This yields a budget range of 159 - 50456
 	return int(pow(2 + (10 * p_difficulty), 2.04))
 

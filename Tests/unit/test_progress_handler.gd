@@ -69,3 +69,20 @@ func test_unique_node_completion_is_recorded_once_and_saved() -> void:
 	assert_eq(restored.GetCompletedUniqueNodes(), [variant.resource_path] as Array[String])
 	_progress.Reset()
 	assert_true(_progress.GetCompletedUniqueNodes().is_empty(), "A new game forgets completed Unique nodes")
+
+func test_completing_a_difficulty_unlocks_only_the_next_one() -> void:
+	# Each row: [unlocked, completed, unlocked after]
+	for case: Array in [[1, 1, 2], [3, 1, 3], [5, 5, 5]]:
+		_progress._stage_difficulty["adventure"] = case[0]
+		_progress.MarkDifficultyCompleted("adventure", case[1])
+		assert_eq(_progress.GetCurrentEncounterDifficulty("adventure"), case[2], str(case))
+
+func test_unlocked_difficulties_survive_a_json_save() -> void:
+	_progress.MarkDifficultyCompleted("adventure", 3)
+	var restored: ProgressHandler = autofree(ProgressHandler.new())
+	restored.Deserialize(JSON.parse_string(JSON.stringify(_progress.Serialize())))
+	assert_eq(restored.GetCurrentEncounterDifficulty("adventure"), 4)
+
+func test_levels_unlocked_in_an_older_save_become_named_difficulties() -> void:
+	_progress.Deserialize({"stage_difficulty": {"new": 1, "middle": 9.0, "done": 20}})
+	assert_eq(["new", "middle", "done"].map(_progress.GetCurrentEncounterDifficulty), [1, 3, 5])

@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="1_theme"]
+[ext_resource type="Script" path="res://Scripts/UI/Adventure/difficulty_board.gd" id="2_script"]
+[ext_resource type="PackedScene" path="res://Scenes/Adventure_Scenes/Difficulty_Emblem.tscn" id="3_emblem"]
+[ext_resource type="Script" uid="uid://brborf0wdvmjy" path="res://Scripts/Audio/ui_sounds.gd" id="4_sounds"]
+[ext_resource type="Script" uid="uid://853wrgpde68y" path="res://Scripts/Audio/button_sound_profile.gd" id="5_profile"]
+[ext_resource type="Resource" uid="uid://1k7w3n5xbfw5" path="res://Data/Sound_Cues/Sound_Cue_Profiles/button_standard.tres" id="6_standard"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/hard.png" id="glyph_hard"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/veteran.png" id="glyph_veteran"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/brutal.png" id="glyph_brutal"]
+[ext_resource type="Texture2D" path="res://Assets/Champ_Collector/Icons/Difficulty/nightmare.png" id="glyph_nightmare"]
+
+[node name="DifficultyBoard" type="PanelContainer" node_paths=PackedStringArray("_emblems", "_label_name")]
+offset_right = 440.0
+offset_bottom = 130.0
+theme = ExtResource("1_theme")
+theme_type_variation = &"SlatePanel"
+script = ExtResource("2_script")
+_emblems = [NodePath("MarginContainer/VBoxContainer/HBoxContainer/Emblem_Normal"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Emblem_Hard"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Emblem_Veteran"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Emblem_Brutal"), NodePath("MarginContainer/VBoxContainer/HBoxContainer/Emblem_Nightmare")]
+_label_name = NodePath("MarginContainer/VBoxContainer/Label_Name")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Emblem_Normal" parent="MarginContainer/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("_glyph") instance=ExtResource("3_emblem")]
+layout_mode = 2
+_glyph = NodePath("Glyph")
+glyph_color = Color(0.463, 0.659, 0.361, 1)
+
+[node name="Emblem_Hard" parent="MarginContainer/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("_glyph") instance=ExtResource("3_emblem")]
+layout_mode = 2
+_glyph = NodePath("Glyph")
+glyph_color = Color(0.808, 0.769, 0.667, 1)
+
+[node name="Glyph" parent="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Hard" index="0"]
+texture = ExtResource("glyph_hard")
+
+[node name="Emblem_Veteran" parent="MarginContainer/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("_glyph") instance=ExtResource("3_emblem")]
+layout_mode = 2
+_glyph = NodePath("Glyph")
+glyph_color = Color(0.839, 0.643, 0.282, 1)
+
+[node name="Glyph" parent="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Veteran" index="0"]
+texture = ExtResource("glyph_veteran")
+
+[node name="Emblem_Brutal" parent="MarginContainer/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("_glyph") instance=ExtResource("3_emblem")]
+layout_mode = 2
+_glyph = NodePath("Glyph")
+glyph_color = Color(0.808, 0.361, 0.188, 1)
+
+[node name="Glyph" parent="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Brutal" index="0"]
+texture = ExtResource("glyph_brutal")
+
+[node name="Emblem_Nightmare" parent="MarginContainer/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("_glyph") instance=ExtResource("3_emblem")]
+layout_mode = 2
+_glyph = NodePath("Glyph")
+glyph_color = Color(0.588, 0.329, 0.690, 1)
+
+[node name="Glyph" parent="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Nightmare" index="0"]
+texture = ExtResource("glyph_nightmare")
+
+[node name="Label_Name" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "Normal"
+horizontal_alignment = 1
+
+[node name="UISounds" type="Node" parent="."]
+script = ExtResource("4_sounds")
+buttons = Dictionary[NodePath, ExtResource("5_profile")]({
+NodePath("../MarginContainer/VBoxContainer/HBoxContainer/Emblem_Normal"): ExtResource("6_standard"),
+NodePath("../MarginContainer/VBoxContainer/HBoxContainer/Emblem_Hard"): ExtResource("6_standard"),
+NodePath("../MarginContainer/VBoxContainer/HBoxContainer/Emblem_Veteran"): ExtResource("6_standard"),
+NodePath("../MarginContainer/VBoxContainer/HBoxContainer/Emblem_Brutal"): ExtResource("6_standard"),
+NodePath("../MarginContainer/VBoxContainer/HBoxContainer/Emblem_Nightmare"): ExtResource("6_standard")
+})
+
+[editable path="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Hard"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Veteran"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Brutal"]
+[editable path="MarginContainer/VBoxContainer/HBoxContainer/Emblem_Nightmare"]

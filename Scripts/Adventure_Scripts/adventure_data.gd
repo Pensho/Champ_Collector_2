@@ -27,6 +27,12 @@ class_name AdventureData extends Resource
 func BuildNodes(p_unique_claims: Array[ContextUnique] = []) -> Array[NodeData]:
 	return AdventureGenerator.GenerateAdventure(self, p_unique_claims)
 
+## The levels opponents have gained at this depth.
+func LevelRise(p_depth: int, p_boss_depth: int) -> int:
+	if p_boss_depth <= 0:
+		return 0
+	return p_depth * GameBalance.DIFFICULTY_LEVEL_RISE / p_boss_depth
+
 ## Every presentation asset this adventure needs, battle stages and environment effects included.
 func CollectBundlePaths() -> Array[String]:
 	var paths: Array[String] = [music_track_path]

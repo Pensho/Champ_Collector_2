@@ -217,7 +217,7 @@ func BuildMetaData(p_slot: int) -> Dictionary:
 	return {
 		"profile_name": _active_profile_name,
 		"saved_at": Time.get_datetime_string_from_system(),
-		"highest_difficulty": main_instance._progress.GetHighestDifficulty(),
+		"unlocked_difficulty": main_instance._progress.GetHighestDifficulty(),
 		"character_count": main_instance._character_collection.Size(),
 		"character_capacity": main_instance._character_collection._current_max_amount,
 		"highest_character_level": main_instance._character_collection.GetHighestCharacterLevel(),

@@ -129,9 +129,9 @@ func _ShowEscalate(p_context: ContextEscalate) -> void:
 	var reward_silver: int = p_context._loot_table._drop_result._silver if p_context._loot_table != null else 0
 	var reward_supplies: int = p_context._loot_table._drop_result._supplies if p_context._loot_table != null else 0
 	_label_description.text = tr(
-			"Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes"
-			+ " permanently harder (+{difficulty} difficulty).").format(
-					{"silver": reward_silver, "supplies": reward_supplies, "difficulty": p_context.difficulty_increase})
+			"Gain {silver} Silver, {supplies} Supplies, and a Reagent, but opponents gain"
+			+ " +{levels} level for the rest of this adventure.").format(
+					{"silver": reward_silver, "supplies": reward_supplies, "levels": p_context.difficulty_increase})
 
 	_button_primary.text = "Accept"
 	_button_primary.disabled = false
@@ -144,7 +144,7 @@ func _ShowEscalate(p_context: ContextEscalate) -> void:
 	_button_secondary.pressed.connect(_Resolve, CONNECT_ONE_SHOT)
 
 func _on_escalate_accepted(p_context: ContextEscalate) -> void:
-	_state.difficulty += p_context.difficulty_increase
+	_state.level_increase += p_context.difficulty_increase
 	_CompleteAndRaiseAttention()
 	if p_context._loot_table != null:
 		main.GetInstance()._resources.AddSupplies(p_context._loot_table._drop_result._supplies)

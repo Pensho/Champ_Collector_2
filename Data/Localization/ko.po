@@ -70,8 +70,8 @@ msgid "Hardened"
 msgstr "단련"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
-msgid "Opponents are one level of difficulty stronger."
-msgstr "적이 난이도 한 단계만큼 더 강합니다."
+msgid "Opponents are one level higher."
+msgstr "적의 레벨이 한 단계 더 높습니다."
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Harried"
@@ -3106,7 +3106,6 @@ msgstr "3"
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
 msgstr "요란한 행적은 멀리 퍼집니다. 소문이 퍼질수록 앞으로의 전투에 위험이 모여듭니다. 패배하면 소문이 잦아듭니다."
 
-#: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
 msgstr "전리품"
@@ -3118,10 +3117,6 @@ msgstr "은화: 0"
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
 msgstr "아직 모은 것이 없습니다."
-
-#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
-msgid "Select an expedition"
-msgstr "원정을 선택하세요"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
@@ -3970,8 +3965,8 @@ msgid "Escalate Challenge"
 msgstr "도전 강화"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
-msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr "은화 {silver}, 보급품 {supplies}, 소모품 하나를 얻지만, 남은 모험이 영구히 어려워집니다(난이도 +{difficulty})."
+msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but opponents gain +{levels} level for the rest of this adventure."
+msgstr "은화 {silver}, 보급품 {supplies}, 소모품 하나를 얻지만, 남은 모험 동안 적 레벨이 +{levels} 오릅니다."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
@@ -4023,12 +4018,40 @@ msgid "Bait"
 msgstr "미끼"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
-msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr "난이도 +{difficulty}로 싸워 더 좋은 전리품 획득"
+msgid "Opponents gain +{levels} levels, for better loot"
+msgstr "적 레벨 +{levels}, 대신 더 좋은 전리품 획득"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
 msgstr "진입 (보급품 -{cost})"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Normal"
+msgstr "보통"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Hard"
+msgstr "어려움"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Veteran"
+msgstr "베테랑"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Brutal"
+msgstr "잔혹"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Nightmare"
+msgstr "악몽"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "This adventure is already under way"
+msgstr "이미 진행 중인 모험입니다"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "Complete {adventure} on {difficulty} first"
+msgstr "먼저 {adventure}({difficulty})을(를) 완료하세요"
 
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses >"
@@ -4071,12 +4094,6 @@ msgstr "후퇴함"
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
 msgstr "은화: {amount}"
-
-#: Scripts/UI/Adventure/pre_adventure_menu.gd:59
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
-msgid "Difficulty {level}"
-msgstr "난이도 {level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"

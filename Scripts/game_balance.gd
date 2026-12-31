@@ -134,7 +134,7 @@ const MINIMUM_DMG_PERCENT: float = 0.1
 const DEFENCE_SCALE_CONSTANT: float = 100.0
 # Fraction of turn-bar progress that triggers movement-based damage.
 const TURN_BAR_PROGRESS_TRIGGER_FRACTION: float = 0.1
-const MAX_DIFFICULTY: int = 20
+const MAX_OPPONENT_LEVEL: int = 20
 const MINIMUM_CRIT_DAMAGE: float = 125.0
 # Sentinel duration for "active for the rest of the battle" (never decremented within it).
 const BATTLE_PERMANENT_EFFECT: int = 999999
@@ -162,6 +162,10 @@ const ADVENTURE_REST_STOP_TIER_2_COST: int = 6
 const ADVENTURE_REST_STOP_TIER_3_COST: int = 18
 const ADVENTURE_GAMBLE_BUFF_COMBATS: int = 4
 const ADVENTURE_GAMBLE_DEBUFF_COMBATS: int = 3
+# Opponent level at the start of an adventure, from Normal to Nightmare.
+const DIFFICULTY_FIRST_LEVELS: Array[int] = [1, 4, 7, 10, 13]
+# Levels opponents gain between the start of an adventure and its boss.
+const DIFFICULTY_LEVEL_RISE: int = 4
 const ADVENTURE_ESCALATE_DIFFICULTY_INCREASE: int = 1
 const ADVENTURE_ESCALATE_REWARD_BUDGET_FRACTION: float = 0.15
 const ADVENTURE_PREPARE_COST: int = 6

@@ -9,6 +9,7 @@ func test_serialize_roundtrip() -> void:
 	_state.current_node_index = 7
 	_state.is_active = true
 	_state.difficulty = 2
+	_state.level_increase = 1
 	var data: Dictionary = _state.Serialize()
 	var restored: AdventureState = AdventureState.new()
 	restored.Deserialize(data)
@@ -16,6 +17,7 @@ func test_serialize_roundtrip() -> void:
 	# no adventure path is resolvable (correct behaviour for a test state).
 	assert_eq(restored.current_node_index, 7, "current_node_index must survive serialization.")
 	assert_eq(restored.difficulty, 2, "difficulty must survive serialization.")
+	assert_eq(restored.level_increase, 1, "Escalate levels must survive serialization.")
 
 func test_serialize_roundtrip_through_json_preserves_completion_and_active_state() -> void:
 	_state.adventure = load("res://Data/Adventure_Data/Adventures/adventure_reclaimed_city_jungle.tres")
@@ -109,24 +111,33 @@ func test_nodes_start_incomplete() -> void:
 	assert_false(node.is_complete, "Nodes must start as incomplete so a loss does not count as a win")
 
 
-# --- Progressive difficulty scaling ---
+# --- Opponent levels ---
 
-func test_scaled_difficulty_table() -> void:
-	# Each row: [base_difficulty, node_depth, boss_depth, expected, message]
-	var cases: Array[Array] = [
-		[1, 0, 18, 1, "Start node: difficulty unchanged."],
-		[1, 8, 18, 1, "Just before halfway: difficulty unchanged."],
-		[1, 9, 18, 2, "Halfway depth: difficulty +1."],
-		[1, 18, 18, 2, "Boss depth: still only +1."],
-		[1, 9, 19, 1, "Odd boss depth: halfway rounds up."],
-		[1, 10, 19, 2, "Odd boss depth: past halfway is +1."],
-	]
-	for case: Array in cases:
-		assert_eq(AdventureState.CalculateScaledDifficulty(case[0], case[1], case[2]), case[3], case[4])
+func _StateWithBossAt(p_boss_depth: int, p_adventure: AdventureData) -> AdventureState:
+	var boss := NodeData.new()
+	boss.depth = p_boss_depth
+	_state.nodes = [boss]
+	_state.adventure = p_adventure
+	return _state
 
-func test_scaled_difficulty_empty_adventure() -> void:
-	assert_eq(AdventureState.CalculateScaledDifficulty(2, 0, 0), 2,
-		"Zero boss depth: returns base difficulty unchanged.")
+func test_opponents_climb_from_the_difficultys_first_level_to_the_boss() -> void:
+	_StateWithBossAt(10, AdventureData.new())
+	# Each row: [difficulty, first node, halfway, just before the boss, boss]
+	for case: Array in [[1, 1, 3, 4, 5], [2, 4, 6, 7, 8], [5, 13, 15, 16, 17]]:
+		_state.difficulty = case[0]
+		assert_eq([0, 5, 9, 10].map(_state.OpponentLevelAt), case.slice(1), "Difficulty %d" % case[0])
+
+func test_escalate_levels_come_on_top() -> void:
+	_StateWithBossAt(10, AdventureData.new()).level_increase = 2
+	assert_eq(_state.OpponentLevelAt(10), 7)
+
+func test_the_tutorial_climbs_a_single_level() -> void:
+	_StateWithBossAt(6, TutorialAdventureData.new())
+	assert_eq([0, 2, 3, 6].map(_state.OpponentLevelAt), [1, 1, 2, 2])
+
+func test_a_run_saved_with_a_level_loads_as_the_named_difficulty() -> void:
+	_state.Deserialize({"difficulty": 8})
+	assert_eq(_state.difficulty, 3)
 
 func test_boss_depth_is_deepest_node() -> void:
 	for depth: int in [0, 5, 3]:

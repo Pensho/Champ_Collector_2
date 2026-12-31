@@ -70,8 +70,8 @@ msgid "Hardened"
 msgstr "Закалка"
 
 #: Data/Adventure_Data/Danger_Effects/Hardened.tres
-msgid "Opponents are one level of difficulty stronger."
-msgstr "Противники сильнее на один уровень сложности."
+msgid "Opponents are one level higher."
+msgstr "Противники на один уровень выше."
 
 #: Data/Adventure_Data/Danger_Effects/Harried.tres
 msgid "Harried"
@@ -3106,7 +3106,6 @@ msgstr "3"
 msgid "Loud deeds carry far. As word of you spreads, danger gathers on the fights ahead. A defeat lets it fade."
 msgstr "Громкие дела разносятся далеко. Чем шире молва о вас, тем опаснее бои впереди. Поражение даёт ей утихнуть."
 
-#: Scenes/Adventure_Scenes/Haul_Button.tscn
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Haul"
 msgstr "Добыча"
@@ -3118,10 +3117,6 @@ msgstr "Серебро: 0"
 #: Scenes/Adventure_Scenes/Haul_Window.tscn
 msgid "Nothing collected yet."
 msgstr "Пока ничего не собрано."
-
-#: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
-msgid "Select an expedition"
-msgstr "Выберите экспедицию"
 
 #: Scenes/Adventure_Scenes/Pre_Adventure_Menu.tscn
 msgid "Start"
@@ -3974,8 +3969,8 @@ msgid "Escalate Challenge"
 msgstr "Поднять ставки"
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:129
-msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but the rest of this adventure becomes permanently harder (+{difficulty} difficulty)."
-msgstr "Получите серебро ({silver}), припасы ({supplies}) и реагент, но остаток приключения станет сложнее (+{difficulty} к сложности)."
+msgid "Gain {silver} Silver, {supplies} Supplies, and a Reagent, but opponents gain +{levels} level for the rest of this adventure."
+msgstr "Получите серебро ({silver}), припасы ({supplies}) и реагент, но до конца приключения уровень противников +{levels}."
 
 #: Scripts/UI/Adventure/adventure_interaction_panel.gd:166
 #: Scripts/UI/Adventure/adventure_node_preview.gd:35
@@ -4027,12 +4022,40 @@ msgid "Bait"
 msgstr "Приманка"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:54
-msgid "Fight at +{difficulty} difficulty for better loot"
-msgstr "Бой на +{difficulty} сложности ради лучшей добычи"
+msgid "Opponents gain +{levels} levels, for better loot"
+msgstr "Уровень противников +{levels} ради лучшей добычи"
 
 #: Scripts/UI/Adventure/adventure_node_preview.gd:68
 msgid "Engage (-{cost} Supplies)"
 msgstr "Выступить (припасы: −{cost})"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Normal"
+msgstr "Обычная"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Hard"
+msgstr "Сложная"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Veteran"
+msgstr "Ветеран"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Brutal"
+msgstr "Жестокая"
+
+#: Scripts/Adventure_Scripts/adventure_difficulty.gd
+msgid "Nightmare"
+msgstr "Кошмар"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "This adventure is already under way"
+msgstr "Это приключение уже идёт"
+
+#: Scripts/UI/Adventure/pre_adventure_menu.gd
+msgid "Complete {adventure} on {difficulty} first"
+msgstr "Сначала пройдите: {adventure} ({difficulty})"
 
 #: Scripts/UI/Adventure/adventure_status_panel.gd:68
 msgid "Statuses >"
@@ -4075,12 +4098,6 @@ msgstr "Отступление"
 #: Scripts/UI/Post_Battle_UI/reward_summary.gd:28
 msgid "Silver: {amount}"
 msgstr "Серебро: {amount}"
-
-#: Scripts/UI/Adventure/pre_adventure_menu.gd:59
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:79
-#: Scripts/UI/Battle_UI/pre_battle_menu.gd:84
-msgid "Difficulty {level}"
-msgstr "Сложность {level}"
 
 #: Scripts/UI/Adventure/preparation_card.gd:12
 msgid "{amount} Supplies"

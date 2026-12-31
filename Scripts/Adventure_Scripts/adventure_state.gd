@@ -1,7 +1,10 @@
 class_name AdventureState extends Resource
 
 var adventure: AdventureData
-var difficulty: int = 0
+## The chosen AdventureDifficulty.
+var difficulty: int = AdventureDifficulty.EASIEST
+## Opponent levels added by Escalate nodes.
+var level_increase: int = 0
 var is_active: bool = false
 var current_node_index: int
 var nodes: Array[NodeData]
@@ -32,10 +35,8 @@ var _markers_removed: int = 0
 
 var _generation_seed: int = -1
 
-static func CalculateScaledDifficulty(p_base: int, p_depth: int, p_boss_depth: int) -> int:
-	if p_boss_depth <= 0:
-		return p_base
-	return p_base + (1 if p_depth * 2 >= p_boss_depth else 0)
+func OpponentLevelAt(p_depth: int) -> int:
+	return AdventureDifficulty.FirstLevel(difficulty) + adventure.LevelRise(p_depth, BossDepth()) + level_increase
 
 func BossDepth() -> int:
 	var boss_depth: int = 0
@@ -219,6 +220,7 @@ func Serialize() -> Dictionary:
 		"completed_nodes": completion_map,
 		"is_active": is_active,
 		"difficulty": difficulty,
+		"level_increase": level_increase,
 		"adventure_path": adventure.resource_path if adventure else "",
 		"generation_seed": _generation_seed,
 		"active_buffs": active_buffs,
@@ -244,7 +246,10 @@ func _SerializeMarkers() -> Dictionary:
 func Deserialize(p_data: Dictionary) -> void:
 	current_node_index = p_data.get("current_node_index", 0)
 	is_active = p_data.get("is_active", false)
-	difficulty = p_data.get("difficulty", 0)
+	difficulty = int(p_data.get("difficulty", AdventureDifficulty.EASIEST))
+	if not p_data.has("level_increase"):
+		difficulty = AdventureDifficulty.FromLevel(difficulty)
+	level_increase = int(p_data.get("level_increase", 0))
 
 	var adventure_path: String = p_data.get("adventure_path", "")
 	if not adventure_path.is_empty() and ResourceLoader.exists(adventure_path):

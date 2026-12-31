@@ -54,8 +54,8 @@ func _SetupPreparationCards() -> void:
 	_card_prepare.Setup(tr("Prepare"), tr("Team starts with +{percent}% turn bar").format(
 			{"percent": roundi(GameBalance.ADVENTURE_PREPARE_TURN_BAR_FRACTION * 100.0)}),
 			prepare_cost, supplies >= prepare_cost)
-	_card_bait.Setup(tr("Bait"), tr("Fight at +{difficulty} difficulty for better loot").format(
-			{"difficulty": GameBalance.ADVENTURE_BAIT_DIFFICULTY_INCREASE}), bait_cost, supplies >= bait_cost)
+	_card_bait.Setup(tr("Bait"), tr("Opponents gain +{levels} levels, for better loot").format(
+			{"levels": GameBalance.ADVENTURE_BAIT_DIFFICULTY_INCREASE}), bait_cost, supplies >= bait_cost)
 	var is_blocked: bool = DangerMarkers.BlocksPreparation(_markers)
 	_card_prepare.visible = (not is_blocked
 			and CombatPreparation.IsOffered(CombatPreparation.Choice.PREPARE, _node_data.node_type))
