@@ -2,7 +2,8 @@
 
 Replaces the default-looking UI with one coherent set of frames, panels and buttons,
 starting from the look of the Haul button, `MapBorder` and Attention Waystone on the
-Adventure screen. The look is approved and in use on `master`.
+Adventure screen. The look is approved and in use on `master`. The target is Act 1: the
+Reclaimed City and its places, adventures and shared screens.
 
 ## Working files
 
@@ -44,6 +45,7 @@ lists get their look on every screen from `controls_theme.tres`, the project the
 | `WindowPanelDanger` | The same window in dark red cloth, before a fight | Node preview, pre-battle opponents |
 | `ThreadButton`, `ThreadButtonSmall`, `ThreadOptionButton` | An action or dropdown in a cloth window: gold thread frame, filled with gold on hover | Every cloth window |
 | `QuietPanel` | Small or frequent panels: near-black cloth, a narrow slate edge, gold rim and drop shadow | Tooltip, notification, status list |
+| `SlatePanel` | A slate board in a scene, holding choices | Pre-Adventure difficulty board |
 | `InsetPanel` | Plain dark area without a rim, behind text that is only read | Armory attributes, skills and name plate |
 | `PaperPanel` | A window that is a document: a sheet of paper, with ink text and buttons; short texts without keyword colors | Quest details |
 | `InkButton` | An action printed on paper: ink frame, filled with ink on hover | Tally Board, quest details |
@@ -55,7 +57,6 @@ Places:
 - **Hubs:** Adventurers Guild, Shop, Armory, Adventure
 - **Adventurers Guild:** Recruitment, Hollow Ledger, Tally Board
 - **Region maps:** Quests, Caravan, Adventure
-- **Overworld:** the four cities
 
 ## Asset list
 
@@ -73,8 +74,6 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Large action button plaque | 128 × 64 | Nine-slice | 2 | draft `plaque_large_1.png`, same source |
 | Ink button, plain and filled | 96 × 41 | Nine-slice | 2 | draft `ink_button_1.png`, `ink_button_filled_1.png` |
 | Navigation parchment strip | 232 × 47 | Ripped ends fixed, middle stretches | 2 | `parchment_1.png` |
-| Quiet inset panel | 64 × 64 | Nine-slice | 4 | needed |
-| Divider | 256 × 8 | Horizontal stretch | 4 | needed |
 | Item slot frame, tinted by rarity | 100 × 120 | None | 4 | done, `character_frame_3.png`; dimmed when empty |
 | Reward and drop slots | 90 × 108, 60 × 72 | None | 4 | done, `Rarity_Frame.tscn` behind gear and reagents only |
 | Checkbox, slider, scrollbar, dropdown and separator parts | Various | Various | 4 | draft, in `UI/Controls/` |
@@ -96,7 +95,18 @@ Files go in `Assets/Champ_Collector/UI/Frames/`. Sizes are starting points at 12
 | Torch flames, 4 shapes in a row | 192 × 252 | None | 5 | done, `Particles/Torch_Flame_sheet.png` |
 | Torch smoke, 4 shapes in a row | 240 × 96 | None | 5 | done, `Particles/Torch_Smoke_sheet.png` |
 | Bar fill in slate grain, tinted per bar: gold, experience plum, health green, damage red, barrier blue | 164 × 18 | Horizontal tile | 5 | draft, in `UI/Controls/` |
-| Dropdown arrow, checkbox, slider grabber | 24 × 24 | None | 5 | needed |
+| Recruitment casket, three Favors with needles and light maps | Various | None | 5 | done, in `UI/Recruitment/` |
+| Fortune's Favor icons | Various | None | 5 | done, in `Icons/Resources/Fortunes_Favor/` |
+| Difficulty emblems, five motifs | 44 × 44 | None | 5 | placeholder, in `Icons/Difficulty/`; final motifs by the user |
+| Region map outside the city | 1280 × 720 | None | 5 | needed, replaces `Atlas_Screen.jpg` |
+| Loading screen | 1280 × 720 | None | 5 | needed |
+| Silver and Supplies icons | Various | None | 5 | needed; Silver matches the octagonal crowned coin |
+| Adventure map node icons | Various | None | 5 | needed |
+| Restock sign, a wooden post | Various | None | 5 | needed |
+| Tidal Corsair stack icons | Various | None | 5 | needed |
+| Architect's turn bar zone | Various | None | 5 | needed |
+| Battle arrow marker, orb behind trait counters | Various | None | 5 | needed |
+| Empty roster slot | Various | None | 5 | needed |
 
 Requirements for every sliced asset:
 
@@ -148,9 +158,20 @@ One screen group at a time, each reviewed and committed separately:
 
 1. Battle UI
 2. Pre-battle, post-battle and Collection
-3. Hub windows; Clockwork Spire, Iron Ledger, their region maps, the Pirate Coves region map
-   and the Overworld once they have background art
+3. Hub windows
 4. Save & Load, Settings
+
+Left to convert in Act 1:
+
+| Where | What still has the old look |
+|---|---|
+| Region map outside the city | Glossy painting |
+| Loading screen | Near-black, with a label and a bar |
+| Resource bar, shop and rewards | Glossy Silver and Supplies icons |
+| Adventure map | Fight icon is pixel art; boss, mini-boss and Gamble icons look like stickers |
+| Battle | Tidal Corsair stack icons are pixel art; the Architect's zone is a flat white gear and wrench; glossy arrow marker; plain orb behind the trait counters |
+| Collection and team selection | Flat gray plus on empty roster slots |
+| Shop | Brown placeholder box behind the Restock label |
 
 The main menu gets its own overhaul and plan.
 
