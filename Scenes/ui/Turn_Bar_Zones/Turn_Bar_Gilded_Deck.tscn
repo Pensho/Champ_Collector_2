@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://didik3tcrg4gv" path="res://Assets/Champ_Collector/Icons/Turn_Bar/Gilded_Deck/gilded_deck_02.png" id="2_ef5vj"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="2_gilded"]
 [ext_resource type="Texture2D" uid="uid://kg1wcmpuavhp" path="res://Assets/Champ_Collector/Icons/Turn_Bar/Gilded_Deck/waves_sheet.png" id="3_ojqgu"]
+[ext_resource type="Texture2D" uid="uid://bvhbxfmkw532l" path="res://Assets/Champ_Collector/Icons/infinity_symbol.png" id="endless"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aspjf"]
 particles_animation = true
@@ -93,11 +94,12 @@ _data = {
 &"rock": SubResource("Animation_ef5vj")
 }
 
-[node name="TurnBarGildedDeck" type="Node2D" unique_id=466380459 node_paths=PackedStringArray("background", "particles", "label")]
+[node name="TurnBarGildedDeck" type="Node2D" unique_id=466380459 node_paths=PackedStringArray("background", "particles", "label", "endless_icon")]
 script = ExtResource("1_gilded")
 background = NodePath("Background")
 particles = [NodePath("CPUParticles2D_Up_1"), NodePath("CPUParticles2D_Up_2"), NodePath("CPUParticles2D_Side_1")]
 label = NodePath("Label")
+endless_icon = NodePath("Label/TextureRect_Endless")
 
 [node name="Background" type="ColorRect" parent="." unique_id=927739291]
 offset_right = 40.0
@@ -170,6 +172,19 @@ theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+
+[node name="TextureRect_Endless" type="TextureRect" parent="Label"]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -7.0
+offset_right = 32.0
+offset_bottom = 7.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("endless")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=176608946]
 libraries/ = SubResource("AnimationLibrary_ojqgu")

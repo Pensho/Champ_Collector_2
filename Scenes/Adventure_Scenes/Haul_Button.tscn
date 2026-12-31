@@ -53,5 +53,4 @@ layout_mode = 0
 offset_top = 37.0
 offset_right = 80.0
 offset_bottom = 117.0
-tooltip_text = "Haul"
 texture_normal = ExtResource("3_plaque")

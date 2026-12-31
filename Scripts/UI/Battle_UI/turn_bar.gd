@@ -121,10 +121,12 @@ func SpawnZoneEffect(p_zone_ID: int, p_charges: int, p_allySide: bool, p_visual_
 	effect.show()
 
 func _SetZoneChargesText(p_zone_ID: int, p_charges: int) -> void:
-	var label: Label = _zone_effects[p_zone_ID].label
-	if(null == label):
+	var effect: TurnBarContainer = _zone_effects[p_zone_ID]
+	if(null == effect.label):
 		return
-	label.text = "inf" if (0 > p_charges) else str(p_charges)
+	var is_endless: bool = 0 > p_charges
+	effect.label.text = "" if is_endless else str(p_charges)
+	effect.endless_icon.visible = is_endless
 
 func RemoveZoneEffect(p_zone_ID: int):
 	# Natural expiry reports both Zone_Triggered(charges=0) and Zone_Cleared for the same

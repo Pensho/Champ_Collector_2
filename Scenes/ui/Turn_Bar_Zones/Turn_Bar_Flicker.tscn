@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bak1t404v5t50" path="res://Scripts/UI/Battle_UI/turn_bar_zone_container.gd" id="1_e34nk"]
 [ext_resource type="Texture2D" uid="uid://cj6uxwt730ish" path="res://Assets/Champ_Collector/Icons/Turn_Bar/walking-boot.svg" id="2_t56vp"]
 [ext_resource type="Theme" uid="uid://c8irweh6md2jy" path="res://Assets/Champ_Collector/Themes/default_theme.tres" id="3_olvsx"]
+[ext_resource type="Texture2D" uid="uid://bvhbxfmkw532l" path="res://Assets/Champ_Collector/Icons/infinity_symbol.png" id="endless"]
 
 [sub_resource type="Gradient" id="Gradient_7l2qu"]
 offsets = PackedFloat32Array(0.6396396, 0.7027027, 0.7241379)
@@ -36,11 +37,12 @@ fill_to = Vector2(0.8, 0.5)
 offsets = PackedFloat32Array(0, 0.10091743, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[node name="TurnBarFlicker" type="Node2D" unique_id=77463498 node_paths=PackedStringArray("background", "particles", "label")]
+[node name="TurnBarFlicker" type="Node2D" unique_id=77463498 node_paths=PackedStringArray("background", "particles", "label", "endless_icon")]
 script = ExtResource("1_e34nk")
 background = NodePath("Background")
 particles = [NodePath("CPUParticles2D_Up_1"), NodePath("CPUParticles2D_Up_2"), NodePath("CPUParticles2D_Side_1")]
 label = NodePath("Label")
+endless_icon = NodePath("Label/TextureRect_Endless")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1210696971]
 offset_right = 40.0
@@ -105,3 +107,16 @@ theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 5
 theme_override_constants/shadow_outline_size = 1
+
+[node name="TextureRect_Endless" type="TextureRect" parent="Label"]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -7.0
+offset_right = 32.0
+offset_bottom = 7.0
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("endless")
