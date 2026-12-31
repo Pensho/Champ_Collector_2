@@ -2,7 +2,7 @@ class_name AdventureNodeUi extends Control
 
 signal node_selected(p_node: NodeData)
 
-const ICON_FIGHT := preload("res://Assets/Champ_Collector/Creatures/Tidal_Corsair/Tidal_Corsair_Stack_Steel.png")
+const ICON_FIGHT := preload("res://Assets/Adventure/Node_UI/Node_Icon_Fight.png")
 const ICON_BOSS := preload("res://Assets/Adventure/Node_UI/Node_Icon_Boss.png")
 const NODE_ICON_GAMBLE = preload("uid://ccshf1gvvumar")
 const NODE_ICON_REST = preload("uid://bsn1u4nb0l2el")
